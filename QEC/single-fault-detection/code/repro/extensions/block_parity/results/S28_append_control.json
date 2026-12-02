@@ -1,0 +1,1069 @@
+{
+  "schema": "block-parity-r1-calendar-v1",
+  "profile_id": "CORE_REFERENCE",
+  "unit": "reference",
+  "n": 12,
+  "block_width": 6,
+  "variant": "S28_append_control",
+  "durations": {
+    "a_u": "1/2",
+    "p_x": "1/2",
+    "a_r": "1/2",
+    "b": "3/2",
+    "iota": "1",
+    "rho": "1",
+    "zero_replacement": "1/2"
+  },
+  "carriers": [
+    {
+      "id": "A1",
+      "role": "data",
+      "anchor": "anc_A1"
+    },
+    {
+      "id": "A2",
+      "role": "data",
+      "anchor": "anc_A2"
+    },
+    {
+      "id": "A3",
+      "role": "data",
+      "anchor": "anc_A3"
+    },
+    {
+      "id": "A4",
+      "role": "data",
+      "anchor": "anc_A4"
+    },
+    {
+      "id": "A5",
+      "role": "data",
+      "anchor": "anc_A5"
+    },
+    {
+      "id": "A6",
+      "role": "data",
+      "anchor": "anc_A6"
+    },
+    {
+      "id": "B1",
+      "role": "data",
+      "anchor": "anc_B1"
+    },
+    {
+      "id": "B2",
+      "role": "data",
+      "anchor": "anc_B2"
+    },
+    {
+      "id": "B3",
+      "role": "data",
+      "anchor": "anc_B3"
+    },
+    {
+      "id": "B4",
+      "role": "data",
+      "anchor": "anc_B4"
+    },
+    {
+      "id": "B5",
+      "role": "data",
+      "anchor": "anc_B5"
+    },
+    {
+      "id": "B6",
+      "role": "data",
+      "anchor": "anc_B6"
+    },
+    {
+      "id": "hL",
+      "role": "helper",
+      "anchor": "anc_hL"
+    },
+    {
+      "id": "hXA",
+      "role": "helper",
+      "anchor": "anc_hXA"
+    },
+    {
+      "id": "hXB",
+      "role": "helper",
+      "anchor": "anc_hXB"
+    },
+    {
+      "id": "hLZA",
+      "role": "helper",
+      "anchor": "anc_hLZA"
+    }
+  ],
+  "modes": [
+    {
+      "id": "r",
+      "capacity": 1
+    }
+  ],
+  "incidence": [
+    [
+      "A1",
+      "r"
+    ],
+    [
+      "A2",
+      "r"
+    ],
+    [
+      "A3",
+      "r"
+    ],
+    [
+      "A4",
+      "r"
+    ],
+    [
+      "A5",
+      "r"
+    ],
+    [
+      "A6",
+      "r"
+    ],
+    [
+      "B1",
+      "r"
+    ],
+    [
+      "B2",
+      "r"
+    ],
+    [
+      "B3",
+      "r"
+    ],
+    [
+      "B4",
+      "r"
+    ],
+    [
+      "B5",
+      "r"
+    ],
+    [
+      "B6",
+      "r"
+    ],
+    [
+      "hL",
+      "r"
+    ],
+    [
+      "hXA",
+      "r"
+    ],
+    [
+      "hXB",
+      "r"
+    ],
+    [
+      "hLZA",
+      "r"
+    ]
+  ],
+  "raws": [
+    {
+      "id": "r_L"
+    },
+    {
+      "id": "r_XA"
+    },
+    {
+      "id": "r_XB"
+    },
+    {
+      "id": "r_LZA"
+    },
+    {
+      "id": "r_ZB"
+    }
+  ],
+  "binding": null,
+  "decoding": {
+    "xA": {
+      "raws": [
+        "r_XA"
+      ],
+      "xor": 0
+    },
+    "zA": {
+      "raws": [
+        "r_L",
+        "r_LZA"
+      ],
+      "xor": 0
+    },
+    "xB": {
+      "raws": [
+        "r_XB"
+      ],
+      "xor": 0
+    },
+    "zB": {
+      "raws": [
+        "r_ZB"
+      ],
+      "xor": 0
+    },
+    "l": {
+      "raws": [
+        "r_L"
+      ],
+      "xor": 0
+    }
+  },
+  "records": [
+    {
+      "id": "open_A3",
+      "kind": "ACT",
+      "start": "0",
+      "end": "1/2",
+      "carrier": "A3",
+      "decoration": "H",
+      "occurrence": "g_open_A3",
+      "predecessors": []
+    },
+    {
+      "id": "open_A4",
+      "kind": "ACT",
+      "start": "0",
+      "end": "1/2",
+      "carrier": "A4",
+      "decoration": "H",
+      "occurrence": "g_open_A4",
+      "predecessors": []
+    },
+    {
+      "id": "open_A5",
+      "kind": "ACT",
+      "start": "0",
+      "end": "1/2",
+      "carrier": "A5",
+      "decoration": "H",
+      "occurrence": "g_open_A5",
+      "predecessors": []
+    },
+    {
+      "id": "open_A6",
+      "kind": "ACT",
+      "start": "0",
+      "end": "1/2",
+      "carrier": "A6",
+      "decoration": "H",
+      "occurrence": "g_open_A6",
+      "predecessors": []
+    },
+    {
+      "id": "open_B3",
+      "kind": "ACT",
+      "start": "0",
+      "end": "1/2",
+      "carrier": "B3",
+      "decoration": "H",
+      "occurrence": "g_open_B3",
+      "predecessors": []
+    },
+    {
+      "id": "open_B4",
+      "kind": "ACT",
+      "start": "0",
+      "end": "1/2",
+      "carrier": "B4",
+      "decoration": "H",
+      "occurrence": "g_open_B4",
+      "predecessors": []
+    },
+    {
+      "id": "open_B5",
+      "kind": "ACT",
+      "start": "0",
+      "end": "1/2",
+      "carrier": "B5",
+      "decoration": "H",
+      "occurrence": "g_open_B5",
+      "predecessors": []
+    },
+    {
+      "id": "open_B6",
+      "kind": "ACT",
+      "start": "0",
+      "end": "1/2",
+      "carrier": "B6",
+      "decoration": "H",
+      "occurrence": "g_open_B6",
+      "predecessors": []
+    },
+    {
+      "id": "prep_hL",
+      "kind": "ACT",
+      "start": "0",
+      "end": "1/2",
+      "carrier": "hL",
+      "decoration": "PREP_X",
+      "occurrence": "g_prep_hL",
+      "predecessors": []
+    },
+    {
+      "id": "prep_hLZA",
+      "kind": "ACT",
+      "start": "0",
+      "end": "1/2",
+      "carrier": "hLZA",
+      "decoration": "PREP_X",
+      "occurrence": "g_prep_hLZA",
+      "predecessors": []
+    },
+    {
+      "id": "prep_hXA",
+      "kind": "ACT",
+      "start": "0",
+      "end": "1/2",
+      "carrier": "hXA",
+      "decoration": "PREP_X",
+      "occurrence": "g_prep_hXA",
+      "predecessors": []
+    },
+    {
+      "id": "prep_hXB",
+      "kind": "ACT",
+      "start": "0",
+      "end": "1/2",
+      "carrier": "hXB",
+      "decoration": "PREP_X",
+      "occurrence": "g_prep_hXB",
+      "predecessors": []
+    },
+    {
+      "id": "v1_in",
+      "kind": "IN",
+      "start": "1/2",
+      "end": "3/2",
+      "carrier": "hL",
+      "mode": "r"
+    },
+    {
+      "id": "v1_cz_A1",
+      "kind": "QRCZ",
+      "start": "3/2",
+      "end": "3",
+      "held": "hL",
+      "local": "A1",
+      "mode": "r",
+      "occurrence": "g_v1_cz_A1",
+      "predecessors": [
+        "g_prep_hL"
+      ]
+    },
+    {
+      "id": "open_A1",
+      "kind": "ACT",
+      "start": "3",
+      "end": "7/2",
+      "carrier": "A1",
+      "decoration": "H",
+      "occurrence": "g_open_A1",
+      "predecessors": [
+        "g_v1_cz_A1"
+      ]
+    },
+    {
+      "id": "v1_cz_B1",
+      "kind": "QRCZ",
+      "start": "3",
+      "end": "9/2",
+      "held": "hL",
+      "local": "B1",
+      "mode": "r",
+      "occurrence": "g_v1_cz_B1",
+      "predecessors": [
+        "g_v1_cz_A1"
+      ]
+    },
+    {
+      "id": "open_B1",
+      "kind": "ACT",
+      "start": "9/2",
+      "end": "5",
+      "carrier": "B1",
+      "decoration": "H",
+      "occurrence": "g_open_B1",
+      "predecessors": [
+        "g_v1_cz_B1"
+      ]
+    },
+    {
+      "id": "v1_cz_A2",
+      "kind": "QRCZ",
+      "start": "9/2",
+      "end": "6",
+      "held": "hL",
+      "local": "A2",
+      "mode": "r",
+      "occurrence": "g_v1_cz_A2",
+      "predecessors": [
+        "g_v1_cz_B1"
+      ]
+    },
+    {
+      "id": "open_A2",
+      "kind": "ACT",
+      "start": "6",
+      "end": "13/2",
+      "carrier": "A2",
+      "decoration": "H",
+      "occurrence": "g_open_A2",
+      "predecessors": [
+        "g_v1_cz_A2"
+      ]
+    },
+    {
+      "id": "v1_cz_B2",
+      "kind": "QRCZ",
+      "start": "6",
+      "end": "15/2",
+      "held": "hL",
+      "local": "B2",
+      "mode": "r",
+      "occurrence": "g_v1_cz_B2",
+      "predecessors": [
+        "g_v1_cz_A2"
+      ]
+    },
+    {
+      "id": "open_B2",
+      "kind": "ACT",
+      "start": "15/2",
+      "end": "8",
+      "carrier": "B2",
+      "decoration": "H",
+      "occurrence": "g_open_B2",
+      "predecessors": [
+        "g_v1_cz_B2"
+      ]
+    },
+    {
+      "id": "v1_return",
+      "kind": "RETURN",
+      "start": "15/2",
+      "end": "17/2",
+      "carrier": "hL",
+      "mode": "r"
+    },
+    {
+      "id": "v1_read",
+      "kind": "ACT",
+      "start": "17/2",
+      "end": "9",
+      "carrier": "hL",
+      "decoration": "MX",
+      "raw_write": "r_L",
+      "occurrence": "g_v1_read",
+      "predecessors": [
+        "g_v1_cz_B2"
+      ]
+    },
+    {
+      "id": "v2_in",
+      "kind": "IN",
+      "start": "17/2",
+      "end": "19/2",
+      "carrier": "hXA",
+      "mode": "r"
+    },
+    {
+      "id": "v2_cz_A1",
+      "kind": "QRCZ",
+      "start": "19/2",
+      "end": "11",
+      "held": "hXA",
+      "local": "A1",
+      "mode": "r",
+      "occurrence": "g_v2_cz_A1",
+      "predecessors": [
+        "g_open_A1",
+        "g_prep_hXA"
+      ]
+    },
+    {
+      "id": "close_A1",
+      "kind": "ACT",
+      "start": "11",
+      "end": "23/2",
+      "carrier": "A1",
+      "decoration": "H",
+      "occurrence": "g_close_A1",
+      "predecessors": [
+        "g_v2_cz_A1"
+      ]
+    },
+    {
+      "id": "v2_cz_A3",
+      "kind": "QRCZ",
+      "start": "11",
+      "end": "25/2",
+      "held": "hXA",
+      "local": "A3",
+      "mode": "r",
+      "occurrence": "g_v2_cz_A3",
+      "predecessors": [
+        "g_open_A3",
+        "g_v2_cz_A1"
+      ]
+    },
+    {
+      "id": "close_A3",
+      "kind": "ACT",
+      "start": "25/2",
+      "end": "13",
+      "carrier": "A3",
+      "decoration": "H",
+      "occurrence": "g_close_A3",
+      "predecessors": [
+        "g_v2_cz_A3"
+      ]
+    },
+    {
+      "id": "v2_cz_A2",
+      "kind": "QRCZ",
+      "start": "25/2",
+      "end": "14",
+      "held": "hXA",
+      "local": "A2",
+      "mode": "r",
+      "occurrence": "g_v2_cz_A2",
+      "predecessors": [
+        "g_open_A2",
+        "g_v2_cz_A3"
+      ]
+    },
+    {
+      "id": "close_A2",
+      "kind": "ACT",
+      "start": "14",
+      "end": "29/2",
+      "carrier": "A2",
+      "decoration": "H",
+      "occurrence": "g_close_A2",
+      "predecessors": [
+        "g_v2_cz_A2"
+      ]
+    },
+    {
+      "id": "v2_cz_A4",
+      "kind": "QRCZ",
+      "start": "14",
+      "end": "31/2",
+      "held": "hXA",
+      "local": "A4",
+      "mode": "r",
+      "occurrence": "g_v2_cz_A4",
+      "predecessors": [
+        "g_open_A4",
+        "g_v2_cz_A2"
+      ]
+    },
+    {
+      "id": "close_A4",
+      "kind": "ACT",
+      "start": "31/2",
+      "end": "16",
+      "carrier": "A4",
+      "decoration": "H",
+      "occurrence": "g_close_A4",
+      "predecessors": [
+        "g_v2_cz_A4"
+      ]
+    },
+    {
+      "id": "v2_cz_A5",
+      "kind": "QRCZ",
+      "start": "31/2",
+      "end": "17",
+      "held": "hXA",
+      "local": "A5",
+      "mode": "r",
+      "occurrence": "g_v2_cz_A5",
+      "predecessors": [
+        "g_open_A5",
+        "g_v2_cz_A4"
+      ]
+    },
+    {
+      "id": "close_A5",
+      "kind": "ACT",
+      "start": "17",
+      "end": "35/2",
+      "carrier": "A5",
+      "decoration": "H",
+      "occurrence": "g_close_A5",
+      "predecessors": [
+        "g_v2_cz_A5"
+      ]
+    },
+    {
+      "id": "v2_cz_A6",
+      "kind": "QRCZ",
+      "start": "17",
+      "end": "37/2",
+      "held": "hXA",
+      "local": "A6",
+      "mode": "r",
+      "occurrence": "g_v2_cz_A6",
+      "predecessors": [
+        "g_open_A6",
+        "g_v2_cz_A5"
+      ]
+    },
+    {
+      "id": "close_A6",
+      "kind": "ACT",
+      "start": "37/2",
+      "end": "19",
+      "carrier": "A6",
+      "decoration": "H",
+      "occurrence": "g_close_A6",
+      "predecessors": [
+        "g_v2_cz_A6"
+      ]
+    },
+    {
+      "id": "v2_return",
+      "kind": "RETURN",
+      "start": "37/2",
+      "end": "39/2",
+      "carrier": "hXA",
+      "mode": "r"
+    },
+    {
+      "id": "v2_read",
+      "kind": "ACT",
+      "start": "39/2",
+      "end": "20",
+      "carrier": "hXA",
+      "decoration": "MX",
+      "raw_write": "r_XA",
+      "occurrence": "g_v2_read",
+      "predecessors": [
+        "g_v2_cz_A6"
+      ]
+    },
+    {
+      "id": "v3_in",
+      "kind": "IN",
+      "start": "39/2",
+      "end": "41/2",
+      "carrier": "hXB",
+      "mode": "r"
+    },
+    {
+      "id": "v3_cz_B1",
+      "kind": "QRCZ",
+      "start": "41/2",
+      "end": "22",
+      "held": "hXB",
+      "local": "B1",
+      "mode": "r",
+      "occurrence": "g_v3_cz_B1",
+      "predecessors": [
+        "g_open_B1",
+        "g_prep_hXB"
+      ]
+    },
+    {
+      "id": "close_B1",
+      "kind": "ACT",
+      "start": "22",
+      "end": "45/2",
+      "carrier": "B1",
+      "decoration": "H",
+      "occurrence": "g_close_B1",
+      "predecessors": [
+        "g_v3_cz_B1"
+      ]
+    },
+    {
+      "id": "v3_cz_B3",
+      "kind": "QRCZ",
+      "start": "22",
+      "end": "47/2",
+      "held": "hXB",
+      "local": "B3",
+      "mode": "r",
+      "occurrence": "g_v3_cz_B3",
+      "predecessors": [
+        "g_open_B3",
+        "g_v3_cz_B1"
+      ]
+    },
+    {
+      "id": "close_B3",
+      "kind": "ACT",
+      "start": "47/2",
+      "end": "24",
+      "carrier": "B3",
+      "decoration": "H",
+      "occurrence": "g_close_B3",
+      "predecessors": [
+        "g_v3_cz_B3"
+      ]
+    },
+    {
+      "id": "v3_cz_B2",
+      "kind": "QRCZ",
+      "start": "47/2",
+      "end": "25",
+      "held": "hXB",
+      "local": "B2",
+      "mode": "r",
+      "occurrence": "g_v3_cz_B2",
+      "predecessors": [
+        "g_open_B2",
+        "g_v3_cz_B3"
+      ]
+    },
+    {
+      "id": "close_B2",
+      "kind": "ACT",
+      "start": "25",
+      "end": "51/2",
+      "carrier": "B2",
+      "decoration": "H",
+      "occurrence": "g_close_B2",
+      "predecessors": [
+        "g_v3_cz_B2"
+      ]
+    },
+    {
+      "id": "v3_cz_B4",
+      "kind": "QRCZ",
+      "start": "25",
+      "end": "53/2",
+      "held": "hXB",
+      "local": "B4",
+      "mode": "r",
+      "occurrence": "g_v3_cz_B4",
+      "predecessors": [
+        "g_open_B4",
+        "g_v3_cz_B2"
+      ]
+    },
+    {
+      "id": "close_B4",
+      "kind": "ACT",
+      "start": "53/2",
+      "end": "27",
+      "carrier": "B4",
+      "decoration": "H",
+      "occurrence": "g_close_B4",
+      "predecessors": [
+        "g_v3_cz_B4"
+      ]
+    },
+    {
+      "id": "v3_cz_B5",
+      "kind": "QRCZ",
+      "start": "53/2",
+      "end": "28",
+      "held": "hXB",
+      "local": "B5",
+      "mode": "r",
+      "occurrence": "g_v3_cz_B5",
+      "predecessors": [
+        "g_open_B5",
+        "g_v3_cz_B4"
+      ]
+    },
+    {
+      "id": "close_B5",
+      "kind": "ACT",
+      "start": "28",
+      "end": "57/2",
+      "carrier": "B5",
+      "decoration": "H",
+      "occurrence": "g_close_B5",
+      "predecessors": [
+        "g_v3_cz_B5"
+      ]
+    },
+    {
+      "id": "v3_cz_B6",
+      "kind": "QRCZ",
+      "start": "28",
+      "end": "59/2",
+      "held": "hXB",
+      "local": "B6",
+      "mode": "r",
+      "occurrence": "g_v3_cz_B6",
+      "predecessors": [
+        "g_open_B6",
+        "g_v3_cz_B5"
+      ]
+    },
+    {
+      "id": "close_B6",
+      "kind": "ACT",
+      "start": "59/2",
+      "end": "30",
+      "carrier": "B6",
+      "decoration": "H",
+      "occurrence": "g_close_B6",
+      "predecessors": [
+        "g_v3_cz_B6"
+      ]
+    },
+    {
+      "id": "v3_return",
+      "kind": "RETURN",
+      "start": "59/2",
+      "end": "61/2",
+      "carrier": "hXB",
+      "mode": "r"
+    },
+    {
+      "id": "v3_read",
+      "kind": "ACT",
+      "start": "61/2",
+      "end": "31",
+      "carrier": "hXB",
+      "decoration": "MX",
+      "raw_write": "r_XB",
+      "occurrence": "g_v3_read",
+      "predecessors": [
+        "g_v3_cz_B6"
+      ]
+    },
+    {
+      "id": "v4_in",
+      "kind": "IN",
+      "start": "61/2",
+      "end": "63/2",
+      "carrier": "hLZA",
+      "mode": "r"
+    },
+    {
+      "id": "v4_cz_A3",
+      "kind": "QRCZ",
+      "start": "63/2",
+      "end": "33",
+      "held": "hLZA",
+      "local": "A3",
+      "mode": "r",
+      "occurrence": "g_v4_cz_A3",
+      "predecessors": [
+        "g_close_A3",
+        "g_prep_hLZA"
+      ]
+    },
+    {
+      "id": "v4_cz_B1",
+      "kind": "QRCZ",
+      "start": "33",
+      "end": "69/2",
+      "held": "hLZA",
+      "local": "B1",
+      "mode": "r",
+      "occurrence": "g_v4_cz_B1",
+      "predecessors": [
+        "g_close_B1",
+        "g_v4_cz_A3"
+      ]
+    },
+    {
+      "id": "v4_cz_A4",
+      "kind": "QRCZ",
+      "start": "69/2",
+      "end": "36",
+      "held": "hLZA",
+      "local": "A4",
+      "mode": "r",
+      "occurrence": "g_v4_cz_A4",
+      "predecessors": [
+        "g_close_A4",
+        "g_v4_cz_B1"
+      ]
+    },
+    {
+      "id": "v4_cz_B2",
+      "kind": "QRCZ",
+      "start": "36",
+      "end": "75/2",
+      "held": "hLZA",
+      "local": "B2",
+      "mode": "r",
+      "occurrence": "g_v4_cz_B2",
+      "predecessors": [
+        "g_close_B2",
+        "g_v4_cz_A4"
+      ]
+    },
+    {
+      "id": "v4_cz_A5",
+      "kind": "QRCZ",
+      "start": "75/2",
+      "end": "39",
+      "held": "hLZA",
+      "local": "A5",
+      "mode": "r",
+      "occurrence": "g_v4_cz_A5",
+      "predecessors": [
+        "g_close_A5",
+        "g_v4_cz_B2"
+      ]
+    },
+    {
+      "id": "v4_cz_A6",
+      "kind": "QRCZ",
+      "start": "39",
+      "end": "81/2",
+      "held": "hLZA",
+      "local": "A6",
+      "mode": "r",
+      "occurrence": "g_v4_cz_A6",
+      "predecessors": [
+        "g_close_A6",
+        "g_v4_cz_A5"
+      ]
+    },
+    {
+      "id": "v4_return",
+      "kind": "RETURN",
+      "start": "81/2",
+      "end": "83/2",
+      "carrier": "hLZA",
+      "mode": "r"
+    },
+    {
+      "id": "v4_read",
+      "kind": "ACT",
+      "start": "83/2",
+      "end": "42",
+      "carrier": "hLZA",
+      "decoration": "MX",
+      "raw_write": "r_LZA",
+      "occurrence": "g_v4_read",
+      "predecessors": [
+        "g_v4_cz_A6"
+      ]
+    },
+    {
+      "id": "v5_in",
+      "kind": "IN",
+      "start": "83/2",
+      "end": "85/2",
+      "carrier": "hL",
+      "mode": "r"
+    },
+    {
+      "id": "v5_cz_A1",
+      "kind": "QRCZ",
+      "start": "85/2",
+      "end": "44",
+      "held": "hL",
+      "local": "A1",
+      "mode": "r",
+      "occurrence": "g_v5_cz_A1",
+      "predecessors": [
+        "g_close_A1",
+        "g_v1_read"
+      ]
+    },
+    {
+      "id": "v5_cz_B3",
+      "kind": "QRCZ",
+      "start": "44",
+      "end": "91/2",
+      "held": "hL",
+      "local": "B3",
+      "mode": "r",
+      "occurrence": "g_v5_cz_B3",
+      "predecessors": [
+        "g_close_B3",
+        "g_v5_cz_A1"
+      ]
+    },
+    {
+      "id": "v5_cz_A2",
+      "kind": "QRCZ",
+      "start": "91/2",
+      "end": "47",
+      "held": "hL",
+      "local": "A2",
+      "mode": "r",
+      "occurrence": "g_v5_cz_A2",
+      "predecessors": [
+        "g_close_A2",
+        "g_v5_cz_B3"
+      ]
+    },
+    {
+      "id": "v5_cz_B4",
+      "kind": "QRCZ",
+      "start": "47",
+      "end": "97/2",
+      "held": "hL",
+      "local": "B4",
+      "mode": "r",
+      "occurrence": "g_v5_cz_B4",
+      "predecessors": [
+        "g_close_B4",
+        "g_v5_cz_A2"
+      ]
+    },
+    {
+      "id": "v5_cz_B5",
+      "kind": "QRCZ",
+      "start": "97/2",
+      "end": "50",
+      "held": "hL",
+      "local": "B5",
+      "mode": "r",
+      "occurrence": "g_v5_cz_B5",
+      "predecessors": [
+        "g_close_B5",
+        "g_v5_cz_B4"
+      ]
+    },
+    {
+      "id": "v5_cz_B6",
+      "kind": "QRCZ",
+      "start": "50",
+      "end": "103/2",
+      "held": "hL",
+      "local": "B6",
+      "mode": "r",
+      "occurrence": "g_v5_cz_B6",
+      "predecessors": [
+        "g_close_B6",
+        "g_v5_cz_B5"
+      ]
+    },
+    {
+      "id": "v5_return",
+      "kind": "RETURN",
+      "start": "103/2",
+      "end": "105/2",
+      "carrier": "hL",
+      "mode": "r"
+    },
+    {
+      "id": "v5_read",
+      "kind": "ACT",
+      "start": "105/2",
+      "end": "53",
+      "carrier": "hL",
+      "decoration": "MX",
+      "raw_write": "r_ZB",
+      "occurrence": "g_v5_read",
+      "predecessors": [
+        "g_v5_cz_B6"
+      ]
+    }
+  ]
+}
