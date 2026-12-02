@@ -2,7 +2,7 @@
 
 Xiangwen Wang · Technical University of Munich (TUM)
 
-[Paper (PDF)](paper.pdf) · [Table XIV (CSV)](visit-order-summary.csv)
+[Paper (PDF)](paper.pdf) · [LaTeX source](tex/) · [Build instructions](tex/BUILD.md) · [Table XIV (CSV)](visit-order-summary.csv)
 
 The paper studies the cost of detecting a single fault during syndrome extraction and logical parity measurement on a capacity-one resonator. Table XIV compares 16 contact orders for a logical parity measurement between two blocks of six data qubits. Each schedule uses 28 CZ gates, 10 MOVEs and 53 reference time units.
 

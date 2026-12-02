@@ -1,0 +1,71 @@
+% Exact costs of single-fault detection in resonator-mediated syndrome and logical parity measurements
+% Build: see BUILD.md. The bibliography is inline.
+% The installed REVTeX 4.2f has no PRX Quantum journal option; "prx" is used.
+% If the current APS template prescribes another option, change only that word.
+\documentclass[aps,prx,reprint,onecolumn,11pt,a4paper,longbibliography,nofootinbib]{revtex4-2}
+\usepackage[a4paper,hmargin=30mm,vmargin=27mm]{geometry}
+\linespread{1.065}
+\setlength{\emergencystretch}{1.4em}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs,array,longtable}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\usepackage{microtype}
+\makeatletter
+% The bibliography is supplied inline; prevent REVTeX from writing an auxiliary .bib file.
+\let\auto@bib@innerbib\@empty
+\let\auto@bib\@empty
+\let\write@bibliographystyle\relax
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\Tn}{T_n}
+\newcommand{\Bfin}{\mathcal B_{\rm stab}^{\rm fin}}
+\newcommand{\DI}{D_{1,\mathrm I}^{(4)}}
+\newcommand{\DS}{D_{1,\mathrm S}^{(4)}}
+\newcommand{\CZ}{\mathrm{CZ}}
+\newcommand{\Fpre}{F_{\rm pre}}
+\newcommand{\Fpost}{F_{\rm post}}
+\hypersetup{pdftitle={Exact costs of single-fault detection in resonator-mediated syndrome and logical parity measurements},
+ pdfauthor={Xiangwen Wang},
+ pdfsubject={Single-block syndrome extraction and two-block logical parity on a capacity-one resonator}}
+\begin{document}
+\raggedbottom
+\title{Exact costs of single-fault detection in resonator-mediated syndrome and logical parity measurements}
+\author{Xiangwen Wang}
+\affiliation{Technical University of Munich (TUM), Germany\\
+\mbox{TUM School of Computation, Information and Technology}\\
+Department of Electrical Engineering}
+\date{2 December 2026}
+\input{sections/abstract}
+\maketitle
+\input{sections/introduction}
+\input{sections/model}
+\input{sections/span}
+\input{sections/main_result}
+\input{sections/block_parity}
+\input{sections/generality}
+\input{sections/device}
+\input{sections/discussion}
+\input{sections/backmatter}
+\input{sections/references}
+\clearpage
+\appendix
+\input{appendices/app_contract}
+\input{appendices/app_span}
+\input{appendices/app_main_proof}
+\input{appendices/app_seven}
+\input{appendices/app_sfed}
+\input{appendices/app_growth}
+\input{appendices/app_reproduction}
+\input{appendices/app_constant_flags}
+\input{appendices/app_block_parity}
+\end{document}

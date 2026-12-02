@@ -1,0 +1,103 @@
+\section{Constant flag readouts on the four-MOVE face}
+\label{app:constant-flags}
+
+Hilder \emph{et al.}\ used a separate flag to detect faults during a weight-four parity measurement in an ion trap~\cite{hilder2022}. For distance-three syndrome extraction, Prabhu and Reichardt bound the number of ancillas by a quantity logarithmic in the check weight~\cite{prabhu2023}. Here the number of flag readouts can be arbitrarily large. We ask whether this can reduce the number of contacts at four MOVEs.
+
+\begin{corollary}[The cost with constant flags]\label{cor:constant-flags}
+Extend the domain of Theorem~\ref{thm:main} to exactly $2+k$ actual
+readouts for any finite $k\ge1$. Use a fixed bijection from the raw bits to
+the two syndrome bits and $k$ flag bits, with each flag readout having
+ideal value zero after a fixed sign convention. The exact instrument
+has the same branches $\Pi_{xz}\rho\Pi_{xz}$ when all flags are zero
+and zero maps on the remaining branches, on all physical
+data--reference inputs. For SFED, reject any deviation from the nominal
+raw string on code input and use the one ideal syndrome diagnostic of
+Eq.~\eqref{eq:sfed} on the retained branch.
+Then every exact history has $q\ge2n$ and
+$D\ge p+2L+qb+a_r$. Every SFED history has $q\ge2n+2$.
+Under Eq.~\eqref{eq:windows} the flagged SFED minimum equals $\DS(n)$
+of Eq.~\eqref{eq:main-values}. At the reference durations, the
+minimizing $(q,D)$ pairs for $n=4,6$ are $(10,20)$ and $(14,26)$,
+respectively.
+\end{corollary}
+
+\begin{proof}
+For each omitted flag, resolve its two projectors with $P_0+P_1=I$.
+Every Kraus refinement of the flag-one map vanishes, since that map has
+zero Choi operator and its refinements contribute positive terms.
+Thus deleting the flag replaces $K_{\alpha,0}$ by
+$K_{\alpha,0}+K_{\alpha,1}=K_{\alpha,0}$ for each remaining refinement
+$\alpha$. The rest of the records keep their dates and native guards.
+The precedence paths through an omitted readout are contracted to
+preserve precedence. A readout changes neither a carrier's residence
+nor the resonator state. After all deletions the history is exact on the
+two-raw face, with the same contacts and no greater completion time.
+Theorem~\ref{thm:main}(i) gives the two ideal bounds.
+
+We next show that a constant flag cannot be the first readout or
+replacement of a completed episode's owner before its effective read.
+Fix such an owner $o$ and let $R$ be its first rank drop after its last
+contact as owner, with no further owner contact before $R$. Use a
+maximally entangled data--reference input and dilate all earlier rank
+drops of the other carriers. Lemma~\ref{lem:product} applies to any
+nonzero refinement since the exact instrument has the same four
+nonzero labelled Choi rays. For a fixed sector $\tau$ of the other episode and a sector $\sigma$ of the completed episode, the owner vector at $R$ is proportional to $V_\tau|\sigma\rangle$. Here $V_\tau$ is the full local unitary word, including the local Cliffords between guest contacts. For either $\tau$, the two columns of $V_\tau$ are orthogonal.
+
+For a fixed $\tau$ the two data vectors differ by the completed
+episode's nonidentity Pauli ray and are orthogonal on the maximally
+entangled input. If the other episode is in progress, its held owner
+separates different $\tau$ in the computational basis. If it is
+complete, the four data vectors are orthogonal because the two
+completed rays are independent. With no contact yet in that episode,
+only the completed sector is needed. Terms after dilation with
+different occurring sector indices therefore have zero cross terms
+in the partial trace onto $o$. Both owner columns have positive
+weight for each occurring $\tau$: a missing prefix sector would
+erase a coefficient from every later nonzero refinement, contrary
+to the nonzero coefficient array of Lemma~\ref{lem:product}. The
+owner's reduced state at $R$ has rank two, so a readout there has two
+possible outcomes. In the reused-owner case of
+Proposition~\ref{prop:sfed-contacts}, the effective read occurs in the
+rank-one transition between episodes, with the same completed-sector
+argument applied before that transition.
+
+Suppose $q\le2n+1$ and apply the contact classification of
+Proposition~\ref{prop:sfed-contacts} to the history with the flags
+deleted. Its silent fault occurs at a QRCZ retained in the flagged
+history. The first effective rank drop in the classification is a
+nonconstant readout on the faulty owner. The rank argument puts
+every flag on that owner outside the interval from insertion to that
+readout. At the readout the propagated owner Pauli is on its
+measurement axis and acts as a scalar on each branch. Apart from the
+data and this owner, propagation reaches only the other owner during
+its residency, through transient $Z$ factors that cancel before its
+RETURN. That owner cannot be read while held. In the extra-contact
+cases the same commutations as in
+Proposition~\ref{prop:sfed-contacts} leave the other helper factors
+unchanged. Reinstating all flag projections thus preserves the
+raw string and the residual weight-two logical Pauli of the
+two-raw proof. This violates Eq.~\eqref{eq:sfed} and proves the
+SFED lower bound.
+
+For attainment use the detecting calendar of
+Table~\ref{tab:calendars}. Read each of $k$ additional, disconnected
+helpers in the $Z$ basis on $[0,a_r)$ from its initial $|0\rangle$.
+These readouts run independently of the detecting circuit and fit
+inside its completion time. An FM1 alternative on an added helper
+either occurs after its sole projection or flips its public raw.
+The former is harmless and the latter is detected. All original
+alternatives retain their classifications.
+\end{proof}
+
+For a local flag, the relevant axis is the measured Pauli pulled back
+through the intervening local Clifford word. A full replacement erases
+the earlier local Pauli frame. In particular, for a helper with just one
+guest contact and only constant readouts, its state at that contact must
+be a $Z$ eigenstate. Indeed, the states $|g\rangle$ and $Z|g\rangle$ of
+that helper must give proportional columns in the coefficient array.
+If the first rank drop is a flag, both columns are in its single
+retained line; if the rank drop is hidden, this follows from the unique
+coefficient ratios of the labelled Choi ray. Thus the contact acts
+as a fixed $Z$ power on the owner. Only the component propagated to
+the flag qubit and anticommuting with its measured axis changes the
+ideal flag, apart from flipping the public raw itself.

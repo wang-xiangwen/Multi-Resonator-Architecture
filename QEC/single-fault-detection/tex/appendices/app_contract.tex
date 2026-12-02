@@ -1,0 +1,77 @@
+\section{Native execution contract}\label{app:contract}
+
+The same execution rules apply throughout the paper. We give the durations as parameters. The reference values in Eq.~\eqref{eq:reference} are used for the optima in Theorems~\ref{thm:seven} and~\ref{thm:sfed}.
+
+\subsection{Task, target and output binding}
+
+\begin{definition}[Task, hardware and placement]\label{def:task}
+A task is a finite ordered list $\mathbf S=(S_1,\ldots,S_\ell)$ of commuting signed Hermitian Pauli operators on $n$ qubits whose generated signed group does not contain $-I$; order, signs, repetitions, dependent rows and positive identity rows are retained, each row with its own public label. Hardware is a finite triple $(C,R,I)$ of carriers, capacity-one resonators and an incidence relation $I\subseteq C\times R$. An ordered injection of the $n$ data into $C$ fixes the data carriers; all other carriers are ancillas, initially in $|0\rangle$. The data may be entangled with an arbitrary untouched reference. Initially and finally every carrier is at its own anchor and no record is active. The output keeps the ordered data factors and every labelled outcome and traces every ancilla; fresh terminal ancillas are not required.
+\end{definition}
+
+For each row the two operators $P_{j,b}=(I+(-1)^bS_j)/2$ are commuting projectors with $P_{j,0}P_{j,1}=0$ and $P_{j,0}+P_{j,1}=I$. Hence every $\Pi_z=\prod_jP_{j,z_j}$ is a projector, different strings give orthogonal projectors, and $\sum_z\Pi_z=I$. The $\Pi_z$ are therefore the Kraus operators of a complete instrument, which remains one after tensoring with the identity on any reference. A subset of rows that multiplies to $I$ forces even parity of its labels, and an incompatible string has $\Pi_z=0$; such strings remain in the output space. Because $-I$ is excluded, the consistent strings correspond to the characters of the generated group, and every nonzero $\Pi_z$ has rank $2^{n-r}$.
+
+Each readout record writes exactly one fresh raw slot and there are exactly $\ell$ readouts for the tasks in the two main theorems. Equation~\eqref{eq:binding} uses a permutation and fixed bit flips for syndrome extraction. Section~\ref{sec:block-parity} uses a fixed invertible affine transformation of the five raw bits. Each of these relabellings is bijective, so equality of complete labelled instruments is equivalent to equality of the corresponding raw instruments.
+
+\begin{proposition}[Choi criterion]\label{prop:choi}
+Let $|\Phi\rangle=2^{-n/2}\sum_a|a\rangle_D|a\rangle_{E_0}$ and let $\mathcal F$ be the executed map from the data to the data and labels, after all ancilla traces and the output map. Then $\mathcal F=\mathcal E$ on every input with every reference if and only if $(\mathcal F\otimes{\rm id})(|\Phi\rangle\langle\Phi|)=(\mathcal E\otimes{\rm id})(|\Phi\rangle\langle\Phi|)$.
+\end{proposition}
+
+\begin{proof}
+Write $J(\mathcal F)=(\mathcal F\otimes{\rm id})(|\Phi\rangle\langle\Phi|)$. Then $\mathcal F(|a\rangle\langle b|)=2^n\operatorname{Tr}_{E_0}[(I\otimes|b\rangle\langle a|)J(\mathcal F)]$, so equal Choi states give equal maps on all matrix units. For an arbitrary joint input $\rho=\sum_{a,b}|a\rangle\langle b|\otimes X_{ab}$ the two extended maps agree term by term. The converse follows by taking the maximally entangled input.
+\end{proof}
+
+For a fixed public outcome $z$, the executed branch is $\rho\mapsto\sum_\alpha K_{z,\alpha}\rho K_{z,\alpha}^\dagger$, with $\alpha$ running over all hidden refinements. Its Choi operator is $2^{-n}\sum_\alpha|K_{z,\alpha}\rangle\!\rangle\langle\!\langle K_{z,\alpha}|$, so exactness of the branch is Eq.~\eqref{eq:choi-ray}. When $\Pi_z\ne0$, the target has rank one. Positivity makes each $K_{z,\alpha}$ a multiple $c_{z,\alpha}\Pi_z$, with $\sum_\alpha|c_{z,\alpha}|^2=1$. When $\Pi_z=0$, positivity forces every refinement to vanish. These conditions also suffice for branch exactness.
+
+\subsection{Carriers, resonators and records}
+
+Every carrier $c$ has one persistent qubit and a private anchor $a_c$; a resonator is a capacity-one ownership resource without a quantum factor. A carrier is located at its anchor or in an incident resonator. The committed control state records the location map, the entry anchor of each resident, the set of reserved anchors, the set of ready-empty resonators, the completed occurrences, the available raw values and the active records. A resident $c$ stores its entry anchor $a_c$, which stays reserved until its return.
+
+A finite native history consists of records with starts $s_i\ge0$ and ends $e_i=s_i+\delta_i$, where $\delta_i$ is the fixed duration of the record's kind. A record protects its full typed footprint on $[s_i,e_i)$. Table~\ref{tab:contract} lists the four kinds.
+
+\begin{table}[h]
+\caption{The four native record types. A record may start only when its arguments have the declared types and its footprint is disjoint from continuing records and other simultaneous starts. An ACT or QRCZ also needs an uncompleted occurrence with matching kind, operands and decoration, and all its predecessors must have completed.}
+\label{tab:contract}
+\begin{ruledtabular}
+\begin{tabular}{L{0.19\textwidth}L{0.30\textwidth}L{0.30\textwidth}L{0.15\textwidth}}
+Kind & Additional guard & Effect at completion; footprint & Duration\\\hline
+ACT$(g;c,U)$ & $c$ at its anchor and not resident; decoration $U$ from the palette; nonunitary decorations only on ancillas; a readout writes a fresh raw slot & apply the channel or instrument of $U$, publish a raw if present, complete $g$; footprint: carrier $c$, anchor $a_c$, occurrence $g$, raw slot & $a_u$, $p_x$, $a_r$, or a fixed time for zero replacements\\
+IN$(c,r)$ & $c$ at its anchor, not resident, $a_c$ unreserved, $(c,r)\in I$, $r$ ready-empty & $c$ resides in $r$ with entry anchor $a_c$, which becomes reserved; $r$ is owned; identity on the qubit; footprint: $c$, $a_c$, $r$ & $\iota$\\
+RETURN$(c,r)$ & $c$ resides in $r$ with entry anchor $a_c$, reserved by $c$ & $c$ returns to $a_c$; reservation cleared; $r$ ready-empty; identity on the qubit; footprint: $c$, $a_c$, $r$ & $\varrho$\\
+QRCZ$(g;c,d,r)$ & $c\ne d$; $c$ resides in and owns $r$; $d$ at its anchor and not resident; $(c,r),(d,r)\in I$ & apply $\CZ_{cd}={\rm diag}(1,1,1,-1)$, complete $g$; footprint: $c$, $d$, $a_c$, $a_d$, $r$, $g$ & $b$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The held/local orientation of a QRCZ is a guard even though the CZ matrix is symmetric: a resident carrier can be the held operand only of contacts in its own resonator and can never be a local operand. The unitary palette is
+\[
+ H=\tfrac{1}{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix},\quad
+ S=\begin{pmatrix}1&0\\0&i\end{pmatrix},\quad X,\quad Z,\quad
+ Y_+=HZ,\quad Y_-=ZH ;
+\]
+$Y_\pm$ denote these matrices, not the Pauli operator $Y$, and each is one record. For $|\psi\rangle\in\{|0\rangle,|+\rangle\}$ the replacement $\omega\mapsto|\psi\rangle\langle\psi|_c\otimes\operatorname{Tr}_c\omega$ has Kraus operators $|\psi\rangle\langle0|$ and $|\psi\rangle\langle1|$; PREP$_Z$ and RESET$_Z$ use $|0\rangle$ and PREP$_X$ uses $|+\rangle$. The hidden index is summed and creates no public record. For $P\in\{X,Z\}$ the readout $\omega\mapsto\sum_bP_b\omega P_b\otimes|b\rangle\langle b|$, $P_b=(I+(-1)^bP)/2$, keeps the measured qubit and writes one raw bit. Neither replacement nor readout frees a carrier or changes a resonator. There is no free SWAP, frame update, migration, allocation or feedback.
+
+\paragraph{Simultaneous events.}
+At a date $t$, the completions at $t$ must have compatible footprints; their effects and channels are applied and their footprints released. Only then are all starts at $t$ checked against this single committed state; they must be pairwise footprint-disjoint and disjoint from continuing records. In particular a start cannot make a carrier resident early so that another start at the same date passes a held guard.
+
+\paragraph{Computational graph and endpoint.}
+A finite graph contains every ACT and QRCZ occurrence with its ordered operands, decoration, predecessors and raw write; on each carrier the occurrences are totally ordered by reachability. ACT and QRCZ records bind occurrences bijectively; IN and RETURN are the only auxiliary records. No preparation, reset, readout or gate may be added outside the graph. A history is \emph{complete} if all occurrences have completed, all raws are available, no record is active, every carrier is at its anchor, all reservations are cleared and every resonator is ready-empty. It is \emph{exact} if, in addition, its external channel equals Eq.~\eqref{eq:target}. The completion time $D$ is $\max_ie_i$ after subtracting $\min_is_i$ from every date; the MOVE count is the number of IN and RETURN records.
+
+\subsection{Instrument invariance and earliest representatives}\label{app:earliest}
+
+\begin{lemma}[Record balance and instrument invariance]\label{lem:invariance}
+In a complete history every carrier has as many IN as RETURN records, so $m=2V$ is even. The executed instrument depends only on the computational graph, its operands and the output binding, not on the dates or on the IN/RETURN records.
+\end{lemma}
+
+\begin{proof}
+A carrier's residence indicator starts and ends at zero and changes only at its IN and RETURN records. IN and RETURN act as the identity on qubits. The completion order of the computational records is a linear extension of the graph. Incomparable occurrences act on different carriers, because occurrences on one carrier are totally ordered, so their channels commute on matrix units and hence on all inputs. Any two linear extensions are connected by adjacent swaps of incomparable elements: move the first element of the second extension to the front of the first by such swaps, remove it, and induct. The composition of channels is therefore the same.
+\end{proof}
+
+Removing leading idle time translates all dates; relative order, ties and nonoverlap are unchanged, and no guard reads an absolute clock, so legality and the instrument are preserved and the cost does not increase.
+
+\begin{lemma}[Earliest representative]\label{lem:earliest}
+Fix a complete history. For each pair of records with intersecting footprints, nonoverlap selects an order $e_i\le s_j$; add these edges and all graph predecessor edges. The earliest dates $s_j^*=\max\bigl(0,\max_{i\to j}(s_i^*+\delta_i)\bigr)$ define a legal history with the same records, the same resource orders, the same instrument, the same MOVE count and $D^*\le D$. If all durations are integer multiples of $\tfrac12$, all its dates lie in $\tfrac12\mathbb Z_{\ge0}$.
+\end{lemma}
+
+\begin{proof}
+The order graph is acyclic, since a cycle would give $0\ge\sum\delta_i>0$ for the original dates. Induction in a topological order shows $s_j^*\le s_j$ and that every difference constraint holds. Any dates satisfying these constraints keep, at every protected resource, the same sequence of preceding effects: every guard reads only coordinates inside its own footprint, and monotone predecessor progress is protected by the explicit predecessor edges. Hence every start sees the same relevant state and the same guard value. Records whose completions coalesce have disjoint footprints and commute; a completion and a start may meet at equality, which the completion-first rule accepts. The instrument is unchanged by Lemma~\ref{lem:invariance}. The recurrence uses only sums of durations, which proves the grid statement.
+\end{proof}

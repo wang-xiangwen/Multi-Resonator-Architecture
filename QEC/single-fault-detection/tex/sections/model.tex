@@ -1,0 +1,93 @@
+\section{Model}\label{sec:model}
+
+\subsection{Exact labelled syndrome instrument}\label{sec:instrument}
+
+An $n$-qubit task is an ordered list $\mathbf S=(S_1,\ldots,S_\ell)$ of commuting signed Hermitian Pauli operators whose generated group does not contain $-I$. Order, signs, repeated rows and dependent rows belong to the task. Write $r$ for the stabilizer rank, $k_{\rm code}=n-r$ for the number of encoded qubits and $d$ for the ordinary distance, the minimum weight of a Pauli operator that commutes with every check but is not, up to phase, a stabilizer~\cite{gottesman}. For a label string $z\in\{0,1\}^\ell$ put
+\begin{equation}\label{eq:projector}
+ \Pi_z=\prod_{j=1}^{\ell}\frac{I+(-1)^{z_j}S_j}{2}.
+\end{equation}
+The target is the labelled instrument~\cite{davieslewis}
+\begin{equation}\label{eq:target}
+ \mathcal E(\rho)=\sum_z(\Pi_z\otimes I_E)\,\rho\,(\Pi_z\otimes I_E)\otimes|z\rangle\langle z|,
+\end{equation}
+acting on the data and an arbitrary untouched reference $E$. A round is \emph{exact} if every subnormalized branch agrees with Eq.~\eqref{eq:target} for every input, including branches with $\Pi_z=0$. Equivalently, the Choi states agree~\cite{jamiolkowski,choi} (Appendix~\ref{app:contract}). Correct syndrome statistics alone are not sufficient.
+
+Every native readout writes one fresh raw bit. The single-block task and the optimization over finite stabilizer tasks use the binding
+\begin{equation}\label{eq:binding}
+ z_j=r_{\pi(j)}\oplus\epsilon_j
+\end{equation}
+with a fixed permutation $\pi$ and fixed bits $\epsilon_j$. The two-block task instead admits a fixed invertible affine map $z=Br\oplus c$ on five bits, with $B\in{\rm GL}(5,\mathbb F_2)$. Its attaining decoder is given in Eq.~\eqref{eq:block-decoder}. Each task has one actual readout per label. All operations and dates are fixed before readout. Ancillas start in $|0\rangle$ and are traced at the end. A measured ancilla retains its projected quantum state.
+
+For $\Tn=(X^{\otimes n},Z^{\otimes n})$ with even $n\ge4$, both checks are positive, the code is $[[n,n-2,2]]$, and there are exactly two raw outputs, bound to the labels $x$ (of $X^{\otimes n}$) and $z$ (of $Z^{\otimes n}$).
+
+\subsection{Native capacity-one execution}\label{sec:native}
+
+Hardware consists of \emph{carriers}, persistent qubits each with a fixed role (data or ancilla) and a private \emph{anchor}, and capacity-one \emph{resonators}, together with an incidence relation between carriers and resonators. The data occupy prescribed carriers; all other carriers are ancillas. A resonator holds at most one carrier and contributes no persistent quantum factor of its own. Four kinds of record act:
+\begin{itemize}
+ \item ACT: an operation on a carrier at its anchor, from a finite palette. Data admit only the unitaries $H,S,X,Z,Y_+=HZ,Y_-=ZH$. Ancillas additionally admit the replacements PREP$_X$ (to $|+\rangle$) and PREP$_Z$/RESET$_Z$ (to $|0\rangle$), with their Kraus indices summed, and the readouts MX and MZ, which keep the measured qubit and write a raw bit.
+ \item IN: a carrier at its anchor enters an empty incident resonator, which it then owns; its anchor is reserved.
+ \item RETURN: the owner leaves the resonator and returns to its own anchor.
+ \item QRCZ: a CZ gate between the owner of a resonator and a distinct carrier that is at its anchor and incident to the same resonator.
+\end{itemize}
+IN and RETURN act as the identity on the carrier's qubit. A \emph{residence episode} runs from an IN to its matching RETURN; its carrier, the \emph{owner}, is held throughout. A held owner can neither undergo an ACT nor act as the local operand of another QRCZ. Data--data and ancilla--ancilla contacts are allowed whenever these guards hold.
+
+Each ACT and QRCZ binds one occurrence of a finite directed acyclic graph that totally orders the occurrences on each carrier; IN and RETURN are the only auxiliary records. Records occupy positive half-open time intervals on which their footprints (carriers, anchors, resonator, occurrence and raw slot) are protected. At equal dates completions commit before starts, and every channel acts at its completion. A complete history ends with every carrier at its anchor, every resonator empty and every occurrence completed. Appendix~\ref{app:contract} gives all guards and channels.
+
+Durations are fixed and positive for each record kind: $a_u$ for a unitary ACT, $p_x$ for PREP$_X$, $a_r$ for MX or MZ, a fixed positive value for a zero replacement, $b$ for QRCZ, $\iota$ for IN and $\varrho$ for RETURN. The completion time $D$ is the latest end of a record after leading idle time is removed. With $V$ episodes, including empty ones, the MOVE count is $m=2V$. For a time weight $\lambda>0$ the scalar cost is
+\begin{equation}\label{eq:cost}
+ C_\lambda=m+\lambda D .
+\end{equation}
+We write $p=\min(a_u,p_x)$ for the cheapest preparation of coherence, attained by $H$ on $|0\rangle$ or by PREP$_X$, and $L=\iota+\varrho$ for a MOVE pair. The reference profile, in synthetic units, is
+\begin{equation}\label{eq:reference}
+ a_u=p_x=a_r=\tfrac12,\quad b=\tfrac32,\quad \iota=\varrho=1,\quad \lambda=\tfrac13 ,
+\end{equation}
+so that $C=m+D/3$. Table~\ref{tab:notation} collects the notation.
+
+\begin{table}[htbp]
+\caption{Notation.}
+\label{tab:notation}
+\begin{ruledtabular}
+\begin{tabular}{L{0.24\columnwidth}L{0.68\columnwidth}}
+Symbol & Meaning\\\hline
+$\Tn$ & positive ordered checks $(X^{\otimes n},Z^{\otimes n})$\\
+$m,\ V$ & MOVE count, number of residence episodes ($m=2V$)\\
+$q,\ q_e$ & QRCZ contacts in a history, in episode $e$\\
+$D$ & completion time after removing leading idle\\
+$a_u,\ p_x,\ a_r$ & unitary ACT, PREP$_X$, readout durations\\
+$b,\ \iota,\ \varrho$ & QRCZ, IN, RETURN durations\\
+$p,\ L$ & $\min(a_u,p_x)$, $\iota+\varrho$\\
+$C_\lambda$ & cost $m+\lambda D$, time weight $\lambda>0$\\
+$\DI,\ \DS$ & ideal and SFED completion-time infima on the one-resonator four-MOVE face (Definition~\ref{def:face})\\
+$\Bfin$ & finite general stabilizer family (Definition~\ref{def:family})\\
+$C_\star,\ C^\star_\lambda$ & optimal cost over a domain (Definition~\ref{def:family})\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The Pauli frame is fixed, so every basis change takes a charged ACT. A readout occupies one record of duration $a_r>0$. Between records the qubits do not evolve. The fault model below specifies the allowed errors.
+
+\subsection{Single-fault detection}\label{sec:sfed}
+
+The fault set FM1 contains exactly one of the following insertions: a nonidentity single-carrier Pauli after an ACT, IN or RETURN record; one of the fifteen nonidentity two-carrier Paulis after a QRCZ record, acting on its two operands; or a flip of one raw bit. After a readout, a Pauli acts on the retained measured qubit; a raw flip is a separate alternative.
+
+For syndrome extraction, let $P$ be the code projector and $r_0$ the raw string that the binding~\eqref{eq:binding} assigns to code-space inputs. The diagnostic is tested on every input supported on the code, including inputs entangled with an arbitrary reference. A raw string different from $r_0$ counts as detected. On $r_0$, a nonzero residual syndrome is credited as detected by one subsequent \emph{ideal} syndrome test. The remaining accepted map must be a state-independent multiple of the identity on the code:
+\begin{equation}\label{eq:sfed}
+ (P\otimes I_E)\,\mathcal I^f_{r_0}(\rho)\,(P\otimes I_E)=p_f\,\rho,\qquad p_f\ge0,
+\end{equation}
+for every single fault $f$. An exact round satisfies single-fault error detection (SFED) if Eq.~\eqref{eq:sfed} holds for every FM1 fault. An accepted logical Pauli violates this condition. An accepted stabilizer acts trivially on the code.
+
+For the two-block task there are two legitimate encoded-input records, one per logical parity. Its acceptance condition, Eq.~\eqref{eq:parity-accept}, applies the same four-check terminal diagnostic and tests the accepted map separately for each parity label.
+
+Three features of this diagnostic matter for comparison with fault-tolerance constructions. First, the subsequent ideal syndrome test is a credit in the diagnostic, not a physical round included in $D$. Second, the binding~\eqref{eq:binding} admits no extra flag outputs: every readout is a public label. Third, FM1 has no separate idle-location faults. A Pauli on a carrier during an operation-free gap commutes with every map that acts in the gap, because those maps act on other factors; it is therefore equivalent to the same Pauli inserted immediately after the preceding record that touches the carrier, whenever such a record exists. This covers a bit flip of the held state between two contacts, which is the mid-circuit resonator bit flip of Ref.~\cite[Sec.~II]{vigneau2025}; every other FM1 alternative is defined by the present model. SFED is a single-round, single-fault criterion; it asserts neither recovery nor protection in repeated noisy rounds.
+
+\subsection{Comparison domains}\label{sec:domains}
+
+\begin{definition}[One-resonator four-MOVE face]\label{def:face}
+Fix even $n\ge4$, the task $\Tn$ with its two raw outputs and a fixed bijection~\eqref{eq:binding}, and positive durations. The face contains every complete native history with exactly one installed resonator and exactly four MOVEs, with any finite number of ancillas, any carrier--resonator incidence, any native record strings and any real dates. Write $\DI(n)$ for the infimum of $D$ over exact histories in the face, and $\DS(n)$ for the infimum over SFED histories.
+\end{definition}
+
+We minimize over the number of ancillas and the carrier--resonator incidence within this four-MOVE domain. Corollary~\ref{cor:price-region} later allows the MOVE count to vary.
+
+\begin{definition}[Finite general stabilizer family]\label{def:family}
+$\Bfin$ contains every finite task with $k_{\rm code}\ge1$ and $d\ge2$, presented by any finite ordered list of signed checks, on any finite hardware: any numbers of carriers, ancillas and resonators, any incidence relation, and any ordered data placement. Installed but idle resources are allowed and carry no charge. For a domain $\mathcal D$, $C_\star(\mathcal D)$ denotes the infimum of $C=m+D/3$ over exact histories at the reference profile, and $C^\star_\lambda(k_{\rm code}\ge k)$ the infimum of $C_\lambda$ over exact histories of tasks in $\Bfin$ with $k_{\rm code}\ge k$ at fixed positive durations.
+\end{definition}

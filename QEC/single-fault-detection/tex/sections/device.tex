@@ -1,0 +1,28 @@
+\section{Comparison with reported durations}\label{sec:device}
+
+We use reported durations from a single processor to evaluate the two timing conditions for the single-block result. Renger \emph{et al.}\ report a 40~ns single-qubit gate and an 800~ns readout pulse. Their six MOVE durations are 88, 80, 96, 80, 96 and 96~ns, and their six qubit--resonator CZ durations are 96, 80, 80, 112, 96 and 80~ns (Table~IV of Ref.~\cite{renger2026}). Table~\ref{tab:device} maps these measurements to one duration per primitive. We use the average MOVE time in both directions and the average CZ time for $b$. The 800~ns pulse gives a lower bound on the complete readout time.
+
+\begin{table}[t]
+\caption{Single-block timing conditions evaluated with one device's reported durations~\cite{renger2026}. All times are in ns. The bottom three rows give model predictions for four data qubits. Increasing the complete readout time $a_r$ adds equally to both round durations and preserves their difference.}
+\label{tab:device}
+\begin{ruledtabular}
+\begin{tabular}{L{0.36\columnwidth}L{0.56\columnwidth}}
+Quantity & Value\\\hline
+$a_u$, $p$ & $40$ (single-qubit gate; $H$ on $|0\rangle$)\\
+$\iota=\varrho$ & $268/3\approx89.3$ (mean of six MOVEs)\\
+$b$ & $272/3\approx90.7$ (mean of six CZs)\\
+$a_r$ & $\ge800$ (readout pulse)\\
+$a_u\le L$ & $40\le536/3$; entrywise $40\le160$\\
+$a_u\le\varrho+a_r$ & $40\le268/3+800$; entrywise $40\le880$\\
+$D_{\rm I}$ at $n=4$, $a_r=800$ & $5768/3\approx1922.7$\\
+$D_{\rm S}$ at $n=4$, $a_r=800$ & $2104$\\
+Price $D_{\rm S}-D_{\rm I}=2b$ & $544/3\approx181.3$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Both conditions hold with a wide margin, also for the extreme individual durations, and they continue to hold for any longer readout. Under this mapping the four-MOVE one-resonator detecting round is longer than the exact round by $544/3\approx181$~ns at $n=4$, about $9\%$ of the exact round. The literal $n=4$ calendars with these inputs are among the replayed witnesses (Appendix~\ref{app:reproduction}).
+
+Ancilla readout in superconducting circuits has projected a data pair onto a parity eigenspace~\cite{saira2014} and measured both $ZZ$ and $XX$ on a data pair in a four-qubit square~\cite{corcoles2015}. The MOVE model applies to a bus that holds a qubit state. Resonant transfer through an occupied cavity was demonstrated by Sillanp\"a\"a \emph{et al.}~\cite{sillanpaa2007}. A cavity bus can also couple qubits through virtual photons~\cite{majer2007}. Such gates have a different timing model. In a bosonic encoding, Rosenblum \emph{et al.}\ stored the logical qubit in the cavity and engineered its coupling to a transmon to limit the spread of ancilla errors during photon-number parity readout~\cite{rosenblum2018}.
+
+The predicted time difference uses uniform model durations. A device-level comparison would also need the timing constraints on held states, the allowed overlaps and the noise model. For example, Vigneau \emph{et al.}\ implement basis changes with $\sqrt{Y}$ rotations and transfer the state during a MOVE~\cite{vigneau2025}. Our calendars charge each basis change and transfer, and a MOVE preserves the logical state carried by the qubit. The overlap between $A$'s readout and $B$'s entry in Fig.~\ref{fig:calendars}(a) also occurs in the experimental sequence~\cite[Fig.~2(b)]{vigneau2025}.

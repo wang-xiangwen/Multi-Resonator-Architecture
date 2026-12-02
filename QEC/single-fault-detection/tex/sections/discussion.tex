@@ -1,0 +1,40 @@
+\section{Discussion}\label{sec:discussion}
+
+In the single-block round, an ancilla fault can reach the last two data qubits and act logically inside the code while both readouts stay unchanged. The rank-one coefficient array forces such a fault when the four-MOVE round adds at most one contact to the ideal CZ count. The detecting schedule adds two ancilla--ancilla CZs, allowing each ancilla to flag faults on the other. Under Eq.~\eqref{eq:windows} those gates increase the minimum completion time by $2b$.
+
+The five-visit joint measurement already includes two later checks that can expose a propagated fault. In the detecting schedule, each nonempty proper even tail of an $X$ visit contains one of the two sites supporting its block's logical factor. The resulting error changes later readouts, with the parity ancilla retained between its two visits. This schedule attains the ideal cost (Theorem~\ref{thm:block-parity}). At the reference durations the detection premium in completion time is three units for the single block and zero for the joint measurement. These comparisons use each task's own decoder convention and minimum visit count, and both allow one ideal local terminal test.
+
+Contact order also matters in surface-code extraction. Tomita and Svore reordered CNOTs at fixed circuit size and depth to direct a propagated error away from a logical chain~\cite[Fig.~5]{tomita2014}. Lattice surgery implements a joint logical parity measurement by merging planar surface codes~\cite{horsman2012}. Erhard \emph{et al.}\ used a merge and split to entangle two encoded qubits in an ion trap~\cite{erhard2021}. For quantum LDPC codes, Cross \emph{et al.}\ reduce the ancilla cost of logical measurement by fixing the gauge in the construction of Cohen \emph{et al.}~\cite{cross2025,cohen2022}.
+
+\paragraph*{Weighted optima with a variable MOVE count.}
+For suitable time weights the four-MOVE constructions also attain the optimum when additional MOVEs are permitted.
+
+\begin{corollary}[Single-resonator price region]\label{cor:price-region}
+Keep the fixed task, two actual raws, label binding, one installed resonator and native rules of Theorem~\ref{thm:main}, allowing any MOVE count. Assume~\eqref{eq:windows} and $\lambda>0$. The minimum ideal cost is $4+\lambda\DI(n)$ if
+\[
+ \lambda(p+a_r+b-L)\le2.
+\]
+The minimum SFED cost is $4+\lambda\DS(n)$ if
+\[
+ \lambda(p+a_r+3b-L)\le2.
+\]
+On the latter region the exact SFED premium for unrestricted MOVE count is $2\lambda b$.
+\end{corollary}
+
+\begin{proof}
+The task $\Tn$ lies in $\Bfin$, has rank two, and has no frozen data. Lemma~\ref{lem:span} gives $V\ge2$ and Proposition~\ref{prop:product} gives $q\ge2n+2-V$. On one resonator the protected intervals of the complete episodes are disjoint, with length at least $L+bq_e$ for episode $e$. Thus $m=2V$ and $D\ge VL+bq$, giving
+\begin{align*}
+ C_\lambda&\ge g(V),\\
+ g(V)&=2\lambda b(n+1)+V[2+\lambda(L-b)].
+\end{align*}
+The two $V=2$ minima are attained by Theorem~\ref{thm:main}. The excess of $g(3)$ over the ideal and SFED minima is $2+\lambda(L-b-p-a_r)$ and $2+\lambda(L-3b-p-a_r)$, respectively. Each condition makes its difference nonnegative and the slope $2+\lambda(L-b)$ positive. The SFED condition implies the ideal one.
+\end{proof}
+
+At the reference profile~\eqref{eq:reference} the two left-hand sides are $1/6$ and $7/6$. The ideal and SFED optima over all MOVE counts are $n+17/3$ and $n+20/3$. Every $V\ge3$ history costs at least $g(3)=n+15/2$.
+
+The related two-resonator four-MOVE endpoints, fixed-task growth law and resource budgets are treated in Ref.~\cite{companion_movement_time}. Crediting the subsequent ideal syndrome test in SFED gives a single-round price. The steady-state criterion in Ref.~\cite{companion_steady} uses a deadline defined by a subsequent actual readout and allows overlap across rounds, so its resource objective is the asymptotic period.
+
+\paragraph*{Open questions.}
+Two changes to the comparison would matter most for the fixed tasks. For a single block, Corollary~\ref{cor:price-region} gives sufficient conditions for four MOVEs to be optimal. The full region, and the exact four-MOVE times outside Eq.~\eqref{eq:windows}, remain open. For joint parity, it remains to optimize the visit count and to determine the cost of replacing the ideal local test with an actual extraction subject to faults and a readout deadline. Repeated physical checks have been demonstrated on a superconducting surface-code patch using four data qubits and three ancillas~\cite{andersen2020}.
+
+The hardware comparison in Sec.~\ref{sec:generality} could also include an installation charge for resonators and ancillas. Device-specific gate times would require a calibrated mapping of the native operations. Extending the single-fault model to recovery, repeated noisy rounds, leakage or multiple faults would require a new analysis. Knill used the four-qubit error-detecting code at the first level of a concatenated scheme with postselection~\cite{knill2005}. A noisy postselected round should be characterized by its probability of acceptance and its logical error probability conditioned on acceptance~\cite{aliferis2008}. In an application of the same Iceberg code family, He \emph{et al.}\ model both the fraction of shots retained and the logical fidelity of an optimization circuit~\cite{he2025}.

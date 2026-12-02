@@ -1,0 +1,52 @@
+\section{Claims, proofs and computational evidence}\label{app:reproduction}
+
+Table~\ref{tab:claims} lists the proof and computational evidence for each
+claim. The lower bounds are analytic apart from the finite enumeration in
+Appendix~\ref{app:certificate} for Theorem~\ref{thm:sfed}. The literal
+calendars and their instrument and FM1 checks certify attainment for the
+witnesses listed. Earlier frozen verification requests are replayed
+independently.
+
+\begin{table}[h]
+\caption{Claim--proof--evidence map. Page numbers refer to this article. ``Kernel requests'' are frozen requests of the verification kernel described below; every listed request reproduced its registered expected status and conclusion.}
+\label{tab:claims}
+\begin{ruledtabular}
+\begin{tabular}{L{0.17\textwidth}L{0.27\textwidth}L{0.50\textwidth}}
+Claim & Proof & Computational evidence\\\hline
+Lemma~\ref{lem:span}, Lemma~\ref{lem:rows} & App.~\ref{app:span}, p.~\pageref{lem:rows} & none required\\
+Theorem~\ref{thm:main}(i), exact lower bound & Lemmas~\ref{lem:product} and~\ref{lem:endpoint}, pp.~\pageref{lem:product}--\pageref{lem:endpoint} & none required\\
+Theorem~\ref{thm:main}(i), $q\ge2n+2$ & Proposition~\ref{prop:sfed-contacts}, p.~\pageref{prop:sfed-contacts}, Table~\ref{tab:branches} & illustrations at $n=4$: 16 exact histories covering all 14 cases of Table~\ref{tab:branches} and 36 randomized repeated-contact instances, each failing SFED with the specified fault. Four further instances are inexact as predicted\\
+Theorem~\ref{thm:main}(ii), attainment for all even $n$ & Propositions~\ref{prop:legal}--\ref{prop:fm1}, pp.~\pageref{prop:legal}--\pageref{prop:fm1} & eight literal witnesses (exact and SFED) for three duration profiles at $n=4$ and one at $n=6$: legality, exact completion time, complete labelled instrument, all FM1 alternatives; 17 mutation tests rejected at the intended layer\\
+Corollary~\ref{cor:reference}, Fig.~\ref{fig:calendars} & App.~\ref{app:main}, p.~\pageref{tab:calendars} & witnesses at the reference profile ($D=17,20$; FM1 102/48/16/4 and 144/40/16/0)\\
+Table~\ref{tab:device} & Theorem~\ref{thm:main} & witnesses at the uniform device inputs ($D=5768/3$ and $2104$ ns)\\
+Theorem~\ref{thm:seven} & App.~\ref{app:seven}, p.~\pageref{app:seven} & cost-seven history checked independently (exact, $D=9$, FM1 108/42/16/4); kernel requests \texttt{B\_general\_stabilizer}, \texttt{B\_recheck\_family}, \texttt{B\_solve\_family}, \texttt{B\_paper\_upper}, \texttt{B\_H2\_R2}, \texttt{B\_H2\_R3}\\
+Theorem~\ref{thm:sfed} & App.~\ref{app:sfed}, p.~\pageref{app:sfed} & finite certificate re-enumerated (Appendix~\ref{app:certificate}, Table~\ref{tab:certificate}); cost-$22/3$ history checked independently (exact, $D=10$, FM1 116/38/16/0); kernel requests \texttt{SFED\_general}, \texttt{SFED\_B}, \texttt{SFED\_B\_inf}, eight \texttt{S4\_*} sign/order variants, and the expected rejection \texttt{SFED\_B\_ideal\_only}\\
+Corollary~\ref{cor:price-region} & Sec.~\ref{sec:discussion}, p.~\pageref{cor:price-region} & analytic from the contact law and the face attainers\\
+Theorem~\ref{thm:growth} & App.~\ref{app:growth}, p.~\pageref{app:growth} & kernel request \texttt{growth\_unpriced} (envelope and block plan)\\
+Corollary~\ref{cor:constant-flags} & App.~\ref{app:constant-flags} & reference calendars with constant readouts; local-axis and replacement checks\\
+Theorem~\ref{thm:block-parity} & App.~\ref{app:block-parity} & 32 physical Choi branches per calendar. At $n=4,6,8$: 410, 554, 698 faults. At $n=6$, all 16 choices in Table~\ref{tab:block-orders} checked at equal cost\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\paragraph*{Single-block and two-resonator witnesses.}
+Each witness is a file listing every record with its dates, operands, decoration, occurrence and predecessors. A checker independent of the verification kernel tests every guard in Table~\ref{tab:contract}, processing completions before starts at the same time. It computes completion times in exact rational arithmetic. For each hidden replacement index, readout and terminal computational-basis bra, it simulates the branch with amplitudes in $\mathbb Z[i]/\sqrt2^{\,e}$. For each nonzero target projector $\Pi_z$, the checker verifies that the refined operators are $c_\alpha\Pi_z$ with $\sum_\alpha |c_\alpha|^2=1$. It also compares the explicit Choi matrices and verifies trace preservation. The Choi criterion then gives equality on all data--reference inputs. It then enumerates every FM1 alternative of the contract, re-simulates the faulty history, and classifies it on code inputs as raw-changing, residual-only, harmless or a silent logical. The same checker, unchanged, was applied to the two-resonator histories of Theorems~\ref{thm:seven} and~\ref{thm:sfed}, transcribed record by record from Table~\ref{tab:seven} and the calendar of Appendix~\ref{app:sfed-witness}.
+
+\paragraph*{Verification kernel.}
+An earlier, independent verification campaign encoded the reference-profile comparisons as $161$ frozen requests to a pure-Python kernel (version \texttt{1.9.13-core}); $145$ are expected to succeed and $16$ are expected rejections (malformed or out-of-domain requests and two certificates that must fail). Its original runner uses operating-system guards that exist only on Windows. The portable runner verifies the SHA-256 digest of each kernel file before import and calls the original kernel entry point. On POSIX it substitutes file-descriptor and inode checks with initial and final hashing, a process-group time limit, the original output-byte limits and an address-space limit. Each request writes to a fresh output directory. The kernel requests also cover comparisons that this article does not use; they were replayed but are not cited as evidence.
+
+\paragraph*{Replay entries and archived inputs.}
+The standalone \texttt{order\_benchmark.py} regenerates the 16 schedules of Table~\ref{tab:block-orders} from the two endpoint schedules. It checks all 8,864 schedule--fault pairs and computes the five rows of the table.
+
+The full reproduction archive uses \texttt{code/repro/run\_replay.py} with a fresh output directory. Its first five steps check the $161$ kernel requests, the literal witnesses, mutation tests and branch instances in a fresh copy, the two two-resonator histories, the finite certificate of Table~\ref{tab:certificate}, and a field-by-field comparison with the sealed outputs of the previous replay. A sixth step regenerates the two-block family witnesses and compares the FM1 frame classification with signed Choi states on both encoded parity branches. The inputs are the $15$ pinned kernel files (kernel source identity \texttt{d22e4a18}\dots), the request registry (SHA-256 \texttt{06f24439}\dots), the acceptance summary (SHA-256 \texttt{ff2d8eb7}\dots), and the witness sources and duration profiles (hash list SHA-256 \texttt{da4f989b}\dots). The archive records the complete digests.
+
+\paragraph*{Constant flags and the two-block instrument.}
+The calendared reference cases, their expected FM1 classifications,
+and commands are described in \path{code/repro/extensions/README.md}.
+For a three-bit record, the checker retains the physical flag projection in the labelled instrument. It tests each of the three nonidentity Pauli errors on the measured flag qubit and, separately, a flip of its recorded bit.
+The S20 replay checks the native calendar, all signed label and
+commutant flows and the complete FM1 table under
+Eq.~\eqref{eq:block-decoder}. The even-width replay also checks the generated $n=4,6,8$ calendars, two archived unsafe controls and all 16 six-data schedules of Table~\ref{tab:block-orders}. The replay checks the table rows against the counts obtained from the fault records. One check propagates binary Pauli frames through the Clifford circuit~\cite{dehaene2003}. The other uses a stabilizer tableau~\cite{aaronson2004}, implemented in Stim~\cite{gidney2021stim}, to compare the normalized physical Choi state of each label and its exact weight $1/32$ with the target. On the encoded Choi input, each complete faulty branch is tested against the corresponding reference parity, the four local syndromes and, upon acceptance, all stabilizer generators of the ideal projected Choi state. The frame and Choi checks agree on every classification and flipped-raw set.
+
+\paragraph*{Recorded results.}
+On Linux (x86\_64, two cores), the kernel ran all 161 requests in 380~s with two workers under CPython 3.11.18. Each matched its expected status and conclusion. The 16 expected rejections comprised eight inadmissible requests, six identity errors and two failing certificates. All statuses, conclusions, bounds and fault classifications matched the original runner's archive. After line-ending normalization, the 17 growth-law outputs also matched byte for byte. The eight literal witnesses, the mutation tests and the branch instances were regenerated in a fresh directory with CPython 3.13.18 and numpy 2.5.3, and all $27$ hashed outputs were byte-identical to the archived ones. Both two-resonator histories passed with the counts stated in Table~\ref{tab:claims}, the enumeration reproduced every count of Table~\ref{tab:certificate}, and the comparison step found no difference in any compared field from the sealed outputs of the previous replay. The archive records the runs, commands and digests.

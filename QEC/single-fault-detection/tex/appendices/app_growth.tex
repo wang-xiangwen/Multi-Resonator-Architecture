@@ -1,0 +1,37 @@
+\section{\texorpdfstring{Proof of Theorem~\ref{thm:growth}}{Proof of Theorem 5}}\label{app:growth}
+
+Fix positive durations $a$ (every ACT), $b$ (QRCZ), $\iota,\varrho$ (IN, RETURN), $L=\iota+\varrho$, and $\lambda>0$. Each instance has finite hardware, and the hardware size may grow with $k$. We allow disjoint components and assign no cost to installation.
+
+\subsection{Lower bound}
+
+By Lemma~\ref{lem:active-core}, every task in $\Bfin$ with $k_{\rm code}\ge k$ has $u\ge K_k\ge k+2$. Proposition~\ref{prop:product} gives $m\,y\ge4ub\ge4bK_k$ with $y=D-L+b>0$. Hence
+\begin{equation}\label{eq:growth-lower}
+ C_\lambda=m+\lambda y+\lambda(L-b)\ \ge\ 2\sqrt{\lambda\,m\,y}+\lambda(L-b)\ \ge\ 4\sqrt{\lambda bK_k}+\lambda(L-b)\ \ge\ 4\sqrt{\lambda bk}+\lambda(L-b).
+\end{equation}
+The bound uses only actual incidences and complete refined instruments; it imposes no relation between the durations and no grid.
+
+\subsection{One even block}
+
+\begin{proposition}[Even-shift block]\label{prop:block}
+Put $h=\lceil a/b\rceil$ and let $s\ge h+1$ be even. For every even $n\ge s+h+1$, the positive ordered checks $(X^{\otimes n},Z^{\otimes n})$ have an exact history with two ancillas on two resonators, $m=4$ and $D=2a+L+nb$. Its code is $[[n,n-2,2]]$.
+\end{proposition}
+
+\begin{proof}
+Use data $c_0,\ldots,c_{n-1}$, ancillas $h_Z,h_X$ and resonators $r_Z$, incident to all data and $h_Z$, and $r_X$, incident to all data and $h_X$. Prepare both ancillas by PREP$_X$ on $[0,a)$ and let them enter on $[a,a+\iota)$. Put $T_j=a+\iota+jb$. In layer $j=0,\ldots,n-1$, the $Z$ owner contacts datum $j$ and the $X$ owner contacts datum $(j+s)\bmod n$, both on $[T_j,T_{j+1})$. Both RETURNs occupy $[T_n,T_n+\varrho)$ and both MX $[T_n+\varrho,T_n+\varrho+a)$, with $z$ bound to $h_Z$ and $x$ to $h_X$ and zero XOR bits. For $j\ge s$, datum $j$ meets the $X$ owner in layer $j-s$ and the $Z$ owner in layer $j$; its first $H$ occupies $[0,a)$ and its restoring $H$ occupies $[T_{j-s+1},T_{j-s+1}+a)$, which ends before $T_j$ because $(s-1)b\ge hb\ge a$. For $j<s$, datum $j$ meets the $Z$ owner in layer $j$ and the $X$ owner in layer $n-s+j$; its two $H$ records occupy $[T_{j+1},T_{j+1}+a)$ and $[T_{n-s+j+1},T_{n-s+j+1}+a)$, and the first ends before $T_{n-s+j}$ because $(n-s-1)b\ge hb\ge a$. The two contacts in a layer use distinct data, owners and resonators; the last $H$ finishes before the final readout ends. Every datum returns in its original basis, every resonator ends empty, and the carrier chains define the computational graph.
+
+Write $A_j=C_{h_Z}(Z_j)$ and $B_j=H_j\CZ_{h_X,j}H_j=C_{h_X}(X_j)$. Then $A_jB_j=\CZ_{h_Zh_X}B_jA_j$ is a commutator identity; no ancilla--ancilla gate is executed. The $s$ wrapped sites $j<s$ have the order opposite to the others, the formal factors are diagonal and commute with every contact, and their product is $\CZ^{\,s}=I$ since $s$ is even. The unitary is $C_{h_Z}(Z^{\otimes n})C_{h_X}(X^{\otimes n})$, and as in Proposition~\ref{prop:instrument} the refined operators are multiples of $\Pi_{xz}$ with total weight one. The two checks are independent, every weight-one Pauli anticommutes with one of them and $X_0X_1$ is a weight-two logical, so the code is $[[n,n-2,2]]$.
+\end{proof}
+
+When $a\le b$ one may take $h=1$ and $s=2$, so the block exists for every even $n\ge4$.
+
+\subsection{Balanced blocks}
+
+For an integer target $k\ge1$ put $K=2\lceil k/2\rceil$ and choose $1\le t\le K/2$. Split $K/2$ into $t$ positive integers $p_\beta$ that differ by at most one and use blocks of width $n_\beta=2p_\beta+2$ on disjoint hardware, all started together. The tensor-product code has rank $2t$, encodes $K\ge k$ logical qubits and has distance two. Each public Kraus operator is $\bigotimes_\beta\Pi_{x_\beta,z_\beta}$, which proves the global instrument also for data entangled across blocks and with a reference. If every block exists, the cost is at most
+\begin{equation}\label{eq:balanced}
+ 4t+\lambda\Bigl[2a+L+2b+2b\Bigl\lceil\frac K{2t}\Bigr\rceil\Bigr].
+\end{equation}
+Let $A=\lambda b$ and $t=\min\{K/2,\max\{1,\lceil\sqrt{AK}/2\rceil\}\}$. For $K\ge A$ the cap is inactive, $4t\le2\sqrt{AK}+4$ and $2A\lceil K/(2t)\rceil\le AK/t+2A\le2\sqrt{AK}+2A$. With $\sqrt K-\sqrt k\le\tfrac12$ this gives, for all sufficiently large $k$,
+\begin{equation}\label{eq:growth-upper}
+ C^\star_\lambda(k_{\rm code}\ge k)\le4\sqrt{\lambda bk}+2\sqrt{\lambda b}+4+\lambda(2a+L+4b).
+\end{equation}
+When $a\le b$, every block exists. For $a>b$, the blocks of Proposition~\ref{prop:block} require a minimum width $s+h+1$ that depends only on $a$ and $b$; since $t\asymp\sqrt k$, the balanced widths grow like $\sqrt k$ and exceed it for large $k$, so the bound~\eqref{eq:growth-upper} holds for all $k$ above a threshold that depends only on $\lambda$, $a$ and $b$. For each of the finitely many $k$ below the threshold, a single block of even width at least $\max\{k+2,s+h+1\}$ is an exact history of finite cost. Hence $C^\star_\lambda(k_{\rm code}\ge k)-4\sqrt{\lambda bk}$ is bounded below by $\lambda(L-b)$ and above by a constant that depends only on $\lambda$, $a$, $b$ and $L$, for every $k\ge1$. Together with Eq.~\eqref{eq:growth-lower} this proves Theorem~\ref{thm:growth}. At the reference profile the leading term is $2\sqrt{2k}$. Choosing $t$ in this construction gives the asymptotic upper bound. The optimum at a given finite $k$ can depend on a different schedule.

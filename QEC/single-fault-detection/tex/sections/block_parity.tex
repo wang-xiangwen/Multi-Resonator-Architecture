@@ -1,0 +1,58 @@
+\section{Joint measurement of two blocks}\label{sec:block-parity}
+
+Let $A$ and $B$ each be an $[[n,n-2,2]]$ block of even width $n\ge4$. Write $S_X^j=X_j^{\otimes n}$, $S_Z^j=Z_j^{\otimes n}$ and $\bar Z_j=Z_{j1}Z_{j2}$ for $j=A,B$. The task measures the four local checks and $M=\bar Z_A\bar Z_B$ in a single labelled round. The five observables are independent, so five visits are necessary by Lemma~\ref{lem:span}. We use one capacity-one resonator, exactly five complete visits (ten MOVEs), five actual raw bits and a fixed invertible affine decoder. The full instrument must be exact on arbitrary physical data--reference inputs. The incidence relation, finite number of ancillas and real dates are otherwise arbitrary.
+
+For an encoded input, accept the record only if all four decoded local bits are zero and the ideal terminal test finds both blocks in their codes. Let $\mathcal A^f_\ell$ be the resulting map for fault $f$ and reported parity $\ell$. Writing $P_\ell=[I+(-1)^\ell M]/2$ on the joint code, we require
+\begin{equation}\label{eq:parity-accept}
+ \mathcal A^f_\ell(\rho)=\alpha_{f,\ell}(P_\ell\otimes I_E)\rho(P_\ell\otimes I_E),
+ \qquad \alpha_{f,\ell}\ge0 .
+\end{equation}
+The scalar must be independent of the encoded input. The terminal diagnostic tests only the local checks. The parity label must come from the actual records.
+
+\begin{samepage}
+\begin{theorem}[Two-block parity at minimum visits]\label{thm:block-parity}
+For each even $n\ge4$, at the reference durations, the ideal and single-fault-detecting minima coincide. A single schedule attains
+\begin{align}
+ q_{\min}&=4n+4,\qquad D_{\min}=6n+17,\nonumber\\
+ C_{\min}&=10+(6n+17)/3 .
+\end{align}
+The same values hold in the subdomain with decoder fixed to
+\begin{equation}\label{eq:block-decoder}
+ (x_A,z_A,x_B,z_B,\ell)
+   =(r_{XA},\,r_L\oplus r_{LZA},\,r_{XB},\,r_{ZB},\,r_L).
+\end{equation}
+\end{theorem}
+\end{samepage}
+
+Five visits must supply five independent elements of the measured Pauli group. The logical product $M$ has weight four, and every other nonidentity element has weight at least $n$. Counting the sites that each visit must contact gives $q\ge 4+4n$. In the attaining schedule an ancilla measures $M$ on its first visit. Its post-measurement $X$ eigenstate carries the sign into its last visit, where it couples to $MS_Z^B$ and returns $z_B$ directly. All gates are fixed before the first readout.
+
+To see how the order detects faults, consider an $X$ error on the ancilla measuring $S_X^A$ or $S_X^B$. It propagates to the sites still to be visited, which we call the \emph{tail}. In the attaining order, every nonempty proper tail of even length contains exactly one of the two sites supporting $\bar Z_j$. The last two $Z$-type visits then both change their readouts (Fig.~\ref{fig:block-hook}). Appendix~\ref{app:block-parity} covers faults on either operand of every contact.
+
+\begin{figure}[b]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(233,70)
+\small
+\put(0,52){\makebox(0,0)[l]{Insertion}}
+\put(89,52){\makebox(0,0){First four contacts}}
+\put(139,64){\makebox(0,0){ancilla $X$ fault}}
+\put(139,58){\vector(0,-1){11}}
+\put(155,52){\makebox(24,0){Tail}}
+\put(188,52){\makebox(0,0)[l]{Outcome}}
+\put(0,33){\makebox(0,0)[l]{End}}
+\put(0,11){\makebox(0,0)[l]{Middle}}
+\multiput(139,6)(0,4){10}{\line(0,1){2}}
+\newcommand{\site}[3]{\put(#1,#2){\makebox(12,12){$#3$}}}
+\newcommand{\supportsite}[3]{\put(#1,#2){\framebox(12,12){$#3$}}}
+\supportsite{47}{27}{1}\site{71}{27}{3}\supportsite{95}{27}{2}\site{119}{27}{4}
+\site{148}{27}{5}\site{172}{27}{6}
+\supportsite{47}{5}{1}\site{71}{5}{3}\site{95}{5}{5}\site{119}{5}{6}
+\supportsite{148}{5}{2}\site{172}{5}{4}
+\put(188,33){\makebox(0,0)[l]{Silent logical}}
+\put(188,11){\makebox(0,0)[l]{Two bits flip}}
+\end{picture}
+\caption{Contact order changes the outcome of one fault at six data qubits per block. Each row shows visit two in block $A$, read left to right. The vertical mark places an $X$ fault on the $S_X^A$ ancilla just after contact four, at time $31/2$ in reference units. Boxes mark the sites supporting $\bar Z_A$. End insertion leaves $X_{A5}X_{A6}$ undetected. Middle insertion leaves $X_{A2}X_{A4}$ and flips $r_{LZA}$ and $r_{ZB}$. Both exact schedules use 28 CZ gates and finish at 53.}
+\label{fig:block-hook}
+\end{figure}
+
+The four-data schedule S20 attains $(q,D,C)=(20,41,71/3)$. At six data qubits per block the optimum is $(28,53,83/3)$. To isolate the effect of order, we inserted the two added sites either in the middle or at the end of each of visits two through five. All 16 schedules realize the same ideal measurement at the same cost. Within these schedules each visit with end insertion contributes exactly two silent logical faults among the 554 single-fault alternatives per schedule. None of the 16 schedules accepts a wrong parity label (Table~\ref{tab:block-orders}).

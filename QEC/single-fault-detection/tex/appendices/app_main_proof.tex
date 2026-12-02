@@ -1,0 +1,232 @@
+\section{\texorpdfstring{Proof of Theorem~\ref{thm:main}}{Proof of Theorem 1}}\label{app:main}
+
+Fix even $n\ge4$ and the ordered checks $\Tn$. The labels $x$ and $z$ correspond to $X^{\otimes n}$ and $Z^{\otimes n}$. There is one installed resonator and exactly four MOVEs, hence two complete visits (Lemma~\ref{lem:invariance}). The finite ancilla count, incidence relation, computational graph and real-valued start times are arbitrary. All durations are positive. The first RETURN must finish before the second visit can begin. Denote these successive visits by $A$ and $B$.
+
+\subsection{Product structure}
+
+\begin{lemma}[Two-episode product structure]\label{lem:product}
+Let $H$ be an exact history in the face. No condition on the durations is assumed.
+\begin{enumerate}
+\item[(a)] Refine every hidden replacement index, every public raw and every terminal ancilla bra. Each refined data Kraus operator equals $\sum_{s,t\in\{0,1\}}\beta_{st}W_{st}$, where $s,t$ are the sectors of $A,B$, the $W_{st}$ are refinement-independent tensor products of single-qubit operators on the data, $\operatorname{span}\{W_{st}\}=\mathcal T_n=\operatorname{span}\{I,X^{\otimes n},Z^{\otimes n},(XZ)^{\otimes n}\}$, and each $W_{st}$ is a nonzero multiple of a distinct one of these four matched Pauli products.
+\item[(b)] Both owners are ancillas, possibly the same ancilla, and each episode contains a QRCZ with every datum.
+\item[(c)] No QRCZ starts before the IN of $A$. The owner of $A$ undergoes an $H$, $Y_\pm$ or PREP$_X$ record before that IN, and after removal of leading idle the IN of $A$ starts no earlier than $p$.
+\item[(d)] After the coefficients are multiplied by nonzero one-bit phases $\varphi_s\psi_t$, $W_{st}=G_B^{\,t}G_A^{\,s}W_{00}$ with matched Pauli products $G_A,G_B$ that commute and whose local factors anticommute at every datum. On every nonzero refinement, the array $(\beta_{st})$ has four nonzero entries and rank one, and for each label it is proportional to a fixed array that depends only on the label.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Every QRCZ needs a held owner, so every QRCZ lies in $A$ or $B$. Expand all contacts of each episode as in Eq.~\eqref{eq:cz-expansion}. As in the proof of Lemma~\ref{lem:span}, the owner of an episode carries one sector throughout, because it can neither undergo an ACT nor act as a local operand while held. For fixed $(s,t)$ every QRCZ becomes a product of single-carrier operators, namely the owner's sector projector and $Z^{\rm sector}$ on the local operand, and every other record acts on one carrier. Collecting the data factors site by site in time order gives a tensor product $W_{st}=\bigotimes_iw_i(s,t)$ that does not depend on outcomes; the ancilla factors contract with the initial states, replacement Kraus operators, readout projectors and terminal bras to a scalar $\beta_{st}$. All four projectors $\Pi_{xz}$ of $\Tn$ are nonzero, and by Eq.~\eqref{eq:choi-ray} each is a nonzero multiple of some refined operator. Four linearly independent operators lie in the span of the four $W_{st}$; hence that span equals $\operatorname{span}\{\Pi_{xz}\}=\mathcal T_n$, and the $W_{st}$ are linearly independent.
+
+Let $W=\bigotimes_iw_i\neq0$ lie in $\mathcal T_n$. The Pauli expansion of $W$ has nonzero coefficients exactly on the tuples in the Cartesian product of the local Pauli supports, whereas every element of $\mathcal T_n$ is supported on the matched tuples $P^{\otimes n}$, $P\in\{I,X,Y,Z\}$ [note $(XZ)^{\otimes n}=(-iY)^{\otimes n}$]. If some $w_i$ had two Paulis in its support, two tuples differing only at site $i$ would occur, and at most one of them is matched. Hence every $w_i$ is a nonzero multiple of a single Pauli, and these Paulis coincide. Every local factor is therefore invertible, and $W$ is a multiple of a matched product. Linear independence makes the four products distinct.
+
+(b) If an episode contained no contact, $W_{st}$ would not depend on its sector and at most two of the $W_{st}$ would be distinct. A data owner would therefore contribute its rank-one sector projector to its own local factor, contradicting invertibility; this also excludes one datum owning both episodes. If episode $A$ contained no contact incident to datum $i$, then $w_i(s,t)$ would not depend on $s$, so $W_{0t}$ and $W_{1t}$ would be multiples of matched products with the same local Pauli at $i$, hence of the same product, contradicting independence. The same holds for $B$.
+
+(c) Every QRCZ lies inside an episode, and $A$ is the first, so no QRCZ starts before IN$(A)$. Before IN$(A)$ the owner $o_A$ of $A$, an ancilla starting in $|0\rangle$, undergoes only ACT records. Records $S,Z,X$, zero replacements and MZ map computational-basis states to multiples of computational-basis states. If $o_A$ underwent none of $H$, $Y_\pm$, PREP$_X$ or MX before IN$(A)$, it would enter in a computational-basis state $|c\rangle$ in every nonzero refinement; only $s=c$ would survive, and every refined operator would lie in the two-dimensional span of $W_{c0},W_{c1}$, which cannot contain four independent projectors. If the first such record were MX, it would act on a computational-basis state uncorrelated with the data and write a raw with an input-independent marginal; later trace-preserving operations cannot change the marginal of a written raw. By the bijection~\eqref{eq:binding} that raw is a label, but the marginal of either label of $\Tn$ depends on the input, for example ${\rm Prob}(z=0)=\operatorname{Tr}[(I+Z^{\otimes n})\rho/2]$. Hence the first such record is $H$, $Y_\pm$ or PREP$_X$, of duration at least $p=\min(a_u,p_x)$, and it ends before IN$(A)$ starts on the same carrier. All dates are nonnegative after removal of leading idle, so IN$(A)$ starts no earlier than $p$.
+
+(d) All contacts of $A$ precede all contacts of $B$. On datum $i$ the chronological word is therefore a product of Clifford unitaries interleaved with $Z^s$ at each $A$ contact and then $Z^t$ at each $B$ contact. Moving each $Z$ factor to the left through the subsequent Cliffords turns it into a Pauli ray: $UZ^{\sigma}=(UZU^\dagger)^{\sigma}U$, where $UZU^\dagger$ is a phase times a Pauli. Products of rays raised to the same bit $\sigma$ are again a phase to the power $\sigma$ times a Pauli to the power $\sigma$. Hence $w_i(s,t)=(\phi^B_i)^t(P^B_i)^t(\phi^A_i)^s(P^A_i)^sU_i$ with phases $\phi$, Paulis $P$ and the full unitary word $U_i$. With $G_A=\bigotimes_iP^A_i$, $G_B=\bigotimes_iP^B_i$ and $W_{00}=\bigotimes_iU_i$, we get $W_{st}=\Phi_A^s\Phi_B^tG_B^tG_A^sW_{00}$, and the one-bit phases $\Phi_A^s\Phi_B^t$ can be absorbed into $\beta_{st}$ without changing whether an entry vanishes or the rank of the array.
+
+By (a), $W_{00}$, $G_AW_{00}$, $G_BW_{00}$ and $G_BG_AW_{00}$ are multiples of four distinct matched products. Thus $G_A$, $G_B$ and $G_BG_A$ are multiples of distinct non-identity matched products: $G_A\propto P^{\otimes n}$ and $G_B\propto Q^{\otimes n}$ with distinct non-identity Paulis $P\neq Q$. Their local factors anticommute at every site, and the global products commute because $n$ is even. Normalize $G_A,G_B$ to Hermitian involutions. Then $\mathcal K=\{I,G_A,G_B,G_AG_B\}$ is a group of commuting Hermitian involutions whose elements are $\pm1$ times the elements of $\{I,X^{\otimes n},Z^{\otimes n},X^{\otimes n}Z^{\otimes n}\}$. The sign relating them is a character of $\mathcal K$, so $\Pi_{xz}=\frac14\sum_{g\in\mathcal K}\chi_{xz}(g)g$ for a character $\chi_{xz}$ of $\mathcal K$. Write $W_{00}=c_0g_0$ with $g_0\in\mathcal K$. A nonzero refinement $K=c\Pi_{xz}$, $c\neq0$, gives
+\[
+ \sum_{s,t}\beta_{st}\,G_B^tG_A^s=c\,\Pi_{xz}W_{00}^{-1}
+ =\frac{c\,\chi_{xz}(g_0)}{4c_0}\sum_{g\in\mathcal K}\chi_{xz}(g)\,g ,
+\]
+using $\chi_{xz}(gg_0)=\chi_{xz}(g)\chi_{xz}(g_0)$. Since the four $G_B^tG_A^s$ are the elements of $\mathcal K$ and are linearly independent, $\beta_{st}=\kappa\,\chi_{xz}(G_A)^s\chi_{xz}(G_B)^t$ with $\kappa\neq0$. This array has four nonzero entries, rank one, and a shape fixed by the label.
+\end{proof}
+
+\subsection{Contacts and the final readout}
+
+\begin{lemma}[Contact and endpoint bound]\label{lem:endpoint}
+Every exact history in the face has $q\ge2n$ and $D\ge p+2L+qb+a_r$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:product}(b) each episode has at least $n$ contacts. The complete spans of the two episodes, each consisting of IN, its owned contacts and RETURN, are disjoint on the single resonator. By Lemma~\ref{lem:product}(c) the IN of $A$ starts no earlier than $p$, so the RETURN of $B$ completes at $\tau\ge p+2L+qb$. No QRCZ follows $\tau$.
+
+Let $o$ be the owner of $B$. Suppose $o$ has no readout after $\tau$. Its remaining records are ACTs without outputs, and together with the terminal trace they form a trace-preserving map on its qubit alone. Deleting these records, so that $o$ is traced at $\tau$, gives a complete history in the face with the same instrument, to which Lemma~\ref{lem:product} applies. Refine its terminal trace of $o$ by computational bras $\langle t'|$. Between the last contact of $B$ and $\tau$ the owner undergoes only its RETURN, so $\langle t'|$ selects the sector $t=t'$, and every refined operator has $\beta_{s,1-t'}=0$. By Lemma~\ref{lem:product}(d) every nonzero refinement has four nonzero entries, so all refinements vanish, a contradiction. This argument covers histories in which $o$ exported information to another ancilla before returning, because the computational-basis trace fixes $t$ regardless of other outputs. Hence $o$ has a readout after $\tau$, of duration $a_r$, and $D\ge\tau+a_r$.
+\end{proof}
+
+\subsection{Effective readers and silent faults}
+
+The following facts are used in the case analysis. A refinement is \emph{nonzero} if its data operator is nonzero. For an ancilla, a \emph{rank drop} is a replacement, a readout or the terminal trace; before its first rank drop after a cut, the ancilla undergoes only Clifford unitaries.
+
+\begin{lemma}[First-drop test]\label{lem:first-drop}
+Let $o$ be an ancilla and $\theta$ a cut after which $o$ interacts with no other carrier until its first rank drop. Suppose that every refinement factorizes as $\beta_{st}=\gamma\,c_\sigma\,\langle e|V|\sigma\rangle\,f_{\bar\sigma}$ for one of its sectors $\sigma\in\{s,t\}$, where $\bar\sigma$ is the other sector, $V$ is the Clifford word of $o$ between $\theta$ and its first rank drop, $\langle e|$ is the row produced by that drop and everything after it, and $\gamma$, $c_\sigma$ and $f_{\bar\sigma}$ do not depend on the choices made at or after that drop. Then the first rank drop is a readout. If the readout measures $M\in\{X,Z\}$, the pulled-back axis $M_o=V^\dagger MV$ is transverse, $M_o\in\{\pm X,\pm Y\}$, and inserting the Pauli $M_o$ on $o$ at $\theta$ multiplies every refinement by $\pm1$ according to the readout value, leaving the raw and the retained pointer unchanged.
+\end{lemma}
+
+\begin{proof}
+If the first drop is a replacement with hidden index $\alpha$, or the terminal trace with bra $\langle\alpha|$, then $\langle e|=g\,\langle\alpha|$ with a factor $g$ common to both values of $\alpha$, and the two hidden values give the rows $\langle0|V$ and $\langle1|V$ in the same public branch, with everything else equal. By Lemma~\ref{lem:product}(d) two nonzero refinements of one label have proportional arrays with no zero entry; the ratio of their $\sigma=1$ and $\sigma=0$ entries would then force $\langle0|V$ and $\langle1|V$ to be proportional, which is impossible for a unitary $V$. If one of them had a zero entry, the corresponding refinement would vanish, and then by unitarity so would the other, for every completion of the history after the drop; then every refinement vanishes, contradicting exactness. Hence the first drop is a readout with projectors $P_b=|m_b\rangle\langle m_b|$, and the $\sigma$ dependence is $\langle m_b|V|\sigma\rangle$. If $V^\dagger MV=\pm Z$, the vectors $V^\dagger|m_b\rangle$ are computational-basis states and every refinement has a zero entry, so all vanish. Thus $M_o$ is transverse. Finally $P_bVM_o=P_bMV=(-1)^bP_bV$.
+\end{proof}
+
+\begin{lemma}[Weight-two logical]\label{lem:logical}
+For distinct data $j\neq j'$ and a non-identity Pauli $R$, the operator $R_jR_{j'}$ commutes with $X^{\otimes n}$ and $Z^{\otimes n}$ and is not a multiple of a stabilizer. If a single fault leaves both raws unchanged and multiplies every refinement of every branch by a phase times $R_jR_{j'}$, the accepted map on code inputs is $\rho\mapsto R_jR_{j'}\rho R_jR_{j'}$, which violates Eq.~\eqref{eq:sfed}.
+\end{lemma}
+
+\begin{proof}
+Each check anticommutes with $R$ at either both sites or neither. The nontrivial stabilizers have weight $n\ge4$. The faulty branch is $\sum_\alpha R_jR_{j'}K_\alpha\rho K_\alpha^\dagger R_jR_{j'}=R_jR_{j'}\Pi_{r_0}\rho\Pi_{r_0}R_jR_{j'}$, and on the code $\Pi_{r_0}$ acts as the identity while $R_jR_{j'}$ acts as a nontrivial logical unitary, which is not a multiple of the identity channel.
+\end{proof}
+
+\begin{lemma}[Owner-tail fault]\label{lem:tail}
+Let $E\in\{A,B\}$ be an episode with exactly one contact per datum and no ancilla--ancilla contact, and suppose its owner $o$ has an effective transverse reader $M_E$ at the end of $E$ in the sense of Lemma~\ref{lem:first-drop}. Insert $M_E\otimes I$ on $(o,\text{datum})$ after the $(n-2)$nd contact of $E$. If $E=A$, assume further that the two $Z$ factors this fault sends to the owner of $B$ leave all of its later operations unchanged up to sign; this holds when that owner's only later interactions are contacts it owns, possibly including one ancilla--ancilla contact. Then both raws are unchanged and the residual is the weight-two logical $(G_E)_j(G_E)_{j'}$ on the last two data $j,j'$ of $E$, so the history is not SFED.
+\end{lemma}
+
+\begin{proof}
+The transverse $M_E$ has an $X$ component, so at each of the last two contacts it deposits a $Z$ on the datum and is itself unchanged. Moving the deposited $Z$ on datum $j$ to the end of that datum's word gives the Pauli ray of $E$'s contact on $j$, which is the local factor $(G_E)_j$ up to phase. The owner then carries $M_E$ to the end of $E$, where by Lemma~\ref{lem:first-drop} it changes neither the raw nor the pointer. If $E=A$, the owner of $B$ contacts both tail data later. The propagated $(G_A)_j$ anticommutes with $B$'s inserted ray at $j$, which inserts one physical $Z$ on that owner per tail datum; the two cancel, and a $Z$ commutes with any CZ it meets in between. If $E=B$, no later contact exists. The residual is $(G_E)_j(G_E)_{j'}$, two Paulis of the same type, and Lemma~\ref{lem:logical} applies.
+\end{proof}
+
+\subsection{\texorpdfstring{Exclusion of $q\le2n+1$ for SFED}{Exclusion of q <= 2n+1 for SFED}}
+
+\begin{proposition}\label{prop:sfed-contacts}
+Every SFED history in the face has $q\ge2n+2$.
+\end{proposition}
+
+\begin{proof}
+Suppose an SFED history has $q\le2n+1$. Each episode has at least $n$ contacts with distinct data. If $q=2n$, each episode has exactly one contact per datum and no other contact. If $q=2n+1$, exactly one contact is extra: a repeated datum in $A$ or in $B$, or an ancilla--ancilla (HH) contact in $A$ or in $B$. The guest of an HH contact is either the owner of the other episode or a third ancilla; a held owner cannot be its own guest, so with a reused owner the guest is a third ancilla. Together with the choice between distinct and reused owners this gives the fourteen cases of Table~\ref{tab:branches}. In each case we name an FM1 fault, always one of the fifteen two-carrier Paulis after an actual QRCZ, that leaves both raws unchanged and applies a nontrivial weight-two logical with zero residual syndrome.
+
+Two observations recur. First, the owner of $A$ always has a product entry, since nothing precedes $A$. Second, if one ancilla $o$ owns both episodes, its refined transition $T$ from the RETURN of $A$ to the IN of $B$ gives
+\begin{equation}\label{eq:reuse}
+ \beta_{st}=a_s\,T_{ts}\,b_t
+\end{equation}
+with $a_s$ collecting the entry amplitude of $o$ and every factor that depends on $s$ alone, and $b_t$ every factor that depends on $t$ alone. The outer factors are nonzero by Lemma~\ref{lem:product}(d), so $T$ has rank one in every nonzero refinement. Its first rank drop cannot be hidden, by the argument of Lemma~\ref{lem:first-drop} applied to the two hidden values; it is therefore a readout, and $B$ starts from the pure pointer state of that readout. We call this the \emph{rank-one transition test}.
+
+\emph{Cases 1--4: $q=2n$, or the repeat is in $A$.} The episode $B$ has one contact per datum and no HH contact. With distinct owners, the owner of $B$ has interacted with nothing before its IN, so it enters in a pure product state. With a reused owner, the rank-one transition test gives the same conclusion. In both cases Lemma~\ref{lem:first-drop}, applied to the owner of $B$ at the end of $B$, yields a transverse reader $M_B$, and Lemma~\ref{lem:tail} applies to the tail of $B$.
+
+\emph{Cases 5--8: the repeat is in $B$.} There is no HH contact. As in cases 1--4, the owner of $B$ enters in a pure product state and has a transverse reader $M_B$. Let $j_1,\ldots,j_N$, $N=n+1$, be the targets of $B$ in order. If $j_{N-1}\neq j_N$, insert $M_B\otimes Q$ after contact $N-1$. The owner component deposits a $Z$ on $j_N$ at contact $N$, whose final image is a non-identity Pauli $R$ on $j_N$. Datum $j_{N-1}$ has no later contact, so choose $Q=C^{-1}RC$, where $C$ is its actual remaining Clifford word, to make the final image on $j_{N-1}$ equal to $R$. The owner reaches $M_B$ unchanged, and Lemma~\ref{lem:logical} applies. If $j_{N-1}=j_N=d$, then $j_{N-2}\neq d$. Let $C_d$ be the actual Clifford word on $d$ between the last two contacts and $\epsilon=1$ if $C_dZC_d^{-1}$ anticommutes with $Z$, otherwise $\epsilon=0$. Insert $(M_BZ^\epsilon)\otimes Q$ after contact $N-2$. At contact $N-1$ the owner deposits a $Z$ on $d$, which becomes $C_dZC_d^{-1}$. At contact $N$ the owner deposits a second $Z$, and the data error returns a $Z$ to the owner exactly when $\epsilon=1$, cancelling $Z^\epsilon$. The owner therefore ends with $M_B$, and the final image on $d$ is the nonidentity local factor $(G_B)_d$. Choosing $Q$ on $j_{N-2}$, which has no later contact, to give the same final Pauli type yields a weight-two logical with both raws unchanged.
+
+\emph{Case 9: the HH contact is in $A$, with the owner of $B$ as guest.} Let $|u\rangle$ be the guest's pure state before the HH contact and $T$ its refined transition from that contact to its IN. After nonzero row and column factors, the coefficient array is the inner matrix $C_{ts}=\langle t|TZ^s|u\rangle$, whose determinant is $-2u_0u_1\det T$. A rank-one array therefore forces $u_0u_1=0$ or $\det T=0$. If $u_0u_1=0$, the guest is a $Z$ eigenstate, on which the HH contact acts as a phase on $A$'s owner, so the guest stays in a product state. If $u_0u_1\neq0$, then $\det T=0$, so $T$ contains a rank drop, and its first rank drop is not hidden: writing $T=T_2KT_1$ with $T_1$ unitary, two hidden values $\alpha$ of $K$ would give the $s$-dependences $\langle\alpha|T_1Z^s|u\rangle$, which are not proportional because $T_1(|u\rangle,Z|u\rangle)$ has determinant $-2u_0u_1\det T_1\neq0$. The first drop is therefore a readout, and $B$ starts from its pure pointer state. In both cases $B$ has one contact per datum, a pure product start and a transverse reader, and Lemma~\ref{lem:tail} applies to $B$.
+
+\emph{Cases 10 and 11: the HH contact is in $A$, with a third guest.} With distinct owners the owner of $B$ never interacts before its IN, and Lemma~\ref{lem:tail} applies to $B$. With a reused owner the guest's contributions depend on $s$ only, so Eq.~\eqref{eq:reuse} holds and the rank-one transition test gives a pure start of $B$. Lemma~\ref{lem:tail} again applies to $B$.
+
+\emph{Cases 12 and 13: the HH contact is in $B$, with a third guest.} The episode $A$ has one contact per datum and no HH contact. With distinct owners the owner of $A$ is isolated after its RETURN and has a transverse reader by Lemma~\ref{lem:first-drop}. Lemma~\ref{lem:tail} applies to $A$: the two $Z$ factors sent to the owner of $B$ cancel and commute with its HH contact, so the guest is unaffected. With a reused owner the guest's contributions depend on $t$ only, and the rank-one transition test forces a readout of the owner between the episodes; that readout is the effective reader of $A$, the fault leaves it and the pointer unchanged, and $B$ starts identically.
+
+\emph{Case 14: the HH contact is in $B$, with the owner of $A$ as guest.} Let $T$ be the refined transition of $A$'s owner from its RETURN to the HH contact, and $\langle r|$ its first rank-one contraction after the HH contact, pulled back to that contact. The inner coefficient matrix is $\langle r|Z^tT|s\rangle$, with determinant $-2r_0r_1\det T$. If $T$ has rank one, the first-drop argument yields an earlier readout of $A$'s owner, and Lemma~\ref{lem:tail} applies to $A$ with that reader. If $T$ has rank two, the rank-one array forces $r_0r_1=0$. This contraction cannot be hidden, because its two computational bras would give the opposite $t$ characters $\langle0|Z^t=\langle0|$ and $\langle1|Z^t=(-1)^t\langle1|$ in one public branch. It is therefore a readout, with effective axis $M_A=T^\dagger ZT$ after normalization of the unitary $T$; this axis is transverse, since a $Z$-type axis would again make one entry of the array vanish. The fault $M_A\otimes I$ after the $(n-2)$nd contact of $A$ reaches the HH contact as $Z$, commutes with that contact and with the readout, and its two tail data send cancelling $Z$ factors to $B$'s owner, even when the HH contact lies between their encounters. The weight-two logical is accepted.
+
+These cases exhaust $q\le2n+1$. In each, the fault leaves the complete raw tuple unchanged and multiplies every refinement by a phase times a weight-two logical, so by Lemma~\ref{lem:logical} the history is not SFED. Hidden refinements cannot cancel this, since the faulty branch is a sum of positive terms.
+\end{proof}
+
+\begin{table}[h]
+\caption{The fourteen cases with $q\in\{2n,2n+1\}$ in Proposition~\ref{prop:sfed-contacts}. The tail fault for episode $E$ is defined in Lemma~\ref{lem:tail}. At $n=4$, exact simulation verified the specified fault in 16 legal schedules covering these cases (Appendix~\ref{app:reproduction}).}
+\label{tab:branches}
+\begin{ruledtabular}
+\begin{tabular}{rL{0.27\textwidth}L{0.12\textwidth}L{0.47\textwidth}}
+\# & Extra contact & Owners & Fault used\\\hline
+1 & none ($q=2n$) & distinct & tail of $B$: $M_B\otimes I$ after $B$'s $(n-2)$nd contact\\
+2 & none ($q=2n$) & reused & same; rank-one transition forces a readout between the episodes\\
+3 & repeated datum in $A$ & distinct & tail of $B$\\
+4 & repeated datum in $A$ & reused & tail of $B$ after the rank-one transition test\\
+5 & repeated datum in $B$, $j_{N-1}\neq j_N$ & distinct & $M_B\otimes Q$ after contact $N-1$\\
+6 & as 5 & reused & as 5\\
+7 & repeated datum in $B$, $j_{N-1}=j_N$ & distinct & $(M_BZ^\epsilon)\otimes Q$ after contact $N-2$\\
+8 & as 7 & reused & as 7\\
+9 & HH in $A$, guest the owner of $B$ & distinct & tail of $B$; $\det C=-2u_0u_1\det T$\\
+10 & HH in $A$, third guest & distinct & tail of $B$\\
+11 & HH in $A$, third guest & reused & tail of $B$; guest response depends on $s$ only\\
+12 & HH in $B$, third guest & distinct & tail of $A$\\
+13 & HH in $B$, third guest & reused & tail of $A$; guest response depends on $t$ only\\
+14 & HH in $B$, guest the owner of $A$ & distinct & tail of $A$ with $M_A=T^\dagger ZT$, or the earlier reader if $T$ has rank one\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Attaining histories}
+
+Use $n$ data carriers $d_1,\ldots,d_n$, two ancillas $A$ (owner of the $Z$ check) and $B$ (owner of the $X$ check), each with its private anchor, and one resonator incident to all $n+2$ carriers. Prepare both ancillas by PREP$_X$ if $p_x\le a_u$, including ties, and otherwise by $H$ on $|0\rangle$; both preparations occupy $[0,p)$. Bind $x$ to the readout of $B$ and $z$ to the readout of $A$, with zero XOR bits. Put $t_0=p+\iota$. Table~\ref{tab:calendars} lists every record; the computational graph is the union of the carrier chains
+\begin{align*}
+ A&:\ \text{prep}\to[\Fpre]\to Z_1\to\cdots\to Z_n\to[\Fpost]\to{\rm MX},\\
+ B&:\ \text{prep}\to[\Fpre]\to X_1\to\cdots\to X_n\to[\Fpost]\to{\rm MX},\\
+ d_j&:\ Z_j\to H^{\rm mid}_j\to X_j\to H^{\rm post}_j ,
+\end{align*}
+where bracketed occurrences belong to the detecting history only, $Z_j$ is the QRCZ of $A$ with $d_j$, and $X_j$ is the QRCZ of $B$ with $d_j$.
+
+\begin{table}[h]
+\caption{Schedules attaining the bounds for every even $n\ge4$. All intervals are half open. $S$ is the start of $A$'s RETURN and $T$ is the end of $B$'s last data contact.}
+\label{tab:calendars}
+\begin{ruledtabular}
+\begin{tabular}{L{0.30\textwidth}L{0.31\textwidth}L{0.31\textwidth}}
+Record & Exact round & Detecting round\\\hline
+prepare $A$, $B$ & $[0,p)$ & $[0,p)$\\
+IN$(A)$ & $[p,t_0)$ & $[p,t_0)$\\
+$\Fpre=\CZ(A\ \text{held},B\ \text{local})$ & --- & $[t_0,t_0+b)$\\
+$Z_j$, $j=1,\ldots,n$ & $[t_0+(j-1)b,\ t_0+jb)$ & $[t_0+jb,\ t_0+(j+1)b)$\\
+$S$ & $t_0+nb$ & $t_0+(n+1)b$\\
+RETURN$(A)$; all $H^{\rm mid}_j$ & $[S,S+\varrho)$; $[S,S+a_u)$ & same\\
+IN$(B)$ & $[S+\varrho,S+L)$ & same\\
+$X_j$; $H^{\rm post}_j$ & $[S+L+(j-1)b,\ S+L+jb)$; $[S+L+jb,\ S+L+jb+a_u)$ & same\\
+$T$ & $S+L+nb$ & $S+L+nb$\\
+$\Fpost=\CZ(B\ \text{held},A\ \text{local})$ & --- & $[T,T+b)$\\
+RETURN$(B)$ & $[T,T+\varrho)$ & $[T+b,T+b+\varrho)$\\
+MX$(A)\to z$ & $[S+\varrho,S+\varrho+a_r)$ & $[T+b,T+b+a_r)$\\
+MX$(B)\to x$ & $[T+\varrho,T+\varrho+a_r)$ & $[T+b+\varrho,T+b+\varrho+a_r)$\\
+completion time & $p+2L+2nb+a_r$ & $p+2L+(2n+2)b+a_r$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{proposition}[Legality]\label{prop:legal}
+Under $a_u\le L$ and $a_u\le\varrho+a_r$, both calendars are complete legal histories with $m=4$ and the stated completion times.
+\end{proposition}
+
+\begin{proof}
+The resonator is owned by $A$ on $[p,S+\varrho)$ and by $B$ on $[S+\varrho,T+\varrho)$, respectively $[S+\varrho,T+b+\varrho)$; RETURN$(A)$ completes at the date at which IN$(B)$ starts, which the completion-first rule allows. Every contact has its owner held in the resonator and its local operand at its anchor and incident; the detecting flags use $B$ before its IN and $A$ after its RETURN, both local and unmeasured. No owner undergoes an ACT while held. On each datum the records follow its chain: $H^{\rm mid}_j$ starts at $S$, after $Z_j$, and ends at $S+a_u\le S+L$, before $X_1$ starts; this is the only use of $a_u\le L$. $H^{\rm post}_j$ follows $X_j$ and overlaps only records on other carriers. The last restoring Hadamard ends at $T+a_u$; in the exact round this is at most the completion time $T+\varrho+a_r$ by $a_u\le\varrho+a_r$, and in the detecting round $T+a_u\le T+b+\varrho+a_r$ holds without further assumption. The exact round dates MX$(A)$ on $[S+\varrho,S+\varrho+a_r)$, after RETURN$(A)$, overlapping IN$(B)$ and possibly contacts of $B$ on disjoint footprints, and ending before the completion time since $S<T$. In the detecting round $A$ is unmeasured until $\Fpost$, and MX$(A)$ overlaps RETURN$(B)$ on disjoint footprints. All tied starts follow completions and are pairwise footprint-disjoint. At the completion time every occurrence and raw is complete, both ancillas are at their anchors and the resonator is ready-empty.
+\end{proof}
+
+\begin{proposition}[Instrument]\label{prop:instrument}
+Both calendars realize the exact instrument of $\Tn$. With $\alpha$ the hidden index of PREP$_X$ (absent for an $H$ preparation) and $t_A,t_B$ the terminal computational bras, the refined data operators are
+\begin{equation}\label{eq:refined}
+ K_{xz}^{\alpha,t_A,t_B}=\delta_{\alpha,0}\,\frac{(-1)^{zt_A+xt_B}}{2}\,\Pi_{xz}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+On each datum the contact of $A$ precedes that of $B$, and $H\,\CZ_{B,d}\,H=C_B(X_d)$. In the detecting round, $\Fpre$ and $\Fpost$ are both $\CZ_{AB}$; between them neither ancilla undergoes an ACT, and $\CZ_{AB}$ commutes with every CZ on $A$ or $B$ and with every data record. The two flags therefore cancel, and both rounds apply $U=C_B(X^{\otimes n})\,C_A(Z^{\otimes n})$. PREP$_X$ has Kraus operators $|+\rangle\langle\alpha|$, and on the initial $|0\rangle$ only $\alpha=0$ survives. Hence
+\[
+ \langle z_X,x_X|U|{+},{+}\rangle=\sum_{a,c}\frac{(-1)^{za+xc}}{4}(X^{\otimes n})^c(Z^{\otimes n})^a=\Pi_{xz},
+\]
+and the retained pointers $|z_X\rangle|x_X\rangle$ contribute $\langle t_A|z_X\rangle\langle t_B|x_X\rangle=(-1)^{zt_A+xt_B}/2$. The four squared magnitudes sum to one, which by the Choi criterion proves equality with Eq.~\eqref{eq:target} on every data--reference input.
+\end{proof}
+
+\begin{proposition}[Complete FM1 classification]\label{prop:fm1}
+Every one of the $36n+56$ FM1 alternatives of the detecting calendar is detected or harmless: $26n+40$ change a raw, $10n$ leave the raws unchanged with a nonzero residual syndrome, and $16$ are harmless. In particular the detecting calendar is SFED.
+\end{proposition}
+
+\begin{proof}
+Write a Pauli after a QRCZ as $X_h^uZ_h^vX_j^rZ_j^s$ on its ordered operands (held $h$, local $j$), and record the detection tuple $\Delta=(\delta_x,\delta_z,\sigma_X,\sigma_Z)$ of raw flips and residual syndrome bits of $X^{\otimes n}$ and $Z^{\otimes n}$. Let $t_j=n-j$ be the number of later contacts of the same owner. Propagation by $\CZ$ ($X_h\mapsto X_hZ_j$), by $H$ ($X\leftrightarrow Z$) and through the flags gives
+\begin{align*}
+ \Delta_{Z_j}&=\bigl(u(t_j+1)+s,\ v,\ ut_j+s,\ r\bigr), &
+ \Delta_{X_j}&=\bigl(v,\ u,\ r,\ ut_j+s\bigr),\\
+ \Delta_{\Fpre}&=(u+s,\ v+r,\ 0,\ 0), &
+ \Delta_{\Fpost}&=(v,\ s,\ 0,\ 0)\quad\text{[operands $(B,A)$]}.
+\end{align*}
+For example, an $X$ on $A$ after $Z_j$ deposits $Z$ on its $t_j$ later data; after the middle Hadamards each sends a $Z$ to $B$ at its $X$ contact, and $\Fpost$ sends one more, so $\delta_x=t_j+1$ while the residual $Z$'s give $\sigma_X=t_j$. The residuals are $X_j^rZ_{\{j+1,\ldots,n\}}^uZ_j^s$ and $X_{\{j+1,\ldots,n\}}^uX_j^sZ_j^r$ for the data contacts, $(Z^{\otimes n})^u(X^{\otimes n})^r$ after $\Fpre$, and $I$ after $\Fpost$. Both data-contact tuples vanish only for the identity, so each data contact contributes $12$ raw-changing and $3$ residual-only alternatives. The zero-detection kernels of the flags contain only global stabilizers or ancilla-only Paulis, giving $12$ raw-changing and $3$ harmless alternatives each.
+
+For one-carrier records: after preparation, $X$ is harmless and $Z$, $Y$ flip the owner's raw; after IN$(A)$, $X$ propagates to $Z^{\otimes n}$ and an even number of $Z$'s on $B$ and is harmless, while $Z$, $Y$ flip $A$'s raw; after RETURN$(A)$ and after IN$(B)$, every Pauli flips a raw, through $\Fpost$ for an $X$; after RETURN$(B)$, $X$ is harmless and $Z$, $Y$ flip $B$'s raw. After a middle Hadamard, $X$ has tuple $(1,0,1,0)$, $Z$ has $(0,0,0,1)$ and $Y$ flips $B$'s raw; after a restoring Hadamard every Pauli is a single-site residual with nonzero syndrome. A Pauli after a readout acts on the retained pointer and disappears in the terminal trace, whereas each raw flip is detected. Table~\ref{tab:fm1} collects the counts. Every accepted alternative has residual $I$ or a stabilizer, so its accepted map is the identity on the code with weight independent of the code state, which is Eq.~\eqref{eq:sfed}.
+\end{proof}
+
+\begin{table}[h]
+\caption{FM1 classification of the detecting calendar. Raw-changing alternatives take precedence when a syndrome bit is also set.}
+\label{tab:fm1}
+\begin{ruledtabular}
+\begin{tabular}{lrrrr}
+Records & Alternatives & Raw changed & Residual only & Harmless\\\hline
+preparations (2) & 6 & 4 & 0 & 2\\
+IN$(A)$ & 3 & 2 & 0 & 1\\
+$\Fpre$ & 15 & 12 & 0 & 3\\
+data contacts of $A$ ($n$) & $15n$ & $12n$ & $3n$ & 0\\
+RETURN$(A)$ & 3 & 3 & 0 & 0\\
+middle Hadamards ($n$) & $3n$ & $2n$ & $n$ & 0\\
+IN$(B)$ & 3 & 3 & 0 & 0\\
+data contacts of $B$ ($n$) & $15n$ & $12n$ & $3n$ & 0\\
+restoring Hadamards ($n$) & $3n$ & 0 & $3n$ & 0\\
+$\Fpost$ & 15 & 12 & 0 & 3\\
+RETURN$(B)$ & 3 & 2 & 0 & 1\\
+Paulis after the two readouts & 6 & 0 & 0 & 6\\
+raw flips & 2 & 2 & 0 & 0\\\hline
+total & $36n+56$ & $26n+40$ & $10n$ & $16$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The exact calendar has the same tuples without the flag terms: an $X$ on $A$ after $Z_j$ has $\delta_x=\sigma_X=t_j$. For $j=n-2$ this gives an unchanged raw tuple and the residual $Z_{n-1}Z_n$, a weight-two logical. Counting the analogous faults on both owners, the exact calendar has $2n-4$ silent logical alternatives among its $36n+26$.
+
+\subsection{\texorpdfstring{Proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:reference}}{Proof of Theorem 1 and Corollary 2}}
+
+Part (i) is Lemma~\ref{lem:endpoint} together with Proposition~\ref{prop:sfed-contacts}. For part (ii), Lemma~\ref{lem:endpoint} with $q\ge2n$, respectively $q\ge2n+2$, gives $\DI(n)\ge p+2L+2nb+a_r$ and $\DS(n)\ge p+2L+(2n+2)b+a_r$. Propositions~\ref{prop:legal}--\ref{prop:fm1} show that the calendars of Table~\ref{tab:calendars} attain these values with two ancillas, so the infima are attained minima. At the reference profile with $n=4$, $p=1/2$ and $L=2$, so $\DI(4)=1/2+4+12+1/2=17$ and $\DS(4)=20$, and with $m=4$ the costs are $4+17/3=29/3$ and $4+20/3=32/3$. \qed

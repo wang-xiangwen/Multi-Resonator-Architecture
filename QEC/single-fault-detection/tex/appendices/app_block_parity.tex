@@ -1,0 +1,104 @@
+\section{Five-visit parity for every even block width}\label{app:block-parity}
+
+\subsection{Contact and time lower bounds}
+Let $\mathcal G=\langle S_X^A,S_Z^A,S_X^B,S_Z^B,M\rangle$. A nonidentity product of local checks alone has weight at least $n$. In the coset containing $M$, the four possible block factors have weights $2,n-2,n,n$: they are $\bar Z_j$ times $I,S_Z^j,S_X^j,S_X^jS_Z^j$, respectively, up to phase. The choice of $\bar Z_j$ on both blocks gives $M$. Every other choice has total weight at least $n$, also when $n=4$ and the two lightest factors tie. In particular $\mathcal G$ has no weight-one element.
+
+By Lemma~\ref{lem:span}, there are at least five visits containing a
+data--helper contact. All five complete visits must therefore occur and
+the one resonator orders them. Expand each refined data Kraus operator
+as $\sum_{\sigma\in\{0,1\}^5}\beta_\sigma W_\sigma$, where $W_\sigma$ is
+the tensor product of the single-data words in the chosen visit sectors.
+Exactness makes every nonzero refinement proportional to its labelled
+projector. There are $32$ independent projectors in the span of the
+$32$ sector words, so the words are a basis of $\operatorname{span}\mathcal G$.
+The Pauli support of each tensor product is the Cartesian product of
+its local supports. A local support of size at least two would furnish
+two elements of $\mathcal G$ differing at only one site, whose quotient
+has weight one. Thus each $W_\sigma$ is proportional to a single
+element of $\mathcal G$, all its local factors are invertible, and a
+data owner is excluded by its rank-one sector projection.
+
+Moving the conditional Pauli factors through the fixed data Cliffords
+in serial order gives
+\begin{equation}
+ W_\sigma\ \propto\
+ G_5^{\sigma_5}G_4^{\sigma_4}G_3^{\sigma_3}G_2^{\sigma_2}
+ G_1^{\sigma_1}W_0 .
+\end{equation}
+Each $G_e$ is in $\mathcal G$ up to phase and is supported on the
+data contacted during visit $e$. The $G_e$ are independent by the
+basis property. A visit must pay for every site in the support of its $G_e$. At most one independent generator can be $M$, hence $q\ge\sum_e|\operatorname{supp}(G_e)|\ge4+4n$. The signed character expansion of each label projector uses every group element. Multiplication by $W_0^{-1}$ permutes the basis up to phases, so each label projector has a nonzero coefficient in every visit sector.
+
+The first owner must acquire coherence before its IN to realize both
+sectors. A readout before that preparation starting from a computational
+basis state cannot supply this coherence: a transverse readout then has
+a random raw on any fixed joint eigen-input, whereas the invertible
+decoder requires a unique raw string on that input. A coherent local
+gate or preparation costs at least $p$. After the last RETURN no CZ
+remains. If the last owner were never read out after that RETURN, its
+subsequent local evolution and trace would be trace preserving with no
+output. Refining the trace in the computational basis at the RETURN
+fixes the last sector, contrary to the nonzero coefficients in all
+sectors. The last owner readout thus adds at least $a_r$ to the serial
+resonator occupancy. Consequently
+\begin{equation}
+ D\ge p+5L+bq+a_r\ge\tfrac12+10+\tfrac32(4n+4)+\tfrac12=6n+17
+\end{equation}
+at the reference durations. Both bounds hold for ideal exactness alone and for every allowed fixed affine decoder.
+
+\subsection{Native calendar and ideal instrument}
+Write $T_j=(j_5,j_6,\ldots,j_n)$, empty at $n=4$. The visits in Table~\ref{tab:block-calendar} use four distinct ancillas prepared in $|+\rangle$ on $[0,1/2)$. Beginning at $1/2$ the resonator executes IN, the listed CZ contacts and RETURN for each successive visit with no mode idle. Each retained MX occupies the half unit immediately following its own RETURN. The next visit, if any, has a different owner. The reused $h_L$ is back at its anchor and has completed its first MX well before visit five.
+
+\begin{table}[ht]
+\caption{Reference calendar at block width $n$. The two rightmost columns give the mode interval and the actual readout completion at $n=6$. Each entry of $T_j$ contributes one CZ.}
+\label{tab:block-calendar}
+\begin{ruledtabular}
+\begin{tabular}{cllllc}
+Visit & Owner & Controlled Pauli & Contact order & Mode interval & MX output and time\\\hline
+1 & $h_L$ & $M$ & $A_1,B_1,A_2,B_2$ & $[1/2,17/2)$ & $r_L,\ 9$\\
+2 & $h_{XA}$ & $S_X^A$ & $A_1,A_3,T_A,A_2,A_4$ & $[17/2,39/2)$ & $r_{XA},\ 20$\\
+3 & $h_{XB}$ & $S_X^B$ & $B_1,B_3,T_B,B_2,B_4$ & $[39/2,61/2)$ & $r_{XB},\ 31$\\
+4 & $h_{LZA}$ & $MS_Z^A$ & $A_3,B_1,T_A,A_4,B_2$ & $[61/2,83/2)$ & $r_{LZA},\ 42$\\
+5 & $h_L$ & $MS_Z^B$ & $A_1,B_3,T_B,A_2,B_4$ & $[83/2,105/2)$ & $r_{ZB},\ 53$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Each datum undergoes two Hadamards bracketing its contact in visit two or three. Start its first Hadamard at the end of its visit-one CZ, or at time zero if it has no such contact. Start its second Hadamard when its $X$-check CZ ends. These half-unit gates are local to distinct anchors. On the same datum consecutive contacts belong to separate visits, with at least a RETURN and IN between them. Thus both Hadamards fit for every $n$, and only its $X$-check contact is conjugated. The construction uses $4+4n$ CZ gates and finishes at $6n+17$ including the last MX.
+
+For a controlled Pauli $G$ with input pointer $|s\rangle_X$, a retained $X$ projection with raw $r$ acts on the data as $[I+(-1)^{r\oplus s}G]/2$. The first four entry signs are zero. The fifth is $r_L$, so $r_{ZB}=r_L\oplus\operatorname{eig}(MS_Z^B)=z_B$ on a joint eigenspace, with $\operatorname{eig}$ the eigenvalue bit. The five controlled Paulis commute. Multiplying their projectors gives precisely the projector for each of the 32 labels under Eq.~\eqref{eq:block-decoder}. The final ancilla states are fixed by the raw string. Tracing them out therefore preserves coherence throughout each labelled data--reference branch.
+
+\subsection{Single faults at arbitrary width}
+On the joint code the ideal records, in time order, are $(\ell,0,0,\ell,0)$. Write $\delta_i$ for the translation of raw $i$ and $E$ for the residual data Pauli in the final frame. Clifford conjugation and $P_rF=F P_{r\oplus\delta}$ at a measured pointer move a fault through the circuit. An MX retains the quantum frame. A separate raw flip translates only the public bit. After tracing the ancillas, the faulty branch at $r$ is the ideal branch at $r\oplus\delta$ followed by $E$. Acceptance of the actual local bits requires
+\[
+ \delta_2=\delta_3=\delta_5=0,\qquad \delta_4=\delta_1 .
+\]
+The terminal check then rejects any $E$ with nonzero local syndrome. For the remaining cases we prove $\delta_1=0$ and $E\in\mathcal G$ up to phase. Each such $E$ acts as a scalar on either encoded parity eigenspace.
+
+\paragraph*{Faults after a CZ.}
+Resolve the owner error into $X$ and $Z$ components. Its $X$ component deposits the visit axis on every remaining datum in that visit. The axis in the final frame is $X$ in visits two and three and $Z$ in the other visits. A same-axis data factor at the faulty contact can include the current site in the tail. With no owner $X$ component the data factor at this site is the only possible local residual from this visit. An opposite-axis component on the current datum has odd weight in that block and fails the corresponding local check, including when the factor is $Y$. In later visits a data error can place only a $Z$ on the owner, which can change its raw but cannot spread to later data. An owner error on $h_L$ in the first visit can also survive its retained MX. Its $X$ component adds the entire fifth control $MS_Z^B$ to the final residual. This group element leaves local syndromes and the action on either parity sector unchanged up to sign.
+
+\paragraph*{$Z$-type visits.}
+An odd tail has odd weight in at least one block. In visit one the only proper nonempty even tail has one site in each block. In visit four the two $B$ sites occur one among the first two positions and one among the last two. Every proper nonempty even tail therefore contains exactly one $B$ site and an odd number of $A$ sites. Visit five has the same property with $A$ and $B$ exchanged. All these tails fail a local $X$ check. Empty and full tails give group elements. For a first-visit error surviving the local checks, the residual from that visit has only $Z$ factors. It commutes with the fourth visit's physical control, whose fresh owner has no fault. Thus $\delta_4=0$, even if the frame on $h_L$ flips its own first raw. Acceptance forces $\delta_1=0$. Visits four and five cannot affect the first raw.
+
+\paragraph*{$X$-type visits.}
+An odd tail fails the block's $Z$ check. Each proper nonempty even tail contains site $j_2$ and excludes $j_1$, since those sites occur among the last two and first two contacts, respectively. Its overlap with $\{j_1,j_2\}$ therefore has size one. Since the tail has even length, it also overlaps the complement in an odd number of sites. These two sets are the restrictions to block $j$ of the last two physical controls, in one order or the other. Both later MX bits flip, so the actual local bits reject. An error on the current owner can change its own MX but cannot cancel those two flips. Empty and full tails give group elements, and the fault leaves the first raw untouched. Inserting another pair into $T_j$ preserves the argument in all five visits.
+
+\paragraph*{Other locations.}
+A single data-Hadamard fault leaves a one-site data Pauli, up to phase changes on pointers, and fails a local check. An ancilla fault after preparation, IN, RETURN or MX can contribute only a full visit control or the identity, with a possible further full control on the reused pointer. A fault capable of flipping the first raw in these cases leaves raw four unchanged. Each single public-bit flip by itself changes at least one decoded local bit. This exhausts FM1, including Pauli errors after the retained first and last measurements. Thus each alternative either has $\alpha_{f,0}=\alpha_{f,1}=0$ in Eq.~\eqref{eq:parity-accept}, or implements the correct projected map with $\alpha_{f,0}=\alpha_{f,1}=1$.
+
+\begin{table}[!b]
+\caption{Contact order at $n=6$. Of visits two through five, $k$ use end insertion. Fault counts are per schedule, out of 554 single-fault alternatives.}
+\label{tab:block-orders}
+\begin{ruledtabular}
+\begin{tabular}{ccc}
+Visits with end insertion $k$ & Schedules & Silent logical faults per schedule\\\hline
+\input{appendices/table_visit_orders_rows}
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\paragraph*{Finite checks.}
+For $n=4,6,8$, the counts (rejected by raws, rejected only by the terminal test, harmless on both labels) are $(301,72,37)$, $(409,108,37)$ and $(517,144,37)$, respectively. All 32 physical Choi branches match the target for each schedule. At $n=6$ there are $28\cdot15$ CZ errors, $10\cdot3$ MOVE errors, $33\cdot3$ ACT errors and five raw flips, for 554 alternatives.
+
+At $n=6$ we fixed visit one and placed $T_j=(j_5,j_6)$ after the second or fourth original contact in each of visits two through five (Table~\ref{tab:block-calendar}). All 16 schedules share the decoder, 32 ideal branches and cost $(q,m,D)=(28,10,53)$. Table~\ref{tab:block-orders} counts faults that pass the four decoded local checks and the ideal local terminal test yet change the state within its parity sector. Each end insertion adds two such CZ fault alternatives at contacts in that visit. No schedule accepts a wrong parity label under FM1.

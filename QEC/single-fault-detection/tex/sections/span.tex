@@ -1,0 +1,44 @@
+\section{Stabilizer rank bounds the number of resonator visits}\label{sec:span}
+
+To bound the number of visits, we compare the data operators for all measurement outcomes in the same circuit. Refine every hidden replacement into its Kraus operators and every terminal ancilla trace into computational-basis bras. For a public outcome $z$, exactness of the branch says
+\begin{equation}\label{eq:choi-ray}
+ \sum_\alpha |K_{z,\alpha}\rangle\!\rangle\langle\!\langle K_{z,\alpha}|
+ =|\Pi_z\rangle\!\rangle\langle\!\langle\Pi_z| ,
+\end{equation}
+where $K_{z,\alpha}$ are the complete refined data Kraus operators and $|K\rangle\!\rangle$ is the vectorization. For a nonzero $\Pi_z$ the right-hand side has rank one. Positivity then forces each $K_{z,\alpha}$ to be a multiple of $\Pi_z$, with at least one nonzero multiple. If $\Pi_z=0$, every refinement vanishes.
+
+During an episode the owner neither undergoes an ACT nor serves as a local operand, so its physical-$Z$ value is conserved through all CZ contacts it owns. Expanding
+\begin{equation}\label{eq:cz-expansion}
+ \CZ_{od}=|0\rangle\langle0|_o\otimes I_d+|1\rangle\langle1|_o\otimes Z_d
+\end{equation}
+for each owned contact, mixed choices within one episode vanish. Thus one bit specifies the owner's computational-basis value for every contact in the episode. We call that value its \emph{sector}. This holds for repeated targets, interleaved records and all three kinds of carrier pairing.
+
+\begin{lemma}[Common operator span]\label{lem:span}
+For a finite task presented by $r$ independent signed checks, every exact history on any finite hardware satisfies
+\begin{equation}\label{eq:span-bound}
+ V\ \ge\ V_{DH}\ \ge\ r,
+\end{equation}
+where $V_{DH}$ counts the episodes that contain a data--ancilla contact.
+\end{lemma}
+
+\begin{proof}[Proof sketch]
+Fix the sectors $\sigma\in\{0,1\}^{V_{DH}}$ of the episodes with data--ancilla contacts. Every remaining factor then acts on the data only or on the ancillas only: data--data and ancilla--ancilla contacts stay on one side, and a data--ancilla CZ in a fixed sector is a product across the partition. All data operations are fixed unitaries and nothing depends on outcomes, so the complete data Kraus operators of all public and hidden branches have the form
+\begin{equation}\label{eq:common-span}
+ K_{z,\alpha}=\sum_{\sigma\in\{0,1\}^{V_{DH}}}\beta_{z,\alpha,\sigma}\,A_\sigma ,
+\end{equation}
+in which the data operators $A_\sigma$ are common to all outcomes; only the scalars $\beta$ depend on them. By Eq.~\eqref{eq:choi-ray}, each of the $2^r$ nonzero, mutually orthogonal syndrome projectors lies in the span of the $A_\sigma$, which has dimension at most $2^{V_{DH}}$. Appendix~\ref{app:span} gives the complete argument, including terminal traces and the reduction of dependent presentations.
+\end{proof}
+
+Dependent, repeated and positive-identity rows do not weaken the bound: every exact history for a presentation induces an exact history for an independent sublist of its rows on the same hardware, with the same MOVE count and no larger completion time (Lemma~\ref{lem:rows}). Every task with $k_{\rm code}\ge1$ and $d\ge2$ has rank $r\ge2$ (Lemma~\ref{lem:active-core}), so every exact round for such a task needs at least four MOVEs.
+
+The second mechanism is local. A datum is \emph{frozen} if a weight-one stabilizer fixes it. For a task with $k_{\rm code}\ge1$ and $d\ge2$ and a non-frozen datum $i$, every nonzero syndrome projector has operator-Schmidt rank four across the cut $i\,|\,\bar i$, whereas the sector expansion bounds the rank of every refined Kraus operator by $2^{E_i}$, with $E_i$ the number of episodes that contain a contact with datum $i$ (Lemma~\ref{lem:singleton}). Hence $E_i\ge2$: every non-frozen datum is contacted in at least two distinct episodes.
+
+\begin{corollary}\label{cor:four-moves}
+Every exact history for $\Tn$ has $m\ge4$. If $m=4$, both episodes contain data--ancilla contacts and each episode contains a contact with every datum.
+\end{corollary}
+
+\begin{proof}
+$\Tn$ has rank two, so Lemma~\ref{lem:span} gives $V\ge V_{DH}\ge2$. If $V=2$, both episodes are counted in $V_{DH}$. $\Tn$ has no weight-one stabilizer, so every datum is non-frozen and $E_i\ge2$ forces both episodes to contact it.
+\end{proof}
+
+For the cut separating all data from all ancillas, the cut cost of Ref.~\cite{chu2026} vanishes because all stabilizers act on the data. The visit bound survives because the same circuit must realize every one of the $2^r$ projectors. For a cut isolating one datum, the rank statement agrees with the syndrome-projector formula of Ref.~\cite[Lemma~3.4]{chu2026}. Appendix~\ref{app:span} derives the corresponding bound in units of resonator visits.

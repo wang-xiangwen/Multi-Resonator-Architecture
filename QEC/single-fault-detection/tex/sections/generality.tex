@@ -1,0 +1,47 @@
+\section{Optima over finite stabilizer tasks and hardware}\label{sec:generality}
+
+We now allow both the task and the hardware to vary. The minimum is taken over all finite stabilizer tasks encoding at least one logical qubit at distance at least two, and over all finite installations, with no installation charge (Definition~\ref{def:family}). Theorems~\ref{thm:seven} and~\ref{thm:sfed} minimize $C=m+D/3$ at the reference durations. Theorem~\ref{thm:growth} instead fixes a lower bound on the number of logical qubits and assumes a common duration $a$ for all ACTs. Appendices~\ref{app:seven}--\ref{app:growth} give the proofs.
+
+\begin{theorem}[Ideal optimum over finite stabilizer codes]\label{thm:seven}
+At the reference profile, $C_\star(\Bfin)=7$. The value is attained by the positive ordered checks $(X^{\otimes4},Z^{\otimes4})$ of the $[[4,2,2]]$ code with two ancillas on two resonators, at $(m,D)=(4,9)$.
+\end{theorem}
+
+\begin{theorem}[Detecting optimum over finite stabilizer codes]\label{thm:sfed}
+At the reference profile, the minimum of $C$ over SFED histories in $\Bfin$ is $22/3$. It is attained by the same task with two ancillas on two resonators, at $(m,D)=(4,10)$.
+\end{theorem}
+
+Both attaining histories also lie in the smaller CSS incidence catalogue of Appendix~\ref{app:seven} (four to eight data, two logical qubits, at most two ancillas and three resonators, carrier degree one or two), so the same two values are the optima there.
+
+The lower bound of Theorem~\ref{thm:seven} combines Lemma~\ref{lem:span} with the singleton bound, the protected time of an episode and the timing of the first readouts: a history below cost $7$ would need two eight-unit episodes with ancilla owners whose only charged operations are their readouts, and those readouts would be input independent. The lower bound of Theorem~\ref{thm:sfed} adds the owner-tail fault of Sec.~\ref{sec:silent}. Below $22/3$, a history has two owners with four contacts each, and each owner's tail must contain exactly one datum that the other owner contacts later. Each datum also needs a charged basis change between its two contacts. These necessary conditions leave a finite set of contact schedules on the half-unit time grid. For the two possible horizons, an exhaustive check of $14\,976$ data assignments finds none with both required tail splits and a sufficient gap on every datum (Appendix~\ref{app:certificate}, Table~\ref{tab:certificate}).
+
+Table~\ref{tab:reference} compares the two settings at the reference profile. On two resonators the two episodes overlap in time, and mutual flagging comes from the order of the contacts: the two ancillas visit the data in interleaved orders, so that the tail of each owner contains exactly one datum that the other owner contacts later. The cost is two charged basis changes in the critical path, one time unit. On one resonator the episodes cannot interleave, and Theorem~\ref{thm:main} shows that two extra contacts, three time units, are unavoidable on the four-MOVE face.
+
+\begin{table}[t]
+\caption{Reference-profile values for the $[[4,2,2]]$ checks $(X^{\otimes 4},Z^{\otimes 4})$. All four histories have $m=4$ and two ancillas. The one-resonator rows are minima on the four-MOVE face (Theorem~\ref{thm:main}); the two-resonator rows attain the optima over $\Bfin$ (Theorems~\ref{thm:seven} and~\ref{thm:sfed}). The last column counts accepted nontrivial logical faults among all FM1 alternatives of the displayed attainer.}
+\label{tab:reference}
+\begin{ruledtabular}
+\begin{tabular}{lcccc}
+History & $q$ & $D$ & $C$ & Silent logical/FM1\\\hline
+One resonator, exact & 8 & 17 & $29/3$ & $4/170$\\
+One resonator, SFED & 10 & 20 & $32/3$ & $0/200$\\
+Two resonators, exact & 8 & 9 & $7$ & $4/170$\\
+Two resonators, SFED & 8 & 10 & $22/3$ & $0/170$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+When hardware may grow with the number of encoded qubits, the same mechanisms determine the leading cost.
+
+\begin{theorem}[Growth law]\label{thm:growth}
+Fix positive durations in which every ACT lasts $a$, every QRCZ $b$, every IN $\iota$ and every RETURN $\varrho$, put $L=\iota+\varrho$, and fix $\lambda>0$. Over all exact histories of tasks in $\Bfin$ with $k_{\rm code}\ge k$, on finite hardware that may depend on $k$ and whose installation is not charged,
+\begin{equation}\label{eq:growth}
+ C^\star_\lambda(k_{\rm code}\ge k)=4\sqrt{\lambda bk}+O(1),
+\end{equation}
+where the constant depends on $\lambda$, $a$, $b$ and $L$ but not on $k$.
+\end{theorem}
+
+The lower bound sums the singleton demand over the data. For a task in $\Bfin$ with $u$ non-frozen and $f$ frozen data, an episode with $q_e$ contacts meets at most $q_e+1$ data and occupies its resonator for at least $L+bq_e$, which gives (Proposition~\ref{prop:product})
+\begin{equation}\label{eq:product-law}
+ m\,(D-L+b)\ \ge\ 2b\,(2u+f).
+\end{equation}
+Since $u\ge k_{\rm code}+2$, the arithmetic--geometric mean inequality yields $C_\lambda\ge4\sqrt{\lambda bk}+\lambda(L-b)$; this lower bound holds for all positive durations. The upper bound runs $t\approx\frac12\sqrt{\lambda bk}$ disjoint $[[n,n-2,2]]$ blocks in parallel. Each block uses two ancillas on two resonators with four MOVEs and completion time $2a+L+nb$; its two contact orders are cyclically shifted, so that charged Hadamards fit between the two contacts on every datum and the controlled-phase commutators between the ancillas cancel in pairs. At the reference profile the leading term is $2\sqrt{2k}$.

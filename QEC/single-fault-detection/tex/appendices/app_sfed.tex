@@ -1,0 +1,200 @@
+\section{\texorpdfstring{Proof of Theorem~\ref{thm:sfed}}{Proof of Theorem 4}}\label{app:sfed}
+
+We use the reference durations and the single-fault criterion of Sec.~\ref{sec:sfed}. In the absence of faults, the instrument must be exact on every physical data--reference input. The code-space assumption enters only when testing a fault.
+
+\subsection{\texorpdfstring{Structure below cost $22/3$}{Structure below cost 22/3}}
+
+\begin{lemma}\label{lem:sf-two}
+Every exact history of a task in $\Bfin$ with $C<22/3$ has $m=4$, $D<10$, stabilizer rank two, no frozen datum, and two episodes that both contain data--ancilla contacts.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:active-core}, $r\ge f+2$ and, for the threshold $k=1$, $u\ge K_1=4$. Lemma~\ref{lem:span} applied to the original instrument gives $m=2V$ and $V\ge V_{DH}\ge r$, and Proposition~\ref{prop:product} at the reference profile gives $m(D-\tfrac12)\ge6u\ge24$. For $m\ge8$ the MOVE term alone exceeds $22/3$; for $m=6$, $D\ge\tfrac92$ and $C\ge\tfrac{15}2>\tfrac{22}3$. Only $m=4$ and $D<10$ remain, and then $r=V_{DH}=2$ and $f=0$.
+\end{proof}
+
+\begin{lemma}\label{lem:sf-four}
+Every history in Lemma~\ref{lem:sf-two} has four data, two distinct ancilla owners in distinct resonators, and exactly four contacts per owner, one with each datum, and no other contact. Each owner has a coherence-producing ACT before its IN. Every raw written by a spectator, or by an owner before its IN, is deterministic and bound to a positive identity row. After its RETURN each owner undergoes only unitary ACTs until an actual readout, its first data-dependent readout, whose effective axis is transverse; the rows bound to the two first readouts are independent. The analysis removes no record or raw of the history.
+\end{lemma}
+
+\begin{proof}
+For a rank-two code with $d\ge2$ and no frozen datum, the two generators have non-identity, locally anticommuting factors at every site, so $n$ is even and $n\ge4$, and by Lemma~\ref{lem:singleton} every datum is contacted in both episodes. An ancilla-owned episode then has $q_e\ge n$; a data-owned one needs $n-1$ contacts with other data and one with an ancilla, so again $q_e\ge n$. Its span is at least $2+\tfrac32q_e$, and $D<10$ gives $q_e\le5$; evenness gives $n=4$ and $q_e\in\{4,5\}$.
+
+A data owner is impossible. Its own span has length at least eight, and its contact with the other episode, in which it is the local operand, must lie wholly outside that span; two distinct episodes cannot share this owner below duration sixteen. If the external contact precedes the span, the other owner's IN and that contact delay its start by at least $1+\tfrac32$; if it follows, that contact and the other RETURN add at least $\tfrac52$. Either way $D\ge\tfrac{21}2$. The owners are therefore ancillas, distinct and in distinct resonators, since two eight-unit spans cannot be serialized below ten.
+
+An ancilla starts in $|0\rangle$. Without a preceding ACT that creates physical-$Z$ coherence, every nonzero branch of an owner stays in one sector, because QRCZ is diagonal, also when the ancilla is the local operand of an ancilla--ancilla contact; the two episodes would then give a common span of dimension at most two. Each owner therefore has a coherence ACT of duration $\tfrac12$ before its IN. Five contacts would already give $D\ge\tfrac12+1+5\cdot\tfrac32+1=10$, so $q_e=4$ for both owners. All eight contacts are the required data contacts; there is no data--data, ancilla--ancilla or repeated contact, and every other ancilla is a tensor-separated spectator.
+
+The remaining claims concern the readouts; every record and raw of the history is kept.
+
+\emph{(i) Raws written before contact are deterministic.} A spectator, or an owner before its IN, has interacted with no other carrier. In every refinement its state is a pure vector that does not depend on the data--reference input, and so is the marginal of every raw it writes. Under the fixed bijection~\eqref{eq:binding} such a raw is the label of a row $S_j$. If $S_j$ were a non-identity Pauli, its target marginal $\operatorname{Tr}[(I+(-1)^{z}S_j)\rho]/2$ would take the values $0$ and $1$ on eigenstates of $S_j$. Hence $S_j=+I$, the raw equals the fixed bit $\epsilon_j$ on every input, and the complementary readout projector annihilates the state of the carrier in every nonzero refinement, so that the readout acts on it as the identity. In particular MX on $|0\rangle$, whose raw is uniformly distributed, cannot be the coherence ACT of an owner. Since replacements output fixed states, every owner $A$ enters its episode in one fixed pure state $\sum_ap_{Aa}|a\rangle$, up to a refinement-dependent scalar whose squared moduli sum to one, and $p_{A0}p_{A1}\neq0$ because both sectors must occur.
+
+\emph{(ii) Sector space.} For sector values $a,b$ of the owners $A,B$, let $U_{ab}$ be the data operator obtained by replacing every contact of $A$ by $Z^a$ and every contact of $B$ by $Z^b$ on its datum. Since there are no data--data or ancilla--ancilla contacts, $U_{ab}$ is a tensor product of single-qubit unitaries, and every complete refined data Kraus operator has the form $\sum_{a,b}\alpha_a\beta_bU_{ab}$, where $\alpha_a$ and $\beta_b$ collect the factors of $A$ and $B$ and every other ancilla contributes a common scalar. By Eq.~\eqref{eq:choi-ray} the four nonzero syndrome projectors lie in the span of the $U_{ab}$, so the $U_{ab}$ are linearly independent. The support argument in the proof of Lemma~\ref{lem:product}(a) applies verbatim: the three non-identity stabilizers are non-identity at every site, so no two of them differ at a single site, and each $U_{ab}$ is a nonzero multiple of a distinct element of the stabilizer group. Consequently every syndrome projector has four nonzero coordinates in the basis $\{U_{ab}\}$.
+
+\emph{(iii) The first rank drop after RETURN is an actual readout.} Let $V_A$ be the unitary word of $A$ between its RETURN and its first replacement, readout or terminal trace, and fix every other choice of a complete refinement. Then $\alpha_a=g\,\langle e|V_A|a\rangle p_{Aa}$, where $\langle e|$ is the row of that first drop and $g$ collects the later factors of $A$. Suppose the drop were a replacement with Kraus operators $|\psi\rangle\langle e|$, $e\in\{0,1\}$, or the terminal trace with bras $\langle e|$. The two values of $e$ give two refinements in the same public branch whose coefficient vectors $(g\langle e|V_A|a\rangle p_{Aa}\beta_b)_{a,b}$ differ only in the row $\langle e|V_A$. By Eq.~\eqref{eq:choi-ray} both are multiples of the coordinate vector of one projector. Since $p_{A0}p_{A1}\neq0$ and the two rows of the unitary $V_A$ are not proportional, both multiples vanish. The other choices were arbitrary, so every refinement would vanish, contradicting exactness. A hidden reset therefore cannot precede the first readout, and by (i) a deterministic raw cannot replace it: the first rank drop of $A$ after its RETURN is an actual readout, with post-measurement states $|m_x\rangle$; put $|m_{A,x}\rangle=V_A^\dagger|m_x\rangle$. If its pulled-back axis were $\pm Z$, one of $\langle m_{A,x}|a\rangle$ would vanish for each $x$, every refinement would have a zero coordinate and would vanish by (ii). The axis is therefore transverse and, the word being Clifford, lies in $\{\pm X,\pm Y\}$. The same holds for $B$.
+
+\emph{(iv) The data ray after the first readouts.} After its first readout, $A$ is in the fixed state $|m_x\rangle$, and its later operations act on $A$ alone; they contribute a scalar whose squared moduli sum to one over all later choices, because they form a trace-preserving map. The same holds for the spectators and, by (i), for all choices before the INs. Hence every complete refinement whose two first readouts give $(x,y)$ has a data operator proportional to
+\[
+ K_{xy}=\sum_{a,b}A_{xa}B_{yb}U_{ab},\qquad A_{xa}=\langle m_{A,x}|a\rangle p_{Aa},\quad B_{yb}=\langle m_{B,y}|b\rangle p_{Bb},
+\]
+and the squared proportionality factors of all these refinements sum to one.
+
+\emph{(v) The first-read rows are independent.} Coarsen the target and the executed instrument to the two first-read labels; this is an analytical marginal and deletes no record or raw. By (iv) the executed branch $(x,y)$ is $\rho\mapsto K_{xy}\rho K_{xy}^\dagger$, whose Choi operator has rank at most one. The target branch is the sum of $\Pi_z\rho\Pi_z$ over all complete label strings $z$ with these two labels, and its Choi rank is the number of characters of the stabilizer group that are compatible with $(x,y)$ on the two rows. Each pair $(x,y)$ is therefore compatible with at most one character. There are four characters and four pairs, so the two rows take all four pairs of values and are independent; in particular both first readouts are data dependent.
+\end{proof}
+
+The mandatory load on each owner's chain is therefore
+\begin{equation}\label{eq:mandatory}
+ \tfrac12+1+4\cdot\tfrac32+1+\tfrac12=9 ,
+\end{equation}
+a lower bound, not a claim of exactly one ACT or readout per owner. For instance, appending a second MX on each owner to the cost-seven history yields an exact history of the task with both checks repeated, of duration $\tfrac{19}2$; the lower bound below keeps such additional readouts and their fault locations.
+
+\subsection{Reader rigidity}
+
+Let $A$ and $B$ denote the two owners and $G_A,G_B$ the independent signed rows of their first readouts, with the fixed XOR bits absorbed into the signs; put $\Pi_{xy}=(I+(-1)^xG_A)(I+(-1)^yG_B)/4$. As in the proof of Lemma~\ref{lem:sf-four}, $p_{Aa},p_{Bb}$ are the amplitudes of the owners' entry states in the computational basis, $|m_{A,x}\rangle$ and $|m_{B,y}\rangle$ are the first readouts pulled back through the post-RETURN unitary words, and $U_{ab}$ is the data unitary conditioned on the owner sectors, a product over the four data. By steps~(iv) and~(v) of that proof the coarse target branch of $(x,y)$ is $\rho\mapsto\Pi_{xy}\rho\Pi_{xy}$, and exactness gives
+\begin{equation}\label{eq:read-transform}
+ K_{xy}=\sum_{a,b}A_{xa}B_{yb}U_{ab}=c_{xy}\Pi_{xy},\qquad|c_{xy}|=1 .
+\end{equation}
+Linear independence of the four nonzero projectors makes the matrices $A$ and $B$ invertible, and
+\begin{equation}\label{eq:inverse-transform}
+ U_{ab}=\sum_{x,y}(A^{-1})_{ax}(B^{-1})_{by}\,c_{xy}\Pi_{xy}.
+\end{equation}
+Unitarity of $U_{ab}$ and orthogonality of the projectors force every coefficient on the right to have modulus one, so all entries of each inverse have a common modulus. Writing $A=Q_A\,{\rm diag}(p_{A0},p_{A1})$ with $Q_A$ unitary and using normalization gives $|p_{A0}|=|p_{A1}|=|\langle m_{A,x}|a\rangle|=1/\sqrt2$, and likewise for $B$. Both effective read axes are transverse to the computational basis and, since the words are Clifford, belong to $\{\pm X,\pm Y\}$. The column ratios of a two-by-two complex Hadamard matrix and Eq.~\eqref{eq:inverse-transform} give phases $\kappa_A,\kappa_B$ with
+\begin{equation}\label{eq:character}
+ U_{1b}U_{0b}^\dagger=\kappa_AG_A,\qquad U_{a1}U_{a0}^\dagger=\kappa_BG_B .
+\end{equation}
+Changing one owner's sector inserts a physical $Z$ at that owner's contact with each datum, propagated through its suffix word. Since the conditional paths factor over sites, Eq.~\eqref{eq:character} identifies the resulting local Pauli ray with the local factor of $G_A$ or $G_B$; the two rays anticommute at every site.
+
+\emph{One resonator versus two.} On one resonator every contact of the first episode precedes every contact of the second, so the sector operators have the product form $W_{st}=G_B^tG_A^sW_{00}$ of Lemma~\ref{lem:product}(d), and the rigidity is a property of the coefficient array: it has rank one even when an owner is reused or an ancilla--ancilla contact couples the ancillas. On two resonators the episodes interleave. Here the coefficients factor as $A_{xa}B_{yb}$ because the two owners never interact, but the sector operators can carry a joint phase: on a datum where the contact of $B$ precedes that of $A$, ordering the two inserted rays as in Lemma~\ref{lem:product}(d) produces $(-1)^{ab}$, since the rays anticommute. The right-hand side of Eq.~\eqref{eq:character} does not depend on the other sector, so exactness cancels the net joint phase: the contact of $B$ precedes that of $A$ on an even number of data. This parity condition is necessary but is not used below.
+
+\subsection{Retiming and the owner-tail obstruction}
+
+\begin{lemma}[Fault-preserving retiming]\label{lem:retiming}
+The earliest representative of Lemma~\ref{lem:earliest} preserves every faulty instrument of FM1, when the fault is attached to the same record, carrier Pauli or raw.
+\end{lemma}
+
+\begin{proof}
+Attach the fault as a zero-duration analysis node after the selected record and before every later operation sharing its carriers or raw. The earliest-schedule construction keeps all these resource and dependency orders. Operations whose completions become tied have disjoint footprints and commute with the fault map, and a tied start follows completions in both schedules. A post-readout Pauli follows the readout channel and write, and a raw flip stays attached to its write. Induction along the decorated graph preserves all branch maps, hidden sums, raws and the terminal trace; FM1 has no idle-time channel.
+\end{proof}
+
+By Eq.~\eqref{eq:mandatory} and Lemma~\ref{lem:earliest}, a hypothetical SFED history with $C<22/3$ has an SFED-equivalent representative with all dates in $\tfrac12\mathbb Z$ and $D\in\{9,\tfrac{19}2\}$. Let $M_A\in\{\pm X,\pm Y\}$ be the effective first-read axis of $A$ pulled back to the end of its episode, and insert the allowed fault $M_A\otimes I$ after its second contact. The owner factor deposits $Z$ on its last two targets $i_3,i_4$, and by Eq.~\eqref{eq:character} the final data residual is, up to phase,
+\begin{equation}\label{eq:tail-residual}
+ E_A=(G_A)_{i_3}(G_A)_{i_4}.
+\end{equation}
+The owner factor commutes with its effective readout, so the first pointer and every later raw of $A$ are unchanged; raws written before contact and spectator raws are not affected. The owner of $B$ acquires one $Z$ for each tail datum that it contacts after $A$, because on such a datum the propagated $G_A$ ray anticommutes with $B$'s inserted ray; if $B$ contacted the datum earlier, the error did not yet exist. An odd number flips $B$'s transverse first readout, and an even number preserves it and all later raws of $B$. The residual~\eqref{eq:tail-residual} commutes with both generators, has weight two and is not one of the weight-four stabilizers, so it is a nontrivial logical. Applying the same argument to $B$, SFED requires
+\begin{equation}\label{eq:splits}
+ \#\{i\in{\rm tail}(A):t_B(i)>t_A(i)\}=1,\qquad
+ \#\{i\in{\rm tail}(B):t_A(i)>t_B(i)\}=1,
+\end{equation}
+where the tail consists of an owner's last two contacts and $t_A(i)$ denotes a contact start. Exactness imposes a further condition. If the two contacts of a datum had no complete data ACT between them, their inserted $Z$ rays would propagate through the same suffix and could not anticommute; at least one ACT of duration $\tfrac12$ must fit between the two contacts of duration $\tfrac32$. In half-units,
+\begin{equation}\label{eq:middle-gap}
+ |t_A(i)-t_B(i)|\ge4 .
+\end{equation}
+
+\subsection{Finite certificate}\label{app:certificate}
+
+Measure time in half-units. The mandatory owner chain has lengths $(1,2,3,3,3,3,2,1)$, total eighteen. For a horizon $H\in\{18,19\}$, the set of all possible contact-start tuples of one owner is exactly
+\begin{equation}\label{eq:tuple-domain}
+ \mathcal T_H=\{(q_1,q_2,q_3,q_4)\in\mathbb Z^4:\ q_1\ge3,\ q_{j+1}\ge q_j+3,\ q_4+6\le H\}.
+\end{equation}
+For $H=18$, the only tuple is $(3,6,9,12)$. For $H=19$, the five tuples are
+\[
+ (3,6,9,12),\quad (3,6,9,13),\quad (3,6,10,13),\quad (3,7,10,13),\quad (4,7,10,13).
+\]
+For each ordered pair of tuples, assign the four data to the four slots of each owner in all $24^2$ ways, keep the assignments satisfying Eq.~\eqref{eq:middle-gap}, and test both conditions~\eqref{eq:splits}. Table~\ref{tab:certificate} gives the exact counts.
+
+\begin{table}[h]
+\caption{Exact counts of the finite certificate of Theorem~\ref{thm:sfed}. Assignments are all ordered pairs of contact tuples in $\mathcal T_H$ times the $24^2$ assignments of the data to the slots; the split columns are counted within the middle-gap set.}
+\label{tab:certificate}
+\begin{ruledtabular}
+\begin{tabular}{rrrrrrr}
+$D$ & $|\mathcal T_H|$ & Assignments & Middle gap & $A$ split & $B$ split & Both\\\hline
+$9$ & 1 & 576 & 24 & 0 & 0 & 0\\
+$19/2$ & 5 & 14\,400 & 1\,248 & 96 & 96 & 0\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\emph{Predicate and completeness.} The enumeration includes the contact times and data assignments of every candidate history with $C<22/3$. Lemmas~\ref{lem:sf-two} and~\ref{lem:sf-four} prove the active structure; Lemma~\ref{lem:retiming} transfers every indexed fault and raw to the two half-grid horizons; Eq.~\eqref{eq:tuple-domain} contains every contact calendar compatible with the mandatory load, and extra owner ACTs or readouts can only shrink it. Every data assignment is present, and no graph, CSS form, phase, word or redundant output is used to prune the set. The middle gap and both splits were proved necessary for arbitrary literal Pauli frames. The enumeration uses integer arithmetic only and is performed by the script described in Appendix~\ref{app:reproduction}, which also constructs $\mathcal T_H$ a second time by distributing the slack $H-18$ over the nine gaps around the mandatory chain and checks that both constructions agree.
+
+\begin{proposition}\label{prop:sf-lower}
+Every exact SFED history in $\Bfin$, and hence in $\mathcal B$ and $\mathcal B_\infty$, has $C\ge22/3$.
+\end{proposition}
+
+\begin{proof}
+A history with $C<22/3$ has the structure and the half-grid representative established above. Exactness requires the middle gap and SFED requires both splits, but the certificate has no such assignment. One of the two owner faults therefore leaves all raws unchanged and applies a nontrivial weight-two logical, contradicting Eq.~\eqref{eq:sfed}.
+\end{proof}
+
+\subsection{Attaining history}\label{app:sfed-witness}
+
+Use data $(a,b,c,d)$, ancillas $(h_Z,h_X)$ and two resonators. The incidences are $r_Z:\{a,b,c,d,h_Z\}$ and $r_X:\{a,b,c,d,h_X\}$. This history lies in the catalogue $\mathcal B$. Bind $x$ to the readout of $h_X$ and $z$ to that of $h_Z$ with zero XOR bits. With $Q(h,i,r)$ the QRCZ of owner $h$ with datum $i$ in resonator $r$, the complete calendar is
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Records & Interval & Operations\\
+\midrule
+R01, R02 & $[0,\frac12)$ & PREP$_X(h_Z)$, PREP$_X(h_X)$\\
+R03, R04 & $[\frac12,\frac32)$ & IN$(h_Z,r_Z)$, IN$(h_X,r_X)$\\
+R05 & $[1,\frac32)$ & $H_b$\\
+R06, R07 & $[\frac32,3)$ & $Q(h_Z,a,r_Z)$, $Q(h_X,b,r_X)$\\
+R08, R09 & $[3,\frac72)$ & $H_a$, $H_b$\\
+R10, R11 & $[\frac72,5)$ & $Q(h_Z,b,r_Z)$, $Q(h_X,a,r_X)$\\
+R12 & $[\frac92,5)$ & $H_d$\\
+R13, R14 & $[5,\frac{13}2)$ & $Q(h_Z,c,r_Z)$, $Q(h_X,d,r_X)$\\
+R15 & $[5,\frac{11}2)$ & $H_a$\\
+R16, R17 & $[\frac{13}2,7)$ & $H_c$, $H_d$\\
+R18, R19 & $[7,\frac{17}2)$ & $Q(h_Z,d,r_Z)$, $Q(h_X,c,r_X)$\\
+R20, R21 & $[\frac{17}2,\frac{19}2)$ & RETURN$(h_Z,r_Z)$, RETURN$(h_X,r_X)$\\
+R22 & $[\frac{17}2,9)$ & $H_c$\\
+R23, R24 & $[\frac{19}2,10)$ & MX$(h_Z)\to z$, MX$(h_X)\to x$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The computational graph is the union of the carrier chains $h_Z:01\to06\to10\to13\to18\to23$, $h_X:02\to07\to11\to14\to19\to24$, $a:06\to08\to11\to15$, $b:05\to07\to09\to10$, $c:13\to16\to19\to22$ and $d:12\to14\to17\to18$. The four simultaneous contact pairs act on distinct data, every other overlap acts on disjoint carriers, no owner undergoes an ACT while held, and completions precede tied starts. At time ten all twenty occurrences and twenty-four records are complete, so $m=4$, $D=10$ and $C=22/3$. The two ancillas realize the mutual-flag principle of Ref.~\cite{self2024} through the order of their contacts.
+
+\emph{Instrument.} In the sectors $(u,v)$ of $(h_Z,h_X)$ the data words are $X^vZ^u$ on $a,c$ and $Z^uX^v$ on $b,d$. The two commutator signs on $a$ and $c$ cancel, so the data unitary is $U_{uv}=S_Z^uS_X^v$ with $S_X=X^{\otimes4}$, $S_Z=Z^{\otimes4}$, and
+\begin{equation}\label{eq:sfed-upper-K}
+ K_{xz}=\langle z_X,x_X|U|{+},{+}\rangle=\tfrac14\sum_{u,v}(-1)^{zu+xv}S_Z^uS_X^v=\Pi_{xz}.
+\end{equation}
+Refining the PREP$_X$ indices and the terminal bras gives
+\[
+ K_{xz}^{\alpha_Z,\alpha_X,t_Z,t_X}=
+ \delta_{\alpha_Z,0}\delta_{\alpha_X,0}(-1)^{zt_Z+xt_X}\Pi_{xz}/2.
+\]
+This proves the instrument on every data--reference input.
+
+\emph{Faults.} Write a Pauli on $(a,b,c,d,h_Z,h_X)$ as $i^\ell X^{\mathbf p}Z^{\mathbf q}$. Conjugation by $H_j$ maps $(p_j,q_j)\mapsto(q_j,p_j)$ and $\ell\mapsto\ell+2p_jq_j$; conjugation by $\CZ_{jl}$ maps $q_j\mapsto q_j\oplus p_l$, $q_l\mapsto q_l\oplus p_j$ and $\ell\mapsto\ell+2p_jp_l$; MOVEs change nothing. Every pre-readout fault propagates to the cut before R23 and R24, where the final data Pauli $D_f=X^{\mathbf p_D}Z^{\mathbf q_D}$ gives the faulty raw Kraus operator
+\begin{equation}\label{eq:fault-K}
+ K^f_{xz}=i^\ell(-1)^{p_{h_Z}z+p_{h_X}x}\,D_f\,\Pi_{x\oplus q_{h_X},\,z\oplus q_{h_Z}} ,
+\end{equation}
+with the same hidden refinements as above. On a positive code-space input only the raw $(x,z)=(q_{h_X},q_{h_Z})$ survives, with residual syndrome $s_X=\sum_{i}q_i$ and $s_Z=\sum_ip_i$ (mod 2) over the data. A zero-syndrome residual is a stabilizer exactly when both four-bit data masks are uniform. Table~\ref{tab:sfed-generators} lists, for each record, the final data Pauli and the detection vector $(q_{h_X},q_{h_Z},s_X,s_Z)$ of each generator; the three one-carrier and fifteen two-carrier faults are the nonzero binary combinations of these columns. The nonzero zero-detection kernels are exactly the owner $X$ after R01--R04, giving the full-check stabilizer; $X_{h_Z}Z_a$ after R06, giving $S_Z$; $X_{h_X}Z_b$ after R07, giving $S_X$; and the owner $X$ after R18--R21, giving the identity. Every other record has trivial detection kernel. A Pauli after R23 or R24 acts on a measured pointer that is then traced and leaves the instrument unchanged, and each raw flip is detected. Of the $8\cdot15+16\cdot3+2=170$ alternatives, $116$ change a raw, $38$ leave only a residual syndrome and $16$ are harmless. This proves SFED, and with Proposition~\ref{prop:sf-lower} it proves Theorem~\ref{thm:sfed}. The 38 residual-only alternatives use the subsequent ideal syndrome test of the diagnostic.
+
+\begin{table}[h]
+\caption{Generator columns of the FM1 analysis of the cost-$22/3$ history: final data Pauli on $(a,b,c,d)$ followed by the detection vector $(q_{h_X},q_{h_Z},s_X,s_Z)$. One-carrier columns are ordered $(X_c,Z_c)$; QRCZ columns are ordered $(X_h,Z_h,X_i,Z_i)$ for the owner $h$ and the datum $i$.}
+\label{tab:sfed-generators}
+\begin{ruledtabular}
+\begin{tabular}{rllll}
+Record & Col.~1 & Col.~2 & Col.~3 & Col.~4\\\hline
+01 & ZZZZ/0000 & IIII/0100 & -- & --\\
+02 & XXXX/0000 & IIII/1000 & -- & --\\
+03 & ZZZZ/0000 & IIII/0100 & -- & --\\
+04 & XXXX/0000 & IIII/1000 & -- & --\\
+05 & IZII/1010 & IXII/0101 & -- & --\\
+06 & IZZZ/1010 & IIII/0100 & XIII/0001 & ZIII/1010\\
+07 & XIXX/0101 & IIII/1000 & IZII/0010 & IXII/0101\\
+08 & ZIII/1010 & XIII/0001 & -- & --\\
+09 & IXII/0101 & IZII/0010 & -- & --\\
+10 & IIZZ/1000 & IIII/0100 & IXII/0001 & IZII/0010\\
+11 & IIXX/0100 & IIII/1000 & ZIII/0010 & XIII/0001\\
+12 & IIIZ/1010 & IIIX/0101 & -- & --\\
+13 & IIIZ/0010 & IIII/0100 & IIXI/0001 & IIZI/1010\\
+14 & IIXI/0001 & IIII/1000 & IIIZ/0010 & IIIX/0101\\
+15 & XIII/0001 & ZIII/0010 & -- & --\\
+16 & IIZI/1010 & IIXI/0001 & -- & --\\
+17 & IIIX/0101 & IIIZ/0010 & -- & --\\
+18 & IIII/0000 & IIII/0100 & IIIX/0001 & IIIZ/0010\\
+19 & IIII/0000 & IIII/1000 & IIZI/0010 & IIXI/0001\\
+20 & IIII/0000 & IIII/0100 & -- & --\\
+21 & IIII/0000 & IIII/1000 & -- & --\\
+22 & IIXI/0001 & IIZI/0010 & -- & --\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}

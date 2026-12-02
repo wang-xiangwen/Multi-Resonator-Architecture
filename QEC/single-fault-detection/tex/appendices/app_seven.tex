@@ -1,0 +1,63 @@
+\section{\texorpdfstring{Proof of Theorem~\ref{thm:seven}}{Proof of Theorem 3}}\label{app:seven}
+
+We use the reference durations throughout. Each ACT lasts $\tfrac12$, each QRCZ lasts $\tfrac32$, and both IN and RETURN last $1$, so $C=m+D/3$. The lower bound allows arbitrary finite widths and hardware sizes, general stabilizer codes, and disconnected hardware with arbitrary vertex degrees.
+
+\subsection{Lower bound}
+
+Assume, for contradiction, that some task in $\Bfin$ has an exact history with $C<7$.
+
+\emph{Step 1: independent rows.} By Lemma~\ref{lem:rows} there is an exact history with the same MOVE count and no larger completion time for an independent signed sublist of rank $r$. We may therefore assume exactly $r$ independent public checks.
+
+\emph{Step 2: $r\ge2$.} If $r=0$, every one-qubit Pauli is a weight-one logical. If $r=1$, let $g$ be the generator; $k_{\rm code}=n-1\ge1$ gives $n\ge2$. If $g$ has weight one, a one-qubit Pauli on another site is a logical; otherwise the local factor of $g$ at a site of its support commutes with $g$ and is not a stabilizer. Both contradict $d\ge2$.
+
+\emph{Step 3: two episodes.} By Lemma~\ref{lem:span}, $V\ge V_{DH}\ge r\ge2$. If $V\ge3$, then $m\ge6$, and an episode with a data--ancilla contact has IN, one QRCZ and RETURN in series, so $D\ge1+\tfrac32+1=\tfrac72$ and $C\ge6+\tfrac76=\tfrac{43}6>7$. Hence $V=V_{DH}=r=2$, $m=4$ and $D<9$, and both episodes contain data--ancilla contacts.
+
+\emph{Step 4: structure of the code.} There is no weight-one stabilizer, because Lemma~\ref{lem:active-core} gives $r\ge f+2$ and here $r=2$. The local image of the stabilizer space at each site is therefore two-dimensional, so the two generators anticommute locally at every site; global commutation makes $n$ even, and $k_{\rm code}=n-2\ge1$ gives $n\ge4$. By Lemma~\ref{lem:singleton} every datum is contacted in both episodes.
+
+\emph{Step 5: four contacts per episode.} Let $q_e$ be the number of contacts of episode $e$. An ancilla-owned episode needs $q_e\ge n$. A data-owned episode needs $n-1$ contacts with the other data and, being data--ancilla, one with an ancilla, so again $q_e\ge n$. The episode's span is at least $2+\tfrac32q_e<9$, so $q_e\le4$, and with $n\ge4$ we get $n=4$ and $q_e=4$. Two spans of length at least eight cannot be serialized on one carrier or one resonator below nine, so the owners and the resonators are distinct.
+
+\emph{Step 6: no data owner.} Suppose episode $e$ has a data owner $d$, with IN starting at $a_e$ and RETURN completing at $b_e\le D<9$. Since its span is at least eight, $a_e<1$ and $b_e\ge8$. The other episode contains a contact with $d$, in which $d$ must be the local operand. That contact starts after the other episode's IN completes, at time at least $1$, and completes before that episode's RETURN starts, earlier than $D-1<8$. It therefore lies inside $[a_e,b_e)$, when $d$ is in its own IN, residence or RETURN and cannot be a local operand, a contradiction. Both owners are distinct ancillas, each with exactly four contacts, one per datum; there is no other contact, and every other ancilla is a spectator disconnected from the data and from both owners.
+
+\emph{Step 7: spectators carry no label.} A raw written by a spectator has a marginal independent of the data--reference input, since the spectator starts in a fixed state, is tensor-separated from the data and nothing depends on outcomes. Each public label of an independent presentation is a non-identity check $T_j$, whose target marginal ${\rm Tr}[(I+(-1)^zT_j)\rho/2]$ depends on the input. Both raws are therefore written by owners.
+
+\emph{Step 8: each owner has a single ACT.} Each owner's span is at least eight within a horizon below nine, so its IN starts before time one and at most one ACT precedes it. An owner entering in a fixed computational-basis state would contribute a single sector, leaving a common span of dimension at most two by Lemma~\ref{lem:span}, against the four independent projectors. Starting from $|0\rangle$, with at most one ACT, only $H$, $Y_\pm$, PREP$_X$ or MX creates two sectors. Hence each owner has a pre-IN ACT, its IN starts at or after $\tfrac12$, and its RETURN completes at or after $\tfrac{17}2$, leaving less than one half-unit before $D<9$. No ACT fits after RETURN, and none is allowed during residence. Each owner therefore has exactly one ACT in the whole history. By Step~7 both raws are written by owners, each by a readout ACT, so each owner writes exactly one raw and its single ACT is that readout. Among the readouts only MX on $|0\rangle$ creates two sectors, so both raws are MX outcomes written before the respective INs and before any data--ancilla contact.
+
+\emph{Step 9: contradiction.} The two owners start in $|0\rangle|0\rangle$, so their two MX outcomes are uniformly distributed independently of the input. All later operations are fixed and, after summing hidden indices and tracing the ancillas, trace preserving; there is no later public output and no postselection. The joint label distribution is therefore input independent. The target gives one label pair with probability one on an input in a joint eigenspace of the two checks. Hence no exact history has $C<7$.
+
+\subsection{Attaining history}\label{app:seven-witness}
+
+Use the positive ordered checks $(X^{\otimes4},Z^{\otimes4})$, data carriers $c_0,\ldots,c_3$, ancillas $A=c_4$ (owner of the $Z$ check) and $B=c_5$ (owner of the $X$ check), and two resonators with incidence $r_0:\{c_0,\ldots,c_3,c_4\}$ and $r_1:\{c_0,\ldots,c_3,c_5\}$. Bind $z$ to the readout of $A$ and $x$ to that of $B$ with zero XOR bits. Table~\ref{tab:seven} lists every record; the computational graph is the union of the carrier chains
+\[
+\begin{array}{ll}
+ c_4:\ p_A\to A_0\to A_1\to A_2\to A_3\to m_A, & c_5:\ p_B\to B_2\to B_3\to B_0\to B_1\to m_B,\\
+ c_0:\ A_0\to h_0^-\to B_0\to h_0^+, & c_1:\ A_1\to h_1^-\to B_1\to h_1^+,\\
+ c_2:\ h_2^-\to B_2\to h_2^+\to A_2, & c_3:\ h_3^-\to B_3\to h_3^+\to A_3,
+\end{array}
+\]
+where $A_i$ is the QRCZ of $A$ with $c_i$ in $r_0$ and $B_i$ that of $B$ with $c_i$ in $r_1$.
+
+\begin{table}[h]
+\caption{The cost-seven history: $m=4$, $D=9$, $C=4+9/3=7$.}
+\label{tab:seven}
+\begin{ruledtabular}
+\begin{tabular}{ll|ll}
+Interval & Records & Interval & Records\\\hline
+$[0,\frac12)$ & PREP$_X(c_4)$, PREP$_X(c_5)$ & $[\frac92,6)$ & $A_2$, $B_0$\\
+$[\frac12,\frac32)$ & IN$(c_4,r_0)$, IN$(c_5,r_1)$ & $[\frac92,5)$ & $h_3^+$\\
+$[1,\frac32)$ & $h_2^-$ & $[\frac{11}2,6)$ & $h_1^-$\\
+$[\frac32,3)$ & $A_0$, $B_2$ & $[6,\frac{15}2)$ & $A_3$, $B_1$\\
+$[\frac52,3)$ & $h_3^-$ & $[6,\frac{13}2)$ & $h_0^+$\\
+$[3,\frac92)$ & $A_1$, $B_3$ & $[\frac{15}2,\frac{17}2)$ & RETURN$(c_4,r_0)$, RETURN$(c_5,r_1)$\\
+$[3,\frac72)$ & $h_2^+$ & $[\frac{15}2,8)$ & $h_1^+$\\
+$[4,\frac92)$ & $h_0^-$ & $[\frac{17}2,9)$ & MX$(c_4)\to z$, MX$(c_5)\to x$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Every QRCZ has its ancilla held in its resonator and its datum local and incident. Contacts are serial on each resonator and each owner and parallel across the two resonators; concurrent records have disjoint footprints, and completions precede tied starts. At $D=9$ every occurrence is complete, both ancillas are at their anchors and both resonators are empty.
+
+For the instrument, write $A_i=\CZ_{A,i}$ and $B_i=H_i\CZ_{B,i}H_i=C_B(X_i)$. On $c_0,c_1$ the chronological factor is $B_iA_i$; on $c_2,c_3$ it is $A_iB_i=\CZ_{AB}B_iA_i$, because $X_i$ and $Z_i$ anticommute only in the joint control sector. Exactly two sites have the reversed order, so the formal ancilla--ancilla factors cancel, $\CZ_{AB}^2=I$, and the unitary is $C_A(Z^{\otimes4})C_B(X^{\otimes4})$. As in Proposition~\ref{prop:instrument}, $K_{xz}=\langle z_X,x_X|C_A(Z^{\otimes4})C_B(X^{\otimes4})|{+},{+}\rangle=\Pi_{xz}$, the retained pointers are normalized, and only the zero hidden index of PREP$_X$ survives. This proves Theorem~\ref{thm:seven}.
+
+\subsection{The CSS incidence catalogue}
+
+The finite CSS catalogue $\mathcal B$ contains the CSS tasks with $4\le n\le8$, $k_{\rm code}=2$ and $d\ge2$, in every literal presentation, with one or two ancillas and one, two or three installed resonators, on simple connected carrier--resonator graphs in which every carrier has degree one or two and every resonator degree at least two; every ordered placement is admitted. The width-uncapped catalogue $\mathcal B_\infty$ drops only the condition $n\le8$. Both are subfamilies of $\Bfin$. The history above has data of degree two, ancillas of degree one and resonators of degree five, so it lies in $\mathcal B$; adding an unused third resonator incident only to $c_4,c_5$ keeps all degrees admissible. Hence $C_\star(\mathcal B)=C_\star(\mathcal B_\infty)=7$. The same applies to the detecting history of Appendix~\ref{app:sfed}.

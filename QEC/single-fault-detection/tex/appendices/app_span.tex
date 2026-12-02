@@ -1,0 +1,54 @@
+\section{Common span, singleton cuts and contact laws}\label{app:span}
+
+The hardware may be any finite installation and all durations may be any positive values. Lemmas~\ref{lem:rows} and~\ref{lem:span} apply to every finite signed task. Lemmas~\ref{lem:singleton} and~\ref{lem:active-core} and Proposition~\ref{prop:product} additionally require $k_{\rm code}\ge1$ and $d\ge2$ (Definition~\ref{def:family}). Write $V$ for the number of visits, including empty ones, $q_e$ for the number of QRCZ records owned by visit $e$, $q=\sum_e q_e$, and $E_i$ for the number of distinct visits containing a QRCZ incident to datum $i$.
+
+\begin{lemma}[Reduction to independent rows]\label{lem:rows}
+Every exact history for a finite signed presentation of rank $r$ induces an exact history for an independent signed sublist of $r$ of its rows, with their original signs, labels and order, on the same hardware and placement, with the same MOVE count and no larger completion time.
+\end{lemma}
+
+\begin{proof}
+Scan the rows in order and keep a row exactly when its binary symplectic label enlarges the span of the kept labels. Every omitted row equals, as a signed operator, the product of a unique set of kept rows; the opposite sign would put $-I$ in the generated group. Hence each string of kept labels has exactly one compatible completion of the omitted labels, and every other completion has $\Pi_z=0$.
+
+Refine every hidden replacement by its Kraus index and every terminal ancilla trace by a computational bra. For an incompatible full outcome the target branch vanishes, so $\sum_\alpha|K_\alpha\rangle\!\rangle\langle\!\langle K_\alpha|=0$ and every complete refinement vanishes separately. Now delete the readout records, occurrences, raw slots and binding entries of the omitted rows, keeping every other record. At each deleted readout insert $I=P_0+P_1$; expanding gives the coherent sum of the old outcome-refined operators, in which, for fixed kept labels, every term except the unique compatible completion vanishes. Summing the remaining hidden indices and terminal bras recovers the instrument of the kept rows on every data--reference input. This is a physical deletion of records, not a free parity decoder or a change of generators.
+
+Restrict the graph by the original reachability. No raw controls an operation and a deleted readout changes no occupancy, so the guards and orders of all surviving records are unchanged. All IN and RETURN records survive, so $m$ is unchanged; keeping the surviving dates and removing leading idle cannot increase $D$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:span}]
+By Lemma~\ref{lem:rows} we may assume $r$ independent rows. Consider an episode that contains a data--ancilla QRCZ. Its owner cannot undergo an ACT or be a local operand, so in the expansion~\eqref{eq:cz-expansion} of all contacts it owns, the owner projectors collapse to one binary sector; unequal choices contain $|0\rangle\langle0|\cdot|1\rangle\langle1|=0$. This holds also when the episode contains data--data or ancilla--ancilla contacts and interleaves with other episodes. Fix the sectors $\sigma$ of the $V_{DH}$ such episodes. Then every elementary factor acts on data only or on ancillas only: data--data contacts and data ACTs are data-only, ancilla--ancilla contacts, ancilla ACTs, replacements and readouts are ancilla-only, a data--ancilla contact in a fixed sector is a product across the partition, and contacts in the remaining episodes, which contain no data--ancilla contact, are on one side. Fix a public outcome, a hidden refinement and the terminal bras. Since all data operations are fixed unitaries and nothing depends on raw values, the complete data operator is $K_{z,\alpha}=\sum_\sigma\beta_{z,\alpha,\sigma}A_\sigma$, where $A_\sigma$ is determined by the fixed history and $\sigma$ alone. The $2^r$ projectors of an independent rank-$r$ presentation are nonzero, mutually orthogonal and hence linearly independent. By the Choi criterion each nonzero branch has some $K_{z,\alpha}=c\Pi_z$ with $c\neq0$, so all $2^r$ projectors lie in the span of the $A_\sigma$, whose dimension is at most $2^{V_{DH}}$. Finally $V\ge V_{DH}$ and $m=2V$ by Lemma~\ref{lem:invariance}.
+\end{proof}
+
+A datum $i$ is \emph{frozen} if the signed stabilizer group contains a nonidentity Pauli supported only on $i$. Write $f$ for the number of frozen data and $u=n-f$.
+
+\begin{lemma}[Singleton cuts]\label{lem:singleton}
+Let the task lie in $\Bfin$. For every nonzero projector $\Pi_z$ and every non-frozen datum $i$, the operator-Schmidt rank across $i\,|\,\bar i$ is four, and every exact history has $E_i\ge2$. For every frozen datum, $E_i\ge1$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathsf S$ be the binary stabilizer space. Its image under restriction to a non-frozen site $i$ has dimension two: dimension zero would make every one-qubit Pauli at $i$ a weight-one logical, and in dimension one the nonzero local Pauli commutes with $\mathsf S$, so distance at least two would put it in $\mathsf S$ and make $i$ frozen. For a compatible outcome, $\Pi_z=2^{-r}\sum_{g}\chi_z(g)g=\sum_{P\in\{I,X,Y,Z\}}P_i\otimes B_P$, with $\chi_z$ the character fixed by the labels. All four local classes occur, and restriction of $\mathsf S$ to the complement of $i$ is injective, since a collision would be a weight-one stabilizer at $i$. The four $B_P$ are therefore nonzero with disjoint Pauli supports, hence linearly independent, and the operator-Schmidt rank is four.
+
+Fix a public branch, refine every hidden replacement and the terminal trace, and expand all contacts of the episodes incident to $i$ in their owner sectors. Fixing those $E_i$ sectors separates every factor across $i\,|\,\bar i$, whether $i$ is an owner or a local operand; repeated contacts and data ACTs change only the singleton factor, and every other operation changes only the complement. Thus $K_{z,\alpha}=\sum_{\sigma\in\{0,1\}^{E_i}}M_i(\sigma)\otimes N_{z,\alpha}(\sigma)$ has operator-Schmidt rank at most $2^{E_i}$. A nonzero refinement equals $c\Pi_z$, so $4\le2^{E_i}$. For a frozen datum every nonzero projector contains a rank-one factor at $i$; with $E_i=0$ only fixed unitaries act there, so no refinement can be proportional to it.
+\end{proof}
+
+\begin{lemma}[Active core]\label{lem:active-core}
+Every task in $\Bfin$ satisfies $r\ge f+2$ and $u\ge k_{\rm code}+2$. For a threshold $k_{\rm code}\ge k\ge1$, $u\ge K_k:=k+2+\mathbf 1_{\{k\ \text{odd}\}}$.
+\end{lemma}
+
+\begin{proof}
+The weight-one stabilizers of the frozen data have disjoint supports and are independent. Multiplying the other generators by them clears the frozen sites algebraically, leaving a stabilizer on the $u$ remaining sites with rank $r'=r-f$, the same $k_{\rm code}=u-r'$, and no weight-one stabilizer or logical. Rank zero would leave a weight-one logical. At rank one, a site outside the generator's support carries a weight-one logical, and otherwise the generator's own local factor at one site commutes with it and is not a stabilizer. Thus $r-f=r'\ge2$, and $u=k_{\rm code}+r'\ge k_{\rm code}+2$. If $r'=2$, the local image is two-dimensional at every site, the two generators anticommute locally everywhere, and global commutation makes $u$, hence $k_{\rm code}=u-2$, even. An odd threshold therefore cannot be met with $u=k+2$. The factorization is an algebraic proof step; it removes no physical datum, output or record.
+\end{proof}
+
+\begin{proposition}[Contact and product laws]\label{prop:product}
+Every complete exact history of a task in $\Bfin$ satisfies
+\begin{align}
+ q&\ge2u+f-V+V_{DH}\ \ge\ 2u+f-V+r,\label{eq:q-law}\\
+ D&\ge L+b\,\max_eq_e\ \ge\ L+b\left\lceil\frac{q}{V}\right\rceil,\label{eq:D-law}\\
+ m\,(D-L+b)&\ge2b\,(2u+f).\label{eq:product-app}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:active-core}, $r\ge2$, so $V\ge r\ge2$ by Lemma~\ref{lem:span}. Let $t_e$ be the number of distinct data met by episode $e$. Every non-owner datum needs a contact of its own, so $t_e\le q_e+1$. If the episode contains a data--ancilla contact then $t_e\le q_e$: an ancilla owner contributes no datum, and a data owner spends at least one contact on an ancilla. This is the crossing-aware count of Ref.~\cite[Proposition~J.4]{core19incidence}. Summing gives $\sum_i E_i=\sum_e t_e\le q+V-V_{DH}$. Lemma~\ref{lem:singleton} gives $\sum_i E_i\ge 2u+f$ and Lemma~\ref{lem:span} gives $V_{DH}\ge r$, proving Eq.~\eqref{eq:q-law}.
+
+The IN, owned contacts and RETURN of an episode are serial on its resonator and owner, so its span is at least $L+bq_e$. This gives Eq.~\eqref{eq:D-law}. Averaging gives $V(D-L)\ge bq\ge b(2u+f-V)$, which yields Eq.~\eqref{eq:product-app} with $m=2V$.
+\end{proof}
