@@ -1,2 +1,4 @@
-# research-projects
-Research repositories in quantum memory, multi-resonator architecture, and theoretical foundations.
+# Multi-Resonator Architecture
+
+- [optimization](optimization/) — Circuit compilation, scheduling, and resource optimization.
+- [QEC](QEC/) — Quantum error correction for multi-resonator architectures.
