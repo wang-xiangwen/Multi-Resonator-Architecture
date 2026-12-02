@@ -1,0 +1,364 @@
+% v1.3 candidate appendix (input after dual_steady.tex).
+% Labels new in this file: app:dual-width, dw:*.
+\section{Two modes at every even width}
+\label{app:dual-width}
+
+Keep $\mathcal C_{2,2}^{\rm distinct}$, the contract of
+Appendix~\ref{app:dual-steady}, and the window~\eqref{dual:price-window}, now
+with $n\ge4$ even data qubits and Iceberg checks $S_X=X^{\otimes n}$,
+$S_Z=Z^{\otimes n}$. Write $\tau=b+a_u$. In a slot let $A$ visit the data in
+the order $\alpha_1,\dots,\alpha_n$ and $B$ in the order
+$\beta_1,\dots,\beta_n$. A data qubit is \emph{$A$-first} if $A$ contacts it
+first. The sector parity is $E=\#\{B\text{-first data}\}\bmod2$.
+
+\subsection{Steps that do not depend on the width}
+\label{dw:independent}
+
+The following arguments from Appendix~\ref{app:dual-steady} apply to even $n\ge4$ with the
+baseline data-contact count 8 replaced by $2n$. They use Lemma~\ref{a:singleton}, the
+matched Pauli directions and the four-dimensional helper space.
+\begin{itemize}
+\item the base clock
+$2(c_N-c_0)\ge N(4t_M+2nb+2a_r)-4a_r$~\eqref{du:base-clock};
+\item the virtual insertion $W_{st}=(-1)^{Est}W_{00}P^sQ^t$
+(Sec.~\ref{du:virtual});
+\item the first actual read and the product transverse pointers
+(Sec.~\ref{du:pointers});
+\item the unsafety of disjoint no-HH slots with at most $2n+1$ contacts
+(Sec.~\ref{du:obstructions});
+\item the charge of at least $2b$ for a slot with an HH or with at least
+$2n+2$ data contacts (Sec.~\ref{du:clock}).
+\end{itemize}
+
+\subsection{Hook parity rule}
+\label{dw:rule-section}
+
+\begin{lemma}[Hook parity]\label{dw:rule}
+Consider an overlapping no-HH slot with one contact per owner and data
+qubit, and write $S_A(k)=\{\alpha_j: j\ge k\}$ for odd $k$ and
+$\{\alpha_j:j\ge k+1\}$ for even $k$. Safety requires that
+$\#\{d\in S_A(k): d\ A\text{-first}\}$ is odd for $k=2,\dots,n-1$, and the
+same for $B$ with $B$-first data. Equivalently:
+\begin{itemize}
+\item the last pair $(\alpha_{n-1},\alpha_n)$ contains exactly one
+$A$-first data qubit;
+\item each middle pair $(\alpha_{2i+1},\alpha_{2i+2})$,
+$1\le i\le(n-4)/2$, contains an even number;
+\item the same holds for $B$;
+\item if $E$ is even, the first pair also contains exactly one.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+After the virtual core, Sec.~\ref{du:pointers} gives product transverse
+pointers. Use the two matching directions $\mathsf A,\mathsf B$ on each data
+qubit as binary Pauli coordinates. After the $k$th effective contact of $A$,
+insert an owner $X$ or $Y$. The two choices differ by an owner $Z$, so one of
+them leaves the terminal tag of $A$ along its transverse pointer and does not
+flip the raw of $A$.
+
+This fault deposits the own direction on the later contacts of $A$. If the
+remaining support is odd, the own direction on the current data qubit
+completes it. For $2\le k\le n-1$ the resulting data Pauli is a
+zero-syndrome nontrivial logical. Each later contact of $B$ on a deposited
+data qubit flips the raw of $B$, and such a contact exists exactly for the
+$A$-first data in $S_A(k)$. The fault is detected iff that count is odd.
+
+Even $k$ suffice. Differences of consecutive even suffixes give the pair
+conditions, and the parity of $E$ gives the first pair. With $E$ odd and
+product pointers the coefficients
+$c_{st}\propto(-1)^{us+vt+st}\phi_A(s)\phi_B(t)$ do not factorize, so such a
+slot is not an ideal instrument by itself.
+\end{proof}
+
+\subsection{Waiting in no-HH slots}
+\label{dw:wait-section}
+
+\begin{lemma}[Even slots]\label{dw:even}
+An overlapping safe no-HH slot with $2n$ contacts and $E$ even has held
+waiting $W\ge4a_u$ summed over the two helpers.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{dw:rule} the first and the last pair of each order are mixed.
+Let $A_j,B_j$ be contact start times and assume $A_1\le B_1$. Then
+$\alpha_1$ is $A$-first, so $\alpha_2$ is $B$-first and
+$A_2\ge B_1+\tau$.
+\begin{itemize}
+\item If $\beta_1$ is $A$-first, then $B_1\ge A_1+\tau$ and
+$A_2-A_1-b\ge b+2a_u$.
+\item If $\beta_2$ is $A$-first, then $B_2\ge A_1+\tau$, and adding
+$A_2\ge B_1+\tau$ gives a waiting of at least $2a_u$ in the first gaps.
+\end{itemize}
+The last pairs give $2a_u$ by time reversal, and for $n\ge4$ the first and
+last gaps are distinct.
+\end{proof}
+
+\begin{lemma}[One repeated contact]\label{dw:repeat}
+Let such a slot have $2n+1$ contacts, so that one owner contacts a data qubit
+$R$ twice. Delete the contact at $R$ whose direction equals that of the other
+owner and keep the contact with direction $\mathsf C=\mathsf A+\mathsf B$.
+The reduced chain satisfies the conditions of Lemma~\ref{dw:rule}, has the
+same $E$, and $b+W_{\rm act}\ge W_{\rm red}$. Hence $b+W_{\rm act}\ge4a_u$
+if the reduced $E$ is even.
+\end{lemma}
+
+\begin{proof}
+\emph{Parity.} The deleted contact commutes with the other owner's direction,
+so the crossing phase $E$ is unchanged.
+
+\emph{Tags.} Use even effective cuts $k\in\{2,\dots,n-2\}$. Let $w_0$ be the
+tail taking $\mathsf A$ on the $n-k$ later effective positions. If the two
+visits of $R$ are cut apart, the actual tail is $w_0+\mathsf B_R$. Adding
+$\mathsf B_i$ on the current position $i$ restores zero syndrome without
+changing the nonempty proper $\mathsf A$-support of the tail, so the fault
+is still a nontrivial logical. The current correction commutes with the
+other direction. The deleted contact contributes nothing to the other
+owner's tag, and the kept $\mathsf C$ anticommutes with $\mathsf B$. The tags
+are therefore those of the reduced order, and the symmetric argument holds
+for the other owner.
+
+\emph{Time.} Deleting an inner contact raises the computed waiting by at most
+$b$.
+\end{proof}
+
+\begin{lemma}[Odd slots need two HHs before them]\label{dw:odd}
+If an interior slot $k$ has no HH, overlapping windows and $E_k=1$, with
+$2n$ contacts or a reduced chain of $2n+1$ contacts, then slot $k-1$ contains
+at least two actual HHs.
+\end{lemma}
+
+\begin{proof}
+Let $\tau_k$ be the common virtual time of slot $k$ and fix the actual
+transcript before it.
+
+\emph{(1) The old tags are determined.} The four fresh choices of slot $k$
+can be inserted before $\tau_k$. By the first-read argument the virtual core
+leaves four orthogonal transverse product states. Inverting the diagonal
+one-qubit phases and the odd-parity CZ gives a maximally entangled state
+before the gate. If one transcript still allowed two old tag strings, each
+with four new tags, the common future would have to distinguish eight cases
+on two helpers of dimension four. Hence both tags of slot $k-1$ are fixed by
+the actual transcript before $\tau_k$.
+
+\emph{(2) The last injection.} If the two residence intervals of slot $k-1$
+overlap, move the diagonal virtual phase of the earlier owner to a common
+virtual time at which both helpers are held. This is possible because that
+phase commutes with the owner end of earlier HHs and with the other helper's
+local maps. If the intervals do not overlap, use the later virtual bit at the
+completion of the second IN. In both cases some independent bit of slot
+$k-1$ enters at this last injection time. Since it is determined, some actual
+read completes after the last injection and before $\tau_k$; let $t^*$ be
+the last such completion.
+
+\emph{(3) An HH after $t^*$.} The rank-one local read at $t^*$ leaves a
+product conditional helper state. Up to $\tau_k$ all virtual gates of slot
+$k-1$ are complete, and slot $k$ has no HH. Local maps and identity MOVEs
+cannot restore entanglement, so an actual HH $h_2$ of slot $k-1$ follows
+$t^*$. Its owner is held from the injection, or from the completion of its
+IN, until $h_2$.
+
+\emph{(4) An HH before $t^*$.} The tag bit of that owner can be read neither
+before its injection nor by the owner itself while held. Without an HH
+between the owner and the other helper in this interval, a read of the other
+helper alone could not distinguish the bit, even after earlier
+entanglement. This contradicts (1), so an actual HH precedes $t^*$.
+\end{proof}
+
+\subsection{Periods}
+\label{dw:periods}
+
+\begin{theorem}[Two-mode periods at even width]\label{dw:theorem}
+In $\mathcal C_{2,2}^{\rm distinct}$ with even $n\ge4$, homogeneous prices,
+symmetric MOVE and~\eqref{dual:price-window},
+$P_{I,2}^{*(2)}(n)=2t_M+nb+a_r$. For $n\ne6$,
+\[
+ P_{S,2}^{*(2)}(n)=2t_M+nb+2a_u+a_r ,
+\]
+and for $n=6$
+\[
+ 2t_M+7b+a_r\ \le\ P_{S,2}^{*(2)}(6)\ \le\
+ 2t_M+7b+\max\{a_r,a_u\}+\min\{t_M,2a_u\}.
+\]
+\end{theorem}
+
+\begin{proof}[Proof of the lower bounds]
+The ideal bound is the base clock. For safety, charge each interior slot by
+its excess $c_j$ on the two helper clocks:
+\begin{itemize}
+\item an HH slot, or a slot with at least $2n+2$ data contacts:
+$c_j\ge2b\ge4a_u$;
+\item a disjoint no-HH slot with at most $2n+1$ contacts: unsafe;
+\item an overlapping no-HH slot with $2n$ contacts and $E$ even:
+$c_j\ge4a_u$ by Lemma~\ref{dw:even};
+\item an overlapping no-HH slot with $2n+1$ contacts and even reduced
+parity: $c_j\ge4a_u$ by Lemma~\ref{dw:repeat};
+\item an odd slot: by Lemma~\ref{dw:odd}, pair it with its predecessor, so
+that $c_{k-1}+c_k\ge4b\ge8a_u$.
+\end{itemize}
+The pairs are disjoint and the initial boundary loses at most one pair, so
+$2(c_N-c_0)\ge N(4t_M+2nb+2a_r)+4a_u(N-1)-4a_r$.
+
+At $n=6$ every even 12-contact no-HH slot has $c_j\ge2b+4a_u$. This
+follows from an exact enumeration of the 244 feasible orders and assignments
+over $0\le a_u/b\le1/2$, and a reduced 13-contact slot inherits the bound by
+Lemma~\ref{dw:repeat}. HH slots, slots with at least 14 contacts and odd
+pairs are charged $2b$ per slot on average, which gives $2t_M+7b+a_r$.
+\end{proof}
+
+\begin{proof}[Proof of the upper bounds]
+\emph{Ideal.} $A$ visits $d_0,\dots,d_{n-1}$ and $B$ contacts
+$d_{(j-2)\bmod n}$ in its $j$th layer.
+
+\emph{Safe, $n=4$ and even $n\ge8$.} Both helpers use the same layers, layer
+$j$ starting at $s_k+t_M+jb+\delta_j$ with
+$\delta=(0,a_u,\dots,a_u,2a_u)$. At $n=4$ the order of
+Sec.~\ref{du:calendar} is used. For $n\ge8$ the layer permutation of $B$:
+\begin{itemize}
+\item exchanges the first pair and the last pair;
+\item on the $2m$ middle layers, $m=(n-4)/2$, lets $B$ contact in layer
+$i+2$ the data qubit that $A$ contacts in middle layer $i$;
+\item lets $B$ contact, in the first middle pair, the two data qubits of the
+last middle pair of $A$.
+\end{itemize}
+For $n=8$ the order of $B$ is $(d_1,d_0,d_4,d_5,d_2,d_3,d_7,d_6)$. The data
+Hadamards follow Sec.~\ref{du:calendar}, and the period is
+$2t_M+nb+2a_u+a_r$.
+
+\emph{FM1 at general width.} The total crossing parity of the two complete
+stabilizer directions is even, and the frames are restored by two Hadamards,
+so the four-sector sum of Sec.~\ref{du:calendar} gives the complete labelled
+Kraus block. For a fault after a data CZ:
+\begin{itemize}
+\item an owner fault without $X$ component leaves at most one data qubit and
+is detected by the next pair when it is nontrivial;
+\item an owner fault with $X$ component leaves a tail in the own direction,
+completed uniquely on the current data qubit. For the first contact this is
+a stabilizer and for the last it is empty. For every other contact the
+opposite tag is odd by Lemma~\ref{dw:rule}, so the current pair detects it;
+\item Hadamard faults keep one-site support;
+\item an owner $X$ at IN gives a full stabilizer with even opposite tag, and
+nothing is deposited at RETURN;
+\item post-read Paulis and raw flips are handled by the actual next pair or
+by the current pair.
+\end{itemize}
+A returned helper's later read may overlap the other held chain, but opposite
+tags come only from contacts of the other helper after the deposit, and every
+read completes before the actual next-pair deadline.
+
+\emph{$n=6$, HH-free word.} $B$ visits $(d_1,d_0,d_2,d_3,d_5,d_4)$ and the
+$A$-first set is $\{d_0,d_4\}$. Relative to $t_M$ after the first IN starts,
+with $a=a_u$,
+\[
+ \begin{aligned}
+ x&=(0,\,2b+2a,\,3b+2a,\,4b+2a,\,5b+2a,\,6b+2a),\\
+ y&=(a,\,b+a,\,2b+a,\,3b+a,\,4b+a,\,6b+3a).
+ \end{aligned}
+\]
+Each held chain with its MOVEs lasts $2t_M+7b+2a_u$, and the two chains are
+offset by $a_u$. The common cut needs $2t_M+7b+3a_u$, and read-before-reuse
+needs $2t_M+7b+2a_u+a_r$, so the period is
+$2t_M+7b+2a_u+\max\{a_r,a_u\}$.
+
+\emph{$n=6$, alternating one-HH word.} A super-period has two slots; the
+second slot is the first with the helpers exchanged. With slot base $\sigma$
+and $a=a_u$:
+\begin{itemize}
+\item the owner moves in during $[\sigma,\sigma+t_M)$ and contacts
+$d_0,\dots,d_5$ at
+$\sigma+t_M+(0,\,b+2a,\,2b+2a,\,3b+2a,\,4b+2a,\,5b+2a)$;
+\item the guest moves in during $[\sigma+a,\sigma+a+t_M)$, contacts
+$(d_1,d_0,d_4,d_5,d_2,d_3)$ at $\sigma+t_M+a+jb$, and returns during
+$[\sigma+t_M+6b+a,\,\sigma+2t_M+6b+a)$;
+\item the owner then performs the HH with the local guest during
+$[\sigma+2t_M+6b+a,\,\sigma+2t_M+7b+a)$ and returns;
+\item the owner-first data are $\{d_0,d_2,d_3\}$; the data Hadamards follow
+the rule of Sec.~\ref{du:calendar}; there are three crossings, so $E=1$, and the single physical HH cancels the crossing phase;
+\item the guest is read from the end of the HH and the owner from the end of
+its RETURN;
+\item the next slot starts at $\sigma'=\sigma+3t_M+7b+\max\{a_r,a_u\}$.
+\end{itemize}
+Same-data separations are $b+a_u$ or $2b\pm a_u\ge b+a_u$. The guest is
+local at the HH because its RETURN ends there, and the owner's last contact
+ends before the HH because $a_u\le t_M$. The new owner's IN needs
+$\sigma'\ge\sigma+2t_M+7b+a_u+a_r$. The new guest's IN at $\sigma'+a_u$ needs
+$\sigma'\ge\sigma+3t_M+7b+a_r$, and the common cut needs
+$\sigma'\ge\sigma+3t_M+7b+a_u$. The period per slot is therefore
+$3t_M+7b+\max\{a_r,a_u\}$.
+
+\emph{Instrument and FM1 on the whole window.} Expand an arbitrary
+data--reference input over the held-$Z$ sectors $(s,q)\in\{0,1\}^2$ of the
+two helpers. The two data operators cross with anticommutation at three
+data qubits, which gives $(-1)^{3sq}$, and the physical HH gives
+$(-1)^{sq}$; the product is $1$, so the four sectors carry no relative
+phase, and in a fixed sector the data word is $S_Z^{s}S_X^{q}$. For each physical helper take the XOR of its current and preceding readout bits. In the
+first slot the differences on $A,B$ give $z,x$, respectively. In the second slot the same
+two differences give $x,z$. On every carrier the order of the operations is
+fixed by the inequalities above, which hold at every price of the window.
+The actual deadline of slot $k$ is the completion of the later read of slot
+$k+1$, which is the owner's read:
+\[
+ d_k=\sigma_{k+1}+3t_M+7b+a_u+a_r=\sigma_{k+2}+\min(a_u,a_r).
+\]
+The earliest record of slot $k+2$, the owner's IN, completes at
+$\sigma_{k+2}+t_M\ge d_k$ because $\min(a_u,a_r)\le a_u\le t_M$. Hence the
+records completed by $d_k$ are exactly those of the slots up to $k+1$,
+except in the equality branch $t_M=a_u\le a_r$, where that IN, an identity
+on every Pauli, completes exactly at $d_k$. The binary propagation of every
+Pauli and the set of raws available at each actual deadline are therefore
+the same at every price of the window, and one exact stabilizer computation
+decides the instrument and the actual-deadline FM1 everywhere. It gives the
+complete labelled Kraus block and, for each slot, 251 FM1 alternatives, each
+reported by the current or the next pair or harmless (188, 53 and 10); of the
+six startup alternatives, four are reported by the current pair and two are
+pointer scalars. The same table was recomputed at 18 prices in the window.
+The smaller of the two periods is the stated upper bound.
+\end{proof}
+
+The HH-free word is not optimal for $t_M<2a_u$: the alternating one-HH word
+is shorter by $2a_u-t_M$.
+
+\paragraph{A restricted family at six data qubits.}
+Each helper has one residence and visits each datum once. The slot order
+can be arbitrary. The HH-free patterns have even $E$ and obey the parity
+filter in Lemma~\ref{dw:rule}. The one-HH patterns have odd $E$. The owner
+places the HH after $j\in\{0,1,3,5,6\}$ DATA contacts, with the guest local
+before or after its own residence. For each chain, the filter adds an HH
+bit to the first-contact count in Lemma~\ref{dw:rule} at cut $k$. The bit is
+$[k\le j]$ on the HH owner's chain and $1$ on the guest's chain if the HH
+follows the guest's residence, or $0$ if it precedes it. The sum must be odd.
+
+Let $L_s$ span the earliest IN to the latest RETURN and let $c_s$ be the
+two-clock excess defined below. The integer longest-path certificate
+(\path{n6_filtered_price_cone.py} in the research archive)
+checks all 244 feasible HH-free patterns and all 3856 feasible one-HH
+patterns across the price window. It gives
+\[
+ \begin{aligned}
+ L_s&\ge2t_M+7b+3a_u,\quad c_s\ge2b+4a_u &&\text{(HH-free)},\\
+ L_s&\ge3t_M+7b+a_u,\quad c_s\ge2b+t_M+a_u &&\text{(one HH)}.
+ \end{aligned}
+\]
+\begin{itemize}
+\item \emph{Short readouts.} The common cuts alone give
+$T_N\ge\sum_sL_s$. For $a_r\le a_u$ this yields
+$P\ge2t_M+7b+a_u+\min\{t_M,2a_u\}$, the upper bound of
+Theorem~\ref{dw:theorem}, so this is the optimum of the family.
+\item \emph{Long readouts.} Assume in addition that every read of a helper is
+disjoint from that helper's usage spans in the slots. In $N$ complete
+slots, $r_N\ge2N-2$ actual reads finish in the window by the argument for
+Eq.~\eqref{du:base-clock}. At most two of those reads start before the
+window. Charging the whole read intervals on the two helper clocks gives
+\[
+2T_N\ge\sum_s(\beta_{A,s}+\beta_{B,s})+(r_N-2)a_r ,
+\]
+where $\beta_{h,s}$ spans helper $h$'s first use through its last release
+in slot $s$. With $c_s=\beta_{A,s}+\beta_{B,s}-2(2t_M+6b)$ and the steady
+limit this gives
+$P\ge2t_M+7b+a_r+\min\{2a_u,(t_M+a_u)/2\}$.
+\end{itemize}
+A read inside the guest's usage span prevents charging that entire span.
+Section~\ref{six:certificates} charges the other helper's held waiting in
+this case and treats repeated contacts explicitly.
+
+\input{dual_six.tex}

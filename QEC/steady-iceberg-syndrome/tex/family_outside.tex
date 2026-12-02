@@ -1,0 +1,71 @@
+% v1.2 candidate addition to Appendix D (input after family.tex).
+% Labels new in this file: fam:outside-section, fam:outside.
+\subsection{Prices outside the window $t_M\le b$}
+\label{fam:outside-section}
+
+Theorem~\ref{fam:theorem} assumes $t_M\le b$. In the lower bound this
+assumption enters only the second line of~\eqref{fam:finite-lower}. The
+first line and every lemma used to reach it depend on the order and kind of
+the records, not on their durations, and the calendars of
+Sec.~\ref{fam:calendars} use only $a_u\le t_M$. Write
+$\Delta=a_r-t_M-b$, $B_n=4t_M+(2n+2)b$ and
+$P_{\rm cal}=\max\{B_n,\,3t_M+(2n+1)b+a_r\}$ for the period of the safe
+calendar.
+
+\begin{corollary}[Outside the window]\label{fam:outside}
+Keep every hypothesis of Theorem~\ref{fam:theorem} except $t_M\le b$, and let
+$t_M>b$. Then
+\[
+ P_S^*(n)\ \ge\ \begin{cases}
+ B_n,&\Delta\le0,\\
+ B_n+2b\Delta/(t_M+b),&0<\Delta\le t_M+b,\\
+ 2t_M+(2n+2)b+a_r,&\Delta>t_M+b,
+ \end{cases}
+\]
+and the safe calendar of Sec.~\ref{fam:calendars} remains legal and safe with
+period $P_{\rm cal}$. Hence $P_S^*(n)=B_n$ for $a_r\le t_M+b$, and for all
+$a_r>0$
+\[
+ 0\ \le\ P_{\rm cal}-P_S^*(n)\ \le\
+ \min\Big\{(\Delta)_+\,\frac{t_M-b}{t_M+b},\ t_M-b\Big\}.
+\]
+\end{corollary}
+
+\begin{proof}
+Write $h_+=xN$ with $x\in[0,2]$ and use $Q\ge h_+$. The first line
+of~\eqref{fam:finite-lower} and the mode bound
+$T_N\ge N(4t_M+(2n+2)b)+bQ$ use no price relation, and both increase with
+$Q$. Taking $Q=h_+$,
+\[
+ \frac{T_N}{N}\ \ge\ \max\Big\{3t_M+(2n+1)b+a_r-\tfrac12(t_M-b)x,\
+ B_n+bx\Big\}-O(1/N).
+\]
+The first term decreases and the second increases in $x$. For $\Delta\le0$
+the second term dominates at $x=0$. Otherwise the terms cross at
+$x^*=2\Delta/(t_M+b)$. If $x^*\le2$ the minimax is $B_n+bx^*$; if $x^*>2$ it
+is the first term at $x=2$. The calendar constraints of
+Sec.~\ref{fam:calendars} use only $a_u\le t_M$. The
+instrument~\eqref{fam:Kraus} and Table~\ref{fam:fm1-table} depend only on
+the order of the records and on every read completing before the reuse of its
+helper, which the calendar ensures at all positive prices.
+\end{proof}
+
+If the MOVE and CZ ranges of Sec.~\ref{sec:device-timing} (80--96~ns and
+80--112~ns) are read as ranges of uniform durations, then $t_M-b\le16$~ns,
+and the bound for $a_r\ge2(t_M+b)$ is $t_M-b$. Its maximum over the quoted uniform-duration
+ranges is 16~ns. The durations of the
+reference device differ by connection, so the corollary does not apply to it
+without a separate timing check.
+
+\begin{remark}[Open range]
+For $t_M>b$ and $a_r>t_M+b$ the bracket of Corollary~\ref{fam:outside}
+remains open, including for words whose helpers only read after the
+startup. Write $M_{\rm read}$ for the resonator time covered by reads,
+$Q=q_H-2N$ and $E_D=q_D-2nN$. The ledger in the proof above would close the
+bracket at the calendar value given a read-coverage bound
+$M_{\rm read}\le2N(t_M+b)+2b(Q+E_D)+O(1)$ for every ideal-and-safe stream.
+No such bound is proved here. A retained read can change the conditional
+state of the other helper through an HH, and data contacts separated by a
+Hadamard carry the same random bits as an HH, so the bound does not follow
+from counting HHs alone.
+\end{remark}

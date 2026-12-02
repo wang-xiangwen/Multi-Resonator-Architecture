@@ -1,0 +1,81 @@
+{
+  "rows": [
+    {
+      "readout_ns": "500",
+      "ideal_ns": "1222.680",
+      "lower_ns": "1313.350",
+      "upper_ns": "1378.015",
+      "status": "bounded",
+      "printed": true
+    },
+    {
+      "readout_ns": "600",
+      "ideal_ns": "1322.680",
+      "lower_ns": "1441.340",
+      "upper_ns": "1478.015",
+      "status": "bounded",
+      "printed": true
+    },
+    {
+      "readout_ns": "673.34",
+      "ideal_ns": "1396.020",
+      "lower_ns": "1551.350",
+      "upper_ns": "1551.355",
+      "status": "bounded",
+      "printed": false
+    },
+    {
+      "readout_ns": "673.35",
+      "ideal_ns": "1396.030",
+      "lower_ns": "1551.365",
+      "upper_ns": "1551.365",
+      "status": "exact",
+      "printed": true
+    },
+    {
+      "readout_ns": "673.36",
+      "ideal_ns": "1396.040",
+      "lower_ns": "1551.375",
+      "upper_ns": "1551.375",
+      "status": "exact",
+      "printed": false
+    },
+    {
+      "readout_ns": "800",
+      "ideal_ns": "1522.680",
+      "lower_ns": "1678.015",
+      "upper_ns": "1678.015",
+      "status": "exact",
+      "printed": true
+    }
+  ],
+  "fm1_by_slot": [
+    {
+      "harmless": 10,
+      "current": 188,
+      "next": 53
+    },
+    {
+      "harmless": 10,
+      "current": 180,
+      "next": 61
+    }
+  ],
+  "startup": {
+    "harmless": 2,
+    "current": 4
+  },
+  "choi": [
+    {
+      "slot": 0,
+      "weighted_labelled_branches": 16,
+      "omitted_hh_rejected": true
+    },
+    {
+      "slot": 1,
+      "weighted_labelled_branches": 16,
+      "omitted_hh_rejected": true
+    }
+  ],
+  "device_calendar_sha256": "6c55aa3f7601f5176c76950f598b1d47937cc4eb2c1f2f838c6584c6f637c700"
+}

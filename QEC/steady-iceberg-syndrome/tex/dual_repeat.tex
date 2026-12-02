@@ -1,0 +1,186 @@
+\subsection{Held waiting with one repeated DATA contact}
+\label{dual:repeat}
+
+\begin{lemma}[One-repeat residence charge]
+\label{lem:dual-repeat-wait}
+Consider a safe four-data slot with distinct helper owners, nine DATA
+contacts and no HH. Suppose a positive nominal encoded-reference
+component has a product of definite transverse Pauli pointers at
+the output of the complete virtual core. For $b\ge2a_u>0$, the sum
+of the internal waits between DATA contacts on the two owners is at
+least $2a_u$. Their residence occupation is at least
+$4t_M+9b+2a_u$.
+\end{lemma}
+
+\begin{proof}
+Each episode touches all four data. Let $A$ be the five-contact
+owner and $R$ its repeated datum. Write $P,Q$ for the two independent
+matched Pauli ratios on the DATA input, with $P$ associated with
+$A$. The other owner $B$ has one contact on each datum. In the
+zero-sector common DATA word, pull the physical $Z$ of each
+contact back through the preceding fixed one-carrier DATA
+Cliffords on its operand. The result is its nonzero input ray.
+Conjugating by the whole zero-sector word gives its final ray.
+That word is a matched Pauli up to phase, so this conjugation
+preserves the binary rays.
+
+At each site use $\mathsf A,\mathsf B$ for the local rays of
+$P,Q$ and set $\mathsf C=\mathsf A+\mathsf B$. At an ordinary
+datum the two input rays are $\mathsf A,\mathsf B$. At $R$ the
+two $A$ rays have sum $\mathsf A$, while $B$ has the single
+ray $\mathsf B$. The repeated rays are therefore $\mathsf B$
+and $\mathsf C$ in either order. Their product supplies a
+single-sector phase. Any joint crossing sign is kept in the
+virtual core and the argument allows either value of that sign.
+
+\paragraph{Two actual suffix tests.}
+Use the four-contact clock trace for $A$ obtained by omitting
+its $\mathsf B$ visit to $R$ and keeping its $\mathsf C$ visit.
+All four $B$ contacts are kept. The omitted ray commutes with
+the opposite contact on $R$. The kept opposite rays
+anticommute on each datum. Their starts have separation at
+least $\tau=b+a_u$. In fact distinct input rays require a
+fixed DATA Clifford between the two contacts. That ACT
+occupies the shared datum after the earlier contact and
+before the later one. The same bound holds if the omitted
+visit lies between them. Consecutive contacts in each
+reduced owner chain are separated by at least $b$.
+
+At an actual post-contact cut $c$ on a current datum $i$,
+let $w$ be the string of sums of later own-contact rays on
+each site, and let $e=\bigoplus_j w_j$. A physical current-site
+Pauli with input ray $e$ cancels both syndromes of the tail.
+It is available by conjugating that ray to the actual
+post-contact local frame. For an owner $X/Y$ fault with
+this current-site operand, the opposite-helper phase bit is
+\begin{equation}
+ q_c=\sum_{d>c}\langle v_d,l_d\rangle+\langle e,l_c\rangle .
+ \label{dual:repeat-flag}
+\end{equation}
+Here $d$ ranges over that owner's later actual contacts,
+$v_d$ is the ray of contact $d$, $l_d$ sums later
+opposite-owner rays on its datum, and the brackets denote
+the binary symplectic pairing. An owner $X$ deposits a DATA
+$Z$ at each future own CZ. Each deposited factor, and the
+current-site fault factor, propagates an opposite-helper
+$Z$ at every later opposite contact with which it
+anticommutes. This gives~\eqref{dual:repeat-flag} in the fixed
+input axes. Propagation through later same-owner contacts
+can also add an own-helper $Z$. The two physical choices
+$X$ and $Y$ differ by that $Z$, so one makes the final
+transverse tag equal to the definite nominal pointer axis.
+
+If $q_c=0$ and $w+e_i$ is nonconstant, the resulting
+zero-syndrome DATA Pauli is a nontrivial logical.
+Here $e_i$ places $e$ at the current site only. The
+calibrated helper tag acts as a scalar on the positive
+nominal component. With distinct owners and no HH,
+the post-RETURN local chains are collected after the
+complete core through disjoint opposite-owner factors.
+The same comparison therefore keeps every actual
+write and its completion, even when one helper reads
+earlier in real time. The physical fault has the
+public continuation of a valid nominal logical input
+and acts nontrivially on the encoded reference.
+Nominal acceptance and the continuing-memory
+condition exclude it.
+
+For $B$, take the fault after its second actual contact.
+The suffix has two distinct $\mathsf B$ sites, so $e=0$
+and the residual is logical. At $R$ a later opposite
+$\mathsf C$ visit contributes one to the flag and
+the omitted $\mathsf B$ visit contributes zero.
+Thus~\eqref{dual:repeat-flag} forces odd first-owner
+parity in the last two effective positions of $B$.
+
+For $A$, take the actual cut after its second kept
+contact. Let $w_0$ have $\mathsf A$ on its two future
+effective sites and zero elsewhere. If both repeats
+are on the same side of the cut, $w=w_0$ and $e=0$.
+If they are split, $w=w_0+\mathsf B_R$ and
+$e=\mathsf B$. The current-site correction then adds
+no opposite flag, since $l_c$ is $0$ or $\mathsf B$.
+Its corrected string is
+$w_0+\mathsf B_R+\mathsf B_i$. If $i=R$ the two added
+rays cancel. If the repeated site $R$ is one of the two future effective sites, their rays are $\mathsf
+C$ and $\mathsf A$. If $R$ occurs earlier in the contact order and differs from $i$, the two future sites are $\mathsf A$
+and the other two sites are $\mathsf B$. Each string
+is nonconstant and zero-syndrome. The deleted contact
+has zero flag, so the last two effective positions of
+$A$ must also have odd first-owner parity.
+
+\paragraph{Continuous time bound.}
+Set $a=a_u$. Let $W_{\rm red}$ be the sum of the two
+four-contact start spans minus $6b$. Let $W_{\rm act}$
+be the sum of the actual five- and four-contact start
+spans minus $7b$. If the omitted contact is internal
+to its chain, $W_{\rm red}=W_{\rm act}+b$. If exterior,
+$W_{\rm act}\ge W_{\rm red}$. It suffices to consider
+$W_{\rm red}<b+2a$, since otherwise $W_{\rm act}\ge2a$
+in both cases.
+
+In this clock argument relabel the reduced chains as
+$A_1,\ldots,A_4$ and $B_1,\ldots,B_4$ by contact start,
+choosing $A_1\le B_1$. The last pair on each side
+contains exactly one first visit. If $A$ has odd
+total first parity, it has three first visits because
+$A_1$ is first. The sole $B$-first visit lies in its
+last pair. Thus
+\[
+ B_1\ge A_1+\tau,\qquad
+ A_4\ge B_3+\tau\ge B_1+2b+\tau .
+\]
+The $A$ span alone has excess at least $b+2a$.
+
+For even total first parity both first pairs also
+contain one first visit. The datum of $A_2$ must
+have its $B$ contact earlier. If $B_1$ were second,
+$B_1\ge A_1+\tau$ and $A_2\ge B_1+\tau$ would give
+excess $b+2a$. Therefore $B_1$ is first and $B_2$
+is second. The match for $A_2$ is $B_1$, since a
+match in $B_3,B_4$ gives excess at least $2b+a$.
+The match for $B_2$ is $A_1$, since a match in
+$A_3,A_4$ gives a path from $B_1$ through $A_2$
+and that later $A$ contact to $B_2$, of weight
+at least $\tau+b+\tau$. Its excess is $2b+2a$.
+
+For the two remaining matches, same-order pairing
+forces a $\tau+b+\tau$ path through the opposite
+chain between consecutive contacts on one side.
+Its excess again exceeds the threshold. Reversed
+pairing with both last positions first creates the
+positive cycle
+$A_3\to A_4\to B_3\to B_4\to A_3$.
+The remaining orientation therefore has two
+paired swaps, with cross edges
+$A_1\to B_2$, $B_1\to A_2$, $A_3\to B_4$,
+and $B_3\to A_4$. Each cross edge has weight $\tau$.
+
+Adding the first two cross inequalities gives
+at least $2a$ total excess in the first-pair
+gaps. The last-pair gaps give another $2a$.
+An internal omitted contact in either pair
+makes its own chain gap at least $2b$ and
+that pair's excess at least $b$. The other
+pair still contributes $2a$. An internal
+omitted contact in the middle similarly
+adds at least $b$ to the two pair charges.
+Each internal case gives $W_{\rm red}\ge b+2a$.
+For an exterior omitted contact the two pairs
+give $W_{\rm act}\ge W_{\rm red}\ge4a$.
+This proves $W_{\rm act}\ge2a$.
+The nine actual paid DATA intervals and four
+MOVEs add their full durations to the two
+held spans, yielding the stated residence charge.
+\end{proof}
+
+\paragraph{Finite local order check.}
+An independent certificate at the reference prices covers
+$11\,520$ normalized contact-order and ray patterns.
+Among $5\,640$ acyclic patterns, $4\,855$ fail a
+calibrated actual-hook test. The $785$ remaining
+necessary patterns have minimum held waiting $80$ ns
+in the continuous difference-constraint relaxation.
+This checks the local clock bound. The virtual
+memory reduction and full-stream occupation bound
+are established analytically in this appendix.

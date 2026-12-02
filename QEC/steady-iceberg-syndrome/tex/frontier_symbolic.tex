@@ -1,0 +1,63 @@
+% v1.1 candidate addition to Appendix E (input after frontier.tex).
+% Labels new in this file: fr:symbolic-section, fr:symbolic, fr:P3c.
+\subsection{Symbolic prices}
+\label{fr:symbolic-section}
+
+The arguments of Appendix~\ref{app:steady-helpers} and of this appendix use
+the reference prices only through the readiness inequalities
+\eqref{fr:h3-ready} and~\eqref{fr:h4-ready}, the bound $b<a_r$ for
+$a_r>r_0$, a waiting charge of at most $2b$, and the completion of the paid
+replacement. Repeating them at homogeneous symbolic prices with symmetric
+MOVE and $0<a_u\le t_M$ gives the following. Write $B_0=4t_M+10b$,
+$R_3=2(t_M+b)$, $R_3^+=2t_M+4b$, $R_4=5t_M+11b-p_x$ and
+\begin{equation}
+ P_{3c}=\max\Big\{B_0+(a_r-R_3)_+,\ \tfrac12(B_0+a_r+p_x)\Big\}.
+ \label{fr:P3c}
+\end{equation}
+
+\begin{theorem}[Readout slice at symbolic prices]\label{fr:symbolic}
+\leavevmode
+\begin{enumerate}
+\item[(a)] If $\max\{B_0,(3t_M+9b+a_r+p_x)/2\}>p_x$, then
+$B_0\le P_{S,4}^*\le\max\{B_0,(3t_M+9b+a_r+p_x)/2\}$. In particular
+$P_{S,4}^*=B_0$ for $0<a_r\le R_4$ if $p_x<B_0$.
+\item[(b)] For every $a_r>0$, $B_0+\min\{(a_r-R_3)_+,2b\}\le P_{S,3}^*$. If
+$p_x<B_0+a_r$, which is equivalent to $p_x<P_{3c}$, then
+$P_{S,3}^*\le P_{3c}$. For the remaining prices, the construction gives the infimum bound
+$P_{S,3}^*\le\max\{P_{3c},p_x\}$ by taking feasible periods $P>p_x$ arbitrarily close to
+$p_x$.
+\item[(c)] If $p_x\le2t_M+8b$, then $P_{S,3}^*=B_0+(a_r-R_3)_+$ for
+$0<a_r\le R_3^+$, and $B_0+2b\le P_{S,3}^*\le B_0+a_r-R_3$ for $a_r>R_3^+$.
+The least budget $h\ge2$ attaining $B_0$ is two for $a_r\le t_M+b$, three for
+$t_M+b<a_r\le R_3$, and four for $R_3<a_r\le R_4$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Lower bounds.} The HH inventory gives the floor $B_0$ at every price.
+The exposed-window charge uses only $b<a_r$ for $a_r>R_3$ and a waiting of at
+most $2b$, so it holds verbatim.
+
+\emph{Upper bounds.} The two fixed words are retimed by the readiness
+inequalities; the complete instrument depends only on the record order. The
+post-read $Y$ or $Z$ of the late-read helper is not reported by the next
+pair. It is harmless only because the paid replacement erases it, so the
+replacement must complete by the actual next-pair deadline. If the late read
+ends at $e$, the deadline is $e+P$ and the replacement completes at $e+p_x$,
+so the word needs $p_x\le P$. Since
+$P_{3c}\ge(B_0+a_r+p_x)/2$, we have $P_{3c}>p_x$ iff $p_x<B_0+a_r$. If
+instead $p_x\ge B_0+a_r$, both terms of~\eqref{fr:P3c} are at most $p_x$.
+For any period $P>p_x$ all readiness inequalities still hold, because they
+only require $P\ge P_{3c}$.
+
+\emph{Item (c).} For $a_r\le R_3$ the three-helper word attains $B_0$ when
+$a_r+p_x\le B_0$, which follows from $p_x\le2t_M+8b$. For $a_r>R_3$ the
+lower bound in (b) exceeds $B_0$. The four-helper range needs $R_3<R_4$,
+that is $p_x<3t_M+9b$, which also follows. The two-helper threshold
+$a_r\le t_M+b$ is Theorem~\ref{fam:theorem} for $t_M\le b$ and
+Corollary~\ref{fam:outside} for $t_M>b$.
+\end{proof}
+
+At $a_r$ close to $R_3$ with $p_x>2t_M+8b$, the upper bound
+$(B_0+a_r+p_x)/2$ exceeds $B_0+(a_r-R_3)_+$, and only the bracket of (b)
+is known there.

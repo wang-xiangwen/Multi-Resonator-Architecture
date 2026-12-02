@@ -1,0 +1,283 @@
+\section{Proof of the finite-window completion bounds}
+\label{app:finite-window}
+
+\subsection{The independent visit bits}
+Index the $2N$ visits in time order. Lemma~\ref{st:words} applies to each
+slot because the tester may supply a fresh physical input at its
+entrance and retain its output at its exit. Each visit touches all four
+data qubits. In a slot the four fixed-sector data words are
+\[
+ W_{st}=(\Phi_2 G_2)^t(\Phi_1 G_1)^s W_{00},
+\]
+with indices local to that slot, two independent check-group elements
+$G_1,G_2$, phases $\Phi_i\in\{1,-1,i,-i\}$, and $W_{00}$ proportional to
+a check-group element. Each sector phase is the phase of the full
+product of the visit's data Pauli rays in the slot-end frame.
+
+On a sequence of fresh check eigen-inputs, let $g\in\mathbb F_2^{2N}$
+record the eigenvalue bits. The sector weights give an equivalent
+helper-only Clifford circuit. Keep all helper records and put
+$\operatorname{diag}(1,\Phi_i)$ at the start of visit $i$ and
+$Z^{\eta_i}$ anywhere during it, on its owner. Here $\eta_i$ is the
+eigenvalue bit of $G_i$. Within each slot the two $\eta_i$ are
+independent affine coordinates of its two check eigenvalues, so
+$g\mapsto\eta$ is an affine bijection. The equivalent circuit follows
+by expanding in the computational-basis sectors of each held state:
+every path has the same data output up to its product of sector
+phases and eigenvalues. These diagonal factors represent eigenvalue phases in the reduced helper circuit and carry
+no charge in the physical schedule.
+
+The $2N$ raw bits and $2N$ syndrome bits give equally many full strings.
+Exactness provides at least one raw string for each eigen-input
+label, and an actual raw string decodes to only one label. Thus for
+each $g$ the raw string is deterministic, and the strings distinguish
+all $\eta$. Every actual MX consequently reads a definite $X$
+eigenstate in the reduced circuit. Moreover $Z$ on the owner cannot
+be a stabilizer within its visit: if it were, changing the kick there
+would change only a phase and no raw could distinguish the change.
+
+The first owner starts as a $Z$ eigenstate and must acquire coherence
+in a local operation before the first IN. This costs
+$p=\min(a_u,p_x)$ at the profiles of the theorem. Put the last kick
+immediately after the last CZ. Only a subsequent readout of the last
+owner can resolve it, since no helper--helper operation follows. That
+readout must start after the last RETURN. The sum of mode work and
+endpoint charges therefore gives
+\begin{equation}
+ D\ \ge\ p+4Nt_M+(q_D+q_{\rm HH})b+a_r,\qquad q_D\ge8N ,
+ \label{eq:window-ledger}
+\end{equation}
+where $q_D$ and $q_{\rm HH}$ count data and helper--helper contacts.
+
+\subsection{A hook requires an entangled pair}
+\label{app:window-hooks}
+For a visit, transport the $Z$ at each data contact into the slot-end
+frame by the remaining local Clifford operations on that datum. The
+product of these rays, latest on the left, is the sector ratio.
+Traverse the suffix products from the full visit to the empty suffix.
+Their support changes by at most one at each contact. Since the
+full ratio has weight four, some suffix just after a contact has
+weight two. Choose a Pauli $Q$ on that contact's datum so that this
+suffix times the transported $Q$ has zero check syndrome. The two
+syndrome bits are the two Pauli commutation bits at a single site, so
+this choice is always possible. The result is nonidentity, since
+one local factor cannot cancel a weight-two suffix, and has weight
+at most three. It is a nontrivial logical Pauli of the four-qubit
+code. Call any cut admitting such a Pauli a dangerous cut.
+
+To handle local Clifford phases, write the suffix ratio at a cut as
+$R_>=\Phi_> G_>$ with $G_>$ Hermitian, and let $\widetilde Q$ be $Q$
+in the slot-end frame. Let $s=\pm1$ denote the commutation sign of
+$G_>$ and $\widetilde Q$. A Pauli $P\in\{X,Y\}$ on the held owner
+flips the sector. After factoring the common residual Pauli
+$E=G_>\widetilde Q$ on data, the two flipped paths
+$0\to1$ and $1\to0$ get relative factors $\Phi_>$ and
+$s\overline{\Phi_>}$, with the nominal prior sector phase already
+included in the reduced circuit. Thus the effective error on the
+owner in that circuit is
+\[
+ P_{\rm eff}\ \propto\ P Z^{m},\qquad
+ m=[s=-1]\oplus[\Phi_>\in\{i,-i\}].
+\]
+Indeed, the $0\to1$ ratio is the suffix acting once, and the
+$1\to0$ ratio is its inverse commuted through $\widetilde Q$.
+Later visits receive no additional kick from $E$ at a dangerous cut,
+since $E$ commutes with their check-group rays. Their fixed data
+Cliffords in the slot-end factorization preserve $E$ up to phase.
+
+Suppose the two helpers are in a product state at such a cut in the
+reduced code-input circuit. This is a pure stabilizer state after
+refinement. Its local stabilizer on the owner is $X$ or $Y$ up to
+sign, by the independent-visit-bit property. Choose the physical
+$P$ so that $P_{\rm eff}$ is that Pauli. The error then changes no
+actual raw and leaves $E$ on the final code--reference output. For
+an internal group its dangerous contact lies before the deadline
+by Eq.~\eqref{eq:window-origin}. Equality of the data--reference
+and continuing-helper state at that deadline would imply equality
+of the final output under the same continuation and raw string.
+For the terminal group, $E$ passes the syndrome diagnostic. Either
+case violates safety. Thus the helpers must be entangled at every
+dangerous cut. The unsigned stabilizer group here is independent
+of the refinement because the nominal helper circuit has fixed
+Cliffords, preparations and measurement axes.
+
+\subsection{Counting entangled intervals}
+Consider a maximal time interval over which the two helpers are entangled and that contains
+a dangerous cut. It must begin with a helper--helper CZ, since the initial state is a
+product and local unitaries preserve entanglement. No MX completes within this interval, since
+that helper has maximally mixed marginal and every actual MX is
+deterministic. Place the independent kick of the visit at the
+dangerous cut. If a replacement ended the interval, the surviving
+helper would be maximally mixed for either value of this kick.
+No public bit has resolved the kick during the interval and none
+could do so after the replacement. It follows that an HH contact
+must close the interval, before a raw can resolve the kick.
+
+One entangled interval can cover dangerous cuts in at most two distinct visits. Otherwise place three independent kicks at those cuts
+and condition on the already published raw string. The eight
+assignments have a common raw prefix and their conditional states
+at the third cut have support on the two helpers alone in the
+reduced circuit. The common future instrument must distinguish
+all eight with certainty. Perfect discrimination requires disjoint
+orthogonal supports in a four-dimensional space, which is
+impossible. At least $N$ entangled intervals are needed, each with
+an opening and a closing HH. The opening of the interval for the
+first dangerous cut lies in visit~1, and the closing for the last
+dangerous cut lies in visit~$2N$. Therefore $q_{\rm HH}\ge2N$.
+Inserting this bound in Eq.~\eqref{eq:window-ledger} gives
+$D_S(4;N)\ge19N+1$. The same ledger without the HH bound gives the
+ideal lower bound.
+
+\subsection{Calendars and endpoint verification}
+\label{app:window-calendars}
+Table~\ref{tab:window-template} gives one ideal slot and one safe slot. The replay calls
+these schedules P1I and P1S, respectively. Each helper is prepared by an $H$ gate during
+the common interval $[0,1/2)$. Put $c_k=1/2+kT$, with $T=16$ or $19$ as
+appropriate, and translate the template by $c_{k-1}$. The second
+readout crosses $c_k$ with its original group. Within one slot and
+between adjacent slots, each carrier's occupied intervals are
+disjoint. More distant slots are separated by at least $T-1/2$.
+Predecessors follow each carrier's earlier records. The mode starts
+empty at each cut and both visits complete in their slot, so the
+template is native for every $N$. The decoder is
+\[
+ z_k=u_k\oplus u_{k-1},\qquad x_k=v_k\oplus v_{k-1},\qquad
+ u_0=v_0=0 .
+\]
+
+\begin{table}[htb]
+\caption{One-slot calendars, with all times relative to $c_{k-1}$.
+In a contact train, $j=0,1,2,3$ and successive data contacts occur
+in order. Place a restoring $H$ on each datum immediately after
+its $B$ contact. Its duration is $1/2$.}
+\label{tab:window-template}
+\begin{ruledtabular}
+\begin{tabular}{lcc}
+Record & P1I & P1S\\\hline
+IN $A$ & $[0,1)$ & $[0,1)$\\
+Opening HH & & $[1,5/2)$\\
+$A$ data contact $j$ & $[1+3j/2,\,5/2+3j/2)$ & $[5/2+3j/2,\,4+3j/2)$\\
+All-data $H$ & $[7,15/2)$ & $[17/2,9)$\\
+RETURN $A$ & $[7,8)$ & $[17/2,19/2)$\\
+MX $u_k$ & $[8,17/2)$ & $[18,37/2)$\\
+IN $B$ & $[8,9)$ & $[19/2,21/2)$\\
+$B$ data contact $j$ & $[9+3j/2,\,21/2+3j/2)$ & $[21/2+3j/2,\,12+3j/2)$\\
+Closing HH & & $[33/2,18)$\\
+RETURN $B$ & $[15,16)$ & $[18,19)$\\
+MX $v_k$ & $[16,33/2)$ & $[19,39/2)$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The net data controls are $C_A(S_Z)$ and $C_B(S_X)$ in the final
+data frame. The HH pair in the safe word cancels, since it commutes
+with these controls and no intervening $A$ or $B$ readout occurs
+within the pair. With entering pointer bits $(\alpha,\beta)$ in
+the $X$ basis, the slot maps them to $(u,v)$ with data coefficient
+$\Pi_{v\oplus\beta,\,u\oplus\alpha}$. The delayed MX of $B$
+resolves $v$ before its next data contact. The next slot uses the
+resolved pointer signs without changing the previous data output.
+Thus on distinct data ports, the Kraus operator for a full raw
+string is
+\[
+ |u_N,v_N\rangle_X\otimes\bigotimes_{k=1}^{N}\Pi_{x_k z_k},
+\]
+with the helper input fixed. Tracing the final pointer gives the
+target labelled CP map on all data ports, including correlated tests.
+
+For safety of the attaining word, at every cut the code--reference
+state is unchanged on the fault-free code input, and the helper
+states are $|u_k\rangle_X|v_k\rangle_X$. The second raw is published
+at $c_k+1/2$. The same unsigned stabilizer group therefore occurs
+at every cut, consisting of the code--reference stabilizers and
+$X_A,X_B$. A Pauli frame propagates through the records by Clifford
+conjugation and changes a deterministic raw at anticommutation.
+For an internal deadline, compare the reduced signed stabilizers
+after discarding helpers with no future use. With the nominal raw
+string, equality on the code Bell input verifies equality of the
+corresponding maps on all code--reference states. At the terminal
+deadline apply the local syndrome and logical-action check.
+These rules are exact for each FM1 alternative. They involve only
+the record sequence from insertion to the deadline, the nominal
+unsigned stabilizers there and the retained systems.
+
+\begin{table}[htb]
+\caption{Deadline and retained-helper cases for FM1 in the repeated safe schedule, for every $N$.
+Each row gives a representative finite run. The data and reference are retained in every
+case.}
+\label{tab:window-contexts}
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+Fault group & Deadline & Helpers kept & Representative\\\hline
+Startup, $N=1$ & $D$ & none & $N=1$, startup\\
+Startup, $N\ge2$ & $e(v_1)$ & both & $N=3$, startup\\
+$1\le k\le N-2$ & $e(v_{k+1})$ & both & $N=3$, group 1\\
+$k=N-1$ & $D$ & none & $N=3$, group 2\\
+$k=N$ & $D$ with diagnostic & none & $N=1$, group 1\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The deadline contexts reduce by translation to
+Table~\ref{tab:window-contexts}. A slot's first non-startup fault
+completes after the preceding slot's late readout, so the
+classification for that slot requires at most the rest of the slot
+and the next one. Both helpers are retained at the generic
+internal deadline and neither at the penultimate deadline. The
+supplied finite-window replay enumerates the representative contexts
+using the dated native records, and checks the relative word,
+the interface stabilizers and the FM1 classes. For one safe slot, 144 faults change an actual readout, 40 are rejected by the terminal
+syndrome check and 16 are harmless. For three slots, all 588 alternatives satisfy the
+corresponding deadline test.
+The attaining calendars complete at $c_N+1/2$. A second safe word
+in the replay (AIN) puts the opening HH after the first $A$ data
+contact and the closing HH before the final $B$ data contact.
+The slot identity and the same five FM1 contexts apply to it.
+
+\subsection{The longer-readout point}
+At $a_r=3$ and $N=2$, Eq.~\eqref{eq:window-ledger} gives the ideal
+bound $71/2$. The two-slot ideal word fits both pairs of
+three-unit readouts with no mode idle time, by reading $A$
+immediately after its RETURN and $B$ immediately after its RETURN.
+The two helpers' next visits start after their preceding readouts.
+
+For the safe bound, with at least $21$ total contacts the ledger
+gives $D\ge43$. With exactly $20$, each of the four visits uses
+four data contacts, one per datum, and there are exactly four HH
+contacts. Both the second and the third data contact have a
+dangerous cut: after the second, the tail has weight two and
+zero syndrome; after the third, a same-type error on the contacted
+datum extends the tail to weight two with zero syndrome.
+The four HH contacts bound exactly two entangled intervals, and
+each interval covers two visits. If both cuts of one visit fell in
+different intervals, at least one interval would cover three
+visits in order to cover all four, which the capacity argument
+excludes. The first interval covers visits 1 and 2, the second
+covers visits 3 and 4.
+
+Both bits encoded in the first entangled interval must become public before the second
+interval opens. Otherwise the next two independent bits would leave at least eight possible
+labels on two helper qubits with the same public prefix. Both helpers must
+be read in the gap. With no HH in the gap, one helper alone could
+not resolve four values of the first pair by any local instrument
+on one qubit. This forces the closing HH to be in visit~2 and
+the opening HH in visit~3, since a helper held through the gap
+cannot be read there.
+
+If visits 2 and 3 share an owner, the required owner readout between
+RETURN and IN causes at least three units of idle time. Otherwise
+the owner of visit 3 must be read after the closing HH and before
+its IN, and the owner of visit 2 must be read after its RETURN and
+before the opening HH. In the former window the mode can perform
+at most the last data contact and RETURN of visit~2; in the latter
+at most the IN and first data contact of visit~3. Each is at most
+$5/2$ of mode work, while its readout needs $3$. Thus there is at
+least $1/2$ of mode idle time, giving $D\ge83/2+1/2=42$.
+
+The inward HH calendar AIN attains this bound with its only mode
+idle interval $[39/2,20)$, between the first slot's last RETURN
+and the second slot's first IN. Its first pair is read over
+$[17,20)$ and $[39/2,45/2)$. The dated schedule passes the native execution checks. Its signed instrument gives the
+correct block for all 16 raw strings, and all 394 single-fault alternatives satisfy the
+safety test. The ideal and safe readout-limited
+witnesses are supplied with the reference templates.

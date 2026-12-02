@@ -1,0 +1,181 @@
+\subsection{Single-fault enumeration}
+\label{sec:fm1}
+
+We test the unflagged two-helper schedule $I_2$, the safe two-helper schedule
+$S_2$ of Theorem~\ref{thm:steady-price}, and the alternating safe four-helper
+schedule $S_4$ at the same one-mode timing. First, we inject every single FM1
+fault in the first four rounds, including the initialization, run the
+continuing schedule through the fault's deadline~\eqref{a:deadline-main}, and
+test every accepted branch on the full data--reference and helper state.
+Table~\ref{tab:noise-single} lists the silent harmful alternatives: 16 of 662
+for the unflagged control and none for $S_2$ and $S_4$, in agreement with the
+symbolic fault tables of Appendices~\ref{app:steady} and~\ref{app:steady-helpers}.
+
+Second, we evaluate a device-inspired circuit-level Pauli model whose error
+scales and fidelity-to-error conversions follow Vigneau
+\emph{et al.}~\cite{vigneau2025} (Appendix~\ref{app:noise-r45}). We split
+accepted runs by the number $K$ of nonidentity error draws and by whether the
+output carries an in-code logical error $L$. The joint probability of acceptance, a logical error and exactly one nonidentity draw,
+$\Pr(A,L,K=1)$, is positive for $I_2$ and zero for $S_2$ and $S_4$ at all nine tested
+combinations of noise strength and horizon. This is the
+finite-noise signature of single-fault detection. The finite comparisons of
+Appendix~\ref{app:noise-r45} score the data right after an unchecked final round,
+so their acceptance probabilities and output rates contain a boundary term that depends on how a run is terminated.
+Section~\ref{sec:steady} closes each trial with a noiseless syndrome check and fits
+the dependence on run length.
+
+\begin{table}[t]
+\caption{Single-fault enumeration and joint probability $\Pr(A,L,K=1)$. The middle column counts
+silent harmful FM1 alternatives at their actual deadlines, out of all alternatives
+injected. The last column gives the probability of acceptance with a logical error and
+exactly one nonidentity draw at nominal noise over 24~$\mu$s
+(Appendix~\ref{app:noise-r45}).}
+\label{tab:noise-single}
+\begin{ruledtabular}
+\begin{tabular}{lcc}
+Schedule & FM1 silent harmful & $\Pr(A,L,K=1)$\\
+\hline
+$I_2$ & $16/662$ & $1.499\times10^{-4}$\\
+$S_2$ & $0/782$ & $0$\\
+$S_4$ & $0/800$ & $0$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Steady-state memory comparison}
+\label{sec:steady}
+
+In the finite comparisons the accepted residual-syndrome probability agrees at
+$N=4$ and $N=12$ rounds to four significant digits for every schedule and
+strength: it is set by the unchecked final round and the terminal wait, not by
+the schedule's steady operation.  Each trial runs the initialization and $N$ rounds, lets every
+qubit idle until the last readout completes, and then applies one noiseless
+check of $S_X$ and $S_Z$ to the data. A trial is accepted if every written
+readout bit and the final check are trivial. The input is the maximally
+entangled state of the two logical qubits with a reference. We propagate all
+Pauli frames exactly under the noise model of Appendix~\ref{app:noise-r45} and
+fit $\ln\Pr(A_N)$ and the logarithms of the fifteen nontrivial logical Pauli
+expectations $f_N(P)$ over $N=5,\dots,20$. Exponentiating the fitted slopes gives the acceptance factor $\alpha$ and the fifteen logical Pauli
+eigenvalues $\lambda_P$ per round. The corresponding probability of a nonidentity logical
+Pauli on accepted runs is $\epsilon_L=\frac1{16}\sum_{P\ne I}(1-\lambda_P)$. We report $\epsilon_L/P$ and the rejection rate
+$-\ln\alpha/P$ per unit time. The SHA-256 record of the analysis protocol,
+including the decision criterion below, predates the first saved
+steady-state results. The finite-noise tables of
+Appendix~\ref{app:noise-r45} were already known~\cite{dataset}.
+The independent implementation reproduces every printed entry of those
+tables (Appendix~\ref{app:steady-protocol}).
+
+\begin{table}[t]
+\caption{Steady memory metrics for four data qubits. $I_2$ is unflagged. The safe schedules use two
+helpers ($S_2$), four helpers ($S_4$), or two helpers on two modes. We propagate each
+finite-round distribution and fit log acceptance and log logical Pauli expectations over
+$N=5,\ldots,20$. The largest absolute log residual is below $4\times10^{-7}$. Units are
+percent per round for $\epsilon_L$, percent per microsecond for $\epsilon_L/P$, and inverse
+microseconds for $-\ln\alpha/P$.}
+\label{tab:steady}
+\setlength{\tabcolsep}{3pt}
+\begin{ruledtabular}
+\begin{tabular}{lccccc}
+Word & $P$ (ns) & $\alpha$ & $\epsilon_L$ & $\epsilon_L/P$ & $-\ln\alpha/P$\\
+\hline
+\multicolumn{6}{l}{$s=1/4$}\\
+$I_2$ & 1341.34 & 0.9183 & 0.1888 & 0.1408 & 0.0636\\
+$S_2$ & 1884.02 & 0.8924 & 0.0510 & 0.0271 & 0.0604\\
+$S_4$ & 1264.02 & 0.8999 & 0.0345 & 0.0273 & 0.0835\\
+two-mode & 1421.34 & 0.9119 & 0.0374 & 0.0263 & 0.0649\\
+\multicolumn{6}{l}{$s=1$}\\
+$I_2$ & 1341.34 & 0.7152 & 1.3052 & 0.9731 & 0.2499\\
+$S_2$ & 1884.02 & 0.6406 & 1.0376 & 0.5508 & 0.2364\\
+$S_4$ & 1264.02 & 0.6612 & 0.7089 & 0.5609 & 0.3273\\
+two-mode & 1421.34 & 0.6957 & 0.7185 & 0.5055 & 0.2552\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/steady_memory.pdf}
+\caption{Conditional logical error (a) and rejection rate (b) per microsecond at four noise
+strengths. $s=1$ is the nominal model of Appendix~\ref{app:noise-model}. Points give the
+model results and lines guide the eye. The arrows in (a) give the ratios for $I_2$ relative
+to $S_2$ at the lowest and highest strengths. The three safe schedules are close on this
+scale.}
+\label{fig:steady}
+\end{figure*}
+
+\emph{Calibration.} For $I_2$ at $s=1$ the per-cycle single-observable errors
+$\epsilon_O=(1-\lambda_O)/2$, in the logical convention of
+Ref.~\cite{vigneau2025}, are $0.64\%$ ($X_{L1}$), $0.27\%$ ($Z_{L1}$), $0.28\%$
+($X_{L2}$) and $0.63\%$ ($Z_{L2}$). They lie inside the range
+$0.25(2)$--$0.91(3)\%$ measured on that device~\cite{vigneau2025}; the
+frozen calibration check required a factor of two. The model gives a Bell-state error of 1.12\% per cycle for $I_2$. The measured value was
+1.01(4)\% with a different fit convention. The model acceptance of 0.715 per round can be
+compared with retained fractions of about 0.67 for product inputs and 0.71 for the Bell
+input~\cite{vigneau2025}. The two largest model errors are on the observables
+flipped by the two hook faults of $I_2$. Reference~\cite{vigneau2025}
+attributes most of its simulated logical error to CZ gates and idling and finds
+a very small MOVE contribution. It does not state the cycle duration; all rates
+per microsecond below use the model periods of Table~\ref{tab:steady}.
+
+\emph{Does the safety premium pay?} The frozen criterion was that $S_2$
+has the lower $\epsilon_L/P$ at every tested strength up to at least $s=1/4$.
+The criterion is met at all four tested strengths. $S_2$ pays $542.68$~ns per round over $I_2$ and two
+more contacts, yet its logical error per unit time is lower by factors $9.7$,
+$5.2$, $2.9$ and $1.8$ at $s=1/8$, $1/4$, $1/2$ and $1$ (Fig.~\ref{fig:steady}).
+Its rejection rate per microsecond is about 5\% lower. The longer period reduces the number
+of contacts per microsecond. Per round, $S_2$ has both a lower logical error and a lower
+acceptance probability. Between $s=1/8$ and $1/4$, $\epsilon_L$ scales as $s^{1.16}$ for
+$I_2$ and $s^{2.05}$ for $S_2$. The single-draw accepted logical mass is zero for
+every safe word and positive for $I_2$, whose four silent contact faults per
+round account for $89\%$ of its $\epsilon_L$ at $s=1/8$. 
+
+The ordering of
+$\epsilon_L/P$ is unchanged when $p_{\rm CZ}$, $p_{\rm MOVE}$ or $p_{\rm raw}$ is
+halved or doubled and for $a_r\in\{300,500,1200\}$~ns; the ratio stays at least
+$1.5$ at $s=1$ and $4.0$ at $s=1/4$. At $a_r=300$~ns the two rejection rates per
+unit time agree within $0.3\%$. 
+
+A post hoc check outside the frozen sensitivity
+grid shows that the comparison is most sensitive to the coherence of the qubits
+outside the resonator, which idle during the readouts: with their $T_1$ and
+$T_2$ halved, the ratio falls to $1.12$ at $s=1$ and $2.68$ at $s=1/4$, and at
+$s=1$ it reaches one when their decoherence rates are $2.4$ times the nominal
+ones (Appendix~\ref{app:steady-protocol}). In the device study~\cite{vigneau2025}, the measured coherence times differ from the
+corresponding nominal model values by factors of at most 1.8. At the model crossover the
+predicted $I_2$ Bell-state error is 1.89\% per cycle, compared with the measured 1.01(4)\%. The safe words with four helpers or two modes,
+reported but not part of the criterion, have $\epsilon_L/P$ within $10\%$ of
+$S_2$, higher rejection rates per unit time, and lower $\epsilon_L$ and higher
+$\alpha$ per round (Table~\ref{tab:steady}).
+
+\emph{Scope.} These are statements about independent Pauli noise with
+homogeneous prices. The reported gain compares $S_2$ with
+its unflagged control $I_2$. Dedicated-flag circuits with extra helpers
+and readouts lie outside that comparison. Leakage, crosstalk and correlated
+faults through the shared resonator are outside the model. The authors of
+Ref.~\cite{vigneau2025} expect leakage to have little effect on their logical
+error rate. A correlated two-qubit fault
+outside the contact channels could defeat a single flag.
+
+\subsection{Experimental comparison on a star with four data qubits and two helpers}
+\label{sec:experiment-prediction}
+
+An experiment can compare the unflagged word $I_2$ and the detecting word
+$S_2$ with the same four data qubits and two helpers of
+Ref.~\cite{vigneau2025}, subject to the timing and concurrency assumptions
+of Sec.~\ref{sec:model}. The safe word adds two HHs per round and changes
+the readout timing. As in Refs.~\cite{linke2017,takita2017}, the two
+protocols can be compared on the same hardware. Use the measured
+period of each schedule to fit the decay at matched elapsed time and
+report the retained fraction together with the conditional error.
+
+In the post hoc analysis, $X_{L1}$, $Z_{L2}$ and the logical Bell state benefit most from
+the safe schedule. At nominal noise, the respective model error rates per microsecond fall
+by factors of 1.9, 2.0 and 2.2. The errors on $Z_{L1}$ and $X_{L2}$ are higher by $6\%$ and
+$10\%$. At $s=1/4$ the three gain factors are $5.8$, $6.4$ and $7.1$, while
+the other two observables agree within $5\%$. The observable and Bell error
+conventions are given in Eq.~\eqref{ns:steady-metrics} and the text
+following it. A device comparison should measure the coherence of
+the waiting qubits as well. At nominal gate and readout error
+probabilities, the model predicts that the aggregate $\epsilon_L/P$
+of the two schedules coincides when the local decoherence rates are
+about $2.4$ times their nominal values.

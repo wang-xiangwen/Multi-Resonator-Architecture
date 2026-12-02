@@ -1,0 +1,227 @@
+\section{Readout-duration slice for three and four helpers}
+\label{app:frontier-r45}
+
+Keep the four-data task and the class
+$\mathcal C_h^{\mathrm{distinct}}$ of
+Appendix~\ref{app:steady-helpers}, including the original
+actual-record deadline \eqref{sh:deadline}.
+Fix $t_M=89.33\,\mathrm{ns}$, $b=90.67\,\mathrm{ns}$ and
+$a_u=p_x=40\,\mathrm{ns}$. Vary only the positive retained-read
+duration $a_r$. Here $p_x$ prices the full replacement channel
+\eqref{sh:PX-channel}. Set
+\begin{equation}
+ B_0=4t_M+10b,\qquad
+ r_0=2t_M+2b,\qquad r_1=r_0+2b,\qquad
+ r_4=5t_M+11b-p_x .
+ \label{fr:breaks}
+\end{equation}
+These are $1264.02$, $360.00$, $541.34$ and $1404.02\,\mathrm{ns}$,
+respectively; in the notation of Eq.~\eqref{st:thresholds} of the main
+text, $r_0=R_3$, $r_1=R_3^+$ and $r_4=R_4$. Write $x_+=\max(x,0)$.
+
+We obtain the upper bounds by retiming the fixed words. For the lower
+bounds, the count of required HHs gives the resonator-work floor.
+Charging the exposed readout windows then gives the three-helper slope
+up to $r_1$.
+
+\begin{theorem}[Fixed-price readout slice]
+\label{fr:theorem}
+For every $a_r>0$ the steady safe infima satisfy
+\begin{align}
+ B_0+\min\{(a_r-r_0)_+,2b\}
+ &\le P_{S,3}^*(a_r)
+ \le B_0+(a_r-r_0)_+ ,
+ \label{fr:h3-bounds}\\
+ B_0&\le P_{S,4}^*(a_r)
+ \le \max\{B_0,(3t_M+9b+a_r+p_x)/2\}.
+ \label{fr:h4-bounds}
+\end{align}
+Consequently the three-helper value is $B_0+(a_r-r_0)_+$
+through $0<a_r\le r_1$, and the four-helper value is $B_0$
+through $0<a_r\le r_4$.
+\end{theorem}
+
+\begin{proof}
+\emph{Count bound.}
+The complete-word and actual-cut reductions of
+Appendix~\ref{app:steady-helpers} give at least eight DATA
+contacts per slot and the singleton obstruction
+of Lemma~\ref{sh:pending}. They use the selective instrument,
+the two held sectors, and the placement of errors at completed
+records. Durations enter neither reduction. In the affine
+stabilizer test, $J_0=0$, $E_0\le h-1$, and
+$J_N\ge2N-h$ by \eqref{sh:exit-information}. The increment
+bounds of Lemma~\ref{sh:increments} therefore imply
+$G_N\ge2N-(2h-1)$, where $G_N$ is the actual HH count.
+The four MOVEs, DATA contacts and HH contacts all serialize
+on the mode. This gives
+\begin{equation}
+ T_N\ge B_0N-(2h-1)b .
+ \label{fr:bus}
+\end{equation}
+The argument applies with arbitrary positive readout and
+replacement durations in the same comparison class.
+
+\emph{Calendars.}
+Use the two attaining words in Appendix~\ref{app:steady-helpers}
+with start dates $s_k=s_0+kP$ and the body intervals of
+Table~\ref{st:calendar-table}. Each body occupies the mode for
+$B_0$. At the common prices all DATA Hs fit since
+$a_u=40\,\mathrm{ns}\le t_M$. Relative to $s_k$,
+the early MX starts at $3t_M+9b$, and the late MX starts at
+$B_0$. Write $E_k,L_k$ for the early and late hosts.
+
+For three helpers, $E_k$ next appears as $L_{k+1}$ at
+the HH pre starting at $s_{k+1}+t_M+b$. Its old MX must
+finish by that start. The late $L_k$ is prepared just after
+its MX and next appears as $E_{k+2}$ at $s_{k+2}$.
+These are the two cross-group helper constraints
+\begin{equation}
+ P\ge2t_M+8b+a_r,\qquad 2P\ge B_0+a_r+p_x .
+ \label{fr:h3-ready}
+\end{equation}
+Together with $P\ge B_0$ they suffice for the footprints
+and local guards. The first inequality gives the threshold
+$r_0$ at $P=B_0$. At the fixed prices the second inequality
+holds for $P=B_0+(a_r-r_0)_+$ throughout $a_r>0$.
+For $a_r\le r_0$, use $r_0+p_x=400\,\mathrm{ns}\le B_0$.
+For $a_r\ge r_0$,
+$2P-B_0-a_r-p_x=B_0+a_r-2r_0-p_x
+\ge B_0-r_0-p_x$.
+
+For four helpers, both hosts next appear in the same roles
+two groups later and each MX is followed by its actual PX.
+The early host must be ready at $s_{k+2}$. The late host
+must be ready at $s_{k+2}+t_M+b$. Both constraints reduce to
+\begin{equation}
+ 2P\ge 3t_M+9b+a_r+p_x,\qquad P\ge B_0 .
+ \label{fr:h4-ready}
+\end{equation}
+This gives the period on the right of \eqref{fr:h4-bounds}.
+At $P=B_0$ the available bound on $a_r+p_x$ is $5t_M+11b$.
+All tied endpoints use the completion-before-start convention
+of Definition~\ref{a:event}.
+
+\emph{Instrument and deadline audit.}
+These dates preserve the order of maps on each carrier and
+keep each crossing helper operation on its complete footprint.
+The fresh DATA calculation of Lemma~\ref{sh:upper-CP}
+applies. Its conditional Kraus operator is
+$\Pi_{v\oplus\beta,u}$, with $\beta=u_{k-1}$ for three helpers
+and $\beta=0$ for four. The needed old early MX in the
+three-helper word has actually finished before the next
+HH pre. The same paid first-use preparations, replacement
+trace sums and source assignments give the full instrument
+under cut interventions. Output latency is bounded for every
+fixed $a_r$.
+
+The operator identities of Table~\ref{st:fault-symbols}
+and the first-use, PX and post-MX cases of
+Lemma~\ref{sh:upper-safety} have the same actual insertion
+locations in the retimed words. The current pair detects
+nonzero current innovations. At zero innovation a nonzero
+residual syndrome is measured by the next executed group,
+which is fault-free under the one-global-fault criterion.
+The early retained-pointer error in the three-helper word
+changes $v_{k+1}\oplus u_k$ and is available by the original
+deadline. Every post-MX pointer error assigned to real PX
+erasure is erased by its own read end plus $p_x$.
+The late read ends after the early read, and the next pair
+ends exactly one period after the late read. Since
+$p_x<B_0\le P$, these erasures precede the deadline.
+The common continuation preserves the harmless
+code--reference and compatible-memory cases. Classical raw
+flips are separate and retain the same decoded effects.
+Thus both stated periods are safe.
+
+\emph{Retained windows for three helpers.}
+For $a_r\le r_0$, the count bound already matches the
+three-helper calendar. For $a_r>r_0$ we have $b<a_r$.
+The signed stock, actual consumer and pruned HH interval
+count through \eqref{sh:weighted-W} use chronological
+completion order and information increments. In particular
+the real counters at the varied price obey
+\[
+ W_N\ge N-(Q_N-I_N)/2-4,\qquad Q_N-I_N\ge0 .
+\]
+The clock argument of Lemma~\ref{sh:readiness} needs
+$b<a_r$ to allow at most one completion on the third host
+during the final HH. Its other time tests use a full read of
+duration $a_r$, the endpoint footprint through $d$, and the
+first possible inert map at $d+b$. In particular
+$f<d+a_r$ implies $f+b<d+b+a_r$ at the hypothetical
+short window. Hence the proof gives $f-d\ge a_r$
+with the actual varied duration. The two dangerous DATA
+markers and mode serialization bound the paid coverage of
+each such window by $r_0+bX_{\rm gap}+bI_{\rm gap}$ as
+in \eqref{sh:gap-slack}.
+
+Set $w=\min(a_r-r_0,2b)$. The real disjoint windows then
+give $\mathcal I_N\ge wW_N-bX_N-bI_N$, with
+$\mathcal I_N$ the mode slack of \eqref{sh:mode-ledger}.
+Inserting the weighted window count gives the finite bound
+\begin{equation}
+ \begin{split}
+ T_N&\ge B_0N+b(Q_N-I_N)-5b+wW_N\\
+ &\ge (B_0+w)N+(b-w/2)(Q_N-I_N)-4w-5b\\
+ &\ge (B_0+w)N-4w-5b .
+ \end{split}
+ \label{fr:finite-window}
+\end{equation}
+Both factors of the term dropped in the last line are
+nonnegative. The reduction from $a_r-r_0$ to $w$
+weakens a numerical credit after counting the real windows.
+The physical reads, their completions and the fault
+contract all use $a_r$. Taking the lower limit for each
+admitted stream and then the infimum proves
+\eqref{fr:h3-bounds}. The count bound and the four-helper
+calendar give \eqref{fr:h4-bounds}.
+\end{proof}
+
+\begin{lemma}[Right-aligned read shortening]
+\label{fr:monotone}
+For fixed other prices and the same interface,
+$P_{S,h}^*(a_r)$ is nondecreasing in $a_r$.
+\end{lemma}
+\begin{proof}
+Given an admitted stream at read duration $r$, replace each
+read interval $[e-r,e)$ by $[e-r',e)$ with $0<r'\le r$.
+The shorter readout occupies a subset of the original interval and still writes its bit at
+$e$.
+The protected host and anchor had no intervening operation
+after the old start, so the local guard and causal
+predecessors remain valid at the new start. All non-read
+records keep their dates. Each read keeps its kind,
+physical operand, occurrence identity, written raw and
+preassigned source group. Its quantum map and raw write
+still occur at $e$. The three post-read Pauli alternatives
+therefore have the same time, operand and placement after
+the write, and the separate raw-flip alternative changes
+the same actual bit. Faults at every other record are
+unchanged. For each nominal or faulty history the maps
+and writes at every cut and completion date coincide.
+The two actual ends defining each deadline
+\eqref{sh:deadline} and the entire completed prefix at
+that deadline coincide as well. The full instrument,
+decoder, accepted continuing memory and cut separation
+are preserved, so the same period is feasible at $r'$.
+\end{proof}
+
+At $a_r=800\,\mathrm{ns}$, \eqref{fr:h3-bounds} and
+\eqref{fr:h4-bounds} give
+\begin{equation}
+ 1445.36\,\mathrm{ns}\le P_{S,3}^*(800\,\mathrm{ns})
+ \le1704.02\,\mathrm{ns},\qquad
+ P_{S,4}^*(800\,\mathrm{ns})=1264.02\,\mathrm{ns}.
+ \label{fr:800}
+\end{equation}
+The two-helper law of Theorem~\ref{thm:steady-price}
+gives $P_{S,2}^*(800\,\mathrm{ns})=1884.02\,\mathrm{ns}$.
+More generally its safe value exceeds $B_0$ for
+$a_r>t_M+b$. The three-helper lower bound is strict
+above $B_0$ for every $a_r>r_0$, and four helpers attain
+$B_0$ through $r_4$. Among the admitted budgets $h\ge2$,
+the least reaching $B_0$ is therefore two for
+$0<a_r\le t_M+b$, three for $t_M+b<a_r\le r_0$,
+and four for $r_0<a_r\le r_4$.
+

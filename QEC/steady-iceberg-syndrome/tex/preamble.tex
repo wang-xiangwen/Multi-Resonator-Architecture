@@ -1,0 +1,52 @@
+\documentclass[aps,prx,reprint,onecolumn,11pt,a4paper,longbibliography,nofootinbib]{revtex4-2}
+\usepackage[a4paper,hmargin=30mm,vmargin=27mm]{geometry}
+\linespread{1.065}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage{stmaryrd,mathrsfs,booktabs,longtable,array,tabularx,calc,etoolbox,enumitem}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\usepackage{microtype}
+\SetSymbolFont{stmry}{bold}{U}{stmry}{m}{n}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\newcounter{none}
+\makeatletter
+\providecommand*{\theHnone}{}
+\renewcommand*{\theHnone}{none.\arabic{none}}
+\@ifundefined{LTcaptype}{%
+  \newcommand*{\LTcaptype}{table}%
+  \pretocmd{\longtable}{%
+    \ifdefstring{\LTcaptype}{none}{%
+      \let\c@table\c@none
+      \let\thetable\thenone
+      \let\theHtable\theHnone
+    }{}%
+  }{}{\PackageError{longtable-counter-shim}{Failed to install counter shim}{Check longtable.}}%
+}{}
+% This source supplies its bibliography directly and has no endnote database.
+\let\auto@bib@innerbib\@empty
+\let\auto@bib\@empty
+\let\write@bibliographystyle\relax
+\makeatother
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlist{nosep}
+\setlength{\emergencystretch}{2em}
+\setcounter{secnumdepth}{3}
+\clubpenalty=10000
+\widowpenalty=10000
+\numberwithin{equation}{section}
+\hypersetup{pdftitle={Resonator and Helper Budgets for Steady Iceberg Syndrome Extraction},pdfauthor={Xiangwen Wang},pdfsubject={Fresh syndrome instruments, actual-record fault detection and exact steady periods}}

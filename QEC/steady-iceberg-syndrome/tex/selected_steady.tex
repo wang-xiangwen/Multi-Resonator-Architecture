@@ -1,0 +1,1035 @@
+\section{A complete proof of the steady readout law}
+\label{app:steady}
+
+This appendix gives the four-data specialization of
+Theorem~\ref{thm:steady-price}. The native factors,
+closed palette, complete footprints and completion convention are specified
+in Appendix~\ref{app:A-native}. The temporal interface and ongoing fault
+acceptance rule are restated below. No unexecuted ideal syndrome round or
+final code projection is credited.
+
+The proof first bounds how much undelivered syndrome the helpers can
+store. It then uses hook faults to force an HH in each interior visit
+and to exclude dangerous contacts from readout gaps. These two counts
+give a time bound that also charges schedules with extra HHs.
+
+\subsection{Temporal contract and the optimization domain}
+\label{st:contract}
+
+The persistent data are $D_0,\ldots,D_3$ and the persistent helpers are
+$A,B$. A single complete capacity-one mode is incident to all six
+carriers, whose private anchors are distinct. Let
+\[
+ S_X=X_0X_1X_2X_3,\quad S_Z=Z_0Z_1Z_2Z_3,\qquad
+ \Pi_{xz}=\tfrac14(I+(-1)^xS_X)(I+(-1)^zS_Z).
+\]
+The positive code projector is $P_{\mathcal C}=\Pi_{00}$. Its code has
+two logical qubits and distance two: every nonidentity one-site Pauli
+anticommutes with a check, whereas a uniform two-site $X$ is a logical
+Pauli. Every nonidentity stabilizer has support four.
+
+A fixed stream has physical cuts $c_0<c_1<\cdots$. Between successive
+cuts all data records and exactly two complete helper-owned residence
+episodes finish. There are four MOVEs per physical slot. Only helper-local
+ACTs can cross a cut; their entire footprints remain protected until
+completion. The mode is ready-empty and every carrier is local at a cut.
+Both episodes can have the same owner. Additional HH and DATA contacts,
+repeated visits and all legal paid local Cliffords or replacements are
+allowed. The program, dates, record assignments and classical interpretation
+are fixed and nonadaptive. Startup is a finite, paid prefix.
+
+The two prescribed writers in assigned record group $k$ are actual
+retained MX occurrences $u_k$ on $A$ and $v_k$ on $B$. The assignment is
+part of the protocol and is not changed when their dates cross cuts.
+There is no extra flag-output allowance. Whenever the underlying occurrence
+contract already admits another retained binary read, the lower-bound
+word ``read'' includes it at the same duration $a_r$, including native
+MZ where legal. This convention grants neither additional occurrences
+nor a free rotated basis; actual rotations remain paid ACTs. It reduces
+to the prescribed MX occurrences in an MX-only contract.
+
+\begin{definition}[Fresh stream and ongoing detection]\label{st:stream-def}
+An ideal stream implements the full ordered instrument $\{\Pi_{xz}\}$
+in each slot on arbitrary physical data--reference inputs, under every
+allowed intervention between cuts. Its logical output is a fixed causal
+$\mathbb F_2$ function of the actual public history, with uniformly bounded
+label-delivery latency. In particular, a tester may save an old data output
+in an inaccessible reference and inject an independent fresh input at the
+next cut. Neither the saved data nor an erased helper environment returns
+to the native hardware or the raw decoder.
+
+For ongoing $\mathrm{SFED}_{\rm str}$, use uninterrupted code--reference
+input and at most one actual-record FM1 insertion in the entire stream.
+FM1 includes all three post-ACT/MOVE Paulis, all fifteen post-QRCZ Paulis,
+and a separate flip of an individual measurement raw; a post-read Pauli
+acts after its channel and raw write. Every positive nominal code trajectory
+must be accepted. For a fault in the protocol's original assigned record
+group $k$, the deadline is
+\begin{equation}\label{st:deadline}
+ d_k=\max\{e(u_{k+1}),e(v_{k+1})\}.
+\end{equation}
+The detector can use \emph{every} raw actually completed by $d_k$.
+Group names do not make a raw available early, and a crossing record is
+not reassigned by its completion time to obtain a later deadline.
+An undetected branch must give the physical identity code channel on
+every code--reference input, with compatible continuing helper memory.
+The memory cannot conceal a later change of the ideal code process or
+of its required labels. No unexecuted $P_{\mathcal C}$ projection or
+hypothetical extra round counts as detection or harmlessness.
+\end{definition}
+
+The following lower bounds use faults that remain harmful and silent in
+all continuations; hence they do not depend on weakening a deadline.
+The explicit upper below meets the actual fixed assignment
+\eqref{st:deadline}, including post-MX faults. Finite fault-safe shutdown
+is not part of this ongoing objective.
+
+For a fixed admitted stream $\pi$ put
+\begin{equation}\label{st:period-def}
+ P(\pi)=\liminf_{N\to\infty}\frac{c_N-c_0}{N}.
+\end{equation}
+No contact or entropy rate is assumed to exist. $P_I^*$ and $P_S^*$ are
+the infima of~\eqref{st:period-def} over ideal streams and over ideal
+streams satisfying Definition~\ref{st:stream-def}, respectively. All
+prices are fixed, finite and positive as $N$ grows. Write
+$L=\iota+\varrho$, and denote the QRCZ, unitary-ACT and read durations
+by $b,a_u,a_r$. The MOVE count of a finite horizon is separate from
+these duration symbols.
+
+\subsection{Four data operators conditioned on the helper sectors}
+\label{st:words-section}
+
+\begin{lemma}[Fresh common words]\label{st:words}
+Every episode meets each datum. Expanding the two held physical-$Z$
+sectors gives four independent common product-unitary data words
+$W_{st}=V_tU_s$, $s,t\in\{0,1\}$, whose span is
+\[
+ \mathcal T=\operatorname{span}\{I,S_X,S_Z,S_XS_Z\}.
+\]
+Each $W_{st}$ is a unit phase times a different member of this matched
+Pauli group. There are independent positive generators $P,Q$ of the
+same group and unit phases $\alpha,\beta$ such that
+\begin{align}
+ U_1&=\alpha U_0P,&V_1&=\beta QV_0,\label{st:ratios}\\
+ U_sP_p&=\alpha^s(-1)^{ps}U_0P_p,
+   &P_p&=(I+(-1)^pP)/2.\label{st:Hp}
+\end{align}
+These are operator identities on the full $P$-eigenspace, not assertions
+that a physical partial data prefix has already measured $P$.
+\end{lemma}
+\begin{proof}
+Use a legal fresh-input test at the slot entry, independently of incoming
+helper memory. Purify that memory if necessary, and refine hidden reset
+rows and the eventual terminal trace. Save the slot's data at its cut;
+fix independent future inputs and wait until its label is delivered.
+The positivity argument underlying Proposition~\ref{a:choi} gives,
+for each decoded label,
+\[
+ \sum_\gamma|K_{xz,\gamma}\rangle\!\rangle
+ \langle\!\langle K_{xz,\gamma}|
+ =|\Pi_{xz}\rangle\!\rangle\langle\!\langle\Pi_{xz}|.
+\]
+Every fine operator is therefore a scalar $\Pi_{xz}$. This uses the
+complete output process, not a two-bit marginal at the cut.
+
+All owned CZs of one episode collapse to one physical-$Z$ sector because
+the owner cannot ACT or be a local operand while held. Fixing the two
+sectors leaves only products of one-data unitaries; all HHs, guest maps,
+initial-memory indices and future contractions remain coefficients.
+The four $\Pi_{xz}$ are independent, so the at-most-four common words
+must be independent and span $\mathcal T$. The single-datum argument
+of Lemma~\ref{a:singleton} applies without a product-helper premise:
+if datum $j$ met only one episode, its local operator space in every
+fine $K$ would have dimension at most two. But $\Pi_{xz}$ has operator
+Schmidt rank four across $j\mid\bar j$, from its four distinct Pauli
+terms on both sides. Thus it meets both episodes. In particular each
+episode has at least four actual DATA QRCZs.
+
+For completeness, a product operator in $\mathcal T$ is a matched Pauli
+up to scalar. Expand its one-site factors in the Pauli basis. The support
+of a tensor product is a Cartesian product of the local nonzero supports,
+whereas $\mathcal T$ contains only the four matched tuples. Two local
+choices would create an unmatched tuple. Hence each local support is a
+singleton and all four rays match. Each unitary word consequently is a
+unit phase times one matched Pauli, with four different words.
+
+The serial episodes give
+$W_{11}=W_{01}W_{00}^\dagger W_{10}$. Their four distinct matched values
+make $W_{00}^\dagger W_{10}$ and $W_{01}W_{00}^\dagger$ independent
+group generators up to phases, proving~\eqref{st:ratios} and
+\eqref{st:Hp}. No HH, occurrence or public record has been deleted.
+\end{proof}
+
+For fixed joint syndrome, the \emph{complete} helper/public channel is
+therefore the original helper coefficient network with two independent
+character phases, one on each held owner. The first phase can be placed
+anywhere in its own episode and the second anywhere in the other, since
+owner $Z$ commutes with every owned DATA/HH CZ and every guest map.
+A common data phase is global. Local owner maps between episodes, including
+an unread same-owner $H$, stay between the two phases. This exact
+fixed-syndrome representation is not a physical deletion of partial data.
+
+If $L_0$ is any logical Pauli of the target code and
+$L'_0=V_0^\dagger L_0V_0$, then
+\begin{equation}\label{st:logical-passage}
+ L'_0U_s=U_sL_0,\qquad V_tL'_0=L_0V_t.
+\end{equation}
+Indeed $V_0U_s$ is a matched stabilizer up to phase, and $L_0$ commutes
+with both independent generators. These identities retain every later
+sector and prevent an uncounted later-owner tag.
+
+\subsection{Memory capacity and a full code--reference test}
+\label{st:memory-section}
+
+\begin{lemma}[Actual read count]\label{st:read-count}
+In any $N$ consecutive complete slots the number $n_r$ of actual binary
+read completions satisfies $n_r\ge2N-2$.
+\end{lemma}
+\begin{proof}
+Privately choose $N$ independent uniform syndromes, supply a fixed logical
+state in each corresponding eigenspace, and protect every old output at
+its cut. Supply only independent code inputs afterwards. Condition the
+whole actually completed past history. At the final cut the only
+future-accessible secret-bearing quantum input consists of the two
+helpers, dimension four. An active local ACT still protects that same
+factor; its fixed descriptor and unpublished outcome are not additional
+registers. Erased environments and protected data cannot help the decoder.
+
+For each fixed $n_r$-bit transcript at most four secret strings can have
+nonzero pairwise orthogonal helper supports. Otherwise no common future
+channel could recover them with zero error. Trace preservation supplies
+an output for every one of the $4^N$ secret preparations. Hence
+$4^N\le4\,2^{n_r}$. Old labels, gauge, arbitrary read phases and delivery
+latency do not change this support count. The fixed calendar is the same
+under this ideal information test and under the safety test.
+\end{proof}
+
+Use an encoded logical Bell state of the two logical qubits and an
+untouched reference as a necessary nominal safety input. It is a
+stabilizer state. At a cut, ideal code--reference identity has a pure
+output, so it factors from the entire accessible helper memory even
+conditional on a positive actually completed public prefix. Reachable
+conditional helper densities are mixed stabilizer densities. A mixed
+two-qubit stabilizer density is separable: rank four gives $I/4$, and
+rank two has one Pauli generator and is a mixture of product Pauli
+eigenstates. A pure two-qubit stabilizer is product or locally Bell.
+Positive decompositions are mathematical refinements, never extra public
+values. If a secret-independent mixture implements the exact projector
+instrument, rank-one Choi positivity applies componentwise; normalization
+of each component and $\sum q_{xz}\Pi_{xz}=I$ force $q_{xz}=1$. The same
+argument on $P_p$ applies to a middle preparation independent of the
+remaining character. This justifies the normalizations used next.
+
+\subsection{Local logical absorption and continuing old labels}
+\label{st:local-section}
+
+A transverse owner Pauli propagated through the DATA part of an episode
+has a Pauli suffix ratio. In the final target frame it starts at support
+four and ends at zero, changing at most one site per DATA contact.
+DATA Cliffords rotate rays, not support; repeated visits are allowed.
+For the first episode use the product-$V_0$ frame. At an actual
+post-DATA cut of support two, the current DATA operand can cancel both
+syndrome bits. The one-site Pauli-to-syndrome map is bijective. The
+result is nonzero, has support at most three and is not a stabilizer;
+it is a genuine logical Pauli. Choosing owner $X$ versus $Y$ compensates
+the extra owner-$Z$ backaction while keeping this same DATA tail. These
+are actual owner/current-DATA alternatives among that QRCZ's fifteen
+FM1 insertions.
+
+\begin{lemma}[Data-only pointer and no-export row]\label{st:local-hook}
+A DATA-only episode whose owner has a positive pure transverse pointer
+component independent of the remaining check has an absorbed logical
+hook. A longitudinal component cannot implement that check. The same
+obstruction holds for a separable stabilizer mixture, and for an actual
+owner read or complete replacement after a dangerous cut with no
+intervening helper export. A disjoint guest rank-one row can be fronted
+through the selected DATA/fault factors; on a second episode its
+probability is normalized only on $P_p$.
+\end{lemma}
+\begin{proof}
+Retain the full DATA word and choose the support-two actual cut above.
+The current DATA Pauli cancels its final syndrome; its propagation adds
+only an owner-$Z$ bit, so owner $X/Y$ can be calibrated to the transverse
+pointer stabilizer after the complete DATA word on the code. That tag
+acts as a scalar. The DATA part is a nontrivial logical and
+\eqref{st:logical-passage} carries an early logical through the complete
+other episode. No future native operation can distinguish the resulting
+state from another valid nominal logical input. Nominal acceptance thus
+accepts a harmful referenced logical component.
+
+A longitudinal pointer fixes the held sector; every complete fine data
+operator then misses two of the four common-word coefficients of each
+$\Pi_{xz}$. For the late episode use the rank-two second-check instrument
+on $P_p$. The componentwise positivity/normalization just established
+excludes a positive longitudinal escape. A separable stabilizer mixture
+is a positive sum of pure product components; one calibrated fixed fault
+on a positive transverse component already violates the rank-one accepted
+identity channel, and positive terms cannot cancel it.
+
+For an owner row after RETURN, pull its actual local Clifford chain back
+to RETURN. A transverse read obeys $P_yMP_y=(-1)^yP_y$ and, more directly,
+$P_yM=(-1)^yP_y$, on arbitrary entangled input. A full replacement
+absorbs the outputless tag in its complete TP sum,
+$\mathcal R(M\omega M)=\mathcal R(\omega)$; its hidden row is not an
+observed axis. An effective $Z$ row fixes the held sector and fails the
+four-word criterion. With no helper export before that event, other-helper
+maps commute with the owner tag. The full actual raw prefix is retained.
+
+A guest row acts on neither the owner nor the DATA fault. Before any
+intervening HH it can be fronted through those disjoint factors, retaining
+its whole earlier local chain. On a pure helper refinement it makes the
+owner pure. For the first episode this is a fresh-independent preparation;
+for the second, keep the entire first coefficient chain and use only
+\eqref{st:Hp}. A $Z$ component loses the remaining character and a
+transverse one gives the same absorbed hook. Taking the first effective
+rank drop, or conditioning the complete earlier prefix, avoids using an
+arbitrary later outcome as a detector selector. One fixed legal fault
+with a positive harmful component suffices; it is not chosen at runtime.
+\end{proof}
+
+\begin{lemma}[A complete entangled alphabet cannot be locally read]
+\label{st:Gram}
+Let four pure orthogonal two-helper states form a complete basis and
+contain one entangled member. A TP local instrument whose every fine
+product Kraus row has a rank-one factor cannot preserve perfect
+recoverability of those four labels, even with arbitrary future HHs.
+\end{lemma}
+\begin{proof}
+For fixed public outcome, perfect recovery forces the positive output
+supports for different labels to be orthogonal. Thus every fine
+$K=A\otimes B$ has $K^\dagger K$ diagonal in the complete input basis.
+TP ensures a fine row with positive weight on the entangled member.
+It is then a positive-eigenvalue eigenvector of $K^\dagger K$. If
+$A$ has rank at most one, the range of
+$A^\dagger A\otimes B^\dagger B$ lies in a fixed one-dimensional factor
+tensored with the other qubit and contains no entangled vector. The same
+holds if $B$ has rank at most one. This contradicts that eigenvector.
+Private refinements are kept positive, not supplied to the decoder;
+later common channels cannot recover lost distinguishability.
+Only one member need be entangled, not all four or a particular Bell basis.
+\end{proof}
+
+\begin{lemma}[Saturated alphabets and a fresh slot]\label{st:saturated}
+A continuing ideal stream cannot enter its next fresh slot with four
+undelivered private old labels forming a complete pure orthogonal helper
+basis containing an entangled member, conditional on one common positive
+public history. This includes a previous transcript whose full law is
+independent of all four old labels.
+\end{lemma}
+\begin{proof}
+Before the next first IN there are only local helper channels and
+data-only operations on a fresh independent input. Any completed
+rank-one local event in that prefix gives a complete local instrument
+with a rank-one factor in each fine row. Lemma~\ref{st:Gram} contradicts
+old-label recovery. Thus that prefix has only committed unitary helper
+maps. A pending map on the other helper is still a common future channel,
+not an additional factor.
+
+Use the complete fixed-syndrome representation after
+Lemma~\ref{st:words}. Choose two new syndromes with equal second character
+and opposite first character. The first owner cannot ACT while held;
+its new character phase may be placed immediately after first IN and
+pulled back through its prior local unitary to a one-helper Pauli at the
+old cut. It commutes with the other helper's local prefix. All old-label
+and new-bit dependence is therefore the input to one common future
+channel on helper dimension four. It would have to distinguish eight
+normalized states (four old labels times two independent new values),
+which is impossible in dimension four. Both data outputs are protected;
+the phase representation is an identity of the complete channel, not an
+assertion about a physical partial DATA state. This also handles earlier
+other-helper outcomes and a same-owner second episode.
+\end{proof}
+
+\begin{lemma}[Common frontier and the previous last owner]
+\label{st:backlog}
+Suppose all dependence on a current fresh syndrome is placed in a
+normalized no-public helper prefix of dimension four, followed by one
+common channel. Then the previous complete slot's private label is
+already a zero-error function of the actual entry history. This requires
+a real read of the previous last owner after its RETURN and by that
+entry. On a nominal code trajectory the entering helper state is then
+separable.
+\end{lemma}
+\begin{proof}
+Privately choose an old syndrome $T$ in the preceding complete slot,
+protect its output at the entry under consideration, and inject an
+independent current syndrome $S$. Fix the entire actual entry history
+$h$, with $m_h$ supported old labels. The no-public normalized prefix
+supplies $4m_h$ nonzero states in dimension four to the same future
+channel. Exact joint recovery gives $4m_h\le4$, so $m_h=1$. This is an
+information fact, not a requirement that the prescribed decoder already
+printed the label.
+
+In the preceding slot change only its second independent character.
+The complete helper histories differ by physical $Z$ on the last owner
+$E$. That phase can be placed at the end of its held episode: every
+owned DATA/HH CZ commutes with it and no owner ACT or guest use is legal
+while held. After its last RETURN all nonlocal contacts of that slot
+have ended. If no actual read on $E$ completed after RETURN and by the
+cut, its suffix there is outputless TP (or an unfinished identity input).
+Tracing $E$ gives
+\[
+ \operatorname{Tr}_E\Lambda_E(Z_E\omega Z_E)
+ =\operatorname{Tr}_E\omega
+ =\operatorname{Tr}_E\Lambda_E(\omega).
+\]
+Other-helper selective maps commute with this trace. The two distinct old labels thus give the same distribution of the complete public record,
+including earlier readouts and correlations with the guest. It cannot determine $T$ with
+zero error. A real post-RETURN read of $E$ is therefore necessary.
+
+That rank-one completion is after all previous nonlocal contacts.
+Conditioned fine rows separate $E$ from the other helper, and subsequent
+local maps, including any legal cut-crossing ACTs, cannot regenerate
+entanglement. Their hidden sum is a separable stabilizer mixture at the
+entry. A first payload after paid startup need not have a preceding
+complete fresh slot and retains a finite boundary exception.
+\end{proof}
+
+\subsection{A flag in each episode is necessary}
+\label{st:flags-section}
+
+\begin{lemma}[Per-episode HH placement]\label{st:per-episode}
+Every interior safe slot has at least one actual HH in each of its two
+episodes, allowing arbitrarily many HHs in the other episode.
+\end{lemma}
+\begin{proof}
+First consider a slot with no HH. The fixed-syndrome helper instrument
+is local, even for same-owner reuse. A separable entering component is
+unsafe by Lemma~\ref{st:local-hook} applied to the DATA-only first owner.
+The only remaining nominal stabilizer entry is pure entangled.
+Any first rank-one completion is also impossible. Before or during the
+DATA-only prefix it can be fronted to a pure first pointer; between the
+two DATA words its probability is normalized on $P_p$ and makes the
+late pointer pure. A longitudinal component loses the required character
+and a transverse one absorbs the actual hook. A row on an earlier owner
+can be fronted through the other owner's DATA; a late-owner row after
+RETURN is the no-export case of Lemma~\ref{st:local-hook}. For same-owner
+midread, the actual row prepares that same owner's second pointer, and
+an unused-helper row commutes with both DATA words. These cases exhaust
+the two helpers' legal positions and keep all preceding raw values.
+Thus no actual raw completes in the slot. Four private new syndromes
+must consequently leave four normalized orthogonal helper states, a
+complete pure basis. The nominal member remains entangled under the
+local unitary code process. Lemma~\ref{st:saturated} forbids continuation.
+
+Suppose all helper--helper contacts occur in the first visit. Let $F$ be the last of them.
+Any rank-one completion after $F$ is impossible: a guest/early-owner row
+can be fronted before the entire DATA-only late word and normalized
+only on $P_p$; a later-owner post-RETURN row is no-export. These are
+Lemma~\ref{st:local-hook}, with the entire early coefficient chain kept.
+Every actual public completion is therefore before $F$. Put the first
+character phase after $F$ within its held episode, and the second at
+its later interface. The whole completed transcript is blind to both
+new characters, not merely marginally blind one bit at a time.
+Conditional on each positive transcript the four exit helper states
+again form a complete pure orthogonal basis. If its nominal member is
+product, reverse the local unitary code maps after $F$ in the complete
+fixed-code coefficient representation, not in a physical partial DATA
+marginal; this gives a
+pure product preparation for the DATA-only late episode, which is unsafe.
+If it is entangled, Lemma~\ref{st:saturated} excludes the next fresh slot.
+The number of HHs before $F$ was never bounded.
+
+Finally, suppose all helper--helper contacts occur in the second visit, and let $F$ be the
+first of them. A separable entry gives an absorbed hook in the DATA-only first
+episode, so the nominal entry would have to be entangled. No rank-one
+completion before $F$ is possible. A row before/during the first DATA
+fronts to a product pointer; a first-owner post-RETURN row absorbs its
+early logical with no export; an other-helper row commutes with the
+relevant DATA and fault. Longitudinal rows lose first-sector support,
+and the same-owner/unused-helper alternatives are covered as above.
+Hence the helper prefix through both character insertions and before
+$F$ is unitary, publishes no new raw, and contains all new-syndrome
+dependence in dimension four. Lemma~\ref{st:backlog} makes the actual
+nominal entry separable, contradicting its necessary entanglement.
+This last step needs the preceding complete fresh slot, explaining the
+finite initial exception. All three exclusions preserve the original
+word, readout assignments and legal local ACT crossings.
+\end{proof}
+
+\subsection{Dangerous DATA records cannot share an active read window}
+\label{st:gap-section}
+
+All statements in this subsection use the actual uninterrupted code--reference
+trajectory. The eigenspace restriction $P_p$ is an operator identity, not
+an intervention in the faulty process. Order all actual HH records globally.
+Their footprints include both helpers, so a complete retained read lies
+between consecutive HHs. Call such a gap \emph{active} if it contains an
+actual legal binary readout. The same convention applies to a finite
+horizon's two outer half gaps. No occurrence or readout is added.
+
+Call a DATA record \emph{dangerous} if an allowed owner/current-DATA
+post-Pauli can give a nontrivial zero-syndrome logical with a calibrated
+transverse owner tag. The definition is about the record's actual support
+and completion, not a hypothetical idle fault.
+
+\begin{lemma}[General active-gap obstruction]\label{st:gap}
+An active HH-free gap cannot contain a dangerous DATA record of any
+episode, regardless of the number of HHs elsewhere.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{st:per-episode} every interior episode contains an HH.
+Thus a gap can meet at most the two adjacent partial episodes; it does
+not conceal an intervening complete HH-free episode. Keep the whole
+actual earlier public prefix and hidden positive refinements. Use the
+first effective rank-one completion in the gap, rather than selecting
+an arbitrary later read while ignoring an earlier postfault response.
+If this row is before the fault its product component is an actual
+preparation; if after it on the guest, their supports are disjoint.
+A single fixed Pauli choice on a positive component suffices to violate
+the accepted identity Choi ray. No future outcome is granted to the detector.
+
+Let $O$ own the selected DATA record and let $G$ be the other helper.
+While $O$ is held all local rows are on $G$. Every past helper factor of
+that episode commutes with its ideal controlled-DATA word: HH is
+$\operatorname{CZ}_{OG}$ and guest maps act only on $G$. They also
+commute with DATA-only ACTs. Collect the past helper factors before the
+DATA prefix and the future factors after the DATA suffix, preserving
+their helper order. Schematically a fine faulty factor is
+\[
+ C_+\,D_+\,F_{Oj}\,D_-\,C_-.
+\]
+Here $F_{Oj}$ stays after its original DATA prefix; no HH in $C_-$ or
+$C_+$ is moved across it. If the first guest row was after the fault,
+its intervening guest-local chain commutes with $F_{Oj}$ and can be
+put on the before-fault side, after all past HHs. The last factor of
+that past chain is then a rank-one $G$ row. In a positive pure helper
+component it leaves a pure owner pointer before the complete DATA word.
+
+For a first episode this fronted preparation is fresh-independent.
+For a second, retain the entire first-episode coefficient prefix,
+including all its HHs, and normalize only using~\eqref{st:Hp} on $P_p$.
+A longitudinal owner loses the required selective character. A transverse
+owner has a Pauli stabilizer after its complete code DATA word; calibrate
+the actual $X/Y$ hook to that axis, including the owner-$Z$ backaction.
+The helper tag is scalar before $C_+$, while the DATA carries a nontrivial
+logical. Equation~\eqref{st:logical-passage} retains the other DATA word
+and all its helper coefficients. A later HH can only act on the already
+identical continuing memory with another valid nominal logical input;
+it cannot recover a lost distinction.
+
+An owner row in this same gap cannot be within its held interval. Before
+IN, the absence of an intervening HH makes it a pure preparation and the
+preceding argument applies. After RETURN, pull its actual local read axis
+back to the endpoint. Transverse projector rows absorb the tag on arbitrary
+entangled input; a whole replacement absorbs it in the complete TP sum.
+An effective longitudinal row fixes the held bit and misses two common
+words. This is Lemma~\ref{st:local-hook}, without a product-entry premise.
+If adjacent other-owner DATA occur before the row, the owner-local tag
+commutes with them; the logical is carried as a valid logical input via
+\eqref{st:logical-passage}, rather than deleting those DATA.
+
+A physically old guest row can be taken to the current code cut through
+its disjoint remaining DATA; a physically next-slot row before the next
+HH either precedes its own IN or acts on the other helper. These are the
+same actual endpoint alternatives, with no extra memory at a cut.
+Earlier committed raws are retained; private reset indices are summed,
+not treated as detector values. The faulty positive component has the
+nominal complete public law and compatible nominal pointer component,
+but a nontrivial logical on a referenced code state. Nominal acceptance
+therefore cannot reject it at the deadline or at any later time. This
+contradicts ongoing safety and proves the lemma.
+\end{proof}
+
+The obstruction is narrower than a ban on internal guest reads. For
+example, a local $Z$ read of a guest initially in $|+\rangle$, after
+$\operatorname{CZ}_{OG}$, has branch
+\[
+ (I\otimes\langle z|)\operatorname{CZ}_{OG}
+                 (I\otimes|+\rangle)=2^{-1/2}Z_O^z.
+\]
+The random phase can be tracked, and a later HH can re-entangle the
+pointer. The retained $Z$-read-then-$H$ version is also the full branch
+instrument of paid $H$ followed by MX, since $HP_z^Z=P_z^XH$. No free
+basis change or extra raw is involved. Lemma~\ref{st:gap} only excludes
+such a read if a dangerous cut lies in that \emph{same} active gap;
+the next re-entangling HH is then too late to reveal an absorbed logical.
+
+\begin{lemma}[Two distinct dangerous DATA records]\label{st:two-danger}
+Every episode contains two distinct dangerous DATA records. Their whole
+primitive intervals are outside every actual read interval.
+\end{lemma}
+\begin{proof}
+The physical suffix-support walk starts at four and ends at zero and
+changes at most one site at a DATA QRCZ. Choose a post-DATA cut $c_2$
+of support two. The current-site syndrome correction used in
+Lemma~\ref{st:local-hook} gives a nonzero zero-syndrome logical of
+support at most three, with the owner tag calibrated by $X/Y$.
+
+There is a later actual step $c_1$ from support two to support one.
+Let $j$ be its current DATA operand. Decreasing the support removes
+$j$; the remaining singleton is on $k\ne j$. Choose an actual Pauli
+on $j$ whose final one-site image cancels the singleton's two syndrome
+bits. This is possible because the one-site syndrome map is bijective.
+The result has exactly support $\{j,k\}$, is nonzero and zero-syndrome,
+and hence is not a stabilizer. Repeated future contacts with $j$ add
+only an owner-$Z$ backaction, again compensated by owner $X/Y$.
+For the first episode the product-$V_0$ frame preserves one-site
+bijectivity and~\eqref{st:logical-passage}. The fault acts only on
+$O,j$, not on the unvisited operand $k$, and is one of that actual
+QRCZ's fifteen alternatives.
+
+The postcut weights are two and one, so $c_2,c_1$ are distinct actual
+records. They are two \emph{alternative} single faults, not two
+simultaneous insertions. Lemma~\ref{st:gap} makes each containing HH
+gap inactive. A read intersecting any positive portion of a DATA
+primitive would lie wholly in that same gap and activate it; an HH
+cannot split the shared-owner DATA primitive. Both data contacts, each of duration $b$, are therefore disjoint from every readout
+interval. Same-date disjoint
+completions commute and do not move the fault through an HH.
+\end{proof}
+
+\begin{lemma}[A unique-HH episode excludes three DATA records]
+\label{st:unique}
+If an episode has exactly one HH, at most one of its adjacent HH gaps
+is active, and at least three DATA records are outside all read coverage.
+\end{lemma}
+\begin{proof}
+Choose the ordered records $c_2,c_1$ of Lemma~\ref{st:two-danger}, and
+a later actual $c_0$ at which the suffix goes from one to zero. These
+are three distinct records; reaching the support-two cut $c_2$ already
+requires at least two DATA records from the initial support four.
+Let $F$ be the unique HH, with order understood on its shared owner.
+If $c_2<F<c_1$, both adjacent gaps contain a dangerous record and are
+inactive, so all at-least-four DATA contacts are uncovered. If both
+dangerous records precede $F$, its preceding gap is inactive and contains
+at least three DATA records: at least two through $c_2$, then $c_1$.
+If both follow $F$, its following gap is inactive and contains the three
+records $c_2,c_1,c_0$. The opposite gap alone may then be active.
+Endpoint ties preserve this record order. This proves both assertions
+without a DATA-once assumption or an omitted HH-endpoint fault.
+\end{proof}
+
+\subsection{Full-stream occupation and the lower period}
+\label{st:lower-section}
+
+Take $N$ complete interior slots. Let $q_D$ and $q_H$ count actual DATA
+and HH QRCZs, put $Q=q_H-2N$, and let $h_2$ count episodes having at least
+two HHs. Lemmas~\ref{st:words} and \ref{st:per-episode} give
+\[
+ q_D\ge8N,\qquad 0\le h_2\le\min(Q,2N).
+\]
+Unique-HH episodes exclude three DATA records and every other episode
+excludes two. The paid DATA duration that can overlap an actual read
+therefore has contact count at most
+\begin{equation}\label{st:DATA-coverage}
+ q_{D,\rm read}\le q_D-3(2N-h_2)-2h_2=q_D-6N+h_2.
+\end{equation}
+All repeats remain actual records in $q_D$.
+
+Write $u=\max(\iota,\varrho)$ and $v=\min(\iota,\varrho)$ only in this
+paragraph. A unique-HH episode has its IN and RETURN on opposite sides
+of its HH; by Lemma~\ref{st:unique}, at most one side can contain reads,
+so at most $u$ of its MOVE time can overlap them. Generously allow both
+MOVEs, duration $L$, for each multi-HH episode. If $M_{\rm read}$ is
+paid IN/RETURN/QRCZ primitive time in the actual active read gaps, then
+\begin{align}
+ M_{\rm MOVE,read}&\le2Nu+h_2v,\nonumber\\
+ M_{\rm read}&\le2Nu+b(q_D-6N)+h_2(v+b).
+                                             \label{st:coverage}
+\end{align}
+A fractional intersection can be counted as the whole primitive; this
+only weakens the capacity upper. HH blocks both helpers and contributes
+zero. No bound is imposed on the number of active internal gaps of a
+multi-HH episode.
+
+Let $J$ be all time in the horizon free of paid mode primitives, including
+held-owner idle. During a paid non-HH primitive at most one helper can
+read; in $J$ grant at most two, even if a held owner is actually unavailable.
+Other helper ACTs can only reduce that availability. At most one incoming
+read per helper crosses the horizon's initial cut, each losing at most
+$a_r$ of its full interval. Completed-only read counting has no outgoing
+debit and internal cuts have none. Lemma~\ref{st:read-count} gives
+\begin{align}
+ a_r n_r&\le M_{\rm read}+2J+2a_r,\nonumber\\
+ J&\ge Na_r-\tfrac12M_{\rm read}-2a_r.
+                                             \label{st:read-capacity}
+\end{align}
+When the right-hand side is negative, the independent bound $J\ge0$ is stronger.
+
+The disjoint mode ledger is
+$T_N=c_N-c_0\ge2NL+b(q_D+q_H)+J$. Substituting
+\eqref{st:coverage}--\eqref{st:read-capacity} and only then $q_D\ge8N$
+yields the finite inequality
+\begin{equation}\label{st:finite-lower}
+ \begin{split}
+ T_N\ge{}&N(2L-u+9b+a_r)+bQ\\
+          &-\tfrac12(v+b)h_2-2a_r.
+ \end{split}
+\end{equation}
+Before substituting $q_D\ge8N$, the coefficient of $q_D$ is $b/2>0$. Extra data contacts
+therefore increase this lower bound. The term $bQ$ still charges every extra HH. Mode and helper/read time are not added twice.
+
+For $\iota=\varrho=t_M$ and $b\ge t_M$, the bound $h_2\le Q$ gives
+\[
+ T_N\ge N(3t_M+9b+a_r)+\tfrac12(b-t_M)Q-2a_r
+       \ge N(3t_M+9b+a_r)-2a_r.
+\]
+Independently, mode work gives $T_N\ge N(4t_M+10b)+bQ$.
+Taking the liminf proves
+\begin{equation}\label{st:safe-lower}
+ P_S^*\ge\max\{4t_M+10b,\;3t_M+9b+a_r\}.
+\end{equation}
+Only fixed outer/startup corrections vanish in this limit. No rate of
+$Q/N$, nominal entropy, periodic normal form or integer average contact
+count has been assumed. At the illustrative profile the retained excess
+coefficient is $(90.67-89.33)/2=0.67\,\mathrm{ns}$ per extra HH, but the
+proof does not prohibit rare zero-density excess contacts or classify all
+optimizers at $b=t_M$.
+
+The ideal lower is simpler and applies for all positive durations.
+Each of the two episodes costs at least $E=L+4b$ of mode work, giving
+$P_I^*\ge2E$. The same two residences occupy at least $2NE$ helper time;
+actual reads cost at least $(2N-2)a_r$, up to a fixed exterior clipping
+term. There are only two helpers. Extra HHs and local ACTs only add work,
+so $P_I^*\ge E+a_r$. Consequently
+\begin{equation}\label{st:ideal-lower}
+ P_I^*\ge\max(2E,E+a_r),\qquad E=L+4b.
+\end{equation}
+The following explicit streams attain these lower bounds without a free
+helper reinitialization.
+
+\subsection{Attaining calendars and the complete fresh instrument}
+\label{st:attainment-section}
+
+Pay one $H$ on each initially zero helper, in parallel, before the first
+payload. Set the initial pointer-history values to $u_{-1}=v_{-1}=0$;
+these are fixed initial constants, not unreported native measurements.
+Both constructions use the same complete six-carrier incidence and leave
+every datum in its original basis at every cut.
+
+\paragraph{Ideal calendar.}
+Let $E=L+4b$ and $P_I=\max(2E,E+a_r)$. With first A IN start $s_k$,
+use four serial A--DATA CZs after its IN, RETURN A at $s_k+\iota+4b$,
+and start B IN at $s_k+E$. Apply $H$ to all data when A's last DATA
+contact ends. B then contacts all four data in the same order, restoring
+each datum by $H$ just after its B contact, and returns at $s_k+2E$.
+Use actual MX intervals
+\[
+ [s_k+E,s_k+E+a_r),\qquad
+ [s_k+2E,s_k+2E+a_r).
+\]
+For $a_u\le\varrho$ all data Hs finish by their respective RETURN
+cuts. The mode is ready for the next A because $P_I\ge2E$, and both
+old reads end before their next owner IN because $P_I\ge E+a_r$.
+All overlaps are on disjoint carriers. Cuts at $s_k+2E$ have separation
+$P_I$ after the finite first payload. This attains~\eqref{st:ideal-lower}.
+No safety property is asserted for this unflagged ideal word.
+
+\paragraph{Safe inward-ended calendar.}
+For the remainder take $\iota=\varrho=t_M$ in the window
+\eqref{st:price-window}. The word in one group is
+\[
+ \begin{gathered}
+ A\text{ IN};\ A D_0;\ AB;\ A D_1,A D_2,A D_3;
+ \ A\text{ RETURN};\\
+ H^{\otimes4};\ B\text{ IN};\ B D_0,B D_1,B D_2;
+ \ BA;\ B D_3;\ B\text{ RETURN},
+ \end{gathered}
+\]
+where each two-letter contact is the actual native CZ with the first
+helper as owner. Each B--DATA CZ is followed by the restoring H on that
+datum. The DATA H layer overlaps only appropriate helper MOVE records.
+The first HH has moved past only A's first DATA contact; the second is
+before only B's last DATA contact. Both are the same logical CZ on $A,B$.
+
+Let $s=s_k$ and $T=s+3t_M+10b$. Table~\ref{st:calendar-table} specifies
+all intervals; all ends below are excluded from their protected intervals.
+The corresponding occurrence order is the displayed order on every
+shared carrier, with each data H after/before its named contacts. MOVE
+records are the only unbound auxiliaries. The final data cut is
+$c_k=T_k+t_M$.
+
+\begin{table*}[t]
+\caption{Complete native calendar for the safe retained-pointer stream.
+The quantities $s,T$ refer to the same assigned record group, with
+$T=s+3t_M+10b$. Rows indexed by $j$ denote distinct actual records.
+Every DATA H has duration $a_u$.}
+\label{st:calendar-table}
+\begin{ruledtabular}
+\begin{tabular}{L{.24\textwidth}lL{.30\textwidth}}
+Record & Protected interval & Role or dependency\\
+A IN &$[s,s+t_M)$& A becomes the first owner\\
+A--$D_0$ CZ &$[s+t_M,s+t_M+b)$& B can still be reading its old pointer\\
+HH pre, A owner &$[s+t_M+b,s+t_M+2b)$& B is local and its old read has ended\\
+A--$D_j$ CZ, $j=1,2,3$
+ &$[s+t_M+(j+1)b,s+t_M+(j+2)b)$& first episode DATA suffix\\
+A RETURN &$[s+t_M+5b,s+2t_M+5b)$& restores A's anchor and mode readiness\\
+H middle on each $D_j$
+ &$[s+t_M+5b,s+t_M+5b+a_u)$& disjoint from A RETURN\\
+B IN &$[s+2t_M+5b,s+3t_M+5b)$& second episode starts\\
+B--$D_j$ CZ, $j=0,1,2$
+ &$[s+3t_M+(j+5)b,s+3t_M+(j+6)b)$& each followed by its own restoring H\\
+HH post, B owner &$[T-2b,T-b)$& A has already returned\\
+B--$D_3$ CZ &$[T-b,T)$& disjoint from A's actual MX\\
+H restore on $D_j$ &$[e(BD_j),e(BD_j)+a_u)$& restores the physical DATA basis\\
+A MX &$[T-b,T-b+a_r)$& starts when its last guest contact ends\\
+B RETURN &$[T,T+t_M)$& disjoint from A MX\\
+B MX &$[T+t_M,T+t_M+a_r)$& actual retained pointer read\\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+The first guest B is local; the second guest A has completed RETURN.
+All DATA stay local. Middle Hs finish before their B contacts because
+$a_u\le t_M$. Each restoring H is disjoint from subsequent contacts on
+other DATA and from helper-only records; the last finishes by $T+t_M$.
+The next group must satisfy exactly the following three predecessors:
+\begin{align}
+ s_{k+1}&\ge T_k-b+a_r &&\text{(old A read)},\nonumber\\
+ s_{k+1}&\ge T_k+t_M &&\text{(old B RETURN)},\nonumber\\
+ s_{k+1}+t_M+b&\ge T_k+t_M+a_r &&\text{(old B read before HH)}.
+                                                    \label{st:predecessors}
+\end{align}
+Thus choose
+\begin{equation}\label{st:safe-calendar-period}
+ \begin{split}
+ P_S&=3t_M+10b+\max(t_M,a_r-b)\\
+    &=\max(4t_M+10b,3t_M+9b+a_r),\qquad
+ s_{k+1}=s_k+P_S.
+ \end{split}
+\end{equation}
+A previous DATA restore finishes by the old cut, which precedes the new
+IN. An old B read can overlap the next A IN and A--$D_0$, but ends before
+that group's HH pre. Both full read footprints and every entry-anchor/
+mode guard are respected. There is no owner ACT while held and no
+release of an active read carrier. Equal endpoints use the native
+completion/start convention. The paid first payload is a finite boundary;
+all subsequent cut separations are~\eqref{st:safe-calendar-period}.
+
+\begin{lemma}[Full fresh CP blocks and retained pointers]
+\label{st:upper-instrument}
+The two calendars implement the complete fresh instrument with the fixed
+causal interpretation
+\begin{equation}\label{st:raw-history}
+ z_k=u_k\oplus u_{k-1},\qquad x_k=v_k\oplus v_{k-1}.
+\end{equation}
+Their correctness holds under arbitrary data--reference interventions
+at every cut, including when an old helper read remains active there.
+\end{lemma}
+\begin{proof}
+The DATA action in one ideal group is the controlled product
+$C_B(S_X)C_A(S_Z)$. In the safe word both HH matrices commute with all
+controlled DATA gates (the helper controls are physical $Z$) and with
+data Hs, and their product is $I$. The early A read is disjoint from the
+last B--$D_3$ contact and its restoring H. It can be put after those
+factors for CP algebra without changing its physical completion time.
+Both words therefore have the same controlled DATA operator.
+
+Given previous normalized X pointers $|\alpha_X,\beta_X\rangle$ and
+actual new values $u,v$, the complete effective DATA operator is
+\begin{align}
+ K_{uv\mid\alpha\beta}
+ &=\frac14\sum_{s,t=0}^1
+ (-1)^{(u\oplus\alpha)s+(v\oplus\beta)t}S_Z^sS_X^t
+ \nonumber\\
+ &=\Pi_{\,v\oplus\beta,\,u\oplus\alpha}.
+                                                    \label{st:upper-Kraus}
+\end{align}
+The helpers are retained in $|u_X,v_X\rangle$, not traced and secretly
+reprepared. In a finite complete refinement each terminal product bra
+supplies the corresponding pointer coefficient; the squared coefficients
+sum to one. Thus the full subnormalized public CP block is
+$\Pi_{xz}\rho\Pi_{xz}$ on every physical data--reference input, with
+all terminal/hidden factors included. There are no ongoing hidden resets.
+
+At a cut, a DATA/reference saving or replacement map commutes with an
+old read on a helper. A's old read finishes before its own next IN;
+B's old read finishes before the next HH pre and commutes with the
+preceding next A IN/DATA prefix. Hence the same conditional-pointer
+calculation composes through every allowed intervention, without
+making an actual raw available early. Labels are delivered only after
+the required actual history values finish. Their delay is bounded for
+these fixed finite periods. This is an instrument identity, not merely
+a probability calculation on code inputs.
+\end{proof}
+
+\subsection{Every actual fault in the safe attaining word}
+\label{st:upper-fault-section}
+
+The following direct Pauli propagation covers every actual record;
+it does not inherit unlisted cases from a different word. Denote
+$X_{>j}=\prod_{\ell>j}X_\ell$ and similarly $Z_{>j}$, with empty products
+$I$. An owner Pauli on A has exponents $(\eta,\theta)$, and one on B
+has $(\kappa,\lambda)$, in $X^pZ^q$ notation. A DATA Pauli has exponents
+$(\xi,\zeta)$. All are binary; global phases are immaterial to a CP block.
+Put
+\[
+ (\gamma_0,\gamma_1,\gamma_2,\gamma_3)=(1,1,0,1),\qquad
+ (\epsilon_0,\epsilon_1,\epsilon_2,\epsilon_3)=(1,1,1,0).
+\]
+For B--DATA faults we parameterize the actual post-CZ DATA Pauli as
+$H X^\xi Z^\zeta H$, so its restored-frame image is $X^\xi Z^\zeta$.
+This is just a permutation of all four actual DATA Paulis, not a missing
+physical case. HH post is physically ordered B,A; table entries name the
+persistent carriers A,B consistently.
+
+Let $E_D$ be the restored final DATA Pauli and
+$(\delta u,\delta v)$ the two current raw innovations on a code input,
+relative to the unchanged previous actual pointer values. Pre-read helper
+$Z$ flips its actual raw and helper $X$ is scalar on an X pointer.
+The transformations $X_O\mapsto X_OZ_D$, $X_D\mapsto Z_OX_D$ through
+CZ, together with $HXH=Z$, give Table~\ref{st:fault-symbols}. For example,
+a fault A--$D_j$ with $j\ge1$ has an owner tail on $3-j$ DATA and one
+future HH, giving B's exponent $\zeta\oplus(j\bmod2)\eta$.
+At $j=0$ the extra preceding HH also follows the fault, giving
+$\zeta\oplus\eta$. This explains the exceptional $\gamma_0$.
+B's transverse tag crosses HH post exactly for $j\le2$, giving
+$\epsilon_j\kappa$. All other rows follow the same two conjugation rules.
+
+\begin{table*}[t]
+\caption{Symbolic propagation for all pre-read ACT/MOVE/QRCZ faults of
+the safe word. For a QRCZ, exclude only the all-identity four-bit choice,
+leaving all fifteen alternatives; for a one-carrier record exclude the
+identity two-bit choice. $j=0,1,2,3$ throughout the DATA families.}
+\label{st:fault-symbols}
+\begin{ruledtabular}
+\begin{tabular}{llll}
+Actual post-record location & Injected Pauli & $E_D$ & $(\delta u,\delta v)$\\
+A--$D_j$ & $X_A^\eta Z_A^\theta X_j^\xi Z_j^\zeta$
+ & $X_j^\xi Z_j^\zeta Z_{>j}^{\eta}$
+ & $(\theta,\zeta\oplus\gamma_j\eta)$\\
+HH pre & $X_A^\eta Z_A^\theta X_B^\kappa Z_B^\lambda$
+ & $S_X^\kappa Z_{>0}^{\eta}$ & $(\theta\oplus\kappa,\lambda)$\\
+B--$D_j$ & $X_B^\kappa Z_B^\lambda(HX_j^\xi Z_j^\zeta H)$
+ & $X_j^\xi Z_j^\zeta X_{>j}^{\kappa}$
+ & $(\epsilon_j\kappa,\lambda)$\\
+HH post & $X_A^\eta Z_A^\theta X_B^\kappa Z_B^\lambda$
+ & $X_3^\kappa$ & $(\theta,\lambda)$\\
+H middle on $D_j$ & $X_j^\xi Z_j^\zeta$
+ & $X_j^\zeta Z_j^\xi$ & $(0,\xi)$\\
+H restore on $D_j$ & $X_j^\xi Z_j^\zeta$
+ & $X_j^\xi Z_j^\zeta$ & $(0,0)$\\
+A IN & $X_A^\eta Z_A^\theta$ & $S_Z^\eta$ & $(\theta,0)$\\
+A RETURN & $X_A^\eta Z_A^\theta$ & $I$ & $(\theta,\eta)$\\
+B IN & $X_B^\kappa Z_B^\lambda$ & $S_X^\kappa$ & $(\kappa,\lambda)$\\
+B RETURN & $X_B^\kappa Z_B^\lambda$ & $I$ & $(0,\lambda)$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+The table is a full refined-operator relation: up to scalar phase the
+faulty DATA Kraus operator is $E_D$ times the ideal operator with the
+two pre-read helper phase exponents applied to its raw indices. Applying
+it to code input therefore gives precisely the listed innovation, not
+just a syndrome of $P_{\mathcal C}E_DP_{\mathcal C}$. Every nonzero
+innovation is an actual current-pair detection.
+
+For zero current innovation, the A--DATA $j=0$ row has
+$\theta=0,\zeta=\eta$ and
+$E_D=S_Z^\eta X_0^\xi$: it is stabilizer for $\xi=0$ and otherwise has
+nonzero syndrome. For $j=1$, the DATA factor is
+$X_1^\xi Z_1^\eta Z_2^\eta Z_3^\eta$; for $j=2$ it is
+$X_2^\xi Z_3^\eta$; for $j=3$ it is $X_3^\xi Z_3^\eta$.
+In each of these three rows a zero-syndrome choice would be the excluded
+identity fault. Thus their nontrivial undetected-current choices all
+have nonzero residual syndrome.
+
+At HH pre, zero innovation imposes $\theta=\kappa,\lambda=0$.
+Its DATA factor is $S_X^\kappa Z_{>0}^{\eta}$, stabilizer if
+$\eta=0$ and otherwise odd-syndrome. At HH post the conditions are
+$\theta=\lambda=0$ and $E_D=X_3^\kappa$, identity or nonzero-syndrome.
+For B--DATA $j\le2$, zero innovation forces $\kappa=\lambda=0$ and
+leaves one nonidentity DATA Pauli, hence nonzero syndrome. At $j=3$,
+$\lambda=0$ and every nonidentity DATA operand has a nonzero syndrome;
+a helper-only $X_B$ is scalar and harmless. The H and MOVE rows similarly
+leave only a stabilizer/identity or a nonzero-syndrome DATA Pauli.
+There is no zero-innovation nontrivial logical.
+
+In the harmless cases the pre-read remaining helper $X$ is scalar on
+the actual retained pointer. After both actual reads the pointers agree
+with their written values up to phase. Together with a DATA stabilizer,
+this is physical code--reference identity and compatible continuing
+memory, not a projected-zero declaration.
+
+A nonzero residual is detected by the next \emph{executed} native group.
+There is only one global fault, so that group is fault-free. The full
+physical-input instrument~\eqref{st:upper-Kraus} measures its definite
+nonzero syndrome and writes the corresponding nonzero innovation.
+This uses the paid continuing word and its actual pointers, not a free
+subsequent ideal round. Both actual next-pair values complete by
+\eqref{st:deadline} for the original source group.
+
+\paragraph{Post-MX quantum faults and raw flips.}
+A post-MX Pauli follows the channel and its raw write. Its $X$ component
+is scalar on the retained X pointer. Its $Z/Y$ component flips that
+physical pointer without rewriting the old raw. The next actual
+measurement then disagrees with that old written value in
+\eqref{st:raw-history}, detecting the fault by the next assigned pair.
+This is different from a classical flip of one raw, which changes the
+current innovation directly while leaving the physical pointer intact.
+Every raw used in these comparisons must actually have completed.
+Crossing MX faults keep their original record-group deadline; none is
+renamed by its wall-clock completion interval.
+
+For completeness, the exhaustive count implied by the symbolic formulas
+is Table~\ref{st:fault-counts}. There are ten actual QRCZs, eight DATA Hs,
+four MOVEs, two actual MXs and two separate raw-flip alternatives per
+payload. The total is $150+24+12+6+2=194$, and every row above is a
+closed binary family, not a sampled Pauli subset.
+
+\begin{table}[t]
+\caption{All actual FM1 alternatives per ongoing safe payload.
+``Next'' means detection by the next actual native readout pair, not an
+ideal syndrome credit.}
+\label{st:fault-counts}
+\begin{ruledtabular}
+\begin{tabular}{lrrr}
+Location family & Current & Next & Harmless\\
+Four A--DATA QRCZs &48&11&1\\
+Four B--DATA QRCZs &44&15&1\\
+HH pre &12&2&1\\
+HH post &12&2&1\\
+Four H middle &8&4&0\\
+Four H restore &0&12&0\\
+Four MOVEs &10&0&2\\
+Post-read Pauli faults at the two MX locations &0&4&2\\
+Two raw flips &2&0&0\\
+\hline
+Total &136&50&8\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\paragraph{Startup and continuing safety.}
+For this attaining stream, the finite startup-prefix fault deadline is
+the completion of the first actual payload readout pair.
+For each of the two paid startup H records, post-H $X$ is scalar on
+$|+\rangle$ and harmless; $Z/Y$ flips its actual X pointer while the
+initial history constant is zero, and is detected by the first actual
+payload pair. Thus the six startup alternatives give four detections
+and two harmless cases. No startup readout or free PREP is omitted.
+For interior groups the formulas hold for either sign of each previous
+pointer, so the argument extends through the whole ongoing stream.
+Small $a_r$ can move an A read completion before the last B--DATA work,
+or a B read before the next A DATA prefix; those operations and their
+post-record Pauli insertions have disjoint support and commute. The
+next HH or owner IN still waits for the full required read by
+\eqref{st:predecessors}. Thus the all-record proof applies for every
+fixed $a_r>0$ in~\eqref{st:price-window}, without a new noise model.
+A finite final fault-safe drain remains a separate problem.
+
+\subsection{Matched values and the three price branches}
+\label{st:price-conclusion}
+
+The ideal calendar attains~\eqref{st:ideal-lower}, and the safe calendar,
+Lemma~\ref{st:upper-instrument} and the complete actual-fault proof attain
+\eqref{st:safe-lower}. This proves Theorem~\ref{thm:steady-price} at $n=4$.
+Subtraction gives~\eqref{st:premium}: the safe maximum changes branch at
+$a_r=t_M+b$, while the ideal maximum changes at $a_r=2t_M+4b$.
+Adjacent expressions for the safety premium agree at each breakpoint. At the illustrative uniform
+profile of~\eqref{st:reference}, the readout lies between those thresholds,
+and the exact safety premium is $a_r-t_M+b=501.34\,\mathrm{ns}$.
+
+The theorem is for a fixed four-data fresh task, two persistent helpers,
+one complete mode and four MOVEs per slot. Extra admitted HH/DATA/ACTs,
+old quantum memory, unread reentry and arbitrary actual read phases were
+included in the lower. This two-helper theorem does not optimize another
+helper/mode budget. Appendix~\ref{app:steady-helpers} gives the separate
+three- and four-helper comparison at a fixed reference profile. Neither
+result permits unassigned diagnostic outputs, assumes an unproved
+read-before-reentry rule or forbids all internal guest measurements. Asymmetric MOVE
+prices, $b<t_M$, other ACT windows, finite safe shutdown, continuous noise,
+multiple faults and logical-memory lifetime are outside the established
+equality. The steady physical deadline and compatible-memory criterion
+remain different from the single-round ideal-next-round diagnostic.

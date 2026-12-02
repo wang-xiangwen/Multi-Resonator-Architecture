@@ -1,0 +1,93 @@
+% Standalone proof route; no companion-paper or cross-PDF labels.
+\appendix
+
+\section*{Guide to the appendices}
+\label{app:guide}
+
+Table~\ref{tab:appendix-guide} maps each main result to its proof.
+Appendix~\ref{app:A-native} gives the shared execution rules.
+Appendix~\ref{fam:appendix} extends Appendix~\ref{app:steady} from four data
+qubits to every even width, and Appendix~\ref{app:frontier-r45} retimes the
+three- and four-helper calendars of Appendix~\ref{app:steady-helpers}.
+Section~\ref{fam:outside-section} treats
+one-mode prices with $t_M>b$, Sec.~\ref{fr:symbolic-section} restates the
+helper slice at symbolic prices, and Appendix~\ref{app:dual-width} extends
+Appendix~\ref{app:dual-steady} to every even width.
+Appendix~\ref{app:noise-r45} contains the noise model and the numerical
+protocols, and no proofs.
+Appendix~\ref{app:finite-window} proves the finite completion bounds
+with charged startup and terminal readout.
+
+\begin{table}[!htb]
+\caption{Where the main-text results are proved, and the main steps of each
+proof.}
+\label{tab:appendix-guide}
+\begin{ruledtabular}
+\begin{tabular}{L{.21\textwidth}L{.20\textwidth}L{.17\textwidth}L{.36\textwidth}}
+Result & Content & Proof & Main steps\\
+\hline
+Theorem~\ref{thm:steady-price}, $n=4$ & one mode, two helpers &
+Appendix~\ref{app:steady} &
+read count (Lemma~\ref{st:read-count}); an HH in every interior visit
+(Lemma~\ref{st:per-episode}); no dangerous contact during a readout
+(Lemma~\ref{st:gap}); attaining schedules (Sec.~\ref{st:attainment-section})
+and their FM1 faults (Table~\ref{st:fault-counts})\\
+Theorem~\ref{thm:steady-price}, even $n\ge4$ & the same at every width &
+Appendix~\ref{fam:appendix}, Theorem~\ref{fam:theorem} &
+Lemmas~\ref{fam:per-episode} and~\ref{fam:gap}; calendars
+(Sec.~\ref{fam:calendars}) and their FM1 faults (Table~\ref{fam:fm1-table})\\
+Theorem~\ref{thm:finite-window} & finite windows, two helpers &
+Appendix~\ref{app:finite-window} &
+independent pointer bits, HH count, repeated calendars and the
+readout-limited two-round point\\
+Theorem~\ref{thm:readout-slice} & three and four helpers &
+Appendices~\ref{app:steady-helpers} and~\ref{app:frontier-r45} &
+reference-price periods (Theorem~\ref{sh:exact-profile}); attaining words
+(Sec.~\ref{sh:attainers}) and their FM1 faults (Table~\ref{sh:fault-counts});
+readout slice (Theorem~\ref{fr:theorem}); monotonicity in $a_r$
+(Lemma~\ref{fr:monotone})\\
+Corollary~\ref{thm:steady-helper-reference} & 500-ns readout &
+Theorems~\ref{thm:steady-price} and~\ref{thm:readout-slice} &
+evaluation at $a_r=500$~ns\\
+Theorem~\ref{thm:dual-steady} & two modes, two helpers &
+Appendix~\ref{app:dual-steady} &
+first readout before the next fresh bit (Sec.~\ref{du:virtual}); transverse
+helper states (Sec.~\ref{du:pointers}); fault obstructions
+(Sec.~\ref{du:obstructions}, Lemma~\ref{lem:dual-repeat-wait}); time bound
+(Sec.~\ref{du:clock}); attaining calendars (Sec.~\ref{du:calendar})\\
+Corollary~\ref{fam:outside} & one mode, $t_M>b$ &
+Sec.~\ref{fam:outside-section} &
+first ledger line without $t_M\le b$; calendar legality and safety at $t_M>b$\\
+Theorem~\ref{fr:symbolic} & helper slice, symbolic prices &
+Sec.~\ref{fr:symbolic-section} &
+readiness inequalities; replacement completed by the actual deadline\\
+Theorem~\ref{dw:theorem} & two modes, even width &
+Appendix~\ref{app:dual-width} &
+hook parity (Lemma~\ref{dw:rule}); waiting (Lemmas~\ref{dw:even}
+and~\ref{dw:repeat}); odd slots (Lemma~\ref{dw:odd}); layered and $n=6$
+words\\
+Theorem~\ref{thm:six-dual} & six data, two modes & Appendix~\ref{app:dual-width}, Sec.~\ref{six:certificates} &
+two-slot schedule, actual fault tests, and matching short- and long-readout bounds\\
+Lemma~\ref{a:singleton} & every visit touches every data qubit &
+Appendix~\ref{app:A-native} &
+operator Schmidt rank across one data qubit\\
+Section~\ref{sec:noise} & single faults, noisy comparison &
+Appendix~\ref{app:noise-r45} &
+noise model (Sec.~\ref{app:noise-model}); draw counts
+(Sec.~\ref{app:draw-counts}); steady-state protocol, validation and
+sensitivity (Sec.~\ref{app:steady-protocol})\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\input{native_contract.tex}
+\input{selected_steady.tex}
+\input{selected_steady_helpers.tex}
+\input{family.tex}
+\input{family_outside.tex}
+\input{frontier.tex}
+\input{frontier_symbolic.tex}
+\input{dual_steady.tex}
+\input{dual_width.tex}
+\input{noise.tex}
+\input{finite_window.tex}

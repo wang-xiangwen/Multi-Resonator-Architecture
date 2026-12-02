@@ -1,0 +1,61 @@
+\section{Exact completion times for finite windows}
+\label{sec:finite-window}
+
+We now minimize the time from initialization to completion of all $N$ rounds on one mode,
+with four data qubits and two persistent helpers. The helpers start in $|00\rangle$ at time zero.
+Choose cuts $c_0<\cdots<c_N$, with only local helper operations in the
+startup interval $[0,c_0]$. Each slot $[c_{k-1},c_k]$ has two complete
+visits and contains all of its data operations. As in
+Sec.~\ref{sec:model}, register two actual MX readouts $(u_k,v_k)$
+on distinct helpers for round $k$. A readout keeps its registered
+group across a cut and may finish after the slot. Each readout
+registered to $k$ must satisfy
+\begin{equation}\label{eq:window-origin}
+ e(u_k),\,e(v_k)\ \ge\ c_{k-1},
+\end{equation}
+where $e$ is the completion date. The schedule and causal decoder are
+fixed. There are exactly $4N$ MOVEs and $2N$ raw bits, and the
+completion time $D$ includes every charged record and the delivery of
+all $2N$ syndrome labels. Data and mode records in slot $k$ belong
+to group $k$. Local helper records completed during startup belong
+to startup, and helper records continuing beyond a cut retain their
+registered groups.
+
+The ideal target is the $N$-port product of the labelled instruments
+in Eq.~\eqref{a:projectors-main}, with the same fresh-input tests at
+cuts as in the steady model. For safety, test an uninterrupted
+code--reference input with at most one FM1 alternative. A startup
+fault has deadline $\max\{e(u_1),e(v_1)\}$. A fault in group $k<N$
+has deadline $d_k=\max\{e(u_{k+1}),e(v_{k+1})\}$. Either an actual
+raw available at the deadline differs from its nominal value or the
+joint state of the data, reference and all helpers used after the
+deadline equals its nominal value. For group $N$ the deadline is the
+completion of the window. A changed raw is detected, and on the
+nominal raw a single ideal syndrome diagnostic rejects nonzero residual
+syndrome. The accepted data action on code is proportional to the
+identity. Denote the ideal and safe minima by $D_I(4;N)$ and $D_S(4;N)$.
+
+\begin{theorem}[Finite-window completion]\label{thm:finite-window}
+Let $a_u=p_x=a_r=1/2$, $t_M=1$ and $b=3/2$. For every integer $N\ge1$,
+\begin{equation}\label{eq:finite-window-times}
+  D_I(4;N)=16N+1,\qquad D_S(4;N)=19N+1.
+\end{equation}
+Every safe history uses at least $2N$ helper--helper CZ contacts.
+One precedes a potentially logical data hook in the first visit,
+and one follows such a hook in the last visit.
+With only $a_r$ changed to $3$, for $N=2$ the exact minima are
+\begin{equation}\label{eq:finite-window-readout}
+  D_I(4;2)=71/2,\qquad D_S(4;2)=42.
+\end{equation}
+\end{theorem}
+
+The reference prices give $(17,20)$ for one round and $(49,58)$ for
+three. The coefficients of $N$ are the steady periods at these prices. The extra unit pays for the
+initial preparation and the final readout.
+At the longer readout, two complete helper readouts must fit between
+successive pairs of flag contacts. With the minimum CZ count, this
+requires at least half a time unit of mode idle time beyond
+the serial work bound of $83/2$.
+With $a_r=3$, two isolated rounds incur a total premium of 6 time
+units~\cite{companion-r3}. The two-round window costs $42-71/2=6.5$ extra units, while
+twice the steady premium is 7 by Eq.~\eqref{st:premium}.

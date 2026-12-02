@@ -1,0 +1,189 @@
+\section{Native and instrument foundations}
+\label{app:A-native}
+
+This appendix fixes the mathematical execution model used throughout
+the paper. Table~\ref{tab:dictionary} of the main text relates the terms used
+there to the formal names used below.  Each resonator can hold the state of one persistent qubit at a time. The state remains on
+the same tensor factor in the model.  The model does not add an independent bus
+qubit, oscillator Hilbert space, leakage channel or idle noise.
+
+\begin{definition}[Persistent carriers and native records]
+\label{a:native}
+The data $D_0,\ldots,D_{n-1}$ and $h$ helpers are immutable persistent
+two-dimensional factors.  Each carrier $c$ has a distinct private
+anchor $a_c$. Each installed mode is incident to every carrier.
+At a time a carrier is at its anchor or owns one mode. An IN
+stores its original anchor as its sole RETURN destination and
+reserves it; no other carrier occupies that anchor.  The location
+and reservation variables describe routing, not the carrier's
+quantum state.
+
+The native computational records are anchor-local ACTs and
+held/local QRCZs, with exact ordered operands and a fixed occurrence
+DAG.  Every computational occurrence is used exactly once and each
+measurement uniquely writes a fresh prescribed raw.  On every
+carrier the DAG orders its occurrences by reachability.
+Only IN and RETURN are auxiliary records.
+The program, dates, preparations, record groups and output decoder
+are fixed and nonadaptive; no native operation reads a raw as
+quantum control.
+\end{definition}
+
+\begin{definition}[Maps, guards and complete footprints]
+\label{a:event}
+Every record has a fixed finite positive duration and protects its
+whole footprint on the half-open interval $[s,e)$.  Quantum maps
+and raw writes occur at completion, not at start.  Compatible
+completions commit and release before tied starts are tested.
+All starts in a batch use that post-completion state, and their
+footprints must be pairwise disjoint.
+
+An ACT requires its carrier local at its own unreserved anchor,
+with no entry memory.  It protects the carrier, anchor, occurrence
+and any raw write.  IN requires that same local state and a
+ready-empty incident mode; it protects carrier, anchor and mode.
+It stores the entry anchor, reserves its vacancy and transfers
+ownership.  RETURN requires ownership and the same stored,
+vacant reserved anchor, protects those same resources and restores
+the local carrier and ready-empty mode.  Both quantum factor maps
+are identity.
+
+A QRCZ has ordered owner $c$ and guest $d$.  The distinct owner
+is held in the mode with its stored entry; the guest is local at
+its anchor with no entry memory.  The operation protects both
+carriers, both anchors, the mode and occurrence, and applies
+$\mathrm{CZ}_{cd}=\operatorname{diag}(1,1,1,-1)$.
+Although CZ is symmetric, the operation requires its owner to be held and its guest to be
+local.
+A held carrier cannot ACT or be another QRCZ's local guest.
+No active carrier or mode may be reused before completion.
+\end{definition}
+
+The closed one-carrier unitary ACT palette is
+$H,S,X,Z,Y_+=HZ,Y_-=ZH$, with the usual matrices
+$S=\operatorname{diag}(1,i)$ and
+$H=2^{-1/2}\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$.
+Each listed product is one priced primitive, not an authorization
+for an additional unpriced operation.  These unitary ACTs are
+role-legal on data and helpers.
+Helper-only PREP$_X$, PREP$_Z$ and RESET$_Z$ are whole channels
+\begin{equation}
+ \mathcal R_c^\psi(\omega)
+ =|\psi\rangle\langle\psi|_c\otimes\operatorname{Tr}_c\omega,
+ \qquad \psi=+\ \text{or}\ 0,
+ \label{a:replacement}
+\end{equation}
+with the factor reinserted in its original order.  The two hidden
+trace bras are summed; they are not outcomes for the decoder.
+
+A retained Pauli read has branch
+$P_r^M\omega P_r^M\otimes|r\rangle\langle r|$,
+$P_r^M=(I+(-1)^rM)/2$, and keeps the measured factor.
+The present comparison class has precisely its two prescribed
+MX occurrences per group.  Mathematical rank-one rows and paid
+basis rotations do not grant an extra MZ or flag occurrence.
+The proofs also keep any other read axis whenever the underlying
+occurrence itself already admits it.  A read frees neither its
+carrier nor its protected anchor before its actual completion.
+There is no free SWAP, migration, frame update, allocation or
+feedback.  Information transfer must use legal priced records.
+There is no partial-operation observer or intra-record fault
+model: the FM1 insertions are the declared post-record ones.
+
+A physical slot ends with all DATA operations and its two complete
+helper-owned episodes finished, all carriers local and all modes
+ready-empty. Only helper-local ACTs can cross that cut, retaining
+their full footprints.  This differs from demanding an idle
+whole device at every cut.  Startup is a finite paid prefix,
+initially with all helpers zero.
+
+\subsection{Full instruments and positive refinements}
+\label{a:instruments}
+
+For even $n\ge4$, write $S_X=X^{\otimes n}$, $S_Z=Z^{\otimes n}$ and
+$\Pi_{xz}=(I+(-1)^xS_X)(I+(-1)^zS_Z)/4$.
+The complete target is
+\begin{equation}
+ \rho_{D\mathrm{Ref}}\longmapsto
+ \sum_{x,z}(\Pi_{xz}\otimes I)\rho_{D\mathrm{Ref}}
+               (\Pi_{xz}\otimes I)\otimes|x,z\rangle\langle x,z|.
+ \label{a:instrument}
+\end{equation}
+All subnormalized blocks, including zero blocks on a given input,
+are retained.  The target is TP because these commuting orthogonal
+projectors sum to identity.  Outcome probabilities alone do not
+determine the instrument \cite{davieslewis}.
+
+\begin{proposition}[Choi equality and scalar fine operators]
+\label{a:choi}
+Equality on the complete maximally entangled data--reference
+Choi input is equivalent to equality of instruments on every
+physical input and reference.  If a public block is
+$\rho\mapsto\Pi\rho\Pi$, every complete positive Kraus refinement
+of that block has operators $K_\gamma=c_\gamma\Pi$.
+\end{proposition}
+\begin{proof}
+For $d=2^n$, use
+$|\Phi_d\rangle=d^{-1/2}\sum_j|j,j\rangle$.
+The normalized Choi matrix determines every matrix unit by
+\[
+ \mathcal F(|j\rangle\langle k|)
+ =d\,\operatorname{Tr}_{\mathrm{Ref}}
+ [(I\otimes|k\rangle\langle j|)J(\mathcal F)].
+\]
+Expanding any joint input in these units proves every reference
+extension \cite{jamiolkowski,choi}.
+In a fixed public block,
+$\sum_\gamma|K_\gamma\rangle\!\rangle
+\langle\!\langle K_\gamma|
+=|\Pi\rangle\!\rangle\langle\!\langle\Pi|$
+up to the common Choi normalization.
+A positive sum with one-dimensional range has each vector in
+that range.  Thus each refined Kraus operator is a scalar multiple of $\Pi$.
+Hidden replacement bras and terminal helper bras are refinements,
+not postselection and not extra public information.
+\end{proof}
+
+If a secret-independent normalized incoming memory density is
+decomposed positively into pure components, the proposition holds
+componentwise.  Each component is a TP physical input to the same
+program, so its projector-block weights satisfy
+$\sum_{xz}q_{xz}\Pi_{xz}=I$, forcing every $q_{xz}=1$.
+On a fixed first-check eigenspace the same argument normalizes
+the second-check blocks.  For an accepted code block, replacing
+$\Pi$ by the identity on the code gives the same rank-one
+argument: a positive nontrivial referenced logical component
+cannot cancel against other hidden rows.
+
+\begin{lemma}[Singleton operator space]
+\label{a:singleton}
+The operator Schmidt rank of each $\Pi_{xz}$ across one datum
+$j$ versus all other data is four.  In a two-episode history,
+if $j$ meets only one episode, every fine operator has rank at
+most two across that cut.
+\end{lemma}
+\begin{proof}
+The four terms in $\Pi_{xz}$ have the independent single-site
+Pauli factors $I,X,Z,XZ$ and independent matching complementary
+factors, all with nonzero coefficients.
+If only one episode touches $j$, its local word depends on only
+that owner's one binary held sector.  The other episode's local
+word is fixed.  Resolving all helper contractions therefore
+leaves at most two single-site operators in the expansion.
+Arbitrary other-helper memory and rows change only the
+coefficients.  A nonzero scalar $\Pi_{xz}$ cannot fit in that
+space.
+\end{proof}
+Lemma~\ref{a:singleton} is a cut argument in the spirit of the lower
+bounds on syndrome-extraction circuits in
+Refs.~\cite{delfosse2021,chu2026}. It bounds the operator Schmidt rank
+across a single data qubit within one round instead of the interaction
+across a fixed hardware partition.
+
+The stabilizer description used in the subsequent proofs follows
+fixed Clifford gates, Pauli rows and whole replacements
+\cite{gottesman,aaronsongottesman}.  A legal stabilizer past and
+fresh test can be chosen for each fixed admitted program without
+restricting its requirement to work on arbitrary inputs.
+Supports and axes are independent of outcome values; private
+signs remain latent when mutual information is evaluated.

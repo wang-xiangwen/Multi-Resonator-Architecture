@@ -1,0 +1,150 @@
+\section{Adding a resonator}
+\label{sec:dual-main}
+
+A second mode lets the two held helpers contact different data qubits at the
+same time. The shared data still impose a local ordering: a data qubit that
+serves both checks needs a basis change between its two contacts. The contact order must also leave a record of any harmful single fault in the bits
+available by the next-pair deadline.
+
+\begin{theorem}[Two-mode periods at four data qubits]
+\label{thm:dual-steady}
+In $\mathcal C_{2,2}^{\rm distinct}$ at $n=4$, assume homogeneous
+prices with symmetric MOVE duration and
+\begin{equation}
+0<a_u\le t_M,\qquad 2a_u\le b,\qquad a_r>0.
+\label{dual:price-window}
+\end{equation}
+The exact periods are
+\begin{align}
+P_{I,2}^{*(2)}&=2t_M+4b+a_r,\\
+P_{S,2}^{*(2)}&=2t_M+4b+2a_u+a_r .
+\label{dual:safe-period-main}
+\end{align}
+Both periods are attained by fixed timed schedules with a finite initialization
+and unreset helpers.
+\end{theorem}
+
+The ideal schedule fits four contacts into each visit without waiting. For
+safety, each held helper orders its contacts so that its last two data qubits
+contain one that it contacts before the other helper does and one that it
+contacts after; a later contact of the other helper then reports a dangerous
+two-qubit tail. The two ancillas of the fault-tolerant Iceberg circuit of
+Ref.~\cite{self2024} likewise flag each other through the order of their gates
+on the data; with two modes such an order is available and no HH is needed,
+unlike in Sec.~\ref{sec:two-helper}. The attaining schedule leaves two basis-change gaps of length
+$a_u$ on each helper's clock. The readouts and the decoder~\eqref{a:two-decoder}
+detect a change of an unreset helper after its bit has been written.
+
+\label{par:equal-period-control}As a timing control at 800~ns, we retained the ideal contact order and delayed both returns
+and readouts by 80~ns. This matched the safe period of 1421.34~ns. Each schedule used four MOVEs, eight data
+CZ gates, eight Hadamard gates, and two readouts per round. We checked
+334 single-fault alternatives per schedule across startup and two source
+rounds~\cite{dataset}. By the actual deadline, the delayed schedule
+revealed 304 faults, left 22 harmless, and missed 8 harmful faults.
+With the safe order, 312 faults changed a readout by the deadline and
+the remaining 22 were harmless.
+
+Figure~\ref{fig:safe-timing} compares the one-mode safe schedule and the
+two-mode safe schedule at the same prices. In the one-mode schedule the first
+helper starts its readout after its last HH, while the second helper finishes its
+data contacts and MOVE out; the second readout extends into the next round. The
+two-mode schedule uses the order of the data contacts to flag a tail error and
+returns both helpers before their concurrent readouts.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/safe_timing.pdf}
+\caption{Safe two-helper schedules with four data qubits, the gate durations of
+Eq.~\eqref{st:helper-profile}, and a 500~ns readout. IN and RET are the two MOVEs. An HH on
+multiple tracks is one shared CZ. H in (b) marks a data basis change while both modes are
+idle. Dashed lines mark data cuts, solid lines the next first IN, and pale bars the
+following round. In (a) the late readout continues across the next MOVE in and
+first data contact and ends at the next HH. In (b) both readouts complete when
+the next MOVEs in start.}
+\label{fig:safe-timing}
+\end{figure*}
+
+The lower bound first charges four MOVEs, at least eight data contacts, and two
+readouts per round on average. To charge the safety overhead we resolve each
+round into the $Z$ values of its two held helpers. On a fixed fresh syndrome
+eigenstate, the first syndrome bit can be represented by a phase at the end of
+the first MOVE in, before any HH of that round. If an earlier round still had
+all four possible syndrome values stored in the helpers, the next fresh bit
+would give eight alternatives to distinguish in a four-dimensional helper space,
+so a readout must have completed first. Exact recoverability after this readout
+forces the helpers into product states with transverse (equatorial) Pauli
+eigenstates, which are used to test tail faults. The resulting fault constraints
+force at least $4a_u$ of extra helper occupation per safe round: rounds with one
+repeated contact must still leave sufficient waiting, and an HH or two extra
+data contacts already cost at least $2b\ge 4a_u$ in total. Dividing this charge
+between the two helper clocks gives $2a_u$ in the period.
+Appendix~\ref{app:dual-steady} proves the time bound and constructs the
+attaining schedules.
+
+\subsection{When an extra mode gives a shorter period}
+\label{sec:device-timing}
+
+The one-mode, four-helper configuration needs eight qubits. The two-mode
+configuration needs two independently schedulable modes coupled to all qubits.
+Both comparisons use the homogeneous durations of Eq.~\eqref{st:helper-profile}.
+
+At these prices one mode with four helpers attains $B_0=4t_M+10b=1264.02$~ns for
+$0<a_r\le R_4=1404.02$~ns (Appendix~\ref{app:frontier-r45}). Within this plateau
+the two optima coincide when
+\begin{equation}
+a_r^\times=2t_M+6b-2a_u,
+\label{dual:crossover}
+\end{equation}
+which is $642.68$~ns at the common prices. Below the crossing the two-mode
+configuration is faster; above it, within the plateau, the four-helper
+configuration is faster. At four data qubits the exact two-mode safe periods
+at 500 and 800~ns are
+$1121.34$ and $1421.34$~ns. Figure~\ref{fig:architecture-crossover} puts this
+comparison next to the minimum one-mode helper count for attaining $B_0$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/architecture_crossover.pdf}
+\caption{Four-data resource comparison at the prices of Eq.~\eqref{st:helper-profile}. (a) Solid
+curves give exact safe periods. Beyond $R_3^+=541.34$~ns the shaded band gives rigorous
+lower and upper bounds for three helpers. The fastest configurations shown tie at a readout
+of 642.68~ns. (b) Fewest helpers
+needed to attain the one-mode resonator-work floor $B_0$. The theorem
+covers readout durations up to $R_4=1404.02$~ns, with each step including
+its right endpoint. Dotted guides mark the 800-ns readout example.}
+\label{fig:architecture-crossover}
+\end{figure*}
+
+\subsection{Six data qubits}
+In this timing window the ideal period is $2t_M+nb+a_r$ for all even $n\ge4$. The safe
+period exceeds it by $2a_u$ at $n=4$ and at every even $n\ge8$ (Theorem~\ref{dw:theorem}).
+Six data qubits require a different contact order.
+
+\begin{theorem}[Six-data steady periods]\label{thm:six-dual}
+In $\mathcal C_{2,2}^{\rm distinct}$ at $n=6$, assume
+Eq.~\eqref{dual:price-window} and write $P_S=P_{S,2}^{*(2)}(6)$.
+For $t_M\le b$, put $D=\min(4a_u,t_M+a_u)$. If $a_r\ge6b+D$, then
+\begin{equation}
+ P_S=2t_M+7b+a_r+D/2. \label{six:long}
+\end{equation}
+For $a_r\le a_u$ and $b\ge a_u+\min(t_M,2a_u)$, the exact period is
+\begin{equation}
+ P_S=2t_M+7b+a_u+\min(t_M,2a_u). \label{six:short}
+\end{equation}
+\end{theorem}
+
+For long readouts, both helpers can begin their next round as soon as
+their own readouts finish. When $t_M<3a_u$, the attaining schedule uses
+one HH per round. The second round reverses the first round's gates and
+MOVEs and exchanges the two helpers. Each slot has two assigned readouts. Each readout starts after that helper's last use and
+can finish after the next slot has begun (Fig.~\ref{fig:six-clock}). For $t_M>3a_u$ the
+schedule without an HH attains the minimum; the two schedules tie at
+$t_M=3a_u$. Repeated data contacts cannot lower the period in
+Eq.~\eqref{six:long} (Appendix~\ref{app:dual-width},
+Sec.~\ref{six:certificates}).
+
+At the gate durations of Eq.~\eqref{st:helper-profile}, $a_r\ge673.35$~ns suffices for
+Eq.~\eqref{six:long}. At 800~ns, the optimal mean periods are 1522.680~ns for ideal
+extraction and 1678.015~ns for single-fault detection, a premium of 155.335~ns.
+At 500~ns the lower bound is 1313.350~ns and the dated schedule gives an upper bound of
+1378.015~ns (Table~\ref{tab:six-readout}).

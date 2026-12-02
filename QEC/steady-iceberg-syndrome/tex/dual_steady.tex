@@ -1,0 +1,377 @@
+\section{Exact steady periods on two modes}
+\label{app:dual-steady}
+
+Use $\mathcal C_{2,2}^{\rm distinct}$ from Sec.~\ref{sec:model}
+at $n=4$, with two
+complete capacity-one modes and two persistent helpers. Both modes are
+incident to all carriers. Each MOVE protects the chosen mode as well as
+the carrier and its private anchor. A QRCZ protects the mode of its held
+owner, the two carriers and their anchors. In particular a held carrier
+cannot be a guest on the other mode. Disjoint protected intervals can
+overlap as in Appendix~\ref{app:A-native}. Each physical slot still
+contains two complete helper-owned residence episodes and four MOVEs.
+Both modes are ready-empty at a cut. Repeats, helper--helper contacts
+(HHs), and same-owner reentry are allowed. The two actual retained MX
+writes per assigned group, fixed causal decoder, arbitrary fresh
+DATA--reference interventions, and original next-pair deadline are
+as in Sec.~\ref{sec:model}.
+
+The ideal bound counts work on the two helper clocks. For safety, the
+first actual read constrains the states of both helpers, which gives
+the tail-fault exclusions used to charge additional time on those clocks.
+
+We prove Theorem~\ref{thm:dual-steady} at the homogeneous
+prices in Eq.~\eqref{dual:price-window}. The values to be matched are
+\begin{align}
+ P_{I,2}^{*(2)}&=2t_M+4b+a_r,\label{du:ideal-period}\\
+ P_{S,2}^{*(2)}&=2t_M+4b+a_r+2a_u.\label{du:safe-period}
+\end{align}
+
+\subsection{Two sector bits and the helper clocks}
+\label{du:words}
+
+Resolve the held physical-$Z$ sector of each episode at its actual IN
+completion. Since the owner has no local ACT and cannot be a guest
+while held, each episode needs just one bit, $s$ or $t$. Even for
+interleaved contacts the four sector-resolved DATA words $W_{st}$ are
+products of local operators in their actual order. All helper maps,
+including HHs, contribute to the coefficients of those words. With
+DATA and its reference protected at the cut, and future inputs fixed
+independently, each complete selective Kraus refinement is a linear
+combination of the same words. Its Choi operator lies on the
+target projector's positive ray by Proposition~\ref{a:choi}.
+The four independent projectors thus belong to the span of the
+four words. This space is precisely
+$\operatorname{span}\{I,S_X,S_Z,S_XS_Z\}$. A product in this space
+lies on one of the four matched Pauli rays, since a Cartesian
+Pauli support with more than one tuple would contain an unmatched
+tuple. Across one datum and the other three, each projector has
+operator Schmidt rank four. If a datum missed one episode its
+local word would depend on at most one sector bit, limiting the
+Schmidt rank to two. Each episode therefore touches all four data.
+
+For a window of $N$ complete slots let $r_N$ count actual MX
+completions in $(c_0,c_N]$. As in Appendix~\ref{fam:memory-section},
+independently choose each fresh four-valued label and protect the
+corresponding DATA output. For a fixed completed transcript, the
+surviving two-helper states for different label strings must have
+orthogonal supports. A common future with fixed fresh inputs has
+to recover those strings exactly. There are at most four
+distinguishable alternatives per transcript. Neither an erased
+environment, a protected output, nor an unfinished local ACT
+provides another accessible register. Thus
+\[
+ 4^N\le 2^{r_N}4,\qquad r_N\ge2N-2 .
+\]
+At most two counted reads can begin before the window. Charging
+the required four MOVEs and eight DATA contacts, and charging
+whole read intervals contained in the window, gives
+\begin{equation}
+ 2(c_N-c_0)\ge N(4t_M+8b+2a_r)-4a_r.
+ \label{du:base-clock}
+\end{equation}
+Concurrent operations on distinct helpers count on their own
+clocks. The inequality applies regardless of assigned record groups.
+
+\subsection{Virtual insertion of the first fresh bit}
+\label{du:virtual}
+
+On each datum move the fixed local Clifford product to the output
+side, writing the controlled factors as signed Hermitian Paulis in
+the fixed input frame. Group them by episode, preserving order
+within each group. An exchange of anticommuting factors from
+different groups contributes a factor $(-1)^{st}$. This gives
+\begin{equation}
+ W_{st}=(-1)^{Est}W_{00}P^sQ^t,\quad
+ P=W_{00}^{-1}W_{10},\quad Q=W_{00}^{-1}W_{01},
+ \label{du:factor}
+\end{equation}
+where $E$ is a parity. The matched Pauli property makes $P,Q$
+independent stabilizer directions with scalar phases
+$\mu,\nu\in\{1,-1,i,-i\}$. If the two held windows do not overlap,
+the groups are globally time ordered and $P,Q$ commute, giving
+$E=0$. This includes reentry by the same owner.
+
+On a fresh common eigenstate $|\psi_{pq}\rangle$ of the signed
+Hermitian directions, the DATA output is
+$W_{00}|\psi_{pq}\rangle$ times
+$\mu^s\nu^t(-1)^{ps+qt+Est}$ in sector $s,t$. The complete
+helper and record process on this input can thus be represented
+by virtual phases $\operatorname{diag}(1,\mu)Z^p$ and
+$\operatorname{diag}(1,\nu)Z^q$ immediately after their
+respective IN completions, and, if $E=1$, one virtual CZ during
+the common held interval. Indeed every sector-resolved helper
+coefficient, with every HH, ACT and raw write still in its
+actual order, receives exactly the displayed scalar. The equality
+holds for each complete refinement, including across the cut
+where DATA is protected. Virtual phases change neither physical
+dates nor the locations at which faults are evaluated.
+
+The first virtual phase can be placed before any HH in that slot,
+since an HH requires an IN to have completed. Tied actual
+completions on the other helper can be processed first, since
+they are disjoint from the first virtual phase. Holding the
+other eigenbit and later fresh inputs fixed gives a common future
+after the first phase, with no further dependence on its bit
+except through the two helper factors and completed raws. This
+last assertion is about the equivalent process on fixed eigenstate
+trials, with its factored DATA output inaccessible to the decoder.
+
+\subsection{The first actual read and transverse pointers}
+\label{du:pointers}
+
+Consider a slot without HH whose two held windows overlap.
+Its virtual phases may be grouped at one common held time.
+Fix the prior test inputs and a positive actual transcript before
+this time. Its four fresh labels then give four orthogonal pure
+helper states. The next slot, of any kind, injects at least one
+independent new bit at its first virtual phase. If no actual read
+has completed in between, the fixed transcript and surviving
+helper state would have to distinguish at least eight alternatives
+in dimension four. A replacement with no recorded result cannot
+increase that dimension. Hence an actual read completes before
+that first injection. Until this read there are only local helper
+operations. A whole replacement would put all four conditional
+states in a common pure factor times a two-dimensional space
+without a new raw, precluding their exact recovery.
+For either outcome of the first rank-one read, the remaining
+helper can distinguish at most two of the old labels. Each of
+the four labels has at least one outcome, so each has exactly
+one. Purity and a deterministic local rank-one
+outcome imply a product state. Undoing the local Cliffords before
+that read gives product states just after the common virtual
+gate. Their orthogonal local $Z$ orbits are equatorial.
+
+For safety, use stabilizer test inputs, choosing an encoded Bell
+state with a reference in the positive-code test. Conditioned
+native Clifford, Pauli measurement, and preparation maps preserve
+stabilizer states. The virtual gates are Clifford too. A pure
+conditional helper state has the same vector in every positive
+private refinement, so the pure equatorial product factors are
+$X$ or $Y$ eigenpointers. At each nominal DATA cut the pure
+encoded Bell output factors from the helpers. Resupplying that
+same state in the intervention test therefore realizes the
+nominal component of the uninterrupted safety test.
+
+There is a corresponding conclusion for the last owner in a
+no-HH slot with disjoint held windows. Here the virtual phases
+are split, possibly on the same helper. A local read or whole
+replacement completed between slot entry and the last phase
+factors the helpers conditional on the actual transcript.
+The subsequent local operations preserve product form. Fix the
+first label and a positive transcript before the last phase.
+Its probability is independent of the last eigenbit, whose phase
+is later. The two choices for that bit then give alternatives
+differing by $Z$ on the last owner's factor. Exact recovery forces these
+alternatives to be orthogonal there, giving a pure equatorial
+factor. If no such read or replacement has completed before
+the last phase, the four new labels have the same transcript
+and require four orthogonal pure states after that phase. The
+first-read argument just given, applied before the next slot's
+first injection, again makes these states product. Fixing the
+first label, the last bit acts by local $Z$ and gives a
+transverse factor on the last owner. Both arguments allow
+an initially entangled helper state and keep actual read times.
+
+\subsection{Fault obstructions within a slot}
+\label{du:obstructions}
+
+We use physical faults at actual contact completions. If a fault
+produces a nontrivial code logical on DATA and the nominal
+helper and record component, its subsequent no-fault continuation
+cannot distinguish or undo that logical. The fresh instrument
+on the code has identity DATA--reference marginal. Each positive
+refinement of that channel, including any later actual-record
+prefix and conditioned prior helper component, lies on the
+rank-one identity Choi ray. Consequently the compatible
+continuation carries the same actual record with the changed
+code state. The record available at the deadline is unchanged, yet the logical state has changed. This
+branch violates the safety condition. This reasoning uses neither a virtual fault
+nor an extra ideal syndrome measurement.
+
+In a no-HH slot with disjoint windows and at most nine contacts,
+take the last owner's penultimate contact if its last two
+targets differ. The owner $X$ or $Y$ fault there propagates a
+nonzero Pauli onto the last target. If its last two targets
+coincide, take the third-last contact. The two final Pauli
+axes on their common site differ because their product is the
+nonidentity local factor of the owner's matched ratio.
+The propagated tail is again nonzero on that one datum.
+The selected source target in either case is different from
+the tail datum and is untouched later. Attach the physical
+Pauli on the source target with the same final syndrome as the
+tail. This Pauli is available because the two checks
+anticommute locally. It is calibrated by conjugating through
+the fixed local gates. The residual has weight two and zero
+syndrome, hence is a nontrivial logical. There is no later
+contact by the opposite owner. One of the two actual owner
+$X/Y$ alternatives is scalar on the last owner's nominal
+transverse pointer. The other helper is unchanged, so this
+fault is silent. Thus these disjoint slots cannot be safe.
+
+For a no-HH overlapping slot with eight contacts, the two
+owner axes on each datum anticommute in the common local frame
+of \eqref{du:factor}. The two contacts on that datum must be
+separated in start time by at least $\tau=b+a_u$ to allow
+a basis-changing ACT. Consider the owner-only $X/Y$ fault
+after the second contact of either owner. The last two
+targets receive a weight-two logical tail. A later opposite
+contact on either target adds $Z$ to the opposite owner.
+If the last pair had even first-owner parity, this tag would
+cancel and one $X/Y$ choice would be scalar on its own pointer.
+Thus each last pair has one first-owner and one second-owner
+target.
+
+Let $A_j,B_j$ be the actual contact starts of the two owners in
+their own order. If the total first-owner parity is even, each
+first pair is mixed as well, so
+\[
+ A_2\ge B_1+\tau,\quad B_2\ge A_1+\tau,\qquad
+ B_4\ge A_3+\tau,\quad A_4\ge B_3+\tau .
+\]
+The sum of the first two inequalities charges at least $2a_u$
+of held waiting across the first gaps. The last two give
+the same charge across the last gaps. If the total is odd,
+rename the owners so exactly one datum sees $B$ first.
+It lies in both last pairs. Then $B_1\ge A_1+\tau$ and
+$A_4\ge B_3+\tau\ge B_1+2b+\tau$. The excess on $A$'s
+contact span alone is at least $b+2a_u\ge4a_u$. This proves the
+held-wait charge of $4a_u$ for either parity, without aligning
+the two owner starts.
+
+\input{dual_repeat.tex}
+
+\subsection{Matching lower bounds}
+\label{du:clock}
+
+A slot with an HH pays at least $2b$ in additional helper
+occupancy, since the contact protects both helpers. A slot
+with at least ten DATA contacts also pays at least $2b$
+above the eight required contacts. The no-HH disjoint
+eight- and nine-contact slots are unsafe by
+Sec.~\ref{du:obstructions}. Among the overlapping no-HH
+slots, eight contacts require $4a_u$ held waiting, and
+nine contacts require $2a_u$ by Lemma~\ref{lem:dual-repeat-wait}
+in addition to the paid ninth contact. Each of these charges
+is at least $4a_u$ because $b\ge2a_u$. The counted waiting
+lies inside the held intervals and does not double count
+reads, MOVEs, or any contacts. Applying these charges to the
+first $N-1$ slots in the window of \eqref{du:base-clock}
+gives
+\[
+ 2(c_N-c_0)\ge N(4t_M+8b+2a_r)-4a_r+4a_u(N-1).
+\]
+The limit inferior gives the safe lower in
+\eqref{du:safe-period}, and \eqref{du:base-clock} gives
+the ideal lower in \eqref{du:ideal-period}.
+
+\subsection{Attaining calendars and actual-record safety}
+\label{du:calendar}
+
+Label the data $d_0,\ldots,d_3$. At startup prepare both helpers
+in $|+\rangle$ with paid PREP$_X$. At the start $s_k$ of each
+recurring body both helpers IN on distinct modes for $t_M$.
+The four parallel contact layers begin at
+\[
+ s_k+t_M+jb+\delta_j,\qquad j=0,1,2,3 .
+\]
+Owner $A$ visits $(d_0,d_1,d_2,d_3)$. Owner $B$ visits
+$(d_2,d_3,d_0,d_1)$ in the ideal body with $\delta_j=0$,
+and $(d_1,d_0,d_3,d_2)$ in the safe body with
+$(\delta_0,\ldots,\delta_3)=(0,a_u,a_u,2a_u)$.
+On an $A$-first datum place a Hadamard immediately after
+each of its two contacts. On a $B$-first datum place a
+Hadamard immediately before and immediately after its
+$B$ contact. The inter-contact separations accommodate
+these gates. The first Hadamard fits during IN or during
+a layer on other data, and the final restoring Hadamard
+fits during RETURN since $a_u\le t_M$. Each parallel layer
+has distinct guests and disjoint footprints. Both owners
+RETURN immediately after the last layer. Take the DATA cut
+at RETURN completion, with both modes ready-empty.
+The two retained MXs start at that cut, finish after $a_r$,
+and keep source group $k$. They commit before the tied next
+body starts at $s_{k+1}$. There is no recurring preparation.
+
+Write $u_k,v_k$ for the actual bits of $A,B$, with
+$u_{-1}=v_{-1}=0$ from startup. Conditioned on a prior raw
+branch, the incoming pointers are their respective
+$X$ eigenstates. Two data see each contact order,
+so the sector commutator signs cancel. The DATA word
+in sectors $s,t$ is $S_Z^sS_X^t$. The full data Kraus
+operator of the two retained reads is
+\[
+ \tfrac14\sum_{s,t}(-1)^{s(u_k+u_{k-1})+t(v_k+v_{k-1})}
+ S_Z^sS_X^t
+ =\Pi_{\,v_k\oplus v_{k-1},\,u_k\oplus u_{k-1}} .
+\]
+The retained pointers in the corresponding block are the
+physical eigenstates written by those reads. Pending reads
+at a cut commute as CP maps with the DATA--reference
+intervention, without changing their actual availability.
+The displayed block identity therefore composes for arbitrary
+fresh inputs at every cut and proves the fixed causal decoding
+rule.
+
+For the safe calendar, accept zero decoded innovations on
+the positive code. Propagate a single pre-MX Pauli to the
+end of the controlled word. In binary Pauli notation,
+Hadamard swaps a carrier's $X,Z$ exponents, and CZ
+adds each operand's $X$ exponent to the other's $Z$
+exponent. MOVE preserves both. The propagated $Z$ exponents
+on $B,A$ give the two current innovation bits. The
+parities of the propagated DATA $Z,X$ masks give its two
+residual syndrome bits. The contact generators give the
+following four-bit vectors in that order, with columns
+ordered as owner $X,Z$ and guest $X,Z$.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Contact & owner $X$ & owner $Z$ & guest $X$ & guest $Z$\\
+\midrule
+$A,d_0$ & $1010$ & $0100$ & $0001$ & $1010$\\
+$B,d_1$ & $0101$ & $1000$ & $0010$ & $0101$\\
+$A,d_1$ & $1000$ & $0100$ & $0001$ & $0010$\\
+$B,d_0$ & $0100$ & $1000$ & $0010$ & $0001$\\
+$A,d_2$ & $0010$ & $0100$ & $0001$ & $1010$\\
+$B,d_3$ & $0001$ & $1000$ & $0010$ & $0101$\\
+$A,d_3$ & $0000$ & $0100$ & $0001$ & $0010$\\
+$B,d_2$ & $0000$ & $1000$ & $0010$ & $0001$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The nonzero kernel at the first $A$ contact is owner
+$X$ with guest $Z$, with residual $S_Z$. At the first
+$B$ contact that kernel gives $S_X$. At each last contact,
+owner $X$ is the only nonzero kernel and leaves identity on DATA.
+All other contact kernels are trivial. A fault on a DATA
+Hadamard retains one-site DATA support and hence nonzero
+syndrome. At an IN, owner $X$ deposits the corresponding
+full check with no opposite tag, since its first-owner
+parity is even. At RETURN it leaves DATA unchanged.
+Owner $Z$ at either MOVE flips that owner's innovation,
+so the $Y$ alternative is detected as well.
+
+If a current innovation is nonzero, the actual current
+pair detects it. When the current innovations vanish but
+the residual syndrome is nonzero, the next actual pair
+detects it by the full block identity. That next body is
+fault-free under FM1 and starts with the physical
+eigenpointers written by the faulty group's reads. For
+zero syndrome and zero current innovations the residual
+is a stabilizer and the post-MX pointers agree with the
+actual raw history. Thus the continuing component agrees
+with a nominal one. A classical raw flip changes the
+current innovation. A physical Pauli after MX acts after
+the write. $X$ is scalar on the pointer, while $Z/Y$
+changes its sign relative to the stored bit and toggles
+the next actual innovation. The startup PREP$_X$ faults
+likewise either act as a scalar or change the first
+innovation relative to the prescribed baseline. All
+detections have occurred by the next pair completion
+$s_{k+2}$ for source group $k$, the original deadline.
+These arguments cover a fault in any group, including
+startup, on the infinite retained-pointer stream.
+The body and read spans give the periods \eqref{du:ideal-period}
+and \eqref{du:safe-period}, completing Theorem~\ref{thm:dual-steady}.
+

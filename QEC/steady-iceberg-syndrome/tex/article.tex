@@ -1,0 +1,311 @@
+\begin{abstract}
+\input{abstract.tex}
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+\label{sec:introduction}
+
+Vigneau \emph{et al.}\ measured both checks of the four-data-qubit Iceberg
+code on a six-qubit star. They read one helper while the shared resonator served
+the other check and decoded successive readouts without resetting either
+helper~\cite{vigneau2025}. They identified a hook fault that can change the
+logical state without changing the syndrome and proposed a dedicated flag for
+each syndrome ancilla~\cite{vigneau2025}. How fast can the same checks run
+using the same two helpers while detecting every harmful single fault by
+the completion of the next round's assigned readouts?
+
+The Iceberg family encodes $n-2$ logical qubits with two checks,
+$X^{\otimes n}$ and $Z^{\otimes n}$, for even $n\ge4$~\cite{self2024}.
+The four-qubit block underlies proposals for postselected fault tolerance
+and small fault-tolerance experiments~\cite{knill2005,gottesman2016}.
+Experiments have used it for fault-tolerant detection and state
+preparation~\cite{linke2017,takita2017}. Larger blocks have protected
+trapped-ion circuits~\cite{self2024,he2025,jin2026}.
+
+A fault on a helper held in the resonator can spread through its later data
+contacts. We call a contact \emph{dangerous} if an allowed fault there can
+leave a nontrivial logical Pauli with zero syndrome and a choice of transverse
+Pauli tag on the helper. On one mode with two helpers, a complete readout and
+a dangerous contact cannot occupy the same gap between successive
+helper--helper contacts (Lemma~\ref{fam:gap}). This restriction sets the
+difference between the optimal safe and ideal mean periods.
+
+\input{intro_results.tex}
+
+In mutual flagging, each syndrome helper also reports faults on the other.
+Earlier Iceberg, Steane and color-code circuits use this
+principle~\cite{self2024,reichardt2021,gidneyjones2023}. Flag circuits and
+ancilla decoding address limited ancillas and slow
+measurements~\cite{chaoreichardt2018,chamberlandbeverland2018,ankermarvian2024,divincenzoaliferis2007}.
+Flagged parity checks have been demonstrated on trapped-ion and superconducting
+processors~\cite{hilder2022,sundaresan2023}. On one mode, the two helpers
+flag through direct contacts. On two modes, they can also flag through the
+order in which they contact the data.
+
+Repeated parity measurements on superconducting hardware include repetition-
+and surface-code extraction~\cite{corcoles2015,kelly2015,andersen2020,chen2021cyclic,krinner2022,google2023,acharya2025}.
+Readout and reset can occupy much of a cycle~\cite{google2023}, which sets the
+input rate for a streaming decoder~\cite{caune2026}. Retained ancillas,
+active reset and changing qubit roles give different ways to manage information
+between cycles~\cite{bultink2020,geher2025,mcewen2021leakage,mcewen2023}.
+Experiments established coherent transfer through a resonator
+bus~\cite{majer2007,sillanpaa2007}. Native bus compilation accounts for qubit
+occupancy and visit duration~\cite{renger2026,hopf2026}.
+
+Across a cut separating one data qubit from the rest, each syndrome projector has operator
+Schmidt rank four. In the framework of Ref.~\cite{chu2026}, this gives intrinsic cut
+dimension two with free local processing on each side.
+Each native visit can supply at most one binary sector at a datum,
+so exact extraction requires two visits touching it (Lemma~\ref{a:singleton}).
+The timing argument charges their protected residence intervals and the
+readout windows available between contacts. Related
+connectivity bounds quantify the need for long-range interactions in
+other extraction and code families~\cite{delfosse2021,baspinkrishna2022}.
+Two companion studies allow an ideal syndrome test after an isolated task.
+On one resonator, single-block detection at the minimum visit count adds two
+CZ gates. A five-readout measurement of two blocks and their joint logical
+parity attains the ideal contact count and completion time at the reference
+durations~\cite{companion-r3}. For a single block, minimizing MOVEs plus a
+positive weight times completion time while allowing the hardware to grow
+gives a bounded detection premium at fixed prices with a common local-operation
+duration~\cite{companion-b}. Here each round has four MOVEs. The completion
+of the next assigned pair of actual readouts sets the detection deadline.
+
+% ----------------------------------------------------------------------------
+\section{Model and safety criterion}
+\label{sec:model}
+
+\paragraph{Code and target operation.}
+For even $n\ge 4$ let $D_0,\dots,D_{n-1}$ be data qubits with checks
+$S_X=X^{\otimes n}$ and $S_Z=Z^{\otimes n}$; the product
+$S_XS_Z=(-1)^{n/2}Y^{\otimes n}$ fixes the signs. Each round must implement the
+complete syndrome-measurement instrument with four labelled blocks
+\begin{equation}
+ \begin{aligned}
+ \Pi_{xz}&=\tfrac14(I+(-1)^x S_X)(I+(-1)^z S_Z),\\
+ \rho&\longmapsto(\Pi_{xz}\otimes I)\rho(\Pi_{xz}\otimes I),
+ \end{aligned}
+ \label{a:projectors-main}
+\end{equation}
+Here the identity inside each projector acts on the data. In the second line the tensor
+factor $I$ acts on the reference, which is implicit below. The post-measurement state
+is part of the specification, not only the outcome
+statistics~\cite{davieslewis,jamiolkowski,choi}. At every round boundary a
+tester may set aside the completed output and supply a fresh data--reference
+state; the fixed schedule must realize Eq.~\eqref{a:projectors-main} under every
+such intervention. Outputs set aside in this way, and environments of discarded
+systems, are not available to later operations or to the decoder.
+
+\paragraph{Native operations and durations.}
+We consider $m$ resonator modes, each coupled to every qubit and each able to
+hold at most one qubit state at a time (Fig.~\ref{fig:native}). A MOVE
+transfers a helper's state into or out of a mode in time $t_M$ (the same in
+both directions). A \emph{contact} is a CZ gate of duration $b$ between the
+helper held in a mode and another qubit that is not held; a held helper can take
+part in nothing else. The allowed single-qubit unitaries $H,S,X,Z,HZ,ZH$ each take $a_u$
+(Appendix~\ref{app:A-native}). A helper readout in the $X$ basis (MX) takes $a_r$ and
+retains the measured state. Preparing $|+\rangle$ takes $p_x$. Operations on disjoint qubits may overlap in time, and each mode performs
+one operation at a time. Appendix~\ref{app:A-native} gives the complete rules;
+Table~\ref{tab:dictionary} relates the terms used here to the formal names of the
+appendices.
+
+\paragraph{Rounds and readouts.}
+A round contains exactly two complete resonator visits by helpers, each
+consisting of a MOVE in, contacts, and a MOVE out, so four MOVEs per round. At
+the round boundary all data operations have finished, no qubit is held and all
+modes are empty; only an operation on a single helper, such as an ongoing
+readout, may continue across the boundary. The schedule is fixed before the finite initialization. The same helper may make both
+visits. The two readouts $u_k,v_k$ assigned to syndrome round $k$ have distinct,
+preassigned hosts. A readout host need not have made a visit in that round. The two syndrome bits of round $k$ are a fixed causal
+function of the readout bits completed so far, delivered with bounded delay. A
+readout keeps its assignment even if it completes after the next round has
+begun. Extra flag readouts and gates conditioned on readout values are not
+allowed. We denote this class of schedules by $\mathcal C_{m,h}^{\rm distinct}$
+for $m$ modes and $h$ helpers. With two helpers we name the two helpers that
+write $u_k$ and $v_k$ as $A$ and $B$, after relabelling the decoder inputs. The
+lower bounds allow repeated data contacts, any number of helper--helper contacts,
+all native local operations, and mixed or entangled helper memory.
+
+\paragraph{Single-fault model and safety.}
+We use the circuit-level single-fault model FM1: one nonidentity Pauli error
+immediately after one operation---on the qubit after a single-qubit gate, a
+preparation or a MOVE, on either or both qubits after a contact, or on a helper
+after its readout---or a classical flip of one readout bit. A fault-free run on
+a code state is always accepted. A fault that occurs in syndrome round $k$ must
+either be detected from the readout bits completed by
+\begin{equation}
+ d_k=\max\{e(u_{k+1}),e(v_{k+1})\},
+ \label{a:deadline-main}
+\end{equation}
+the time $e(\cdot)$ at which both readouts of the next round have finished, or
+else leave the data and reference unchanged up to a stabilizer, with the helpers
+in a state compatible with continued operation. We call this property steady
+single-fault error detection, $\mathrm{SFED}_{\rm str}$. The decoder can use every public bit completed by $d_k$. The two readouts assigned to round
+$k+1$ set this deadline. Readouts that cross a cut keep their original assignment, as do
+preparations with a prescribed source group. The continuing stream has no extra ideal
+syndrome measurement.
+
+\paragraph{Period.}
+For round boundaries $c_0<c_1<\cdots$ the period of a fixed schedule is
+$P=\liminf_{N\to\infty}(c_N-c_0)/N$. We write $P_{I,h}^{*(m)}$ for the infimum
+over schedules that implement Eq.~\eqref{a:projectors-main} (ideal schedules)
+and $P_{S,h}^{*(m)}$ for the infimum over ideal schedules that also satisfy
+$\mathrm{SFED}_{\rm str}$ (safe schedules). For one mode we omit the superscript
+and write $\mathcal C_h^{\rm distinct}=\mathcal C_{1,h}^{\rm distinct}$. The
+comparison includes non-periodic schedules and does not require any event
+density to converge.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  dq/.style={circle,draw=blue!60!black,fill=blue!12,minimum size=6.2mm,inner sep=0pt},
+  hq/.style={circle,draw=orange!70!black,fill=orange!20,minimum size=6.2mm,inner sep=0pt},
+  res/.style={rounded corners=2pt,draw=black,fill=gray!15,minimum width=12mm,minimum height=6mm},
+  cpl/.style={draw=gray!70,thick}]
+  \node[res] (m) at (0,0) {mode};
+  \foreach \nm/\lab/\ang/\sty in {d0/D_0/150/dq, d1/D_1/90/dq, d2/D_2/30/dq, d3/D_3/-30/dq, hb/B/-90/hq, ha/A/-150/hq}{
+    \node[\sty] (\nm) at (\ang:1.55) {$\lab$};
+    \draw[cpl] (m) -- (\nm);
+  }
+  \node[anchor=west,align=left,text width=4.3cm] at (2.15,0.0) {%
+    \textbf{MOVE}: transfer of a helper state into or out of the mode\\[2pt]
+    \textbf{Contact}: CZ between the held helper and a local qubit\\[2pt]
+    \textbf{HH}: CZ between helpers};
+\end{tikzpicture}
+\caption{Native model for four data qubits. Lines denote available couplings. Each mode holds at
+most one helper state. In an exact two-visit round, both visits touch every datum. A helper
+readout can overlap work on other qubits. With two modes, each mode couples to all
+carriers.}
+\label{fig:native}
+\end{figure}
+
+\begin{table}[t]
+\caption{Main-text terms and the formal names used in the appendices.}
+\label{tab:dictionary}
+\begin{ruledtabular}
+\begin{tabular}{L{.19\textwidth}L{.24\textwidth}L{.45\textwidth}}
+Main text & Appendices & Meaning\\
+\hline
+qubit & carrier & data qubit $D_j$ or helper\\
+helper & helper & ancilla available for visits and readouts\\
+readout host & writer & helper assigned to a particular readout\\
+resonator visit & residence episode & MOVE in, contacts, MOVE out\\
+held helper & owner & helper whose state is in the mode\\
+contact & QRCZ (owner, guest) & CZ of held helper and unheld qubit\\
+HH & HH & contact between the two helpers\\
+single-qubit gate & anchor-local ACT & $H,S,X,Z,HZ,ZH$\\
+MOVE in; MOVE out & IN; RETURN & transfer into; out of a mode\\
+round; boundary & physical slot; data cut & two visits; their end\\
+syndrome round $k$ & assigned record group $k$ & readouts $u_k,v_k$\\
+unreset helper & retained pointer & kept in its post-readout state\\
+initialization & paid startup & finite prefix before round 0\\
+schedule & word; calendar & operation order; with dates\\
+single-fault model & FM1 & one Pauli or readout flip\\
+steady single-fault detection & $\mathrm{SFED}_{\rm str}$ & detected by $d_k$ or harmless on the joint state\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\input{family_main.tex}
+\input{finite_window_main.tex}
+\input{helper_main.tex}
+\input{dual_main.tex}
+
+\section{Single-fault checks and noisy memory comparison}
+\label{sec:noise}
+\input{noise_main.tex}
+
+% ----------------------------------------------------------------------------
+\section{Discussion}
+\label{sec:discussion}
+
+The two resources address different timing constraints. Additional helpers
+allow a slow readout to finish while another pair uses the mode. A second mode
+lets two held helpers interleave their contacts, while the same two helpers
+still pay for their readouts. For four data qubits, the matching bounds identify where each resource gives the shorter
+safe period. For three helpers the optimum remains open above $R_3^+$.
+
+At the gate durations of Eq.~\eqref{st:helper-profile}, detection adds
+$2b=181.34$~ns to an isolated four-MOVE round on one resonator for any
+readout duration~\cite{companion-r3}. For four data qubits, the steady
+premium has this same value at a 100-ns readout and reaches
+$t_M+5b=542.68$~ns at 800~ns (Theorem~\ref{thm:steady-price}).
+Between the two thresholds in Eq.~\eqref{st:premium}, a longer readout
+increases only the safe period because dangerous contacts must lie
+outside the readout windows.
+
+On two modes with four MOVEs, the isolated-round and steady premiums
+are both $2a_u=80$~ns at these gate durations for every even $n\ge4$
+except six~\cite{companion-b} (Theorem~\ref{dw:theorem}).
+At six data qubits the exact isolated-round result requires a narrower
+timing window. It allows any finite number of helpers, and one attaining
+construction uses a third helper that stays outside both modes and is
+never read~\cite{companion-b}. For the six-data steady stream with two
+retained helpers, the long-readout premium is $b+D/2$
+(Theorem~\ref{thm:six-dual}). At the example gate durations, the optimal mean is attained over a repeating pair with
+unequal intervals between successive first MOVEs. At intermediate readout durations, a helper can
+sometimes fit a complete read between its visit and an HH. How much
+working time this can save remains open.
+
+Postselected surface-code studies track logical failure on accepted runs
+separately from the probability of aborting~\cite{english2025postselect}.
+Physical time is the basis for the break-even comparison in a bosonic memory
+experiment with real-time feedback~\cite{sivak2023}. A companion study treats the service needed to maintain mean check energy under continuous noise~\cite{companion-i1}. The noisy comparison of Sec.~\ref{sec:steady} separates two figures of merit
+that the period alone does not. At nominal noise, $S_2$ reduces conditional logical error per microsecond by a factor of
+1.8 relative to $I_2$. In Table~\ref{tab:steady}, adding helpers or a second mode changes
+this metric by less than 10\% relative to $S_2$ and raises the rejection rate per
+microsecond. Per round, which is the relevant unit when rounds are interleaved with
+logical operations, the shorter safe schedules improve on $S_2$ in both
+acceptance and logical error at every tested strength. In this model a shorter
+safe period therefore buys round rate and syndrome latency, while the gain in
+memory fidelity per unit time comes from single-fault detection.
+
+The exact periods assume full coupling of every mode to every qubit, a fixed
+budget of four MOVEs per round, and two assigned readout hosts per round. The
+optimum with additional flag readouts or gates conditioned on readout values is
+open. The dedicated flags proposed in Ref.~\cite{vigneau2025} would require
+extra helpers and readouts outside this comparison. The model allows
+concurrent operations on disjoint qubits, including
+readouts on separate helpers and native operations on the other qubits; Vigneau
+\emph{et al.}\ demonstrate interleaved readout and resonator operations in a
+single-star experiment~\cite{vigneau2025}. The two-mode example requires independent control of both modes. The timing model protects
+each scheduled readout and gate for its full duration. Shared controls can restrict
+overlap, and correlated faults require a different fault model. Readout acquisition and resonator depletion both contribute to the protected
+readout time~\cite{swiadek2024,mcclure2016}. We charge the full interval and
+retain the measured helper. Active qubit reset is a separate
+operation~\cite{magnard2018}.
+
+The single-fault and Pauli noise models assume local protected operations.
+Mid-circuit measurements can disturb spectator qubits~\cite{hothem2025mcm},
+and spectator coupling can produce coherent errors during controlled-phase
+gates~\cite{krinner2020spectator}.
+
+The one-mode two-helper result uses $t_M\le b$, the four-data two-mode
+result uses $2a_u\le b$, and the six-data long-readout result uses both.
+At the example prices the two margins are
+$1.34$ and $10.67$~ns. For $t_M>b$ Corollary~\ref{fam:outside} bounds the
+one-mode gap by $t_M-b$, at most 16~ns if the quoted ranges are read as
+uniform durations. Individual MOVE and CZ times in Table~S4 of arXiv v3 of
+Ref.~\cite{renger2026} vary by connection, so applying the homogeneous bounds to
+a device requires a separate check of its timing and concurrency constraints.
+
+% ----------------------------------------------------------------------------
+\section*{Data and code availability}
+The standalone benchmark \path{code/readout_benchmark.py} reproduces
+the four rows of Table~\ref{tab:six-readout} and checks the two points
+0.01~ns away from the long-readout threshold. It verifies the labelled
+instrument branches and actual-record fault counts of the dated
+two-slot schedules. At 800~ns it outputs the native records used in
+Fig.~\ref{fig:six-clock}.
+The research archive~\cite{dataset} records the finite-window checks,
+contact-order enumerations, symbolic path certificates and noise solvers.
+Appendix~\ref{app:steady-protocol} gives the frozen analysis protocol and
+the validation of the independent steady-state implementation.
+
+\section*{Use of AI tools}
+OpenAI and Anthropic tools assisted mathematical exploration, code development,
+verification and writing. OpenAI Codex assisted with editing and layout for
+this version and with replaying the standalone benchmark.
+The author retains responsibility for the content.

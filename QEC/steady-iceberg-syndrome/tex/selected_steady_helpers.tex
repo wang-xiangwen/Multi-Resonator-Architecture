@@ -1,0 +1,1053 @@
+\section{Steady extraction with three or four helpers}
+\label{app:steady-helpers}
+
+We prove the three- and four-helper bounds at the 20~ns local-operation duration of
+Eq.~\eqref{sh:reference-prices}. Appendix~\ref{app:frontier-r45} retimes the schedules for
+Sec.~\ref{sec:helper-memory}, where local gates and preparation take 40~ns and the readout
+duration varies.
+Adding a persistent helper leaves the per-round budget at two complete visits and two
+assigned readouts on distinct hosts. A readout host may differ from a visit owner.  The proof does
+not use the two-helper alphabet, backlog or per-episode HH conclusion
+of Appendix~\ref{app:steady}.
+
+\subsection{Literal helper and temporal resources}
+\label{sh:contract}
+
+Let $\mathcal C_h^{\mathrm{distinct}}$, for $h=3,4$, have the four
+persistent data of Definition~\ref{st:stream-def}, $h$ persistent helpers
+with distinct private anchors, and one complete capacity-one mode.
+Every physical slot has exactly two complete helper-owned residence
+episodes and four MOVEs.  The mode is ready-empty and all carriers are
+local at its data cut.  Both episodes may have the same owner.  Repeated
+DATA contacts, additional HH contacts, all legal paid local Cliffords
+or whole replacements, mixed or entangled reachable memory, and fixed
+nonperiodic calendars are admitted.  Only helper-local ACTs may cross
+a data cut; their full protected footprints remain in force.
+Startup is a finite paid prefix.
+
+Assigned record group $k$ has exactly two prescribed actual retained
+MX occurrences $u_k,v_k$, on \emph{distinct predetermined helper hosts}.
+The hosts may vary with $k$ and need not be the owners.  There is no
+extra flag-output allowance.  A fixed causal $\mathbb F_2$ decoder
+uses the complete actual raw history with uniformly bounded label
+latency.  Group names do not bound actual completions per physical
+slot: fast later writers remain available.  Host and source-group
+assignments are fixed before a fault, including preparations performed
+for a future use.
+
+The full fresh physical data--reference instrument and ongoing
+$\mathrm{SFED}_{\rm str}$ criterion are otherwise exactly
+Definition~\ref{st:stream-def}.  For a fault assigned to group $k$,
+all raws actually completed by
+\begin{equation}
+ d_k=\max\{e(u_{k+1}),e(v_{k+1})\}
+ \label{sh:deadline}
+\end{equation}
+are available.  Every positive nominal code trajectory is accepted.
+An undetected branch must already be physical code--reference identity
+with compatible continuing memory by this original deadline.
+Crossing reads and preparations are not reassigned to obtain more time.
+FM1 is one global actual-record insertion, including post-read Paulis
+and the separate actual raw flip.  Hidden outcomes, protected old data
+and erased environments are not decoder inputs.  No ideal extra check,
+unperformed projection or finite fault-safe shutdown is credited.
+
+Write $P_{S,h}^*$ for the infimum of \eqref{st:period-def} in this class.
+Only the fixed, finite reference prices are used below:
+\begin{equation}
+ \begin{aligned}
+ t_M=\iota=\varrho&=89.33\,\mathrm{ns},&
+ b&=90.67\,\mathrm{ns},\\
+ a_u=p_x&=20\,\mathrm{ns},&
+ a_r&=500\,\mathrm{ns}.
+ \end{aligned}
+ \label{sh:reference-prices}
+\end{equation}
+Here $p_x$ prices a \emph{whole} physical PREP$_X$ channel, not a
+unitary $H$ or a change of frame.  Set
+\begin{equation}
+ B_0=4t_M+10b=1264.02\,\mathrm{ns},\qquad
+ \omega=a_r-2t_M-2b=140\,\mathrm{ns}.
+ \label{sh:constants}
+\end{equation}
+
+\begin{theorem}[Matched reference helper periods]
+\label{sh:exact-profile}
+For these literal classes and prices,
+\begin{equation}
+ P_{S,3}^*=1404.02\,\mathrm{ns},\qquad
+ P_{S,4}^*=1264.02\,\mathrm{ns}.
+ \label{sh:matched}
+\end{equation}
+The attainments use the same fixed task, one mode, two complete
+episodes, four MOVEs and two actual outputs per assigned group.
+\end{theorem}
+The lower bounds compare all admitted streams, not only the attaining
+rotating words.  No general-duration helper law is asserted.
+
+\subsection{A dimension-independent word and fault reduction}
+\label{sh:word-reduction}
+
+Lemma~\ref{st:words} and \eqref{st:logical-passage} remain valid for
+$h=3,4$.  Their proofs keep arbitrary initial memory, hidden rows,
+HHs and future contractions in the coefficients of $W_{st}=V_tU_s$;
+no step uses helper dimension four.  Save a slot's data at its cut
+and fix independent future inputs.  Rank-one Choi positivity for each
+eventual decoded label puts every complete fine operator in its
+$\Pi_{xz}$ ray.  Thus the four independent common words span
+$\operatorname{span}\{I,S_X,S_Z,S_XS_Z\}$.  The Cartesian-support
+argument makes each product-unitary word a phased matched Pauli.
+Their serial identity gives
+\begin{equation}
+ U_1=\alpha U_0P,\qquad V_1=\beta QV_0 ,
+ \label{sh:ratios}
+\end{equation}
+with independent positive generators $P,Q$ of the target group.
+Fixing their eigenvalues replaces the \emph{complete} DATA words
+by two local helper character phases, not by a physical partial-state
+projection.
+
+Every episode meets every datum: if $j$ met only one episode, its local
+operator space in every fine operator would have dimension at most
+two.  But $\Pi_{xz}$ has operator Schmidt rank four across
+$j\mid\bar j$.  Hence every slot has at least eight actual DATA CZs.
+
+For later use keep the actual-cut fault phase explicitly.  A relative
+controlled DATA suffix starts at support four and ends at zero.
+For the first episode use its output frame with checks
+$V_0^\dagger S_XV_0,V_0^\dagger S_ZV_0$; for the late episode use
+the final checks $S_X,S_Z$.  At an actual post-DATA cut of support
+two on current datum $j$, multiply its suffix $R$ by an available
+current-site Pauli $Q'$ to cancel both syndrome bits in that frame.
+The result $L'=RQ'$ is nonzero, has support at most three and is
+logical for those checks.  For the first episode put
+$L=V_0L'V_0^\dagger$; for the late episode put $L=L'$.
+The local Clifford $V_0$ preserves weights and one-site Pauli
+reachability.  The current operand may be $I$ if $R$ is already
+logical.  Split $U_s=G_sF_s$ with the current record in $F_s$:
+\begin{align}
+ G_1&=\lambda RG_0,&Q'&=G_0Q_jG_0^\dagger,&
+ RQ'R&=\epsilon Q',\nonumber\\
+ G_{s\oplus1}Q_jG_s^\dagger
+ &=\lambda(-1)^{\nu s}RQ',&
+ (-1)^\nu&=(\lambda^*/\lambda)\epsilon .
+ \label{sh:actual-fault}
+\end{align}
+Here $\lambda\in\{\pm1,\pm i\}$ and $\epsilon\in\{\pm1\}$.
+For the first episode choose $RQ'=V_0^\dagger LV_0$.
+Equation~\eqref{st:logical-passage} gives
+\begin{equation}
+ V_tG_{s\oplus1}Q_jF_s
+ =\lambda(-1)^{\nu s}L\,V_tU_s .
+ \label{sh:actual-logical}
+\end{equation}
+The second episode uses $RQ'=L$ directly.  A physical owner $XZ^a$
+flips $s$ with coefficient $(-1)^{as}$.  Choosing $a=0,1$ therefore
+leaves either transverse owner tag in the \emph{same chronological
+helper network}, times the DATA logical.  Both are among the actual
+QRCZ's fifteen alternatives.  Earlier HHs and rows stay earlier;
+later ones stay later.  For the late word retain the complete first
+coefficient chain and normalization on \eqref{st:Hp}.  Same-owner
+reuse does not change these identities.
+
+\begin{lemma}[Singleton and pending-purification obstruction]
+\label{sh:pending}
+At an actual dangerous DATA cut the owner cannot be a singleton in the
+pure helper coefficient refinement.  Nor can it become a singleton
+before an incident HH \emph{map}.  This includes a positive whole-past
+refinement of a disjoint rank-one row which purifies it, and a whole
+hidden replacement.
+\end{lemma}
+\begin{proof}
+Place the corresponding fresh character at that actual cut.  Owner
+$Z$ commutes with every owned CZ and every other-helper map.
+A longitudinal singleton makes the independent character scalar;
+a common future cannot recover identical helper/public inputs as
+different required labels.  Positivity and normalization of the full
+selective instrument exclude that positive component.
+Indeed, for a normalized incoming component independent of the fresh
+input, rank-one Choi positivity gives blocks
+$q_{xz}\Pi_{xz}\rho\Pi_{xz}$.  Its TP sum requires
+$\sum_{xz}q_{xz}\Pi_{xz}=I$, hence every $q_{xz}=1$.
+For a middle row fix the first check and apply the same argument
+on $P_p$; its probability is independent of the remaining character.
+A transverse singleton instead absorbs a calibrated tag from
+\eqref{sh:actual-fault}.  Its complete faulty fine operator is $L$
+times the nominal one with the same public continuation.  On a
+referenced code state it is an accepted nontrivial logical; rank-one
+identity-Choi positivity excludes cancellation by private components.
+
+For later purification take the first effective rank drop and retain
+the whole earlier public/private prefix.  Before an incident HH all
+other-side maps commute with the owner phase and tag.  Owner-local
+Cliffords pull back the phase generator and both transverse choices
+together; their axes are independent of secret and gauge values.
+A disjoint selective row has probabilities independent of that local
+character.  On a positive row which makes the owner pure, the same
+longitudinal loss or transverse scalar absorption applies.
+An actual owner row gives it directly; a whole replacement absorbs
+the tag in its TP sum, without making its hidden bra public.
+One fixed Pauli with a positive harmful component suffices.  No fault
+is chosen after a future outcome.  Value-independent stabilizer axes
+give a nominal code component with that same axis, while
+\eqref{sh:actual-logical} retains the other complete DATA word.
+A started HH has not yet applied its map and exports no tag early.
+\end{proof}
+
+\subsection{A sign--component budget for three or four helpers}
+\label{sh:potential-section}
+
+Choose a legal stabilizer startup and past DATA history for a fixed
+admitted program, and condition on one positive old public prefix.
+Inject $2N$ independent uniform fresh syndrome bits $S$ in $N$ slots,
+with a fixed encoded reference in each eigenspace.  Save old outputs
+outside future access.  Refine native replacements by Pauli-basis
+trace bras, keeping those private indices latent.  Each fine helper
+coefficient state is a pure stabilizer.  Its support, partition and
+axes depend on the fixed program, not secret or outcome values.
+Structurally random rows introduce independent fair signs, and
+deterministic rows are affine old signs.  This is one allowed test,
+not a restriction on arbitrary reachable input memories.
+
+Let $\mathcal R$ contain \emph{all} actually completed public records,
+$F$ the signs of every singleton helper factor, and put
+\begin{equation}
+ E=h-C,\qquad J=I(S:\mathcal R,F),\qquad \Phi=J+E ,
+ \label{sh:potential}
+\end{equation}
+where $C$ counts pure tensor-irreducible components.  The register $F$
+is only mathematical inventory.  Its hidden signs are averaged in
+$J$; the actual decoder obtains only $\mathcal R$.
+Affine uniform signs make $J$ and its increments integer binary-rank
+mutual informations.  Initially $J_0=0$, $E_0\le h-1$.
+
+\begin{lemma}[Native potential increments]
+\label{sh:increments}
+Character queries, local unitaries and identity MOVEs have zero
+$\Phi$ increment.  A retained local read or whole replacement has
+nonpositive increment.  Every actual HH has increment at most one.
+\end{lemma}
+\begin{proof}
+The queried owner is nonsingleton by Lemma~\ref{sh:pending}; its phase
+changes no singleton sign, public value or support.  Local Cliffords
+rotate known axes and preserve the information inventory.
+On a singleton, an aligned read transfers a sign already in $F$ to
+$\mathcal R$.  An orthogonal read discards it and introduces an
+independent fair value.  A replacement removes the old sign and
+installs a fixed one.  None increases $J$ or $E$.
+
+On a nonsingleton pure stabilizer component, a one-site marginal is
+$I/2$ even conditional on all secret and latent signs.  Its public
+read outcome is uniform and gives no immediate secret information.
+If the unmeasured remainder splits into $c$ nonempty components,
+$E$ decreases by $c$.  At most $c$ unmeasured singleton signs can be
+added; the measured pointer is its public raw.  Hence
+$\Delta J\le c$ and $\Delta\Phi\le0$.
+A hidden replacement has the same bound without supplying its
+trace outcome to $\mathcal R$.
+
+For an HH on $a,b$, collect its one or two old components.  Let
+$\ell$ new singleton and $g$ nonsingleton components occur in that
+union.  New signs increase $J$ by at most $\ell$, retaining all
+unaffected coordinates.  For one old component,
+$\Delta E=1-(\ell+g)$ gives $\Delta\Phi\le1-g\le1$.
+For two old components and $g\ge1$,
+$\Delta E=2-(\ell+g)$ gives the same bound.
+If two old components become entirely product, any nonsingleton
+old component would have nontrivial Schmidt rank across
+$\{a,b\}\mid\mathrm{rest}$.  The ranks of independent old components
+multiply and the unitary on $a,b$ preserves them; a product output
+is impossible.  Thus both old components were singletons.
+The new signs are functions of the old signs, so $\Delta J\le0$
+and $\Delta E=0$.  This exhausts the possibilities and charges an HH
+once, including when it both decodes and replenishes.
+\end{proof}
+
+At the final cut, a common future with independent new inputs must
+recover all $2N$ old secret bits from $\mathcal R_N$ and the $h$
+helper qubits.  Protected old outputs do not return.  Conditioned on the completed public record, the $h$ helper qubits can supply at most $h$
+further classical bits by the Holevo bound~\cite{holevo1973}. Hence
+\begin{equation}
+ J_N\ge I(S:\mathcal R_N)\ge2N-h .
+ \label{sh:exit-information}
+\end{equation}
+An active local ACT protects one of these same $h$ factors, not an
+additional unpublished memory.  Summing the potential increments
+for the actual HH count $G_N$ gives
+\begin{equation}
+ G_N\ge2N-(2h-1).
+ \label{sh:HH-floor}
+\end{equation}
+Thus $G_N\ge2N-7$ for $h=4$ and $G_N\ge2N-5$ for $h=3$.
+No upper count of actual read completions has been used.
+With eight DATA and four MOVEs per slot,
+\begin{equation}
+ T_N=c_N-c_0\ge B_0N-(2h-1)b .
+ \label{sh:bus-floor}
+\end{equation}
+This supplies the four-helper lower bound.
+
+\subsection{Native attaining words and their fresh instruments}
+\label{sh:attainers}
+
+Write a group's early and late helpers as $(E_k,L_k)$.
+Use every IN, DATA, HH, H, RETURN and MX interval of
+Table~\ref{st:calendar-table}, with $A=E_k$, $B=L_k$,
+$s=s_k$ and $T=s+3t_M+10b$.
+HH pre is after the early $D_0$; HH post is before the late $D_3$.
+Each late DATA contact has its restoring H.  In particular,
+\begin{equation}
+ \begin{aligned}
+ u_k &: [T-b,T-b+a_r),\\
+ v_k &: [T+t_M,T+t_M+a_r),\qquad c_k=T+t_M .
+ \end{aligned}
+ \label{sh:read-dates}
+\end{equation}
+All DATA Hs finish by $c_k$ since $a_u\le t_M$.
+The early owner returns before its second HH guest use.
+Every retained read protects its host through its actual end.
+A whole preparation on helper $H$ is
+\begin{equation}
+ \mathcal R_{+,H}(\omega)
+ =|+\rangle\langle+|_H\otimes\operatorname{Tr}_H\omega .
+ \label{sh:PX-channel}
+\end{equation}
+Its hidden input bras are summed, not postselected or printed.
+Initially prepare each helper once on its zero input, assigning it
+to its first actual owner or guest use: group zero for the first pair
+and group one for the initially unused helper or pair.
+
+\paragraph{Four helpers.}
+Alternate $(A,B),(C,D)$.  After each actual MX immediately execute a
+duration-$p_x$ PREP$_X$, preassigned to that helper's next use two
+groups later.  The early path compares its old read and PX end
+with its next IN; the late path compares them with its next guest
+HH pre.  Both require
+\begin{equation}
+ 2P_4\ge3t_M+9b+a_r+p_x,\qquad P_4\ge B_0 .
+ \label{sh:h4-availability}
+\end{equation}
+At the reference prices $P_4=B_0$ satisfies these conditions.
+The interpretation is direct: $z_k=u_k$, $x_k=v_k$.
+
+\paragraph{Three helpers.}
+Repeat $(A,B),(C,A),(B,C)$.  Keep the early pointer after $u_k$;
+it is late in group $k+1$ without a new preparation.
+After a \emph{late} read $v_k$, immediately execute PREP$_X$,
+assigned to that helper's next early use in group $k+2$.
+There is one preparation per regular group.
+The old early read must finish before its next guest HH pre, not
+merely before its later IN.  The late read and real PX must finish
+before its next early IN.  These conditions are
+\begin{align}
+ P_3&\ge2t_M+8b+a_r,\label{sh:h3-guest}\\
+ 2P_3&\ge B_0+a_r+p_x,\qquad P_3\ge B_0 .
+ \label{sh:h3-owner}
+\end{align}
+They give $P_3=1404.02\,\mathrm{ns}$.
+Equality in the guest condition is completion before start.
+Use the fixed causal interpretation
+\begin{equation}
+ z_k=u_k,\qquad x_k=v_k\oplus u_{k-1},\qquad u_{-1}=0 .
+ \label{sh:half-decoder}
+\end{equation}
+The constant is the known initial plus late pointer, not a fictitious
+read.  The actual $u_{k-1}$ has completed before current HH pre,
+hence before its use with $v_k$.  No feedback gate is applied.
+
+These are sufficient dates for the specified streams, not all-history
+availability lower bounds.  Mode work is serial; an owner never ACTs
+while held, a guest is local, and all old reads and required whole
+preparations finish before reuse.  With $s_k=p_x+kP_h$, cuts have the
+stated separations after finite startup.
+
+\begin{lemma}[Complete selective upper instruments]
+\label{sh:upper-CP}
+Both words implement every fresh physical data--reference instrument
+under arbitrary interventions at the cuts.
+\end{lemma}
+\begin{proof}
+The two HHs are the same physical CZ on the active pair.  They
+commute with controlled DATA gates and DATA Hs and cancel in the
+complete unitary product.  Early MX is disjoint from the last late
+DATA contact and H; its CP factor may be collected after them
+without changing actual times.  The complete controlled DATA
+action is $C_L(S_X)C_E(S_Z)$.
+The four-helper active pair is plus after its real replacements.
+For three helpers it is
+$|+\rangle_E\otimes|\beta_X\rangle_L$ with the already actual
+$\beta=u_{k-1}$.  Thus
+\begin{align}
+ K_{uv\mid\beta}
+ &=\frac14\sum_{s,t=0}^1
+ (-1)^{us+(v\oplus\beta)t}S_Z^sS_X^t\nonumber\\
+ &=\Pi_{\,v\oplus\beta,\,u}.
+ \label{sh:upper-Kraus}
+\end{align}
+For four helpers set $\beta=0$.  The output pointers are
+$|u_X,v_X\rangle$.  A terminal computational bra
+$(\tau_E,\tau_L)$ contributes
+$(-1)^{u\tau_E+v\tau_L}/2$; its four squared magnitudes sum to one.
+Every complete public CP block, including zero blocks, is therefore
+$\Pi_{xz}\rho\Pi_{xz}$ on arbitrary physical input and reference.
+Equation~\eqref{sh:PX-channel} traces old entanglement rather than
+selecting a favorable pointer.
+
+An old helper read or replacement commutes with a cut intervention
+on the data and reference, and with disjoint early records until the
+helper's first new contact. The readiness inequalities require completion before
+that contact.  Conditional on the actual old public history the new
+early pointer is plus and the late pointer is the normalized X
+eigenstate above, independent of the new physical input.
+Induction composes \eqref{sh:upper-Kraus} through arbitrary cut
+interventions.  Saved old data and hidden outcomes never return.
+Labels are delivered only after their true operands finish; their
+delay is bounded for these fixed periods.
+\end{proof}
+
+\begin{lemma}[Every actual upper-word fault]
+\label{sh:upper-safety}
+The two attaining streams meet the original ongoing one-global-FM1
+criterion and deadline \eqref{sh:deadline}, including every post-MX
+fault and every paid initial or later preparation.
+\end{lemma}
+\begin{proof}
+The pre-read controlled word, DATA Hs and actual insertion cuts
+are exactly Table~\ref{st:fault-symbols}, with $A=E$, $B=L$.
+That table is an operator identity independent of incoming pointer
+signs.  In the half-reset word old $\beta=u_{k-1}$ is already
+correct for a fault assigned to the present group, so the listed
+current changes are the decoded changes in \eqref{sh:half-decoder}.
+In the fully replaced word they are direct raw changes.
+All fifteen QRCZ and all three one-carrier alternatives are retained.
+
+At zero current change the table leaves no invisible logical.
+Early $D_0$ leaves $S_Z^\eta X_0^\xi$; the other early DATA rows
+leave an odd-syndrome proper tail unless the fault is identity.
+HH pre leaves $S_X^\kappa Z_{>0}^{\eta}$, a stabilizer or odd tail;
+HH post leaves $I$ or $X_3$.
+For late $D_j$, $j\le2$, zero innovation forces
+$\kappa=\lambda=0$ and a one-site residual.  Late $D_3$ has at
+most one DATA site.  H and MOVE rows similarly leave only
+stabilizer/identity or nonzero syndrome.  This includes correlated
+operand faults, not only owner faults.
+
+A nonzero current bit is detected by the current actual pair.
+With zero current bits, a nonzero residual syndrome is detected by
+the next \emph{executed} native group, which is fault-free under
+one global fault.  Its required actual pair finishes by
+\eqref{sh:deadline}.  For the half-reset stream a silent current
+group has the correct written early value and retained pointer,
+so its next late pointer and decoder baseline agree.
+A pre-read harmless case leaves pointers equal to their written
+values and a scalar DATA stabilizer on every code--reference input.
+
+Post-PX $X$ is scalar on plus.  Post-$Z/Y$ changes its X sign,
+commutes as $Z$ through a guest CZ, and flips the declared current
+check.  This applies to first-use and later preparations with
+their fixed future-use source groups.
+Post-MX $X$ is scalar on the retained pointer.  In the four-helper
+word post-$Z/Y$ is erased by the actual following PX before reuse
+and deadline.  The same holds for a late half-reset pointer.
+Its real erasure is $p_x$ after its read, whereas the next pair
+ends one period later and $p_x<P_h$.
+An early half-reset post-$Z/Y$ is \emph{not} erased: it enters
+the next group as a flipped late pointer without changing written
+$u_k$.  The actual $v_{k+1}\oplus u_k$ then detects it by the
+original deadline.  A separate classical raw flip is never erased:
+flipping $u_k$ changes current $z_k$ and flipping $v_k$ changes
+current $x_k$.
+
+Table~\ref{sh:fault-counts} gives the closed families.
+The common core includes both actual raw flips and excludes
+post-MX Paulis and preparations; its counts follow from
+Table~\ref{st:fault-symbols}.  Each initial PX has two detections
+and one scalar harmless case, with its first-use source group.
+No unused helper preparation is assigned to a fictitious common
+negative-index pair.
+
+\begin{table}[t]
+\caption{Complete actual FM1 alternatives per regular helper payload.
+\emph{Next} means the actual next assigned readout pair.}
+\label{sh:fault-counts}
+\begin{ruledtabular}
+\begin{tabular}{lrrr}
+Family & Current & Next & Harmless\\
+Common pre-read core and raw flips &136&46&6\\
+Three-helper post-MX &0&2&4\\
+Three-helper one PX &2&0&1\\
+Three-helper total &138&48&11\\
+\hline
+Four-helper post-MX &0&0&6\\
+Four-helper two PXs &4&0&2\\
+Four-helper total &140&46&14\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Every nonharmless tail ends in the next actual check.  Late-pointer
+erasure occurs by the deadline and before reuse, not at an arbitrary
+future cut.  Harmless branches have the nominal referenced
+DATA/helper state and compatible pointer baseline by that time.
+Equality on a maximally entangled encoded reference is equality
+of the full code channel; common future channels preserve it.
+The fixed pair phases and symbolic families prove ongoing safety
+by induction, without a finite simulation or ideal extra round.
+\end{proof}
+
+Equations~\eqref{sh:bus-floor}, \eqref{sh:h4-availability} and the
+upper lemmas give $P_{S,4}^*=B_0$.
+It remains to match the three-helper upper over the whole
+$\mathcal C_3^{\mathrm{distinct}}$, without imposing this word.
+
+\subsection{Three-helper component structure and uncounted stock}
+\label{sh:stock-section}
+
+For the rest of the proof $h=3$, so $0\le E\le2$.
+The possible tensor partitions are product (PPP), a Bell component
+and a singleton, or one connected three-helper component.
+Every qubit in a nonsingleton pure stabilizer component has marginal
+$I/2$.  The description concerns the exact coefficient network;
+it does not replace a physical partial-DATA state by one of these
+three types.
+
+\begin{lemma}[Strict drops and the native zero-deficit alphabet]
+\label{sh:alphabet}
+A whole replacement on an entangled helper has strictly negative
+$\Phi$ increment.  A public row taking a connected three-helper
+component to a Bell component also has strictly negative increment.
+The only zero-deficit HH types are
+\begin{align*}
+ \mathrm{PPP}&\longrightarrow\mathrm{Bell}+\mathrm{singleton},
+     &&(\Delta E,\Delta J)=(1,0),\\
+ \mathrm{Bell}+\mathrm{singleton}&\longrightarrow\mathrm{PPP},
+     &&(\Delta E,\Delta J)=(-1,2),\\
+ \mathrm{Bell}+\mathrm{singleton}&\longrightarrow\mathrm{connected}\ 3,
+     &&(\Delta E,\Delta J)=(1,0).
+\end{align*}
+Here an HH's deficit is $1-\Delta\Phi$.
+\end{lemma}
+\begin{proof}
+A read-to-Bell from a three-helper component has a fair raw and
+only its measured pointer becomes singleton; that sign is already
+public.  Thus $\Delta J=0$, $\Delta E=-1$.
+For a hidden replacement, a Bell remainder has no new unknown
+singleton signs, and again loses at least one unit of $\Phi$.
+If the two unmeasured helpers become product, their fine signs
+contain the hidden fair trace outcome in at least one nonzero
+direction.  Otherwise the two conditional unmeasured states would
+be identical, contradicting Schmidt rank two of the traced helper.
+The two new signs then carry at most one secret bit, whereas $E$
+drops by two.  For a Bell component the one unmeasured sign is
+masked by that hidden outcome and carries no new secret bit, while
+$E$ drops by one.  Outside singleton signs are retained throughout.
+These prove strictness without making a private outcome public.
+
+An HH acting within a Bell component either preserves the Bell component, with no new sign
+and $\Delta J=0$, or produces three singletons (PPP).  The latter saturates its unit
+budget only with $\Delta J=2$.
+An HH within a connected three-helper component cannot make PPP:
+its untouched third marginal stays $I/2$.  If it leaves a Bell,
+at most one new singleton sign appears, so $\Delta J\le1$ and
+$\Delta E=-1$; if it stays connected, no sign appears.
+Both have positive deficit.
+
+For the only possible change of Bell pairing, let the input be
+Bell $AB$ and singleton $C$, and act by CZ on $B,C$ in their known
+local Clifford frames.  Before it,
+$\rho_{BC}=I_B/2\otimes\rho_C$.  After it,
+\[
+ \rho_B=I/2,\qquad
+ \rho_C'=(\rho_C+Z\rho_CZ)/2,
+\]
+and $A$ is unchanged.  If the singleton axis is $Z$, it remains
+singleton and the Bell remains $AB$, with $J,E$ unchanged.
+If its axis is $X/Y$, all three marginals become mixed and there
+is one connected component.  There is no one-CZ transfer to
+Bell $AC$ and singleton $B$.  Local Clifford frames do not alter
+these marginal purities.
+PPP can only stay PPP or create one Bell; product-preserving
+output has signs determined by the old full product input and
+cannot increase $J$.  The increment bound of
+Lemma~\ref{sh:increments} now gives exactly the displayed
+zero-deficit possibilities.
+\end{proof}
+
+\begin{lemma}[A no-query merge cannot give a free product exit]
+\label{sh:merge}
+Start with Bell $AB$ and singleton $C$, apply an HH on $B,C$, and
+allow subsequent local processing with no new character query and
+no new HH until all helpers are product.  Relative to the merge
+entry, $J$ can increase by at most one.  In particular the merge
+and this product exit cannot be a zero-deficit sequence.
+\end{lemma}
+\begin{proof}
+Condition on the actual old transcript and the initial sign $c$
+of $C$.  This sign was already counted in the entry $J$.
+Bell signs may be arbitrary correlated affine functions of old
+secrets and private gauge; neither is supplied to the decoder.
+Across $A\mid BC$ the entire merge and later processing are local.
+At the product exit append, for an information upper bound only,
+local reads of the fixed singleton axes.  Move $A$'s first actual
+or appended rank-one row to the front, through the disjoint $BC$
+maps and its own known local Clifford frame.
+Its value $r$ is uniform conditional on every Bell sign and $c$.
+It leaves $B$ a pure one-qubit state depending on only one Bell-sign
+combination and $r$; the other sign is a global phase.  The input
+on $C$ is fixed by $c$.  Every subsequent $BC$ channel, public
+record and final singleton sign can therefore reveal at most one
+secret bit beyond the old transcript and $c$.
+Dropping the appended side information cannot increase the real
+$J$, so $J_{\rm exit}\le J_{\rm entry}+1$.
+
+Entry $E=1$ and final $E=0$.  Their total $\Phi$ increment is at
+most zero, although the merge spent one HH budget.
+If all intervening events had zero deficit it would be one.
+This contradiction keeps the full old-sign distribution and does
+not send a new query through a fixed old two-dimensional channel.
+\end{proof}
+
+\begin{lemma}[Exact incoming-stock bound]
+\label{sh:stock}
+In a maximal run of zero-deficit events, let $A_{\rm run}$ count
+its Bell-to-PPP closing HHs.  The uncounted local $J$ gain $L_{\rm run}$
+satisfies
+\begin{equation}
+ \Delta J_{\rm run}=2A_{\rm run}+L_{\rm run},\qquad
+ 0\le L_{\rm run}\le E_{\rm in}.
+ \label{sh:run-stock}
+\end{equation}
+The upper allowance is the run's actual incoming entanglement, not
+a new two-bit allowance after each operation.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{sh:alphabet}, only closing HHs increase $J$ among
+zero-deficit HHs.  Zero-loss local maps have
+$\Delta J=-\Delta E\ge0$.
+A newly created Bell cannot have an uncounted zero-loss local exit.
+If a character query has occurred since its creation and before an
+incident HH, making its owner singleton contradicts
+Lemma~\ref{sh:pending}.  If no query occurred, the precreation
+$(\mathcal R,F)$ specified the complete product helper input.
+Subsequent secret-independent processing cannot increase its
+information by data processing, whereas a zero-loss local product
+exit would require one extra $J$ bit.  An internal Bell closing
+instead contributes its two bits to $A_{\rm run}$.
+
+A new Bell-to-connected merge cannot exit to product locally at
+zero loss either.  A query after that merge is excluded by
+Lemma~\ref{sh:pending}; without one,
+Lemma~\ref{sh:merge} gives a positive joint deficit.  An internal
+HH, a read-to-Bell or an entangled replacement already ends the
+zero-deficit run.  Thus this new stock cannot be spent as an
+uncounted local gain.
+
+Only the run's initial entangled stock remains.  An initial Bell
+can spend at most one local unit before reaching PPP; an initial
+connected component at most two.  Partial read-to-Bell drops and
+internal connected HHs have positive deficit.  Once PPP is reached,
+new stock has just been excluded from uncounted local consumption;
+closing-and-recreating cycles are counted in $A_{\rm run}$.
+An initial PPP has no stock to spend.  This proves
+\eqref{sh:run-stock} for all three entry types.
+\end{proof}
+
+\subsection{Actual saturation, rather than an event allowance}
+\label{sh:saturation-section}
+
+At every completed helper map put
+\begin{equation}
+ \delta_i=k_i-\Delta\Phi_i,\qquad
+ k_i=\begin{cases}1,&\text{actual HH},\\0,&\text{otherwise}.
+ \end{cases}
+ \label{sh:deficit}
+\end{equation}
+These are nonnegative integers on the legal affine test.  Through
+$N$ slots,
+\begin{equation}
+ \Delta_N=\sum_i\delta_i
+ =G_N+\Phi_0-\Phi_N\le Q_N:=G_N-2N+5 .
+ \label{sh:total-deficit}
+\end{equation}
+Let $X_N$ be the actual DATA count minus $8N$.
+
+Positive-deficit events split the prefix into zero-deficit runs,
+including empty runs.  For such an event $i$, let $L_i$ be the
+\emph{actual} uncounted local gain in its following run, truncated
+at this finite prefix.  Set
+\begin{equation}
+ c_i=\Delta J_i+L_i,\qquad 0\le L_i\le E_i^+ .
+ \label{sh:paired}
+\end{equation}
+Negative increments are not clipped.  If $A_N$ counts all genuine
+zero-deficit Bell-to-PPP closing HHs, then
+\begin{equation}
+ J_N\le2A_N+2+\sum_{\delta_i>0}c_i,\qquad
+ c_i\le k_i-\delta_i+E_i^- .
+ \label{sh:signed-sum}
+\end{equation}
+Each event is paired once with its following run's stock.
+
+Separate positive events with product entry $E_i^-=0$ from those
+with entangled entry $E_i^->0$, and write $D_E$ for the latter's
+total deficit \emph{mass}.  The only entangled-entry events with
+actual $c_i=2$ are HHs with
+\[
+ E_i^-=2,\qquad\delta_i=1,\qquad L_i=E_i^+.
+\]
+Call their number $K_N$; each has unit deficit.
+Their output has $E_i^+=1$ or $2$, since the untouched helper
+marginal stays mixed.  Every other entangled-entry event has
+$c_i\le\delta_i$: for $\delta_i\ge2$ use
+$3-\delta_i\le\delta_i$, and for $\delta_i=1$ the actual integer
+$c_i<2$ is at most one.
+
+The product-entry positive events have $c_i\le0$.
+Precisely two cases have actual $c_i=0$:
+\begin{enumerate}
+ \item $I$: an HH with $\delta_i=1$, $E_i^+=0$ and $\Delta J_i=0$;
+       it preserves PPP and has no stock-consuming read;
+ \item $F$: an HH with $\delta_i=1$, $E_i^+=1$,
+       $\Delta J_i=-1$ and $L_i=1$.
+\end{enumerate}
+Let $I_N,F_N$ denote their counts.  All other product-entry positive
+events have actual integer $c_i\le-1$; let $U_N$ be their count.
+A local map cannot entangle PPP; a product-entry HH makes at most
+one Bell.  These facts and \eqref{sh:paired} make the classification
+exhaustive.  An $I$ gate may copy or XOR singleton signs and export
+physical fault tags.  It is not identity or free; its real $b$
+duration and actual FM1 location remain.
+
+Consequently,
+\begin{equation}
+ J_N\le2(A_N+K_N)+2+(D_E-K_N)-U_N .
+ \label{sh:weighted-J}
+\end{equation}
+Here $D_E-K_N\ge0$.  The full signed loss of an unsuccessful
+product-entry episode supplies the negative $U_N$ term.
+
+\begin{lemma}[A saturated event's actual stock consumer]
+\label{sh:consumer}
+After an event counted by $K_N$ or $F_N$, all its incoming run
+stock is consumed by one existing actual public rank-one read
+which takes its entangled component directly to PPP, before any
+next HH \emph{map} or terminating positive event.
+\end{lemma}
+\begin{proof}
+For a Bell stock of one, an internal zero-deficit closing HH
+consumes it as a counted gain, not as $L_i$.  New stock cannot
+replace that uncounted gain by Lemma~\ref{sh:stock}.
+A merge traps the zero-deficit run by Lemma~\ref{sh:merge} and
+Lemma~\ref{sh:pending}; other HHs end it.  Full $L_i=1$ must
+therefore be a Bell-to-PPP public read before any next HH map.
+A hidden replacement has strict loss.
+For connected stock of two, any internal HH or read-to-Bell has
+positive deficit.  Thus full $L_i=2$ requires a direct public
+connected-to-PPP read, again before the next map.
+Singleton-only maps may occur but do not consume this stock.
+The consuming outcome itself is fair conditional on all secret
+and latent signs; information appears in the other singleton
+coordinates jointly with that actual raw, not as a new private
+output.
+\end{proof}
+
+This is a completion statement, not a claim that every consuming
+read starts after its producing HH.  A $K$ read on the untouched
+third helper may already be busy.  That distinction is essential
+in the time argument below.
+
+\subsection{Pruned HH intervals and the weighted count}
+\label{sh:pruned-count-section}
+
+Order quantum maps by actual completion, collecting a disjoint
+local completion before a tied HH map.  It commutes on the third
+helper and its raw is not available at an earlier wall time.
+To form the boundary list used in the count, omit only maps of type $I$. The physical
+schedule retains every HH.
+Candidate origin HHs are the $A_N$, $K_N$ and $F_N$ events.
+For an origin completion $d$, take the next non-$I$ HH with start
+$f$ and map $h=f+b$.  Retain its interval only if every local map
+through $h$ has zero deficit and that final non-$I$ map has zero
+deficit.  This includes third-host maps while it is busy and
+local ties at $h$.  Intervening $I$ HHs are allowed and paid.
+Let $W_N$ count retained intervals.
+
+An $A_N$ origin starts PPP.  A $K_N$ or $F_N$ consumes its stock
+locally before any next HH map by Lemma~\ref{sh:consumer}.
+A positive event before that consumption would end its following
+zero-run and contradict saturation.  Nor can an $I$ map precede
+it, since $I$ has PPP entry.  After consumption, local maps and
+skipped $I$ HHs preserve PPP.
+Thus the first non-$I$ positive obstruction of a failed interval
+has product entry.  It is $F$ or $U$, not an entangled-entry
+event.  Distinct consecutive pruned-HH intervals choose distinct
+such maps, including local-first ties.  Several losses in one
+interval are charged only once.  At most one last candidate lacks
+a next non-$I$ endpoint in the finite prefix.  Therefore
+\begin{equation}
+ W_N\ge A_N+K_N+F_N-(F_N+U_N)-1
+      =A_N+K_N-U_N-1 .
+ \label{sh:first-obstruction}
+\end{equation}
+In particular a positive $F$-to-$F$ link is discarded, not granted
+a fictitious 500 ns read gap; its extra candidate and failed-link
+debit cancel.
+
+Use $J_N\ge2N-3$ in \eqref{sh:weighted-J}:
+\[
+ A_N+K_N\ge
+ N-\tfrac12(D_E-K_N)+\tfrac12U_N-\tfrac52.
+\]
+Each $I,F$ has unit deficit and every $U$ has deficit at least one.
+Hence $D_E-K_N+U_N\le\Delta_N-I_N\le Q_N-I_N$, and
+\begin{equation}
+ W_N\ge N-\frac{Q_N-I_N}{2}-4,\qquad Q_N-I_N\ge0 .
+ \label{sh:weighted-W}
+\end{equation}
+The constant four is conservative.  No loss is added per physical
+cut or per run.  Saturation is defined on this finite prefix, so
+an unfinished final read is not made full by looking into the
+infinite future.  These classifications are mathematical charges,
+not changes to any physical source or deadline.
+
+\subsection{The actual time of a retained extended window}
+\label{sh:clock-section}
+
+\begin{lemma}[Extended readiness]
+\label{sh:readiness}
+For every interval counted by $W_N$, its origin completion $d$
+and final non-$I$ HH start $f$ satisfy
+\begin{equation}
+ f-d\ge a_r .
+ \label{sh:readiness-bound}
+\end{equation}
+This includes prebusy third-host consumers and all skipped
+product-preserving $I$ gates.
+\end{lemma}
+\begin{proof}
+Put $h=f+b$.  Every local map through $h$ has zero deficit and
+the final HH has unit $\Phi$ increment.
+At a genuine closing origin $A_N$, its endpoint signs $U,V$
+carry two independent secret bits conditional on the actual old
+transcript and third singleton sign $W_{\rm old}$:
+\begin{equation}
+ I(S:U,V\mid\mathcal R(d),W_{\rm old})=2 .
+ \label{sh:two-keys}
+\end{equation}
+Thus the pair is uniform conditional on that side information
+and determined by it and $S$.  Giving $W_{\rm old}$ in an upper
+information bound does not make it a detector output.
+
+Suppose $f<d+a_r$, so $h<d+a_r+b$.
+A read \emph{after} a post-$d$ inert HH touches its host cannot
+complete by $h$: that map is at least $d+b$, its host is
+protected until then, and the subsequent read ends at least
+$d+b+a_r>h$.  An already-busy read cannot be touched by that
+HH before it completes.  Hence an early raw before its host's
+first post-$d$ interaction reads only its original coordinate
+and independent local gauge.  Other-host inert operations
+cannot change a product factor they have not touched.
+
+Both original endpoints were protected through $d$, so neither
+can complete a new read by $f<d+a_r$.
+A read of the original third factor before it receives any
+endpoint key reveals no $U,V$ information conditional on
+$(\mathcal R(d),W_{\rm old})$.
+During $[f,h)$ the final HH protects two hosts.  Only the
+untouched third can complete a read there, and $b<a_r$ permits
+at most one binary completion on it.  If newly after an inert
+interaction, the bound $d+b+a_r>h$ excludes it.  Otherwise it
+reveals at most one original endpoint coordinate, or only the
+old $W_{\rm old}$.  Its retained pointer is then a function of
+the actual raw, not a second unknown coordinate.  With no read,
+that factor has at most one sign bit.  The final HH occupies
+the only mode throughout $[f,h)$; no second nonlocal copy can
+repopulate the pointer after its read.  Local rotations and
+hidden replacement provide no extra public bit or factor.
+Through-$h$ zero loss forbids erasing an unrevealed key.
+
+After a final entangling HH, the public and surviving singleton
+information therefore retain at most one of the two independent
+coordinates in \eqref{sh:two-keys}.  Such an HH gains one $E$
+but loses at least one $J$, contradicting unit increment.
+A product-preserving output cannot increase $\Phi$ either.
+This proves \eqref{sh:readiness-bound} for $A_N$.
+
+For a $K_N$ origin let its touched endpoints be $a,b$ and its
+untouched helper be $q$.  If the stock consumer reads $q$, it
+may have started before $d$.  Its two independent recovered
+coordinates are on $a,b$: for $E^+=1$ one was exposed by the
+HH on its touched singleton and the other by the Bell read;
+for $E^+=2$ both are exposed by the connected-component read.
+The consuming raw is fair conditional on every secret and old
+latent sign, and supplies a gauge, not a new secret bit by itself.
+An earlier informative endpoint read already started at or
+after $d$ and pays its full duration.
+If consumption finishes by $f$, the preceding two-key argument still uses $d$ as the lower
+bound on endpoint protection and $d+b$ as the earliest inert map. Consumption does not
+start a new readout interval.
+
+If this untouched consumer completes in $(f,h]$, the final HH
+must avoid its busy host and touches both recovered-key hosts.
+Neither endpoint could read before $f<d+a_r$, and neither
+can read during the final HH.  The consuming gauge alone does
+not reveal their two coordinates.  Merging them cannot
+preserve $J$, contrary to unit increment.
+If an inert map already followed consumption before the
+final HH, the preceding PPP-exit argument applies instead.
+Saturation always puts consumption before the first
+following HH map.
+
+If the $K_N$ consumer is an origin endpoint, its start is at
+least $d$ and its end $e\ge d+a_r$.  An inert map after that
+PPP exit puts $f\ge e$ by mode serialization.
+Without one, $f<e\le h$ forces the terminal HH to avoid the
+busy consumer and act on the two other secret-bearing factors.
+The consumer raw is fair and its pointer is raw-known.
+No earlier entangled consumer exists; an earlier informative
+touched-singleton read also started after $d$ and could not
+finish by $f<d+a_r$.  Those two factors cannot be merged
+at unit increment.  A local-first tie at $e=h$ gives the
+same contradiction.
+
+Finally, an $F_N$ origin makes Bell stock with
+$\Delta J=-1$.  Its endpoint consumer starts at or after $d$
+and ends at $e\ge d+a_r$.  With an inert map after the PPP
+exit, $f$ is no earlier than that map and hence than $e$.
+With none and $f<e\le h$, the final HH must avoid the busy
+consumer and touch its Bell partner.  The recovered partner
+sign is one independent secret bit relative to the actual
+raw, old third sign and fair consuming outcome.
+Rehiding it loses at least one $J$ bit.  Third-helper
+information was already counted before this $F_N$ event
+and cannot replace the bit.  A partner read before $f$
+would be the first consumer, and every endpoint read starts
+no earlier than $d$.  Unit final increment is impossible.
+This is a one-key/busy-host argument, not a two-key dimension
+assumption.  All cases prove \eqref{sh:readiness-bound}.
+\end{proof}
+
+A connected graph can lose an edge while a read of its untouched
+vertex is already active; that read may end shortly after the
+HH and expose two singleton signs.
+Lemma~\ref{sh:readiness} puts no new $a_r$ after that completion.
+It uses the origin endpoints, actual next HH start and protected
+footprints.  Likewise an $F$-to-$F$ link may have a consumer
+ending after the next start but before its map.  It was
+discarded in \eqref{sh:first-obstruction}, not charged as
+a retained read window.
+
+\subsection{Dangerous records, inert work and the matching lower bound}
+\label{sh:matching-section}
+
+Mark in every episode the \emph{last} downward suffix crossings
+\[
+ 4\longrightarrow3,\quad3\longrightarrow2,\quad
+ 2\longrightarrow1,\quad1\longrightarrow0.
+\]
+They are four distinct ordered actual DATA records despite
+nonmonotone support paths and repeated contacts.  The two
+middle records are dangerous.  At support two use
+\eqref{sh:actual-fault}.  At the $2\to1$ step the removed
+current datum $j$ differs from the remaining datum $k$.
+The current-site Pauli matching that singleton's syndrome
+gives a nonzero weight-two logical on $\{j,k\}$; the owner
+$X/Y$ choices calibrate its backaction.  These are alternative
+single faults, not simultaneous ones.  Every other DATA
+occurrence is excess; there are exactly $X_N$ of them.
+
+Before a saturated $K/F$ product exit, any actual dangerous
+cut would leave its owner in a one-helper component at that exit without an
+intervening incident HH map.
+Lemma~\ref{sh:pending} excludes it.
+A started but unfinished HH does not export the tag.
+After that exit all skipped $I$ HHs preserve PPP, so
+dangerous records remain excluded.  An $A_N$ origin
+starts PPP.  In particular no middle dangerous marker
+completes in $(d,f]$: a DATA record ending at $f$ acts
+before the final HH starts and before its map at $h$.
+
+A continuous interval missing both middle markers cannot
+contain a complete intervening episode.  It crosses at
+most one RETURN/IN boundary and contains at most the first
+or fourth core marker of each adjacent episode, two core
+DATA records in total.  Its other contacts are its own
+once-counted $X_{\rm gap}$.
+Every skipped inert HH lies wholly inside and contributes
+its real $b$.  For $I_{\rm gap}$ such gates the paid
+mode-primitive coverage is at most
+\[
+ 2t_M+2b+bX_{\rm gap}+bI_{\rm gap}.
+\]
+The boundary HHs serialize these primitives; no partial
+MOVE or DATA primitive crosses their mode footprints.
+Lemma~\ref{sh:readiness} gives actual mode slack
+\begin{equation}
+ \mathcal I_{\rm gap}\ge
+ \omega-bX_{\rm gap}-bI_{\rm gap}.
+ \label{sh:gap-slack}
+\end{equation}
+Slack is time free of paid mode primitives, including held
+idle, not merely ready-empty time.  A negative right side
+is harmless.
+
+Retained intervals are disjoint consecutive intervals in the
+pruned HH chronology.  No shared long read is charged twice
+in physical time; each excess DATA and each inert HH belongs
+to at most one counted gap.  Thus
+\begin{equation}
+ \mathcal I_N\ge\omega W_N-bX_N-bI_N .
+ \label{sh:total-slack}
+\end{equation}
+For complete slots the exact mode ledger is
+\begin{align}
+ T_N&=4t_MN+b(8N+X_N+G_N)+\mathcal I_N\nonumber\\
+ &=B_0N+b(Q_N+X_N)-5b+\mathcal I_N .
+ \label{sh:mode-ledger}
+\end{align}
+Insert \eqref{sh:weighted-W} and \eqref{sh:total-slack}:
+\begin{align}
+ T_N&\ge(B_0+\omega)N
+ +(b-\omega/2)(Q_N-I_N)-4\omega-5b\nonumber\\
+ &=1404.02N+20.67(Q_N-I_N)-1013.35\quad\mathrm{ns}\nonumber\\
+ &\ge1404.02N-1013.35\quad\mathrm{ns}.
+ \label{sh:finite-matching}
+\end{align}
+Here $Q_N-I_N\ge0$ follows from the total integer deficit,
+and $b-\omega/2=20.67\,\mathrm{ns}>0$ at these prices.
+All bounds precede a limit; no read, contact or entropy
+density must converge.  For each admitted fixed stream
+take $\liminf T_N/N$, then the infimum over the whole
+class.  This proves $P_{S,3}^*\ge1404.02\,\mathrm{ns}$.
+The half-reset word attains it.  The four-helper bound
+and attainment above complete Theorem~\ref{sh:exact-profile}.
+
+\subsection{Comparison with two helpers and scope}
+\label{sh:scope}
+
+For $h=2$ the same distinct-host interface is equivalent
+to the original fixed-$A,B$ writer class.
+Every group has one actual MX on each helper.
+Undo its predetermined within-group host permutation,
+defining $u'_k$ as the $A$ occurrence and $v'_k$ as the
+$B$ occurrence.  The maximum next-pair end and original
+source groups do not change.  Composing the decoder with
+this fixed permutation remains causal $\mathbb F_2$
+with the same bounded delivery.
+Thus Theorem~\ref{thm:steady-price} gives
+$P_{S,2}^*=1584.02\,\mathrm{ns}$ here.
+Both this and $P_{S,3}^*$ exceed $B_0$, whereas four
+helpers attain it.  Four is therefore the least admitted
+helper budget attaining the reference safe bus floor,
+under this distinct-host interface.
+
+Differences from $B_0$ are hardware-resource margins,
+not ideal-to-safe premiums at a fixed helper budget.
+The symmetric-window two-helper theorem is unchanged.
+For three and four helpers only the fixed reference
+statement is proved here: no asymmetric-duration phase
+diagram, other MOVE or mode budget, extra-output or
+same-host-double-read interface, feedback, multiple-fault
+or continuous-noise law, logical lifetime, or finite
+fault-safe shutdown is asserted.
+

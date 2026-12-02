@@ -1,0 +1,26 @@
+A shared resonator can serve one check while a helper is read out for another.
+We ask how much of this overlap survives when a harmful single fault must be
+detected by the end of the next assigned readout pair. Each round measures the
+two checks of an $[[n,n-2,2]]$ Iceberg code with four state transfers (MOVEs)
+and two assigned helper readouts.
+
+On one mode with two helpers, a fault at certain data contacts can spread
+into a logical error with zero syndrome. A gap that contains such a contact,
+between two successive helper--helper contacts, cannot also fit a complete
+readout. This gives a timing lower bound attained by explicit schedules.
+For every even $n\ge4$ with $0<a_u\le t_M\le b$, the difference between the
+optimal safe and ideal mean periods starts at $2b$, grows one-for-one with
+readout duration, and saturates at $t_M+(n+1)b$. Here $a_u,t_M,b$ denote
+the local gate, MOVE and CZ durations.
+
+For four data qubits we also determine finite completion times at a reference
+profile, including startup and the last readout. At representative gate
+durations, two modes with two helpers are faster for short readouts. One
+mode with four helpers takes the lead above 642.68~ns on its work-limited
+plateau. For six data qubits on two modes, we determine the exact period in
+separate short- and long-readout regimes. At an 800~ns readout, reversing
+the non-readout operations and exchanging the helpers on alternate rounds
+attains an optimal mean period of 1678.015~ns at the example gate durations.
+In a four-data, one-mode Pauli noise model, the safe two-helper schedule
+reduces conditional logical error per microsecond by a factor of 1.8 at
+nominal noise relative to the unflagged schedule.

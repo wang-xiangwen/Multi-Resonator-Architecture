@@ -1,0 +1,29 @@
+For a single mode and two helpers, the exact detection premium is
+two CZ durations until $a_r=t_M+b$. It then increases with $a_r$
+with unit slope, independently of $n$, until the ideal schedule
+becomes readout-limited at $a_r=2t_M+nb$
+(Theorem~\ref{thm:steady-price}). The native comparison fixes four
+MOVEs and two assigned helper readouts per round. The lower bounds
+allow repeated contacts, retained helper memory and aperiodic
+schedules in the stated classes.
+
+With four data qubits, an extra helper can take a turn while an earlier helper is still
+being read. A second resonator instead lets the two helpers contact different data qubits
+at the same time.
+Theorems~\ref{thm:readout-slice} and~\ref{thm:dual-steady} give the
+corresponding period bounds and exact intervals. Figure~\ref{fig:architecture-crossover}
+shows the best period among the four compared budgets and the fewest
+one-mode helpers that reach the bus limit. At representative gate
+times, one mode with four helpers overtakes two modes with two helpers
+at about $0.64\,\mu\mathrm{s}$ of readout.
+At six data qubits the contact order changes the optimal use of two modes.
+For sufficiently long readouts, Theorem~\ref{thm:six-dual} determines when
+a direct contact between the helpers saves time. Its lower bound allows
+both helpers to revisit data and carry their state between rounds.
+
+For four data qubits on one mode, we also compare the two-helper
+schedules under device-inspired independent Pauli noise. At nominal noise the safe two-helper schedule has a lower conditional logical error per
+microsecond than the faster unflagged schedule (Sec.~\ref{sec:steady}). The model predicts which
+logical observables carry the gain and how the ordering changes with
+the coherence of qubits waiting outside the resonator
+(Sec.~\ref{sec:experiment-prediction}).

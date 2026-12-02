@@ -1,0 +1,450 @@
+\section{Noisy comparison of the native streams}
+\label{app:noise-r45}
+
+We compare the unflagged two-helper, inward two-helper and alternating
+four-helper words on the four-data Iceberg code. Each uses the same
+homogeneous profile $t_M=89.33\,\mathrm{ns}$, $b=90.67\,\mathrm{ns}$,
+$a_u=40\,\mathrm{ns}$ and $a_r=800\,\mathrm{ns}$. The four-helper
+stream uses a paid whole $\mathrm{PREP}_X$ with assumed duration
+$p_x=40\,\mathrm{ns}$. The corresponding scheduled periods are
+$1341.34$, $1884.02$ and $1264.02\,\mathrm{ns}$. The source records
+retain their half-open protected intervals and actual read completion
+times. The four-helper schedule restores each pointer by a real
+replacement before its assigned next use. The timings are uniform
+model inputs. In particular, the complete MX and $\mathrm{PREP}_X$
+durations are assumptions about these primitives.
+Subsections~\ref{app:noise-model}--\ref{app:draw-counts} define the
+noise model and a finite-boundary comparison of these three words.
+Subsection~\ref{app:steady-protocol} gives the boundary-free steady-state
+protocol of Sec.~\ref{sec:steady}, which also includes the two-mode safe
+word of Appendix~\ref{app:dual-steady}.
+
+\subsection{Common Pauli noise model}
+\label{app:noise-model}
+
+We use gate and readout fidelities from Table~III and coherence times from Table~IV of
+Vigneau \emph{et al.}, arXiv v3, Appendix~H~\cite{vigneau2025}. The noise channels follow
+their Appendix~I, Eq.~(I1) and Table~VI, with the modifications below. Each fidelity input is the
+mean over the six qubits of Table~III, rounded to three decimals: the
+simultaneous single-qubit gate fidelity ($99.870\%$; the individual mean,
+$99.940\%$, rounds to the same input), the double-MOVE fidelity
+($98.835\%$), the CZ fidelity ($98.300\%$) and the readout fidelity
+($98.717\%$).
+% AUTHOR CHECK (v0.6.1): the per-qubit values behind these means and behind
+% the coherence means below were transcribed from the HTML version of
+% arXiv:2503.12869v3; confirm them against its PDF before submission.
+At nominal strength the inputs are therefore
+$F_H=0.999$, $F_{\mathrm{double\,MOVE}}=0.988$,
+$F_{\mathrm{CZ}}=0.983$ and $F_{\mathrm{RO}}=0.987$. We set the
+total probabilities of nonidentity errors after H and CZ to
+$p_H=2(1-F_H)$ and $p_{\mathrm{CZ}}=4(1-F_{\mathrm{CZ}})/3$.
+Each gate's errors are uniform over its nonidentity Pauli set.
+These follow the DEPOLARIZE1 and DEPOLARIZE2 conventions of the Stim
+simulator~\cite{gidney2021stim}, as in Table~VI of
+Ref.~\cite{vigneau2025}. A channel that applies a uniformly random
+nonidentity Pauli with total probability $p$ has entanglement fidelity $1-p$,
+hence average gate fidelity~\cite{nielsen2002}
+$1-2p/3$ on one qubit and $1-4p/5$ on two qubits. If $F_H$ and
+$F_{\mathrm{CZ}}$ are average gate fidelities, the two conversions
+therefore correspond to $1-\tfrac43(1-F_H)$ and
+$1-\tfrac{16}{15}(1-F_{\mathrm{CZ}})$, so the model is slightly more
+pessimistic than the quoted fidelities. We keep the convention of
+Ref.~\cite{vigneau2025} for comparability.
+For each IN or RETURN we first convert the double-MOVE fidelity
+to the two-factor analogue
+$4(1-\sqrt{F_{\mathrm{double\,MOVE}}})/3$. Taking its transported
+factor marginal gives
+\begin{equation}
+ p_{\mathrm{MOVE}}=\frac45\frac43
+   \bigl(1-\sqrt{F_{\mathrm{double\,MOVE}}}\bigr).
+\end{equation}
+We keep the marginal Pauli error on the moving carrier. The model tracks no independent
+noise state for an empty mode. We assign
+$p_{\mathrm{PX}}=p_H$ after whole replacement and a separate
+single-carrier depolarization of strength $p_H$ after actual MX.
+These two probabilities are explicit model choices.
+
+For an operation-free interval of length $t$, use the Pauli-twirl
+approximation of amplitude and phase damping~\cite{ghosh2012},
+\begin{equation}
+ p_X=p_Y=\frac{1-e^{-t/T_1}}4,\qquad
+ p_Z=\frac{1-e^{-t/T_2}}2-p_X .
+\end{equation}
+We use $(T_1,T_2)=(40,35)\,\mu\mathrm{s}$ at local anchors and
+$(5.4,10)\,\mu\mathrm{s}$ while held. The local values are the means over
+the six qubits of configuration~A in Table~IV of arXiv v3 of
+Ref.~\cite{vigneau2025}, the configuration of its repeated error detection,
+$40.6$ and $34.2\,\mu\mathrm{s}$ with $T_2^*$ for $T_2$, rounded to the
+nearest $5\,\mu\mathrm{s}$. The held values are the resonator's $5.4$ and
+$10.3\,\mu\mathrm{s}$ in the same table, with $T_2^*$ rounded to
+$10\,\mu\mathrm{s}$. Configuration~B (Table~V) has slower mean decoherence,
+$46.1$ and $37.0\,\mu\mathrm{s}$. No helper is idle while held in the three
+one-mode calendars of this appendix, so the held values do not enter
+their results; they enter only the two-mode word of
+Subsection~\ref{app:steady-protocol}. During the entire protected
+MX interval we apply the local channel immediately before the ideal
+rank-one read. Then a classical assignment flip with probability
+$p_{\mathrm{raw}}=1-F_{\mathrm{RO}}$ changes the written bit. The
+physical pointer retains the true outcome before its independent
+post-read Pauli channel. This separation of read-busy evolution,
+classical assignment and pointer error is part of the model.
+H, MOVE, CZ and $\mathrm{PREP}_X$ occupy their full intervals and
+receive their prescribed post-record channels. Free intervals are
+charged once on each carrier. Noise strength $s\in\{1/4,1/2,1\}$
+multiplies all record and assignment probabilities and all inverse
+idle timescales. These choices define a device-inspired circuit
+model with independent locations.
+
+\subsection{Paid continuation and finite output metrics}
+
+The input is the normalized maximally entangled state of the two
+encoded logical qubits and an untouched reference. We charge the
+helper preparation, starting from physical zero on each helper.
+The two-helper schedules use their parallel startup H records.
+The alternating schedule uses its parallel whole preparations and
+the subsequent replacements needed before reuse.
+
+Each trial runs $N$ target groups followed by one real noisy group.
+The acceptance event $A$ is that every written raw bit through the
+last pair is zero. For the two-helper words this is equivalent to
+all consecutive raw differences being zero, starting from the
+known zero initial signs. The alternating word uses the actual
+bits directly. Acceptance uses only these public records.
+We retain the target count $N$ separately from the executed count
+$N+1$. Each trial executes its full declared calendar. At the finite
+boundary we omit replacements whose assigned use is outside the
+window. Consequently errors that would have been erased or detected
+later in an ongoing stream can appear in the output.
+
+For equal counts $N=4,12$, the output time is the last actual pair
+completion, $d_N=a_u+NP+C+a_r$, with $C=4t_M+8b$ for the
+unflagged word and $C=4t_M+10b$ for the two flagged words. For a
+common $24\,\mu\mathrm{s}$ horizon we choose the largest $N$ with
+$d_N\le24\,\mu\mathrm{s}$. This gives $16,11,17$ target groups
+for the unflagged, inward and alternating schedules, respectively.
+The last free interval of every carrier then extends through a
+further $615.88$, $1171.76$ and $407.64\,\mathrm{ns}$, respectively.
+No readout completes during this final wait. The reported rates divide either the
+target count or the joint probability of a correct accepted DATA
+output by the actual trial exposure. One completed trial supplies one
+DATA output, including when it contains several extraction groups.
+
+At the stated output time, the DATA/reference overlap with the
+initial encoded state is one for a residual in
+$\{I,X^{\otimes4},Z^{\otimes4},X^{\otimes4}Z^{\otimes4}\}$ and
+zero for all other DATA Pauli residuals. A nonzero syndrome and
+a nontrivial in-code logical Pauli are separate disjoint components
+of DATA harm. We report their joint accepted masses and their
+conditional probabilities with denominator $\Pr(A)$. Tracing
+helpers gives the DATA-only score. We also report the probability
+that any helper differs from its nominal physical plus pointer at
+the snapshot and the union of DATA and carry errors. These are
+physical snapshot metrics for the helper memory. The final
+lookahead and the unmonitored wait can contribute accepted errors
+from a single nonidentity draw.
+
+These finite-horizon quantities depend on how a run is terminated.
+For the unflagged word at nominal noise, the conditional residual-syndrome probabilities
+are 15.2362\% after four target rounds and 15.2365\% after twelve. The unchecked final
+group and terminal wait govern this finite-endpoint quantity. The other tested strengths
+show the same weak dependence on $N$ (Table~\ref{tab:r45-equal-count}). At the common
+24~$\mu$s horizon the three schedules have different terminal waits. The acceptance
+probabilities, conditional DATA-harm rates and output rates reported
+below are therefore properties of this finite protocol, not
+steady-state performance measures; the main text ranks the words
+only with the boundary-free metrics of Sec.~\ref{sec:steady}. The
+boundary-independent results of this finite protocol are the FM1
+classification (Table~\ref{tab:r49-fm1}) and the vanishing accepted
+single-draw logical mass of the safe words.
+
+\subsection{Exact frame propagation and checks}
+
+The calculation propagates all $4^6$ or $4^8$ Pauli frames with
+floating-point probabilities. An independent dense noiseless
+DATA/reference calculation confirms that each actual read target
+is a product plus state at its measurement and that the nominal
+encoded DATA/reference output is restored at each quantum cut.
+For a Pauli-perturbed state the actual MX therefore reads the
+frame's $Z$ bit and projects the carrier onto the corresponding
+physical X pointer. The frame's $X$ bit becomes scalar on that
+pointer. The classical assignment channel then decides whether
+the observed bit contributes to the accepted branch. Its outcome
+does not alter the retained pointer. Whole replacement sums over
+the incoming helper frame and installs the plus state before its
+own noise. The accepted mass plus the sum of first-rejection
+masses equals one. The largest observed mass defect across the
+nonselective channels was $5.6\times10^{-16}$.
+
+We separately inject one global FM1 alternative after every actual
+record with assigned group in the first four groups, including
+startup, and the separate raw flip at each actual MX. We keep the
+continuing calendar through the original next-pair deadline for
+each source group. All actual raw completions by that deadline are
+checked. For a silent branch we test stabilizer membership on the
+full nominal DATA/reference and helper state at the deadline. The
+unflagged negative control has 16 silent harmful alternatives out
+of 662. The inward word has zero out of 782 and the alternating
+word has zero out of 800, as detailed in Table~\ref{tab:r49-fm1}.
+The nine noiseless finite comparisons return unit acceptance and
+unit DATA/reference and helper overlap.
+
+\begin{table}[t]
+\caption{Actual-record FM1 alternatives on the continuing calendars.
+The source-pair and later columns partition detections by the
+assigned next-pair deadline. For an accepted alternative, the
+classification tests the joint DATA/reference and helper state at
+that deadline.}
+\label{tab:r49-fm1}
+\begin{ruledtabular}
+\begin{tabular}{lrrrrr}
+Word & Tested & Detected by source pair & Detected later & Silent harmless & Silent harmful\\
+\hline
+\(I_2\) & 662 & 396 & 208 & 42 & 16\\
+\(S_2\) & 782 & 548 & 200 & 34 & 0\\
+\(S_4\) & 800 & 560 & 184 & 56 & 0\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Draw counts and the finite endpoint}
+\label{app:draw-counts}
+
+In the stochastic calculation \(K\) counts nonidentity draws with
+bins \(0,1,\ge 2\), including one net draw for each idle interval.
+A carrier's last free interval runs to the output time, so the
+terminal wait is part of that interval rather than a separate draw.
+A nonidentity draw increments $K$ even if it acts as a scalar on the actual state. For
+example, $X$ on a retained $X$-eigenstate still counts as one draw.
+The two-operand CZ Pauli channel counts each nonidentity two-carrier
+Pauli as one draw. The moving-carrier Pauli and each other post-record
+Pauli occupy actual FM1 locations in this model. The raw flip is
+separate from the post-MX Pauli.
+
+An internal free-interval or read-busy Pauli on one carrier can
+be moved back to its previous touching record when all intervening
+maps are disjoint from that carrier. This is a map equivalence
+for a single draw. A read-busy Pauli is applied before MX and
+can change the actual outcome. An idle error before the first
+DATA contact can be treated as an input Pauli, with a nonzero
+syndrome measured by the first exact instrument. At the finite
+boundary the final noisy group and terminal idle can contribute
+errors without another pair of reads to check them. A terminal
+single-site DATA Pauli has nonzero syndrome on a nominal code
+state, and a final post-MX Pauli can damage the carry pointer.
+The continuing FM1 test uses the original next-pair deadline
+and the joint state. The finite draw test scores DATA at its
+stated endpoint with only the raws that have been written.
+
+We export \(\Pr(A,L,K=k)\) and \(\Pr(A,S,K=k)\) separately for
+each of the three bins, and check that they sum to the previous
+joint masses and DATA-harm bins. For $K=0$, both joint error masses vanish.
+For \(K=1\), the accepted logical mass is zero in all tested
+rows for \(S_2,S_4\) and positive in all rows for \(I_2\).
+The residual syndrome mass can remain positive at the finite
+endpoint. For example, at nominal strength the \(K\ge2\) draws
+account for \(78.35\%\) of the accepted DATA-harm mass for \(S_4\)
+over \(24\,\mu\mathrm{s}\), including its entire accepted logical mass.
+
+\begin{table}[t]
+\caption{Joint accepted DATA-error masses by draw count at
+\(24\,\mu\mathrm{s}\). Entries are probabilities multiplied by
+\(10^4\). Both DATA-error classes have zero mass at \(K=0\).}
+\label{tab:r49-draw-buckets}
+\begin{ruledtabular}
+\begin{tabular}{llrrrr}
+Word & Strength & \(\Pr(A,L,K=1)\) & \(\Pr(A,L,K\ge 2)\)
+     & \(\Pr(A,S,K=1)\) & \(\Pr(A,S,K\ge 2)\)\\
+\hline
+\(I_2\) & \(1/4\) & 50.538 & 21.572 & 99.482 & 20.782\\
+\(I_2\) & \(1/2\) & 19.799 & 20.027 & 38.874 & 19.117\\
+\(I_2\) & \(1\)   &  1.499 &  4.467 &  2.929 &  4.224\\
+\(S_2\) & \(1/4\) &  0     & 15.524 &143.682 & 20.372\\
+\(S_2\) & \(1/2\) &  0     & 16.681 & 65.242 & 21.799\\
+\(S_2\) & \(1\)   &  0     &  5.054 &  6.658 &  6.573\\
+\(S_4\) & \(1/4\) &  0     &  9.163 & 57.532 & 14.737\\
+\(S_4\) & \(1/2\) &  0     &  5.841 & 13.892 &  8.688\\
+\(S_4\) & \(1\)   &  0     &  0.630 &  0.398 &  0.810\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{table}[t]
+\caption{Matched \(24\,\mu\mathrm{s}\) exposure at nominal noise.
+\(N\) excludes the paid lookahead. \(G\) is the event of correct
+DATA and \(r_J=10^6\Pr(A,J)/T\) for \(J=L,G\), with \(T\) in
+microseconds and \(r_J\) in \(\mathrm{s}^{-1}\).}
+\label{tab:noise-matched}
+\begin{ruledtabular}
+\begin{tabular}{lrrrrrr}
+Word & \(N\) & \(\Pr(A)\) & \(\Pr(L|A)\) & \(\Pr(S|A)\) & \(r_L\) & \(r_G\)\\
+     &       & (\%)       & (\%)         & (\%)         & \(\mathrm{s}^{-1}\) & \(\mathrm{s}^{-1}\)\\
+\hline
+\(I_2\) &16&0.3738 &15.96&19.14&24.86&101.09\\
+\(S_2\) &11&0.5590 & 9.04&23.67&21.06&156.73\\
+\(S_4\) &17&0.06443& 9.79&18.75& 2.63&19.19\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{table}[t]
+\caption{Equal-count finite comparisons at nominal strength.
+All probability columns are percentages. Residual, logical and
+carry errors are conditional on acceptance. The joint column is
+$\Pr(A\cap\text{DATA harm})$. The final column is the joint
+correct accepted DATA-output probability per microsecond.}
+\label{tab:r45-equal-count}
+\begin{ruledtabular}
+\begin{tabular}{lrrrrrrrr}
+Word & $N$ & $T$ ($\mu$s) & Accept & Joint & Residual & Logical & Carry & Good/$T$\\
+\hline
+Unflagged & 4  & 7.288 & 20.8738 & 4.2783 & 15.2362 & 5.2601 & 1.4076 & $2.2771\times10^{-2}$\\
+Inward & 4     & 9.640 & 12.6217 & 2.5874 & 16.6405 & 3.8587 & 1.0241 & $1.0409\times10^{-2}$\\
+Alternating & 4& 7.160 & 13.9687 & 2.6606 & 16.1794 & 2.8675 & 5.1454 & $1.5793\times10^{-2}$\\
+Unflagged & 12 & 18.019& 1.4288 & 0.4037 & 15.2365 & 13.0193 & 1.4077 & $5.6889\times10^{-4}$\\
+Inward & 12    & 24.712& 0.3581 & 0.0960 & 16.6416 & 10.1688 & 1.0242 & $1.0606\times10^{-4}$\\
+Alternating & 12&17.272& 0.5100 & 0.1198 & 16.1792 & 7.3183 & 5.1453 & $2.2589\times10^{-4}$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Within this finite protocol, at each tested strength the alternating
+word has the smallest
+conditional DATA harm for both equal counts and equal exposure.
+For equal counts it yields more correct accepted outputs per time
+than the inward word, while the unflagged word has the highest
+rate. At $24\,\mu\mathrm{s}$ the inward word has the highest
+correct accepted output rate and runs the fewest target groups.
+The alternating word runs the most groups and has the lowest
+acceptance. At nominal strength the inward word has the smallest
+conditional in-code logical residual over this common horizon,
+and the alternating word has the smallest conditional total DATA
+harm. Its carry error is higher than either two-helper word.
+Table~\ref{tab:noise-matched} reports the nominal comparisons
+and Table~\ref{tab:r49-draw-buckets} resolves the common-exposure
+DATA errors by draw count. The complete 27-row grid includes the
+equal-count draw partitions. Its literal calendars, rates and
+diagnostics accompany the executable calculation.
+Section~\ref{sec:steady} compares the words without the finite
+boundary.
+
+\subsection{Steady-state protocol}
+\label{app:steady-protocol}
+
+\emph{Schedules.} The unflagged, inward and alternating words use the
+calendars above with their periods $1341.34$, $1884.02$ and
+$1264.02\,\mathrm{ns}$; in the alternating word each MX is followed by
+its replacement, which is omitted when its assigned use lies outside the
+executed rounds. The two-mode safe word uses the attaining body of
+Appendix~\ref{app:dual-steady} at the same prices: both helpers enter
+their modes together, the contact layers start at
+$s_k+t_M+jb+\delta_j$ with $\delta=(0,a_u,a_u,2a_u)$, the orders are
+$(D_0,D_1,D_2,D_3)$ for $A$ and $(D_1,D_0,D_3,D_2)$ for $B$, both helpers
+return after the last layer, and both retained reads start at that cut.
+Its period is $2t_M+4b+2a_u+a_r=1421.34\,\mathrm{ns}$ and its startup pays
+one $\mathrm{PREP}_X$ on each helper. The noise model is that of
+Subsection~\ref{app:noise-model}, at strengths $s\in\{1/8,1/4,1/2,1\}$;
+the two-mode word is the only one with free intervals while held (two
+gaps of $a_u$ per helper and round).
+
+\emph{Trial and metrics.} A trial runs the startup and rounds
+$0,\ldots,N-1$, lets every carrier idle until the last read of round
+$N-1$ completes, and applies an ideal measurement of $S_X$ and $S_Z$ to
+the DATA. It is accepted if every written raw is zero and both final
+outcomes are trivial. For each $N$, let $q_N(Q)=\Pr(Q\mid A_N)$ be the normalized distribution of logical Pauli
+classes among accepted runs. Write $f_N(P)=\sum_Q q_N(Q)(-1)^{\langle P,Q\rangle}$, with
+$\langle P,Q\rangle$ the symplectic product. We fit $\ln\Pr(A_N)$ and $\ln f_N(P)$ against $N=5,\ldots,20$ by ordinary least squares. Exponentiating the slopes gives $\alpha$ and $\lambda_P$, respectively. The logical and single-observable errors per round are
+\begin{equation}
+ \epsilon_L=\frac1{16}\sum_{P\ne I}(1-\lambda_P),\qquad
+ \epsilon_O=\frac{1-\lambda_O}{2}.
+ \label{ns:steady-metrics}
+\end{equation}
+The single-observable errors use the logical operators of
+Ref.~\cite{vigneau2025}, with its data qubits $1,\ldots,4$ labelled
+$D_0,\ldots,D_3$ here: $X_{L1}=X_{D_0}X_{D_2}$, $Z_{L1}=Z_{D_0}Z_{D_1}$,
+$X_{L2}=X_{D_0}X_{D_1}$ and $Z_{L2}=Z_{D_0}Z_{D_2}$, so that
+$\langle O\rangle$ decays by $1-2\epsilon_O$ per round as in that work. The
+Bell-state error is $1-\tfrac14(1+\lambda_{X_{L1}X_{L2}}+\lambda_{Z_{L1}Z_{L2}}
++\lambda_{Y_{L1}Y_{L2}})$. We sum the finite-round Pauli probabilities without trajectory sampling. The steady rates
+are estimated from the fits, whose largest absolute log residual is $3.7\times10^{-7}$. Ratios of consecutive
+exact values at $N=39,40$ agree with the fitted $\alpha$ to $1.3\times10^{-8}$
+and with $\epsilon_L$ to $1.1\times10^{-6}$ relative, and the largest
+probability-mass defect is $1.0\times10^{-14}$.
+
+\emph{Frozen analysis protocol and validation.} The hashed protocol
+specifies the trial, metrics, fit range, calibration check, decision criterion
+and sensitivity grid. It was recorded before the first saved main results.
+The SHA-256 digest of the frozen file is
+\par\noindent
+\texttt{dff5c161491ed173617a69e5f96b4dfbb23a4429c74433c9aed999ee5797561a}.
+\par
+The research archive~\cite{dataset} holds this file and records when the
+finite tables were known. It also gives the chronology of the protocol
+hash, simulator and saved results.
+The simulation was implemented independently from the text of this paper.
+A replay with the archived scripts reproduced all $105$ printed entries of
+Tables~\ref{tab:r49-draw-buckets}, \ref{tab:noise-matched}
+and~\ref{tab:r45-equal-count} and the recorded main results.
+The draw-count convention of Subsection~\ref{app:draw-counts}
+reproduces Table~\ref{tab:r49-draw-buckets}.
+
+\emph{Sensitivity.} Table~\ref{tab:steady-sensitivity} changes one input at
+a time for $I_2$ and $S_2$. In every row $S_2$ has the lower
+$\epsilon_L/P$. Its rejection rate per unit time is lower in every row
+except $a_r=300\,\mathrm{ns}$, where the two agree within $0.3\%$. The held
+coherence times do not enter either word. For the two-mode word, doubling
+the held error rates ($T_1$ and $T_2$ halved) raises $\epsilon_L/P$ at
+$s=1/4$ by $8\%$, to $2.84\times10^{-4}$ per microsecond, above the value
+$2.71\times10^{-4}$ of $S_2$; its small advantage in
+Table~\ref{tab:steady} therefore depends on the resonator coherence.
+
+\emph{Post hoc check of local coherence.} The frozen sensitivity grid does not vary
+the local values $(T_1,T_2)=(40,35)\,\mu\mathrm{s}$, which apply to every
+qubit outside a mode. Scaling both by a common factor after the steady-state
+values were known, with the same trial, fits and code, gives the ratio
+$(\epsilon_L/P)_{I_2}/(\epsilon_L/P)_{S_2}$ as $2.68$ ($s=1/4$) and $1.12$
+($s=1$) for the factor $1/2$, and $8.61$ and $2.61$ for the factor $2$. The
+relative change $\Delta\gamma$ of the rejection rate per unit time stays
+negative: $-1.7\%$ and $-3.0\%$ for the factor $1/2$, $-7.6\%$ and $-7.8\%$
+for the factor $2$. At $s=1$ the ratio equals one for the factor $0.418$, that
+is, for local decoherence rates $1/T_1$ and $1/T_2$ that are $2.39$ times the
+nominal ones; at $s=1/4$ it is
+still $1.13$ for the factor $1/5$. The device data do not reach that point.
+In Tables~IV and~V of arXiv v3 of Ref.~\cite{vigneau2025}, the largest ratio
+of a nominal to a measured coherence time is $1.79$ ($35\,\mu\mathrm{s}$
+against $T_2^*=19.6\,\mu\mathrm{s}$ of one helper in configuration~B), and
+$1.54$ in configuration~A. At the factor $0.418$ the model's $I_2$ has a
+Bell-state error of $1.89\%$ per cycle and $\alpha=0.622$, against the
+measured $1.01(4)\%$ and about $0.67$--$0.71$. Returning its Bell-state error
+to the nominal $1.12\%$, or to the measured $1.01\%$, requires scaling
+$p_H$, $p_{\mathrm{CZ}}$, $p_{\mathrm{MOVE}}$ and $p_{\mathrm{raw}}$ by
+$0.55$, or $0.47$, whereas the two fidelity conventions of
+Subsection~\ref{app:noise-model} differ by the factors $0.75$ for $p_H$ and
+$0.94$ for $p_{\mathrm{CZ}}$. These values are not part of
+Table~\ref{tab:steady-sensitivity} or of the frozen protocol; the
+script and its outputs are included in the research files~\cite{dataset}.
+
+\begin{table}[t]
+\caption{Four-data memory sensitivity when one input varies at a time. The ratio is
+$(\epsilon_L/P)_{I_2}/(\epsilon_L/P)_{S_2}$. The percentage change $\Delta\gamma$ in the
+rejection rate per microsecond is relative to $I_2$.
+Probability factors multiply the nominal values before the strength $s$
+is applied.}
+\label{tab:steady-sensitivity}
+\begin{ruledtabular}
+\begin{tabular}{lrrrrrr}
+Setting & $P_{I_2}$ (ns) & $P_{S_2}$ (ns) & Ratio, $s=\tfrac14$ & $\Delta\gamma$, $s=\tfrac14$ & Ratio, $s=1$ & $\Delta\gamma$, $s=1$\\
+\hline
+nominal & 1341.34 & 1884.02 & 5.20 & $-5.0\%$ & 1.77 & $-5.4\%$\\
+$p_{\rm CZ}\times\tfrac12$ & 1341.34 & 1884.02 & 4.38 & $-4.2\%$ & 1.59 & $-4.7\%$\\
+$p_{\rm CZ}\times2$ & 1341.34 & 1884.02 & 4.99 & $-5.7\%$ & 1.63 & $-6.4\%$\\
+$p_{\rm MOVE}\times\tfrac12$ & 1341.34 & 1884.02 & 5.23 & $-4.8\%$ & 1.79 & $-5.2\%$\\
+$p_{\rm MOVE}\times2$ & 1341.34 & 1884.02 & 5.13 & $-5.3\%$ & 1.73 & $-5.8\%$\\
+$p_{\rm raw}\times\tfrac12$ & 1341.34 & 1884.02 & 5.21 & $-4.0\%$ & 1.78 & $-4.5\%$\\
+$p_{\rm raw}\times2$ & 1341.34 & 1884.02 & 5.17 & $-6.7\%$ & 1.74 & $-7.2\%$\\
+held $T_1,T_2\times\tfrac12,\times2$ & 1341.34 & 1884.02 & 5.20 & $-5.0\%$ & 1.77 & $-5.4\%$\\
+$a_r=300$ ns & 1082.68 & 1384.02 & 6.47 & $+0.2\%$ & 2.09 & $+0.1\%$\\
+$a_r=500$ ns & 1082.68 & 1584.02 & 6.40 & $-7.7\%$ & 2.05 & $-8.0\%$\\
+$a_r=1200$ ns & 1741.34 & 2284.02 & 4.04 & $-1.2\%$ & 1.50 & $-1.7\%$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}

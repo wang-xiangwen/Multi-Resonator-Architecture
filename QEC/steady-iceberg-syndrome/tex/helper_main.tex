@@ -1,0 +1,87 @@
+\section{Hiding readout with additional helpers}
+\label{sec:helper-memory}
+
+Keep one mode, take $n=4$ and fix
+\begin{equation}
+ (t_M,b,a_u,p_x)=(89.33,90.67,40,40)\,\mathrm{ns}.
+ \label{st:helper-profile}
+\end{equation}
+The MOVE and CZ durations are rounded means from the six-qubit device of
+Renger \emph{et al.}\ (arXiv v3, Table~S4), with individual durations of
+80--96~ns and 80--112~ns, respectively~\cite{renger2026}. The device has
+40~ns single-qubit gates and 800~ns readout pulses. We assume a 40~ns
+preparation of $|+\rangle$ and take the pulse length as the full protected
+readout interval at the 800~ns point. We vary $a_r$ at these fixed gate
+durations.
+
+Set $B_0=4t_M+10b=1264.02$~ns, the resonator work of four MOVEs, eight data
+contacts and two HHs, and let $a_r$ vary. With three or four helpers the
+lower bound on the number of HHs, at least two per round on average, follows
+from an inventory of syndrome information and helper entanglement rather than
+from one HH in every visit. We write
+\begin{equation}
+ \begin{gathered}
+ R_3=2(t_M+b),\qquad R_3^+=2t_M+4b,\\
+ R_4=5t_M+11b-p_x,
+ \end{gathered}
+ \label{st:thresholds}
+\end{equation}
+which equal $360$, $541.34$ and $1404.02$~ns at the
+prices~\eqref{st:helper-profile}.
+
+\begin{theorem}[Readout slice at four data qubits]
+\label{thm:readout-slice}
+Under \eqref{st:helper-profile}, the exact periods on the respective intervals
+are
+\begin{equation}
+ \begin{aligned}
+ P_{S,3}^*&=B_0+(a_r-R_3)_+, & 0&<a_r\le R_3^+,\\
+ P_{S,4}^*&=B_0, & 0&<a_r\le R_4.
+ \end{aligned}
+ \label{a:helper-slice}
+\end{equation}
+For $a_r\ge R_3^+$, the three-helper infimum lies between $B_0+2b=1445.36$~ns
+and $B_0+a_r-R_3$. Among budgets $h\ge2$, the least one attaining $B_0$ is
+two for $0<a_r\le R_2=180$~ns, three for $R_2<a_r\le R_3$, and four for
+$R_3<a_r\le R_4$.
+\end{theorem}
+
+At period $B_0$, $R_3$ and $R_4$ are the longest readouts that the three- and four-helper
+schedules can accommodate. The three-helper lower bound matches the construction through
+$R_3^+$. Beyond that point the bounds separate. All three are evaluated, and the matching lower bounds proved, at the
+prices~\eqref{st:helper-profile} only (Appendix~\ref{app:frontier-r45}). The
+three-helper schedule rotates the ordered pairs $(A,B),(C,A),(B,C)$. It keeps
+the early helper's measured state for use as the late helper in the next round
+and pays one preparation after the late readout. At period $B_0$ the early
+readout has $R_3=2t_M+2b$ before that helper is needed for the next HH. The
+four-helper schedule alternates disjoint pairs, so both helpers of a pair can
+read and be prepared during the other pair's round; this works until
+$a_r+p_x$ reaches $5t_M+11b$, which gives $R_4$.
+
+The three-helper lower bound uses readout windows forced by the consumption of
+stored syndrome information. For $a_r>R_3$ the corresponding window slack is
+$\omega=a_r-R_3$. Its charge against extra HHs has coefficient $b-\omega/2$,
+which is nonnegative up to $a_r=R_3^+$. To compare longer and shorter readouts, keep each completion time fixed and start the
+shorter readout later. The quantum map, bit write and post-read fault locations then occur
+at their original times. Appendix~\ref{app:frontier-r45} gives the
+timing and deadline arguments, and Theorem~\ref{fr:symbolic} restates them at
+symbolic prices. For the three-helper schedule, a replacement of duration $p_x$ must finish by the actual
+next-pair deadline, so $p_x\le P$. Theorem~\ref{fr:symbolic}(b) gives the upper bound
+$P_{3c}$ of Eq.~\eqref{fr:P3c} when $p_x<B_0+a_r$ and a limiting upper bound at the
+remaining prices.
+
+\begin{corollary}[Five-hundred-nanosecond readout]
+\label{thm:steady-helper-reference}
+For a 500-ns readout, the exact safe period is $1584.02$~ns with two helpers,
+$1404.02$~ns with three, and $1264.02$~ns with four.
+\end{corollary}
+
+The three-helper value $B_0+500~\mathrm{ns}-R_3=1404.02$~ns coincides with $R_4$
+only because $3(t_M+b)=540$~ns $=500~\mathrm{ns}+p_x$ at these prices. At
+$a_r=800$~ns with the same 40-ns gate and preparation durations, the
+three-helper bracket is $[1445.36,1704.02]$~ns, which suffices to decide that
+three helpers cannot reach $B_0$. Figure~\ref{fig:architecture-crossover}
+shows where the period is known exactly and where only a bracket is known.
+An independent Pauli-frame implementation in the reproduction package
+checks 791 FM1 alternatives at each of six readout durations for the fixed
+three-helper word, with zero undetected harmful cases~\cite{dataset}.

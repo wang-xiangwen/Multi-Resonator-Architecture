@@ -1,0 +1,131 @@
+\section{One resonator with two helpers}
+\label{sec:two-helper}
+
+We minimize the long-run mean time per round over the one-mode, two-helper class $\mathcal
+C_2^{\rm distinct}$ of Sec.~\ref{sec:model}. Both resonator work and the time available for
+readout constrain this minimum.
+
+\begin{theorem}[One-mode two-helper periods]
+\label{thm:steady-price}
+Let $n\ge4$ be even. For symmetric MOVE durations and
+\begin{equation}
+ 0<a_u\le t_M\le b,\qquad a_r>0,
+ \label{st:price-window}
+\end{equation}
+the exact periods are
+\begin{align}
+ P_{I,2}^*(n)
+ &=\max\{4t_M+2nb,\ 2t_M+nb+a_r\},
+ \label{st:ideal-price}\\
+ P_{S,2}^*(n)
+ &=\max\{4t_M+(2n+2)b,\notag\\[-1ex]
+ &\hspace{5.8em}3t_M+(2n+1)b+a_r\}.
+ \label{st:safe-price}
+\end{align}
+Both optima are attained by fixed timed schedules with unreset helpers and a
+finite initialization.
+\end{theorem}
+
+In the attaining ideal schedule, helper $A$ visits the resonator and contacts
+every data qubit, then helper $B$ does the same in the Hadamard-rotated frame;
+each helper is read after it returns. The period is set either by the resonator
+work $2(2t_M+nb)$ or by one helper's visit plus its readout. The safe schedule
+adds two helper--helper contacts (HHs): one after the first data contact of the
+early visit and one before the last data contact of the late visit. An $X$ or
+$Y$ fault on the held helper in the middle of its visit would spread to the
+data qubits it still has to contact. With the two HHs, every such fault either
+flips one of the current readouts or leaves a nonzero syndrome that the next
+round detects, instead of a silent logical error (Appendix~\ref{app:steady}).
+No flag qubit is added: the two helpers flag each other. The two ancillas of
+the fault-tolerant Iceberg circuit of Ref.~\cite{self2024} do so through the
+order of their gates on the data. On one mode the late helper of a round
+contacts the data only after the early helper has returned, so the order of
+contacts cannot split a hook tail between them; the HHs take the place of that
+order and occupy the resonator, and ingredient~(iv) of
+Sec.~\ref{sec:converse} shows that every interior visit needs one.
+The placement of the two HHs lets the early helper's readout overlap the last
+data contact and MOVE out of the late visit. Both schedules keep the measured helpers without
+reset. The syndrome bits are
+\begin{equation}
+ z_k=u_k\oplus u_{k-1},\qquad x_k=v_k\oplus v_{k-1},
+ \label{a:two-decoder}
+\end{equation}
+with initial values fixed by the initial preparation of plus states. A $Z$ or $Y$
+fault on a helper after its readout therefore flips that helper's next readout
+and is detected in the next round.
+
+\subsection{The readout penalty}
+\label{sec:penalty}
+
+Let $R_2=t_M+b$ and $R_I(n)=2t_M+nb$. The two-helper safety premium is
+\begin{equation}
+ P_{S,2}^*-P_{I,2}^*=
+ \begin{cases}
+  2b, & a_r\le R_2,\\
+  a_r-t_M+b, & R_2<a_r<R_I(n),\\
+  t_M+(n+1)b, & a_r\ge R_I(n).
+ \end{cases}
+ \label{st:premium}
+\end{equation}
+The safe period becomes readout-limited at $R_2$; equivalently, $R_2$ is the
+longest readout for which two helpers attain the resonator-work floor
+$4t_M+(2n+2)b$. The ideal period continues to scale with resonator work until
+$R_I(n)$. Increasing the width therefore extends the interval over which
+the premium rises with the readout duration. At fixed durations, once
+$2t_M+nb\ge a_r$ the premium equals $\max\{2b,a_r-t_M+b\}$ for all
+larger even widths.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.65\columnwidth]{figures/period_map.pdf}
+\caption{Exact two-helper safety premium on one mode, Eq.~\eqref{st:premium},
+at $t_M=89.33$~ns and $b=90.67$~ns. All widths shown share the initial plateau and the rising branch. A wider block moves the
+second breakpoint to a longer readout time. The dotted line marks the 800-ns readout example.}
+\label{fig:period-map}
+\end{figure}
+
+At the gate durations of Eq.~\eqref{st:helper-profile}, with four data qubits and a 500~ns readout,
+the two periods and their difference are
+\begin{equation}
+ (P_{I,2}^*,P_{S,2}^*,P_{S,2}^*-P_{I,2}^*)
+ =(1082.68,1584.02,501.34)\,\mathrm{ns}.
+ \label{st:reference}
+\end{equation}
+\input{device_results.tex}
+
+\subsection{Why additional contacts cannot hide the readouts}
+\label{sec:converse}
+
+The lower bound combines four ingredients, proved in Appendices~\ref{app:steady}
+and~\ref{fam:appendix}.
+\emph{(i) Every visit touches every data qubit.} Resolving the held helper's
+$Z$ value in each of the two visits writes the round as four product operators
+on the data, and exactness of the instrument forces them to span
+$\{I,S_X,S_Z,S_XS_Z\}$. Each projector $\Pi_{xz}$ has operator Schmidt rank four
+across any single data qubit, whereas a data qubit touched in only one visit
+leaves rank at most two (Lemma~\ref{a:singleton}).
+\emph{(ii) Hook faults.} An $X$ or $Y$ fault on the held helper propagates to the
+data qubits contacted later in the visit; the support of this tail falls from
+$n$ to $0$ and changes by at most one per contact, even with repeated contacts.
+Follow the suffix weight from $n$ to zero. Select its first downcrossing to $n-2$, then its
+first subsequent downcrossing to each of $n-3,\ldots,1$. At each selected contact, a Pauli
+on the current datum completes a nontrivial zero-syndrome logical error. Choosing $X$ or
+$Y$ on the helper sets the transverse tag. These $n-2$ contacts per visit are \emph{dangerous}.
+\emph{(iii) Dangerous contacts cannot overlap a readout.} If a readout completes
+in an HH-free interval that also contains a dangerous contact, then either one
+choice of the hook fault acts trivially on the helpers while leaving a logical
+error on the data, so that it escapes detection, or part of the syndrome is lost
+(Lemma~\ref{st:gap}). Hence at least $n-2$ contacts per visit lie outside every
+readout interval, and $n-1$ if the visit contains a single HH, of whose two
+adjacent intervals at most one can contain readouts.
+\emph{(iv) Memory.} Two helpers can hold only four undelivered syndrome values.
+This forces at least $2N-2$ readouts in $N$ rounds, without assuming that each
+readout completes in its own round, and an HH in every interior visit.
+The time bound charges each extra HH for its resonator occupation and credits the readout
+overlap it can create. The remaining coefficient is nonnegative when $t_M\le b$.
+For $t_M>b$ the same ledger still gives $P_{S,2}^*(n)=4t_M+(2n+2)b$ when
+$a_r\le t_M+b$; otherwise the calendar is within
+$\min\{(\Delta)_+(t_M-b)/(t_M+b),\,t_M-b\}$ of optimal, $\Delta=a_r-t_M-b$
+(Corollary~\ref{fam:outside}).
+Appendix~\ref{fam:appendix} gives the proof for all even widths and checks the
+attaining schedule against the complete instrument and every FM1 fault family.
