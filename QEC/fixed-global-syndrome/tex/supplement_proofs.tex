@@ -1,0 +1,1750 @@
+% Additional proof routes; continue the existing local appendix sequence.
+\section{Logical-size growth in the finite general-stabilizer family}
+\label{app:growth}
+
+This appendix uses $\mathcal B_{\rm stab}^{\rm fin}$ from
+Section~\ref{sec:universal}, with its literal presentations, arbitrary
+data--reference inputs, complete public instruments and native endpoint.
+The hardware is finite for each instance, but width, incidence, helpers
+and modes have no uniform cap. In particular, disjoint finite components
+are permitted and installed hardware has no capital charge. Only the
+fixed positive durations and scalar weight are parameterized:
+\[
+ a=\delta_{\rm ACT},\quad b=\delta_Q,\quad
+ \iota=\delta_{\rm IN},\quad \varrho=\delta_{\rm RETURN},\quad
+ L=\iota+\varrho,\qquad C_\lambda=m+\lambda D,\quad\lambda>0.
+\]
+All parameters are fixed as the requested logical size grows. The lower
+laws in Appendix~\ref{app:proof-toolbox} impose no relative-duration condition. The shift-two
+construction in this appendix uses $a\le b$; the even-shift
+extension in Proposition~\ref{rp:shift} completes the matched
+asymptote for every positive profile. Ordinary distance remains at least two.
+
+\subsection{A complete native upper family}
+
+\begin{proposition}[Even-block history]\label{gr:construction}
+For every even $n\ge4$, the positive ordered checks
+$X^{\otimes n},Z^{\otimes n}$ admit a complete native history with
+\begin{equation}\label{gr:block-cost}
+ m_b=4,\qquad D_b=2a+L+nb
+\end{equation}
+whenever $a\le b$. Its code is $[[n,n-2,2]]$.
+\end{proposition}
+\begin{proof}
+The two checks commute and are independent. Every nonidentity
+weight-one Pauli anticommutes with one of them; $X_0X_1$ is a
+nontrivial weight-two logical. Use data carriers $c_0,\ldots,c_{n-1}$,
+two helpers $h_Z,h_X$ and two distinct modes. Mode $r_Z$ is incident
+to all data and $h_Z$; $r_X$ is incident to all data and $h_X$.
+All carriers start at their private anchors and the helpers in
+$|0,0\rangle$. Each helper owns one episode in its named mode.
+
+Put $T_0=a+\iota$ and $S_\ell=T_0+\ell b$ for $0\le\ell\le n$.
+The following table specifies every native record. Here $Z_j$ and
+$X_j$ name actual QRCZ occurrences, not primitive controlled Pauli
+gates, and $H_j^-,H_j^+$ are actual data-H occurrences.
+\begin{center}\small
+\begin{tabular}{@{}L{.61\linewidth}L{.34\linewidth}@{}}
+\toprule
+Records & Half-open intervals\\
+\midrule
+Both helper PREP\_X & $[0,a)$\\
+$H_j^-$, $2\le j<n$ & $[0,a)$\\
+Both IN & $[a,T_0)$\\
+$Z_\ell=(h_Z,c_\ell,r_Z)$, $0\le\ell<n$
+ & $[S_\ell,S_{\ell+1})$\\
+$X_{(\ell+2)\bmod n}=(h_X,c_{(\ell+2)\bmod n},r_X)$
+ & $[S_\ell,S_{\ell+1})$\\
+$H_j^+$, $2\le j<n$ & $[S_{j-1},S_{j-1}+a)$\\
+$H_0^-$ & $[S_{n-2}-a,S_{n-2})$\\
+$H_0^+$ & $[S_{n-1},S_{n-1}+a)$\\
+$H_1^-$ & $[S_{n-1}-a,S_{n-1})$\\
+$H_1^+$ & $[S_n,S_n+a)$\\
+Both RETURN & $[S_n,S_n+\varrho)$\\
+Both MX & $[S_n+\varrho,S_n+\varrho+a)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The computational DAG is the union of the following carrier chains;
+direct predecessors are the immediately preceding occurrences on each
+chain, taking the union for a shared occurrence:
+\begin{align*}
+ h_Z &: p_Z\to Z_0\to\cdots\to Z_{n-1}\to m_Z,\\
+ h_X &: p_X\to X_2\to\cdots\to X_{n-1}\to X_0\to X_1\to m_X,\\
+ c_j &: Z_j\to H_j^-\to X_j\to H_j^+, && j=0,1,\\
+ c_j &: H_j^-\to X_j\to H_j^+\to Z_j, && 2\le j<n.
+\end{align*}
+Here $p_Z,p_X$ are the preparations and $m_Z,m_X$ the MX occurrences.
+No operation uses a measured bit as a classical input. The two MX operations write the
+\(X\) and \(Z\) output bits, respectively, with zero XOR masks. There are $4n+4$ computational occurrences and $4n+8$
+native records, including all four MOVE records.
+
+For completeness, ACT protects its carrier, anchor and occurrence,
+plus its raw slot for a readout. IN/RETURN protect their carrier,
+anchor and mode. QRCZ protects both carriers, both anchors, its mode
+and occurrence, exactly as in Appendix~\ref{appqec:contracts}.
+Each contact layer uses distinct data because its shift is two; its
+helpers and modes are distinct. For $j\ge2$, the X contact ends at
+$S_{j-1}$ and the Z contact starts at $S_j$, leaving a gap $b$ for
+$H_j^+$. The initial $H_j^-$ has no predecessor on that datum. For
+$j=0,1$, the gap after the Z contact and before the X contact is
+$(n-3)b\ge b$, so $H_j^-$ fits. These facts prove all data exclusions
+when $a\le b$. The last data H can overlap RETURN and MX on distinct
+carriers and finishes before the helper endpoint. Thus no condition
+$a\le\iota$ or $a\le\varrho$ is needed. All tied starts follow the
+completion-first rule. The displayed positive dates respect every
+carrier chain, proving acyclicity as well as all guards. The endpoint
+has completed all occurrences and raws, returned every carrier,
+emptied both modes and cleared entry reservations and activity; the
+frame is unchanged. It has duration~\eqref{gr:block-cost}.
+
+It remains to verify the complete instrument. Write, algebraically,
+$A_j=C_{h_Z}(Z_j)$ and $B_j=H_jC_{h_X}(Z_j)H_j=C_{h_X}(X_j)$.
+The same-site relation is
+\[
+ A_jB_j=\mathrm{CZ}_{h_Zh_X}B_jA_j.
+\]
+The helper--helper factor here is a commutator identity, not an executed
+operation. Sites zero and one have Z-before-X order; the other $n-2$
+sites have the reverse order. Their formal helper factors cancel
+because $n-2$ is even. The executed unitary is consequently
+\[
+ U_n=C_{h_Z}(Z^{\otimes n})C_{h_X}(X^{\otimes n}).
+\]
+PREP\_X has hidden Kraus operators $L_\alpha=|+\rangle\langle\alpha|$.
+Since each helper starts in $|0\rangle$, only $\alpha_Z=\alpha_X=0$
+survives. For every public pair $(x,z)$ the resulting data Kraus
+operator is
+\[
+ K_{x,z}=\langle z_X,x_X|U_n|+,+\rangle
+ =\frac{I+(-1)^xX^{\otimes n}}2
+  \frac{I+(-1)^zZ^{\otimes n}}2=\Pi_{x,z}.
+\]
+Before terminal trace the retained pointer factor is
+$|z_X,x_X\rangle$ of norm one. Summing all hidden refinements and
+tracing both pointers therefore gives
+$(\Pi_{x,z}\otimes I_{\rm Ref})\rho(\Pi_{x,z}\otimes I_{\rm Ref})$
+for arbitrary data--reference input. This proves every subnormalized
+public branch. The six-data specialization has 28 occurrences,
+32 records and $(m,D,C)=(4,12,8)$ at the base profile; its exact record
+table follows from the displayed native and DAG rules.
+\end{proof}
+
+\subsection{Balanced blocks and integer thresholds}
+
+For an integer target $k\ge1$, put $K=2\lceil k/2\rceil$ and choose
+$1\le t\le K/2$. Partition $K/2$ into $t$ positive integers $p_b$
+differing by at most one and take block sizes $n_b=2p_b+2$.
+The tensor code has rank $2t$, encodes exactly $K$ logical qubits and
+has distance two. It meets an odd threshold with one extra logical
+qubit. Use disjoint block hardware and start all histories together.
+Each public Kraus operator is $\bigotimes_b\Pi_{x_b,z_b}$, proving the
+global instrument even on data entangled across blocks and with a
+reference. Every raw is published and every terminal helper traced.
+The finite disconnected incidence is permitted in the comparison
+domain. The resulting actual upper envelope is
+\begin{equation}\label{gr:balanced-envelope}
+ C_\lambda^\star(k_{\rm code}\ge k)\le
+ \min_{1\le t\le K/2}\left\{4t+\lambda\left[
+ 2a+L+2b+2b\left\lceil\frac K{2t}\right\rceil\right]\right\}.
+\end{equation}
+
+The companion family result (Theorem 5 of Ref.~\cite{companionsingle})
+optimizes this balance to obtain the ideal growth law. We retain the
+explicit envelope for comparison with the fixed task.
+
+\input{selected_shared_bus.tex}
+
+\subsection{Two episodes and exact finite thresholds}
+
+\begin{proposition}[Two-episode duration floor]\label{gr:two-episode}
+At the base profile, every admitted complete history with $V=2$ has
+rank two, no frozen data, even $n$, $k_{\rm code}=n-2$, and
+\begin{equation}\label{gr:two-floor}
+ D\ge3+\tfrac32n.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Apply Lemma 4 of Ref.~\cite{companionsingle} to an actual independent row-position sublist.
+It preserves hardware and MOVE count and cannot increase duration, so
+a lower bound transfers to the original history. This is an ideal
+instrument reduction. Lemma 1 of Ref.~\cite{companionsingle} and the rank-zero/rank-one
+exclusions give $V=V_{DH}=r=2$. A frozen factor would leave a rank-one
+code encoding $k_{\rm code}\ge1$, which is impossible at distance two.
+The local-image argument of Lemma~\ref{gr:active-core} then gives even
+$n$, $k_{\rm code}=n-2$ and $n\ge4$.
+
+Lemma~\ref{gr:singleton} forces both episodes to meet every datum. A
+helper owner needs at least $n$ contacts. A data owner needs $n-1$
+other-data contacts and one separate helper contact because the episode
+is data--helper crossing. Thus both have at least $n$ QRCZs.
+Suppose $D<3+3n/2$. An episode with $n+1$ contacts already has span
+$2+3(n+1)/2>3+3n/2$, so each has exactly $n$ contacts.
+
+A data owner is impossible in this horizon. If it owns both episodes,
+their spans serialize. Otherwise the other episode's required contact
+with that datum must be wholly before its IN or wholly after its
+RETURN. In the former case the other episode's IN and that contact
+precede the datum-owned span; in the latter its contact and RETURN
+follow the span. Either case adds at least $1+3/2$ outside a span of
+$2+3n/2$, exceeding the assumed horizon. The owners are therefore
+helpers, and they and their modes must be distinct to avoid serializing
+two such spans. Exactly $n$ contacts now means exactly one contact per
+datum and no helper--helper contact. All other helpers are spectators.
+
+In the independent two-row task, each public label is nonidentity and
+has an input-dependent target marginal. A spectator's raw, or a raw
+written by an owner before acquiring data dependence, has an
+input-independent marginal that later fixed trace-preserving operations
+cannot change. It cannot write such a label. An owner cannot ACT while
+resident and is not a local operand of the other episode, so every
+public readout must occur after its writer's RETURN.
+
+Each owner also needs a charged ACT before its IN. Without one it
+enters in its initial $|0\rangle$: the exact-contact structure excludes
+any earlier helper--helper or local-operand contact on that helper.
+Its controlled QRCZs then have only one owner sector, so together the
+two episodes supply a common data-operator span of dimension at most
+two, contrary to the four independent target projectors. At least one
+owner writes a public raw after RETURN. On that carrier, a pre-IN ACT,
+IN, $n$ QRCZs, RETURN and readout serialize with total duration
+$1/2+1+3n/2+1+1/2=3+3n/2$. This contradicts the assumed horizon and
+proves~\eqref{gr:two-floor}. If one owner writes both labels, its
+readout tail is longer and the same bound applies.
+\end{proof}
+
+\begin{corollary}[Attained finite thresholds]\label{gr:finite}
+In $\mathcal B_{\rm stab}^{\rm fin}$ at the base profile,
+$C^\star(k_{\rm code}\ge4)=8$ and
+$C^\star(k_{\rm code}\ge6)=9$.
+\end{corollary}
+\begin{proof}
+Rank and common span exclude $V\le1$. For $V=2$,
+Proposition~\ref{gr:two-episode} gives $D\ge12$ or $D\ge15$ at the
+two thresholds, hence cost at least eight or nine. For $V=3$,
+Lemma~\ref{gr:active-core} gives $u\ge6$ or $u\ge8$, and
+\eqref{gr:D-frozen} gives contact load at least three or five.
+The respective cost floors are
+$6+(13/2)/3=49/6>8$ and $6+(19/2)/3=55/6>9$.
+For $V\ge4$, a crossing episode gives $D\ge7/2$, hence
+$C\ge55/6>9$. The histories in Proposition~\ref{gr:construction}
+at $n=6,8$ attain eight and nine.
+\end{proof}
+
+\section{Primitive durations and the price of installed modes}
+\label{app:resource-prices}
+
+Keep the complete instrument and the finite general-stabilizer family of
+Section~\ref{sec:universal}. Write $a=\delta_{\rm ACT}>0$,
+$b=\delta_Q>0$, $L=\iota+\varrho>0$ and
+$C_\lambda=m+\lambda D$, with $\lambda>0$ fixed. Hardware may depend on
+the logical-size threshold. A budget of $R$ modes, exactly $R$ installed
+modes with idle modes permitted, and exactly $R$ hosting modes are
+different domains; the leading result below holds in each.
+
+Distribute the data across disjoint copies of the two-mode block in
+Proposition~\ref{rp:shift}. Balancing their sizes gives the construction for any fixed
+positive duration profile. For each
+fixed profile the minimum block width is a constant. With
+$t\asymp\sqrt{k}$ blocks, each balanced width tends to infinity, so
+that constant affects only the bounded initial range and the additive
+error. The lower bound~\eqref{gr:analytic-lower} already applies to
+every positive profile.
+
+\subsection{A complete one-mode serial block}
+\label{sp:appendix}\label{sp:composition-section}
+Here one capacity-one mode is incident to all data and the two helpers.
+All primitive durations are positive, the complete native contract is
+unchanged, and $D=D_{\rm all}$. This explicit block supplies the
+one-mode component in the fixed-mode construction below.
+
+\begin{proposition}[One-mode serial even block]\label{sp:serial}
+For every even $n\ge4$ and every positive primitive profile, the positive
+ordered checks $X^{\otimes n},Z^{\otimes n}$ have a complete native
+one-mode implementation with
+\begin{equation}\label{sp:serial-cost}
+ m=4,\qquad
+ D=2nb+2a+\iota+2\varrho+\max(a,\iota).
+\end{equation}
+The admitted code has actual capacity $n-2$ and ordinary distance two.
+\end{proposition}
+\begin{proof}
+Use ordered data $c_0,\ldots,c_{n-1}$, helpers $h_X,h_Z$, and one mode
+incident to every carrier.  Give every carrier a distinct private anchor;
+helpers start in $|0\rangle$, the mode is ready-empty and the frame is
+$F_0$.  Evenness makes the two rows commute; they are independent and
+generate no $-I$.  A weight-one Pauli fails at least one check, whereas
+$X_0X_1$ is a weight-two logical, proving the claimed code parameters.
+
+Put $g=\max(a,\iota)$,
+$T_X=a+\iota$, $E_X=T_X+nb$, $T_Z=E_X+\varrho+g$ and $E_Z=T_Z+nb$.
+The complete record calendar is
+\[
+\begin{array}{ll}
+\mathrm{PREP}_X(h_X),\mathrm{PREP}_X(h_Z),\ H_j^-&[0,a),\\
+\mathrm{IN}(h_X)&[a,T_X),\\
+X_j=\mathrm{QRCZ}(h_X,c_j)&[T_X+jb,T_X+(j+1)b),\\
+\mathrm{RETURN}(h_X)&[E_X,E_X+\varrho),\\
+H_j^+&[E_X,E_X+a),\\
+\mathrm{MX}(h_X)\to x&[E_X+\varrho,E_X+\varrho+a),\\
+\mathrm{IN}(h_Z)&[E_X+\varrho,E_X+\varrho+\iota),\\
+Z_j=\mathrm{QRCZ}(h_Z,c_j)&[T_Z+jb,T_Z+(j+1)b),\\
+\mathrm{RETURN}(h_Z)&[E_Z,E_Z+\varrho),\\
+\mathrm{MX}(h_Z)\to z&[E_Z+\varrho,E_Z+\varrho+a).
+\end{array}
+\]
+Here $0\le j<n$, both $H_j^\pm$ are Hadamards, and each QRCZ has the
+displayed helper as held owner.  The computational DAG is generated by
+\[
+\begin{split}
+&p_X<X_0<\cdots<X_{n-1}<m_X,\qquad
+ p_Z<Z_0<\cdots<Z_{n-1}<m_Z,\\
+&H_j^-<X_j<H_j^+<Z_j\quad(0\le j<n),\qquad m_X<Z_0.
+\end{split}
+\]
+The two raws bind directly to the displayed row order with XOR zero;
+neither controls later work.  RETURN releases the mode before the tied
+starts of the first MX and second IN, whose complete footprints are
+disjoint.  The definition of $g$ completes those records and every $H_j^+$
+before $Z_0$.  Thus the calendar is legal for arbitrary relative positive
+durations, with $4n+4$ computational occurrences and $4n+8$ native records.
+At its endpoint all carriers are at their original anchors, the mode is
+ready-empty, the raws and occurrences are complete, the frame is $F_0$,
+and no activity, reservation or entry memory remains.
+
+Ignoring only the identity factor maps of IN and RETURN, the data/helper
+word equals
+$C_{h_Z}(Z^{\otimes n})C_{h_X}(X^{\otimes n})$.
+The early MX on $h_X$ commutes as a superoperator with all later data/$h_Z$
+work.  Each PREP$_X$ has hidden operators
+$|+\rangle\langle\alpha|$; with the prescribed zero input only
+$\alpha=0$ contributes.  The complete public branch is therefore
+$K_{x,z}=\Pi_X(x)\Pi_Z(z)=\Pi_{x,z}$, with normalized retained helper
+pointers terminally traced.  This is the exact labelled CP instrument on
+arbitrary data/reference input.  The final completion is $E_Z+\varrho+a$,
+giving~\eqref{sp:serial-cost}.
+\end{proof}
+
+\subsection{Fixed numbers of modes}
+
+For the one-mode component use the complete serial block of
+Proposition~\ref{sp:serial}, with
+\begin{equation}\label{rp:serial}
+ m=4,\qquad
+ D=2nb+2a+\iota+2\varrho+\max\{a,\iota\}.
+\end{equation}
+Its explicit calendar, DAG and all-output CP calculation are given there.
+
+\begin{theorem}[Fixed-mode growth]\label{rp:fixed}
+For every fixed integer $R\ge1$, under any of the three mode-count
+semantics specified above,
+\begin{equation}\label{rp:fixed-law}
+ F_{\lambda,R}(k)=\frac{2\lambda b}{R}k+O(1)
+ \quad\text{if}\quad \lambda(b-L)\le2R.
+\end{equation}
+At the base durations this holds for every $\lambda>0$ and every
+$R\ge1$. In the complementary region, the general bound is only
+\begin{equation}\label{rp:fixed-gap}
+ 2+\frac{\lambda(L+b)}R
+ \le\liminf\frac{F_{\lambda,R}(k)}k
+ \le\limsup\frac{F_{\lambda,R}(k)}k
+ \le\frac{2\lambda b}R.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Let $U=K_k$ from~\eqref{gr:K}. Proposition~\ref{gr:product} gives
+$q\ge\max\{2U-V,U+1\}$ and $RD\ge VL+bq$, so
+\[
+ C_\lambda\ge2V+\frac\lambda R
+       [VL+b\max\{2U-V,U+1\}].
+\]
+For $V\le U-1$ this is $2\lambda bU/R+c_RV$, where
+$c_R=2+\lambda(L-b)/R$. Above the breakpoint it is increasing in
+$V$. If $c_R\ge0$, the lower is at least $2\lambda bU/R$.
+If $c_R<0$, its minimum at the breakpoint is
+$[2+\lambda(L+b)/R]U-c_R$, giving the lower in~\eqref{rp:fixed-gap}.
+
+For even $R=2t$, partition an even logical target
+$K=2\lceil k/2\rceil$ among $t$ balanced two-mode blocks. For odd
+$R=2t+1$, use $t$ two-mode blocks and one serial block from
+\eqref{rp:serial}. Put $x=\lceil K/R\rceil$. A two-mode block
+can receive $x$ half-capacity units and the serial block
+$\lfloor x/2\rfloor$; the identity
+$tx+\lfloor x/2\rfloor=\lfloor Rx/2\rfloor\ge K/2$
+provides enough total capacity. Bounded adjustments enforce all fixed
+minimum widths. In either parity,
+$D\le2b\lceil K/R\rceil+O(1)$ and $m=O_R(1)$.
+Every block installs and hosts its allotted modes. Disjoint instruments
+tensor correctly even for entangled component inputs. This proves the
+upper and~\eqref{rp:fixed-law}.
+\end{proof}
+
+\subsection{A capital price per installed mode}
+
+\begin{theorem}[Installed-mode price]\label{rp:priced}
+For any fixed positive primitive durations, $\lambda>0$ and
+$\mu\ge0$, define
+\[
+ F^{\rm mode}_{\lambda,\mu}(k)
+ =\inf_{k_{\rm code}\ge k}
+       \{m+\lambda D+\mu R_{\rm inst}\}.
+\]
+Then
+\begin{equation}\label{rp:priced-law}
+ F^{\rm mode}_{\lambda,\mu}(k)
+ =2\sqrt{2(2+\mu)\lambda b k}+O(1).
+\end{equation}
+The price counts installed modes, including idle modes, and does not
+price carriers or impose a fixed incidence graph.
+\end{theorem}
+\begin{proof}
+Let $R$ count hosting modes. Since $V\ge R$ and
+$R_{\rm inst}\ge R$, for $c_R\ge0$ the lower used above implies
+\[
+ m+\lambda D+\mu R_{\rm inst}
+ \ge(2+\mu)R+\frac{2\lambda bU}{R}+\lambda(L-b)
+ \ge2\sqrt{2(2+\mu)\lambda bU}+\lambda(L-b).
+\]
+Only finitely many positive integers $R$ have $c_R<0$. For each,
+$RD\ge b(U+1)$ gives a linear lower cost, which exceeds the displayed
+square-root expression up to a profile-dependent constant. This proves
+the lower uniformly over all finite hosting counts.
+
+For the upper use $t$ balanced two-mode blocks from
+Proposition~\ref{rp:shift}, installing $R_{\rm inst}=2t$. Their cost
+is at most $(4+2\mu)t+\lambda bK/t+O(1)$. Choose an integer $t$
+nearest $\sqrt{\lambda bK/(4+2\mu)}$. The ceiling, balancing and
+minimum-width corrections are bounded. This proves~\eqref{rp:priced-law}.
+\end{proof}
+
+\section{Further safe-family and capped-cell consequences}
+\label{app:safe-secondary}
+
+The following results use the base profile and the original FM1/SFED
+criterion. Their comparison domains differ from the fixed two-output
+four-MOVE task; no row or raw is silently deleted.
+
+\subsection{The same leading law under the diagnostic}
+
+\begin{theorem}[Safe logical-size growth]\label{safe:growth}
+At the base durations, for every fixed $\lambda>0$,
+\[
+ C_{\lambda,\rm SFED}^{\star}(k_{\rm code}\ge k)
+ =4\sqrt{\lambda b k}+O_\lambda(1),\qquad b=\frac32,
+\]
+over the finite general-stabilizer family with unpriced, growing
+hardware and the complete ideal instrument.
+\end{theorem}
+\begin{proof}
+Use $t$ disjoint safe blocks of widths $n_j=4\ell_j$ and run them
+in parallel. Their full ideal Kraus blocks tensor, including
+arbitrary cross-block logical/reference entanglement. One FM1 fault
+belongs to one actual block record. Treating all other blocks as
+reference, its raw detection, residual syndrome or scalar identity
+CP alternative remains exactly the corresponding global alternative.
+Hence SFED composes without assuming product logical states.
+
+Let $L_t=\max\{t,\lceil(k+2t)/4\rceil\}$ and partition $L_t$
+into $t$ positive integers differing by at most one.
+Then $\sum_j(n_j-2)=4L_t-2t\ge k$, and
+\[
+ m=4t,\qquad D=4+6\left\lceil\frac{L_t}{t}\right\rceil.
+\]
+For sufficiently large $k$, choosing
+$t=\lceil\sqrt{\lambda b k}/2\rceil$ gives
+$\lceil L_t/t\rceil\le k/(4t)+3/2$, whence
+\[
+ C_{\lambda,\rm SFED}^{\star}\le
+ 4\sqrt{\lambda b k}+4+13\lambda.
+\]
+Every SFED history is ideal-exact. Equation~\eqref{gr:analytic-lower}
+therefore gives the matching lower
+$4\sqrt{\lambda b k}+\lambda/2$ at the base profile.
+This proves a bounded additive diagnostic overhead in this family
+comparison, with neither a finite-width global optimum nor noisy
+subsequent-round protection implicit in the statement.
+\end{proof}
+
+\subsection{The complete two-helper, one-mode safety cell}
+
+\begin{theorem}[Serialized-cell diagnostic optimum]
+\label{safe:onemode-exact}
+In the original CSS domain B with exactly two helpers and one
+installed mode,
+\[
+ C_{\rm SFED}^\star(B;h=2,R_0=1)=\frac{32}{3}.
+\]
+The ideal value in the same cell remains $29/3$.
+\end{theorem}
+\begin{proof}
+For attainment, use four data, checks $XXXX,ZZZZ$, two helpers
+$h_Z,h_X$ and one mode incident to all six carriers. Prepare both
+helpers in X on $[0,1/2)$. The full native schedule is:
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule
+Record group & Interval or rule\\
+\midrule
+IN$(h_Z)$ & $[1/2,3/2)$\\
+CZ$(h_Z,h_X)$ & $[3/2,3)$\\
+Four $h_Z$--data QRCZs & Consecutive, data order, on $[3,9)$\\
+RETURN$(h_Z)$ & $[9,10)$\\
+Four middle data Hs & $[9,19/2)$\\
+IN$(h_X)$ & $[10,11)$\\
+Four $h_X$--data QRCZs & Consecutive, same data order, on $[11,17)$\\
+Final H on each datum & Immediately after its $h_X$ contact, length $1/2$\\
+CZ$(h_X,h_Z)$ & $[17,37/2)$\\
+RETURN$(h_X)$ & $[37/2,39/2)$\\
+MX$(h_Z)$, MX$(h_X)$ & $[37/2,19)$, $[39/2,20)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All CZ entries here are QRCZ records with the displayed held owner.
+The two HH CZs commute through the ideal middle word and cancel,
+so the actual raw-bound Kraus operator is
+\[
+ K_{xz}=\frac14\sum_{a,b}(-1)^{za+xb}Z^{\otimes4a}X^{\otimes4b}
+ =\Pi_{xz}.
+\]
+The actual preparation sums and normalized pointer traces give
+the complete instrument. The two HH records remain distinct faults.
+For a propagated Pauli with final data residual $E_D$ and helper
+Z masks $q_Z,q_X$, the faulty operator, up to phase, is
+$E_D\Pi_{x\oplus q_X,z\oplus q_Z}$.
+With unchanged raws, the two residual syndromes are the parities
+of its data Z and X masks; a zero-syndrome residual is harmless
+exactly when both four-bit masks are uniform. This test exhausts
+all $200$ record-indexed FM1 variants: $144$ change a current raw,
+$40$ have only residual syndrome and $16$ are harmless.
+Post-MX Paulis are harmless by invariance of the terminal helper
+trace; raw flips are detected. The complete $26$-record history is specified by this table and the
+carrier chains; all original DAG occurrences, raws and faults are retained.
+Thus $m=4,D=20,C=32/3$ and the full endpoint is legal.
+
+For the lower, assume $C<32/3$ in the entire original cell.
+The one-mode appearance bound~\eqref{bu-cell:two-helper-width}
+and the common-span bound of
+Section~\ref{bu-b-data-versus-helper-common-span-bound} give
+$C\ge13V/6+n+1$ and $V\ge n-2$. Hence $n=4,V=2,m=4$.
+The full-product argument~\eqref{pp:product-space}, applied to the
+independent two-row marginal, excludes data owners even
+with repetitions and HH contacts. Both episodes touch every
+datum. The first helper needs a pre-IN coherence ACT, so actual
+mode serialization gives $D\ge1/2+4+3q/2$.
+Consequently the complete remaining contact cover is $q=8,9,10$.
+This uses an independent two-row marginal only to identify the
+matched-Pauli algebra; the original physical records and all
+dependent/repeated/signed/identity raws remain in the fault proof.
+
+At $q=8$, both episodes contact each datum exactly once and have
+no HH. Literal read-sector inversion makes their ratios the two
+independent matched Paulis. An owner read-axis fault after the
+second contact creates a weight-two logical tail. Its own raw
+is unchanged, and the later independent fanout deposits two
+helper-Z factors, which cancel. Every original raw is unchanged,
+even if one physical helper owns both episodes.
+
+At $q=9$ the episode loads are $(5,4)$ or $(4,5)$, with the one
+extra contact either a repeated datum or an HH. Complete
+rank-one Choi refinement forces all four sector coefficients
+nonzero. With one contact per datum they form a rank-one
+two-by-two character matrix. A helper path has a scalar-Clifford
+rank-two segment until its first rank drop; a hidden first drop
+would give two independent hidden bras for one target CP ray,
+so an information-bearing first drop must be a retained public
+read. This proves the required transverse effective read axes
+without assuming exactly two original raws.
+
+If the later episode has four contacts, its sector starts as a
+product and an owner-axis fault after its second contact leaves
+an unchanged-raw two-site logical. A possible earlier HH either
+has a Z-eigenstate endpoint or forces a rank-one intervening
+transition; it cannot export the later sector to a hidden flag.
+If the later episode repeats a datum, and its last two targets
+are distinct, insert owner read-axis times a suitable current-data
+Pauli after its fourth contact; match the final local syndrome
+bits on the two sites. If those last two targets coincide, insert
+the analogous fault after its third contact with owner ray
+$M_BZ^\varepsilon$, where $\varepsilon$ is the anticommutation of
+the repeated datum's intervening conjugate of Z with Z. Its
+self-back-action restores owner ray $M_B$ and leaves the nonzero
+local sector ratio on the repeated datum. In both cases a
+same-syndrome Pauli on the other site gives a weight-two logical
+with unchanged full raws.
+If the later extra contact is HH, the character-matrix rank-one
+condition forces an actual read exporting the earlier sector.
+For distinct owners, the post-HH read axis pulled back to the
+earlier owner is $T^\dagger ZT\in\{\pm X,\pm Y\}$;
+for reused owners the intervening transition itself must have
+rank one. Insert that transverse owner Pauli after its second
+data contact. Its two later data-to-owner Z contributions cancel
+and commute with the HH at any cut, leaving all original raws
+unchanged and a weight-two logical. These are the exhaustive
+contact alternatives. Section~\ref{q9:complete} gives their complete
+coefficient and hidden-rank proof under the original strict-improver
+parent assumptions. No finite grammar scan supplies this exclusion.
+
+Finally let $q=10$. The last RETURN completes at
+$T_B\ge1/2+4+15=39/2$ for arbitrary real dates.
+Since $D<20$, no duration-$1/2$ ACT can follow it on its owner.
+Refine that owner's terminal trace in physical Z. The fixed
+terminal sector leaves at most two of the four independent
+matched-Pauli data directions. Every nonzero target projector
+has four nonzero coefficients in that basis. Rank-one Choi
+exactness would therefore force every such refined branch to
+vanish, contradicting its nonzero target CP map. HH contacts,
+owner reuse and other-helper reads do not mix the conserved
+final-owner Z sector. Thus ideal exactness already requires
+$D\ge20$ in this last branch.
+The three contact cases cover every strict improver, proving
+the lower and attainment.
+\end{proof}
+
+The growing-block result fixes four MOVEs and two outputs while allowing arbitrary finite hardware. The serialized
+cell theorem fixes the original capped B catalogue, two helpers
+and one mode but retains every admitted presentation and raw.
+Neither theorem is a noisy recovery or threshold statement.
+
+\subsection{Complete exclusion of the nine-contact strict-improver branch}
+\label{q9:complete}
+
+\begin{proposition}[The nine-contact branch]\label{q9:theorem}
+In the original CSS cell $\mathcal B$ with exactly two helpers and one
+installed mode, under the original base profile, full labelled-instrument
+contract and FM1/SFED test, there is no exact SFED history in the
+strict-improver branch
+\[
+ n=4,\qquad v=2,\qquad m=4,\qquad q=9,\qquad 18\le D<20,
+\]
+where $v$ counts residence episodes, both episodes are helper-owned,
+and every datum is incident to both episodes. The statement includes
+arbitrary legal original row presentations and signs, placements,
+distinct or reused physical owners, contact orders, native local
+Clifford/read/replacement words, complete hidden refinements, all original
+public raws, and arbitrary real schedules satisfying the parent conditions.
+\end{proposition}
+
+\subsubsection{Governing contract and precise parent premises}
+\label{q9:parents}
+The task and execution contracts are those of
+Definition~\ref{qec:scope} and Appendix~\ref{appqec:target-proof}.
+Every public raw is retained and bijectively bound, up to a fixed XOR,
+to an original labelled row. No parity decoder, output deletion,
+feedback or physical row-basis quotient is introduced here.
+Complete refinement includes every replacement Kraus index and each
+terminal helper trace bra. Rank-one Choi rigidity
+(Section~\ref{bu-b-rank-one-branch-rigidity-with-all-helpers}) says that
+on a nonzero target public branch each nonzero refined DATA operator
+is a scalar multiple of that branch's syndrome projector.
+FM1 and SFED are exactly those of Section~\ref{sf:definition}; in
+particular, every nonidentity two-carrier Pauli after an actual QRCZ,
+including $P\otimes I$, is allowed, and an unchanged-raw nontrivial
+logical violates \eqref{sf:accepted-cp}.
+
+We use only the attained upper and the strict-improver reduction in the
+proof of Theorem~\ref{safe:onemode-exact}, not its nine-contact conclusion.
+The one-mode appearance/span bounds and full-product reduction force the
+parent structure stated above from a hypothetical original-cell
+$C<32/3$ history in its $q=9$ branch. The appearance and product-span
+arguments are given in Sections~\ref{bu-cell:parents}
+and~\ref{bu-cell:two-helper-lower}; the complete contact cover and its
+base-profile timing restriction are part of that parent reduction.
+The other possible contact branches are $q=8$ and $q=10$ and are
+handled separately in the proof of Theorem~\ref{safe:onemode-exact}.
+Nothing in the following algebra removes these parent timing,
+strict-cost or native-domain hypotheses.
+
+The independent two-row marginal identifies only the target algebra
+\[
+ \mathcal T=\operatorname{span}\{I,X^{\otimes4},Z^{\otimes4},(XZ)^{\otimes4}\}
+\]
+and its two syndrome characters. The actual physical history, every
+original raw, and all indexed fault locations remain those of the
+unreduced presentation. Write HH for a QRCZ whose two persistent
+carrier operands are helpers. We now prove the proposition.
+
+\subsubsection{Complete refined sector expansion}\label{q9:sectors}
+Call the earlier episode \(A\) and the later episode \(B\). Resolve the held
+owner's physical-Z sector in \(A\) as \(s\in\{0,1\}\), and in \(B\) as
+\(t\in\{0,1\}\). For every full public raw string \(\chi\) and every complete
+hidden refinement \(\alpha\), the data Kraus operator has the accepted form
+
+\begin{equation}\label{q9:eq-sector}
+K_{\chi,\alpha}=\sum_{s,t\in\{0,1\}}
+       \beta_{\chi,\alpha;st} L_{st},
+ \qquad
+ L_{st}=\bigotimes_{i=0}^{3}L^{(i)}_{st}.
+\end{equation}
+
+All helper preparation, read, replacement, helper-helper, and terminal-trace
+information is contained in the scalar coefficients \(\beta\). The operators
+\(L_{st}\) contain the fixed data words and the conditional physical-Z
+insertions from the two held sectors. This is valid with repeated contacts,
+helper-helper contacts, arbitrary local data Cliffords, and owner reuse.
+
+The four independent target projectors lie in the span of the four sector products.
+Equality of the two spaces gives
+
+\begin{equation}\label{q9:eq-span}
+\operatorname{span}\{L_{00},L_{01},L_{10},L_{11}\}=\mathcal T,
+\end{equation}
+
+with the four \(L_{st}\) nonzero and independent. Every nonzero product
+operator in \(\mathcal T\) is a scalar matched Pauli tensor. Consequently the
+four projective directions of the \(L_{st}\) are exactly
+
+\begin{equation}\label{q9:eq-directions}
+[I],\quad [X^{\otimes4}],\quad [Z^{\otimes4}],\quad [(XZ)^{\otimes4}].
+\end{equation}
+
+\begin{lemma}[All four coefficients are nonzero]\label{q9:coeff-nonzero}
+For every nonzero complete refined target branch,
+\(K_{\chi,\alpha}=c_{\chi,\alpha}\Pi_\chi\) with
+\(c_{\chi,\alpha}\ne0\), all four coefficients
+\(\beta_{\chi,\alpha;st}\) in \eqref{q9:eq-sector} are nonzero.
+\end{lemma}
+\begin{proof}
+A nonzero syndrome projector for the rank-two stabilizer algebra is
+the character Fourier sum of all four elements of the Klein group, with
+coefficient \(\pm1/4\) on every group element. The four \(L_{st}\) are nonzero
+scalar multiples of those four distinct elements. Expansion in this basis is
+unique, so no coefficient can vanish.
+\end{proof}
+This lemma is the point at which arbitrary dependent, repeated, signed, or
+positive-identity rows are handled. A consistent full original raw string
+selects one of the same four nonzero independent syndrome projectors; every
+complete nonzero refinement of that full string has the all-four-nonzero
+property.
+
+\begin{lemma}[The later-sector direction is full weight]\label{q9:fullweight}
+The ratio $G_B=L_{s1}L_{s0}^{-1}$ is independent of $s$ and is a full-weight nonidentity matched-Pauli direction. A second independent group direction $G_A$ anticommutes with it locally at every datum.
+\end{lemma}
+\begin{proof}
+Because every B operation follows every A operation, the local conditional
+data word factors as
+
+\[
+ L^{(i)}_{st}=W_i(t)V_i(s).
+\]
+
+Consequently
+
+\begin{equation}\label{q9:eq-later-ratio}
+G_B:=L_{s1}L_{s0}^{-1}
+   =\bigotimes_i W_i(1)W_i(0)^{-1}
+\end{equation}
+
+is independent of \(s\), including when B repeats a datum. Each local ratio is
+a Pauli ray: it is a product of physical-Z insertions conjugated by actual
+single-qubit Clifford suffixes. The global ratio belongs to the matched-Pauli
+Klein group. It is not the identity, because otherwise two of the four
+\(L_{st}\) directions would coincide. Hence it is full weight. Choose
+\(G_A=[L_{10}L_{00}^{-1}]\); it is the other independent nonidentity group
+direction. The local factors of \(G_A,G_B\) anticommute at every datum.
+\end{proof}
+
+\subsubsection{The exhaustive nine-contact normal form}\label{q9:normal-form}
+Each helper-owned episode must contact all four data carriers. Hence each
+contains at least four QRCZ records. Since there are exactly nine total QRCZs,
+its ordered contact counts are
+
+\begin{equation}\label{q9:eq-loads}
+(q_A,q_B)=(5,4)\quad\text{or}\quad(4,5).
+\end{equation}
+
+A four-contact episode consists of exactly one contact with each datum and no
+helper-helper contact. A five-contact episode consists of exactly one contact
+with each datum plus precisely one of:
+
+\begin{enumerate}
+\item one helper-helper QRCZ; or
+\item one additional contact with a datum, so exactly one datum is repeated.
+\end{enumerate}
+
+There is no third possibility: the held owner is a helper, the local endpoint
+is either one of the four data carriers or the other helper, and all four data
+must already appear. This classification preserves every order and cut of the
+extra contact and allows the same physical helper to own both episodes.
+
+We classify the remaining cases by the contacts in the later episode \(B\).
+
+\subsubsection{Refinement and reader facts}\label{q9:reader-facts}
+A fixed complete helper path is a product of native refined one-qubit maps.
+Every unitary ACT is rank two. A public read projector, an individual hidden
+replacement Kraus operator, and a terminal trace bra have rank at most one.
+Thus a nonzero rank-two segment is, up to a scalar, a one-qubit Clifford
+unitary; after the first rank drop, the path stays rank at most one until a
+new quantum contact can introduce a new sector variable.
+
+\begin{lemma}[A hidden first rank drop cannot export a required sector]\label{q9:first-drop}
+Consider one of the helper paths below on a fixed public branch. Suppose that
+before its first rank drop the helper map is invertible, the two values of the
+carried sector are both required by Lemma~\ref{q9:coeff-nonzero}, and the later suffix contributes
+the same nonzero factors to the two hidden alternatives. Then the first rank
+drop cannot be an unobserved replacement or a terminal trace. It must be a
+retained public read.
+\end{lemma}
+\begin{proof}
+An unobserved replacement has the two refined Kraus operators
+\(|\psi\rangle\langle0|U\) and
+\(|\psi\rangle\langle1|U\). They have the same output state and therefore the
+same later suffix, but their input bras are independent. Multiplication by the
+common nonzero later sector factors preserves that independence. The two
+resulting sector-coefficient arrays are consequently nonzero and
+nonproportional; if one omitted a sector value, it would already violate
+Lemma~\ref{q9:coeff-nonzero}. They belong to the same public raw branch. Complete-refinement
+rigidity would require both nonzero refined data operators to be scalar
+multiples of the same target projector, whose coefficient array in the
+\(L_{st}\) basis is unique. This is impossible. The two bras of a terminal
+trace give the same contradiction. If an earlier public read has already made
+one hidden alternative zero, that earlier public read was the first rank drop,
+as claimed.
+\end{proof}
+
+
+\begin{lemma}[Product-start last-sector export is transverse]\label{q9:transverse}
+Suppose that, on each complete branch immediately before the later episode
+\(B\), its owner is a fixed pure one-qubit factor tensor-separated from the
+other helper and the data, and that B contains no HH contact. Then the B owner
+has a first public data-dependent rank-one read after RETURN. Pulled back
+through the actual unitary suffix to the end of B, its effective Pauli axis is
+in \(\{\pm X,\pm Y\}\).
+\end{lemma}
+\begin{proof}
+Resolve the product-start owner into its physical-Z amplitudes. In
+the helper-side coefficient of \eqref{q9:eq-sector}, every operation on the other helper is
+independent of \(t\); the two B-sector amplitudes can leave the B owner only
+through a B-owner rank drop after RETURN. A hidden replacement or terminal
+trace cannot be the first such rank drop by Lemma~\ref{q9:first-drop}. Hence a retained public
+read is required. A Z-axis effective read would select only one value of
+\(t\), making two coefficients in \eqref{q9:eq-sector} zero, contrary to Lemma~\ref{q9:coeff-nonzero}. The
+native Clifford/read palette leaves only a transverse \(\pm X\) or \(\pm Y\)
+axis.
+\end{proof}
+
+
+\subsubsection{The one-contact-per-datum Fourier form}\label{q9:fourier}
+The helper-helper case below has one data contact per episode at every datum.
+For that case, write the sector-conditioned local data word exactly as
+
+\begin{equation}\label{q9:eq-local-word}
+L^{(i)}_{st}=R_i Z^t M_i Z^s N_i,
+\end{equation}
+
+where \(N_i,M_i,R_i\) are the actual sector-independent local Clifford suffix
+pieces. Define
+
+\begin{equation}\label{q9:eq-local-paulis}
+B_i=R_i ZR_i^{-1},\qquad
+ A_i=R_iM_i ZM_i^{-1}R_i^{-1},
+\end{equation}
+
+and \(A=\bigotimes_iA_i\), \(B=\bigotimes_iB_i\). Then, without suppressing a
+sector-dependent phase,
+
+\begin{equation}\label{q9:eq-fourier}
+L_{st}=B^tA^sL_{00}.
+\end{equation}
+
+The four directions are independent, so \(A\) and \(B\) are independent
+nonidentity elements of the matched-Pauli Klein group. Their one-site factors
+anticommute at every datum, while the four local anticommutations make the
+global operators commute.
+
+\begin{lemma}[The target coefficient matrix has rank one]\label{q9:rank-one}
+In the structure of \eqref{q9:eq-local-word}, for every nonzero complete target refinement the
+coefficient matrix
+
+\begin{equation}\label{q9:eq-matrix}
+\boldsymbol{\beta}=(\beta_{st})_{s,t\in\{0,1\}}
+\end{equation}
+
+has rank one and all four entries nonzero.
+\end{lemma}
+\begin{proof}
+Since \(L_{00}\) is itself a nonzero matched Pauli direction, it is,
+up to one nonzero scalar, an element of the same Klein group generated by
+\(A,B\). Therefore \eqref{q9:eq-fourier} is merely a translated group basis. Every syndrome
+projector is a group character, so its coefficients in this basis are a
+nonzero scalar times
+\((-1)^{us+vt}=(-1)^{us}(-1)^{vt}\). This is an outer product with four
+nonzero entries.
+\end{proof}
+
+
+\subsubsection{Two-site logical criterion}\label{q9:two-site}
+Let \(G_A,G_B\) be any two independent nonidentity matched-Pauli directions
+from \(\mathcal T\). At every datum their local factors anticommute. For a
+one-site nonidentity Pauli \(P\), its two commutation bits against those local
+factors form one of the three nonzero vectors in \(\mathbb F_2^2\), and the
+three nonidentity Paulis realize those three vectors bijectively.
+
+Consequently, for two distinct data sites \(i,j\), if nonidentity local Paulis
+\(P_i,P_j\) have the same two commutation bits, then
+
+\begin{equation}\label{q9:eq-logical}
+E=P_iP_j
+\end{equation}
+
+commutes with both \(G_A\) and \(G_B\). It has weight two. Every nonidentity
+stabilizer in this rank-two width-four code has weight four, so \(E\) is a
+nontrivial logical Pauli with zero residual syndrome.
+
+\subsubsection{Case I: four contacts in the later episode}\label{q9:case-four}
+Assume \((q_A,q_B)=(5,4)\). Episode \(B\) contacts each datum once and has no
+HH contact. The extra earlier contact is either a repeated datum or the sole
+HH contact. We first show that every exact history in this case has an isolated
+B-sector in the sense of Lemma~\ref{q9:transverse}.
+
+\paragraph{Earlier repeated datum}\label{q9:case-four-repeat}
+There is no HH anywhere. If the owners are distinct, the future B owner has
+had no earlier quantum contact and begins B as a product factor, so Lemma~\ref{q9:transverse}
+applies directly.
+
+If the same helper owns both episodes, exactness forces a retained
+information-bearing rank-one read between them. If no rank drop occurred there,
+the sole data-dependent helper would remain one qubit through both episodes;
+after B, one first rank-one read and later owner-only operations could create
+at most two nonzero data Kraus rays, not the four independent syndrome
+projectors. A hidden replacement as the first intervening rank drop is excluded
+by Lemma~\ref{q9:first-drop}. Hence the first intervening rank drop is a public read. It leaves
+a fixed pointer factor on each raw branch; subsequent local preparation of B
+therefore gives the product start required by Lemma~\ref{q9:transverse}.
+
+\paragraph{Earlier HH with distinct owners}\label{q9:case-four-distinct}
+The local endpoint of the HH is the future B owner. For a fixed complete
+refinement, let \(|u\rangle=(u_0,u_1)^T\) be its state immediately before the
+HH, and let \(T\) be its refined map from immediately after the HH to the
+physical-Z basis used when it later owns B. All A-owner contractions and all
+post-B contractions are nonzero diagonal sector factors, so Lemma~\ref{q9:rank-one} gives a
+rank-one coefficient matrix whose central part is
+
+\begin{equation}\label{q9:eq-transition}
+C_{ts}=\langle t|T Z^s|u\rangle.
+\end{equation}
+
+If \(T\) has rank two, it is a scalar Clifford unitary and
+
+\begin{equation}\label{q9:eq-transition-det}
+\det C=-2u_0u_1\det T.
+\end{equation}
+
+Rank one therefore forces \(u_0u_1=0\). The future B owner was a physical-Z
+eigenstate at the HH. The HH then creates no entanglement with it: it is either
+the identity or only an A-sector scalar phase. Hence no other helper carries
+the later B-sector.
+
+If \(T\) has rank one, its output on the future B owner is one-dimensional for
+that complete branch. A local rank-one map factorizes that owner from the
+other helper and data before B. Again the subsequently prepared B-sector is
+carried only by the B owner. Rank zero is incompatible with Lemma~\ref{q9:coeff-nonzero}.
+
+Thus every exact distinct-owner history in this subcase satisfies the
+product-start hypothesis of Lemma~\ref{q9:transverse}.
+
+\paragraph{Earlier HH with a reused owner}\label{q9:case-four-reuse}
+Let \(T_{ts}\) be the complete refined transition of the common owner from the
+A-sector basis after A to the B-sector basis before B. The other helper's
+entire response to the HH depends only on \(s\) and is a nonzero column factor.
+The post-B response depends only on \(t\) and is a nonzero row factor. Therefore
+
+\begin{equation}\label{q9:eq-reused-transition}
+\beta_{st}=a_s\,T_{ts}\,b_t,
+ \qquad a_sb_t\ne0.
+\end{equation}
+
+Lemma~\ref{q9:rank-one} makes this matrix rank one. An invertible \(T\) would make it rank
+two and is impossible. Hence \(T\) has rank one. On each complete branch the
+common owner is therefore factorized into a fixed one-dimensional state before
+B; there is no later HH. The newly prepared B-sector is isolated on that
+owner, so Lemma~\ref{q9:transverse} applies.
+
+\paragraph{The later-tail fault}\label{q9:case-four-fault}
+In all surviving subcases, let \(M_B\in\{\pm X,\pm Y\}\) be the effective first
+B-read axis supplied by Lemma~\ref{q9:transverse}, and order B's data targets as
+\(j_1,j_2,j_3,j_4\). Insert the allowed FM1 fault
+
+\begin{equation}\label{q9:eq-tail-fault}
+M_B\otimes I
+\end{equation}
+
+after the actual second B-QRCZ. The held owner cannot ACT during the episode.
+Commuting \(M_B\) through the two remaining owner-data CZs leaves the same
+owner Pauli and inserts physical Z on \(j_3,j_4\). Through the actual data
+suffix these become the two local factors of the B-sector direction. Thus the
+final residual is, up to phase,
+
+\begin{equation}\label{q9:eq-tail-logical}
+E_B=(G_B)_{j_3}(G_B)_{j_4}.
+\end{equation}
+
+The owner component is exactly its effective read axis, so its first read and
+all later pointer refinements are unchanged. The sole possible HH was in A and
+is already in the past; there is no later quantum contact. Equation \eqref{q9:eq-tail-logical} is a
+zero-syndrome weight-two logical by Section~\ref{q9:two-site}. For each original full raw
+branch, the faulty branch operator is therefore \(E_B\) times the ideal branch
+operator, up to a scalar phase; no raw ID is flipped or deleted. On the code
+raw, the accepted block contains a nontrivial logical channel and violates
+SFED.
+
+\subsubsection{Case II: a repeated datum in the later episode}\label{q9:case-repeat}
+Assume \((q_A,q_B)=(4,5)\) and episode \(B\) has no HH contact. Its ordered
+data targets are
+
+\begin{equation}\label{q9:eq-targets}
+j_1,j_2,j_3,j_4,j_5,
+\end{equation}
+
+with exactly one repeated datum. There is no HH anywhere. For distinct owners,
+the B owner has had no earlier quantum contact and starts B as a product
+factor. For a reused owner, the same four-ray argument as in Section~\ref{q9:case-four-repeat}
+forces a retained information-bearing rank-one read between A and B, after
+which the B preparation also has a product start. Lemma~\ref{q9:transverse} therefore gives a
+transverse effective read axis \(M_B\).
+
+\paragraph{Distinct last two targets}\label{q9:repeat-distinct}
+Suppose \(j_4\ne j_5\). Insert, after the actual fourth B-QRCZ, a fault
+
+\begin{equation}\label{q9:eq-repeat-fault}
+M_B\otimes Q
+\end{equation}
+
+on the owner and the current target \(j_4\). The owner component passes through
+the last B-QRCZ and creates a nonidentity final local Pauli \(P_5\) on
+\(j_5\). The current target \(j_4\) has no later B contact. Its remaining
+suffix is a one-qubit Clifford word, so conjugation by that suffix bijects the
+three nonidentity Pauli rays.
+
+Choose the final desired Pauli \(P_4\) on \(j_4\) to have the same two local
+commutation bits against \(G_A,G_B\) as \(P_5\), and choose the cut-local
+Pauli \(Q\) as its inverse Clifford image. Then the final data residual is
+
+\begin{equation}\label{q9:eq-repeat-logical}
+E=P_4P_5,
+\end{equation}
+
+which is a zero-syndrome weight-two logical by Section~\ref{q9:two-site}.
+
+\paragraph{Coincident last two targets}\label{q9:repeat-same}
+Suppose \(j_4=j_5=d\). Then \(j_1,j_2,j_3\) are the other three distinct
+data. Let \(C_d\) be the actual one-qubit Clifford word on \(d\) between the
+fourth and fifth B contacts, and define
+
+\begin{equation}\label{q9:eq-epsilon}
+\epsilon=\begin{cases}
+ 0,& C_d ZC_d^{-1}\text{ commutes with physical }Z,\\
+ 1,& C_d ZC_d^{-1}\text{ anticommutes with physical }Z.
+ \end{cases}
+\end{equation}
+
+Insert after the actual third B-QRCZ the allowed fault
+
+\begin{equation}\label{q9:eq-coincident-fault}
+R_B\otimes Q,\qquad [R_B]=[M_BZ^{\epsilon}]
+\end{equation}
+
+on the owner and the current target \(j_3\), choosing the Hermitian Pauli
+representative of the displayed ray. Multiplication by \(Z\) does not change
+the transverse X component, so \(R_B\in\{\pm X,\pm Y\}\). At the
+fourth contact its owner-X component inserts physical Z on \(d\). Put
+\(P_d=C_d ZC_d^{-1}\). Immediately before the fifth contact the propagated
+error is projectively \(R_B\otimes P_d\). Exact CZ conjugation gives
+
+\begin{equation}\label{q9:eq-propagation}
+[R_B\otimes P_d]\longmapsto
+ [R_BZ^{\epsilon}\otimes ZP_d].
+\end{equation}
+
+Thus the final owner ray is
+\([R_BZ^{\epsilon}]=[M_B]\), so the effective B read is unchanged. If
+\(S_d\) is the actual Clifford suffix after the fifth contact, the final local
+Pauli is
+
+\begin{equation}\label{q9:eq-coincident-local}
+[P_5]=[S_d ZP_dS_d^{-1}]
+       =[W_d(1)W_d(0)^{-1}],
+\end{equation}
+
+where \(W_d(t)\) is the local B-sector word from Lemma~\ref{q9:fullweight}. Hence \(P_5\) is
+exactly the full local B-sector ratio on the repeated datum, up to phase. It
+is nonidentity because the global B-sector ratio \(G_B\) is full weight.
+
+The current target \(j_3\) has no later B contact. Choose its final Pauli, and
+hence the cut-local \(Q\), to have the same two commutation bits as \(P_5\).
+The final residual is again a two-site logical of the form \eqref{q9:eq-repeat-logical}.
+
+\paragraph{Full-output and FM1 conclusion}\label{q9:repeat-conclusion}
+The fault \eqref{q9:eq-repeat-fault} in Section~\ref{q9:repeat-distinct} and the fault \eqref{q9:eq-coincident-fault} in Section~\ref{q9:repeat-same} are among the
+fifteen allowed two-carrier Paulis after the specified actual QRCZ. In the
+first subcase the owner component remains \(M_B\); in the second, \eqref{q9:eq-propagation} shows
+that it propagates to \(M_B\). Thus the first B raw and every later B-owner
+refinement are unchanged in both cases. The other fault factor was placed on
+a datum with no later quantum contact. After propagation, the data residual
+commutes with every original signed stabilizer row, because all such rows lie
+in the group generated by \(G_A,G_B\). Accordingly the same full original
+code raw has a nonzero accepted CP block with the nontrivial logical residual
+\eqref{q9:eq-repeat-logical}. SFED fails.
+
+The two subcases exhaust every placement of the repeated datum.
+
+\subsubsection{Case III: one HH contact in the later episode}\label{q9:case-hh}
+It remains to take \((q_A,q_B)=(4,5)\) with four B-data contacts and one
+helper-helper contact. Both episodes contact each datum exactly once, so the
+rank-one target-coefficient conclusion of Lemma~\ref{q9:rank-one} applies. The HH may occur
+at any of the five cuts relative to B's data contacts.
+
+\paragraph{A reused physical owner}\label{q9:hh-reuse}
+Let \(T\) be the complete refined one-qubit transition matrix from the A-sector
+basis immediately after A to the B-sector basis immediately before B. All
+fixed preparation amplitudes, all contractions after B, and the other
+helper's response to the sole HH factor into nonzero column and row scalars.
+Thus for a fixed nonzero complete target refinement,
+
+\begin{equation}\label{q9:eq-reused-hh-matrix}
+\beta_{st}=a_s\,T_{ts}\,b_t,
+ \qquad a_s b_t\ne0.
+\end{equation}
+
+If \(T\) has rank two, it is a scalar Clifford unitary and \eqref{q9:eq-reused-hh-matrix} has rank two,
+contradicting Lemma~\ref{q9:rank-one}. Therefore \(T\) has rank one. By Lemma~\ref{q9:first-drop} its first
+rank drop cannot be a hidden replacement; it is a retained public read between
+the episodes. Since every entry in \eqref{q9:eq-reused-hh-matrix} is nonzero, the read's effective bra
+has nonzero overlap with both A sectors, so its pulled-back axis at the end of
+A is transverse.
+
+Insert that transverse axis on the owner after A's second data QRCZ. It creates
+the two-site A-tail residual. The read itself is unchanged and leaves the same
+conditional pointer, so the subsequent preparation and reused-owner B episode
+start identically. B contacts both tail data and acquires two physical-Z
+pointer factors, which cancel. If the HH lies between those contacts, the
+transient Z on B's held owner commutes through the HH CZ. The final residual is
+a zero-syndrome weight-two logical. Every original raw is unchanged, so SFED
+fails.
+
+\paragraph{Distinct physical owners}\label{q9:hh-distinct}
+Now the B owner is the other helper, and the sole HH couples B's held owner to
+the A owner. Let \(T\) be the complete refined map on the A owner from the end
+of A to immediately before the HH. Let \(\langle r|\) be the effective first
+rank-one contraction on that helper after the HH, pulled back to immediately
+after the HH. Fixed nonzero A-sector and B-sector amplitudes factor out, giving
+
+\begin{equation}\label{q9:eq-distinct-hh-matrix}
+\beta_{st}=a_s b_t\,\langle r|Z^tT|s\rangle,
+ \qquad a_s b_t\ne0.
+\end{equation}
+
+If \(T\) has rank one, Lemma~\ref{q9:first-drop} again identifies an earlier retained public
+read. Its effective A-sector bra has two nonzero components by Lemma~\ref{q9:coeff-nonzero}, so it
+is transverse and the A-tail fault just used excludes the history.
+
+Assume therefore that \(T\) has rank two. It is a scalar Clifford unitary:
+write $T=cU$, where $c\ne0$ and $U$ is a unitary Clifford. The nonzero
+scalar affects only branch coefficients and determinants, not the normalized
+read axis or the projective Pauli propagation.
+Write \(\langle r|=(r_0,r_1)\) and form the two-by-two matrix
+
+\begin{equation}\label{q9:eq-distinct-matrix}
+C_{t s}=\langle r|Z^tT|s\rangle.
+\end{equation}
+
+A direct determinant calculation gives
+
+\begin{equation}\label{q9:eq-distinct-det}
+\det C=-2r_0r_1\det T.
+\end{equation}
+
+Diagonal nonzero factors in \eqref{q9:eq-distinct-hh-matrix} do not change rank. Lemma~\ref{q9:rank-one} therefore
+requires \(\det C=0\). Since \(T\) is invertible,
+
+\begin{equation}\label{q9:eq-zero-component}
+r_0r_1=0.
+\end{equation}
+
+Thus the first effective rank-one contraction after the HH is a physical-Z
+bra at the HH cut. It cannot be an unobserved replacement or terminal trace:
+the two orthogonal hidden Z bras would give, for the same public raw, the two
+nonproportional B-character matrices with equal versus opposite \(t\) rows,
+contradicting complete-refinement rigidity. Hence it is a retained public
+read, with effective Z axis at the HH cut.
+
+All four entries of \eqref{q9:eq-distinct-hh-matrix} are nonzero. Therefore the selected row of \(T\) has
+nonzero overlap with both \(|0\rangle\) and \(|1\rangle\). The read axis pulled
+back through its unitary part \(U\) to the end of A is
+
+\begin{equation}\label{q9:eq-pulled-axis}
+M_A=U^\dagger ZU\in\{\pm X,\pm Y\}.
+\end{equation}
+
+Insert \(M_A\otimes I\) after A's second actual data QRCZ. The owner factor
+becomes Z at the HH cut, commutes through the HH, and commutes with the first
+post-HH effective read. The two A-tail data factors each flip the B owner once
+when B later contacts those data; the two Z factors cancel, and any transient
+one commutes through the HH regardless of its cut. The entire original raw
+string is unchanged. The final A-tail is a weight-two zero-syndrome logical,
+so SFED fails.
+
+This closes both distinct-owner and same-owner realizations of the HH case.
+
+\subsubsection{Preservation of the original contract}\label{q9:contract}
+The proof did not replace the original presentation by a two-output physical
+circuit. The independent rows were used only to name \(G_A,G_B\) and the
+four-dimensional target algebra. For every constructed fault:
+
+\begin{enumerate}
+\item the fault is an FM1 Pauli after a named-position actual QRCZ in the original
+   history;
+\item every earlier raw and record is untouched;
+\item the relevant owner Pauli is diagonal in its actual first effective read
+   basis, so that read and every later pointer refinement have the same value;
+\item in an A-tail case, the later B episode receives exactly two owner-Z factors,
+   and an HH contact cannot reveal a transient Z because CZ commutes with it;
+\item the final data Pauli commutes with the two independent stabilizers and hence
+   with every dependent, repeated, signed, or positive-identity original row;
+   and
+\item every nonzero accepted code-raw Kraus operator is the same ideal scalar
+   code projector followed by a fixed nontrivial logical Pauli.
+\end{enumerate}
+
+The following ideal syndrome round sees zero residual syndrome. The accepted
+CP block is not a state-independent scalar identity code channel, in direct
+violation of \eqref{sf:accepted-cp}.
+
+Local ACTs are already included in the Clifford suffixes and the matrices
+\(T\). Public reads, replacements, hidden Kraus indices, and terminal trace
+bras are included by complete refinement. The contact classifications did not
+use absolute dates. Therefore arbitrary original real schedules and every
+legal local word are covered without retiming.
+
+\subsubsection{Exhaustion of the nine-contact branch}\label{q9:exhaustion}
+The contact normal form of Section~\ref{q9:normal-form} has exactly three later-episode cases:
+
+\begin{itemize}
+\item B has four data contacts: excluded in Section~\ref{q9:case-four};
+\item B has five contacts with one repeated datum: excluded in Section~\ref{q9:case-repeat}; or
+\item B has four data contacts and one HH contact: excluded in Section~\ref{q9:case-hh}.
+\end{itemize}
+
+They are mutually exclusive and exhaustive. Hence Proposition~\ref{q9:theorem} is proved.
+
+\section{Earlier reference-profile finite predicates}
+\label{app:reference-predicates}
+
+For comparison with the continuous-price argument of
+Appendix~\ref{app:n6-parametric}, we retain the complete mathematical
+necessary predicates for the original reference-profile six-data
+strengthening. Their use in the lower bound relies on the full-history
+reductions below.
+The repeated-contact propagation can be written
+\begin{equation}\label{safe:six-oracle}
+ r_O\leftarrow r_O+\langle w_i,v\rangle,\qquad
+ w_i\leftarrow w_i+u_Ov.
+\end{equation}
+
+\subsection{Complete finite predicates for the six-data exception}
+\label{n6:predicates}
+
+We specify the finite predicates for the six-data lower bound at the reference profile. The computation is a finite
+\emph{necessary-condition} certificate after an analytic map from the
+original histories. It is not a direct enumeration of native circuits.
+These are reference-profile finite predicates. Their exclusion meaning
+uses the full-history necessity maps below.
+
+\paragraph{Original domain and the five-branch cover.}
+Work in $\mathcal M_6$ of~\eqref{mm:face}: six actual data carriers,
+the two signed full-support checks in either fixed literal order,
+exactly two public raws with their fixed permutation and individual
+XORs, $m=4$, arbitrary finite admitted hardware and placements,
+the complete ideal instrument on arbitrary data--reference input,
+and the original FM1/SFED test. All physical records, actual operands,
+DAG orders, local Clifford/read/replacement words, hidden environments,
+terminal traces, and indexed faults are retained.
+Use half-units, so ACT/read, IN/RETURN, and QRCZ have durations
+$1,2,3$, respectively. Fault-preserving retiming
+(Lemma~\ref{sf:decorated-retiming}) keeps every indexed faulty CP
+instrument. Consequently a hypothetical $D<15$ survivor can be tested
+at an integer half-horizon $H=2D$.
+
+The preceding analytic bound gives $D\ge13$. At $H=26$ a seven-contact
+residence has length $2+7\cdot3+2=25$: its only outside half-unit
+must create coherence before IN, leaving no informative owner read
+after RETURN. Refining that owner's final trace in physical Z fixes
+one sector and leaves at most two of the four matched Pauli directions.
+No nonzero target projector has such support. An eight-contact
+residence has length $28$ and is likewise impossible at $H\le29$:
+at $H=28$ there is no coherence interval; at $H=29$ the sole
+outside half-unit is again needed before IN and leaves no owner
+read. Larger contact counts exceed the horizon.
+
+Every remaining episode therefore has six or seven contacts and
+touches all six data. The two owners are helpers by product-span
+saturation. Their protected spans are at least $22$ half-units,
+so below $H=30$ neither one carrier nor one mode can host both
+episodes. The owners and their modes are distinct. A seventh contact
+is either a repeated datum, denoted R, or an HH contact, denoted H.
+After the six/six case is excluded below, the complete cover at
+$H\in\{27,28,29\}$ is
+\[
+ (7,6)\text{-R},\quad (7,6)\text{-H},\quad
+ (7,7)\text{-RR},\quad (7,7)\text{-RH},\quad
+ (7,7)\text{-HH}.
+\]
+Exchanging bookkeeping owner names does not identify physical
+carriers, graphs, placements, or fault locations.
+
+\paragraph{Mandatory calendars and the six/six predicate.}
+For $q\in\{6,7\}$ define the complete finite tuple domain
+\begin{equation}\label{n6:tuples}
+ \mathcal T_q(H)=
+ \left\{(t_1,\ldots,t_q)\in\mathbb Z^q:
+ t_1\ge3,\quad t_{j+1}\ge t_j+3,\quad t_q+6\le H\right\}.
+\end{equation}
+The first inequality pays for coherence and IN; the last pays for
+the final QRCZ, RETURN, and the owner's read. Additional records
+and DAG edges can only restrict this necessary domain.
+Where there is one data contact per owner per datum, let
+$a=(a_1,\ldots,a_6)$ and $b=(b_1,\ldots,b_6)$ be the ordered
+data-contact starts and let $\pi\in S_6$ match A slot $j$ to B slot
+$\pi(j)$. Define
+\[
+ x_j=\mathbf1_{\{a_j<b_{\pi(j)}\}},\qquad
+ y_{\pi(j)}=1-x_j,\qquad
+ p_x(s)=\sum_{j=7-s}^6x_j\pmod2
+\]
+and define $p_y(s)$ in the same way.
+For $\tau,\alpha,\beta\in\mathbb F_2$ let
+\[
+ \mathcal P_{\tau,\alpha,\beta}
+ =\left\{x\in\{0,1\}^6:
+ \sum_jx_j=\tau,\ p_x(4)=\alpha,\ p_x(2)=\beta
+ \pmod2\right\}.
+\]
+Each such set has eight elements. For chosen pattern sets
+$\mathcal P,\mathcal Q$, the matching predicate is
+\begin{equation}\label{n6:matching}
+ \begin{split}
+ \mathsf M(a,b;\mathcal P,\mathcal Q)\ \Longleftrightarrow\
+ \exists\pi\in S_6:\quad&
+ |a_j-b_{\pi(j)}|\ge4\quad(1\le j\le6),\\
+ &x\in\mathcal P,\qquad y\in\mathcal Q .
+ \end{split}
+\end{equation}
+Equivalently, enumerate $x,y$ in the two pattern sets and test a
+perfect matching with edge $j\sim k$ exactly when
+$|a_j-b_k|\ge4$, $\mathbf1_{\{a_j<b_k\}}=x_j$, and $y_k=1-x_j$.
+This equivalence specifies the entire Boolean matching predicate.
+
+For six/six, take $a,b\in\mathcal T_6(H)$ and
+$\mathcal P=\mathcal Q=\mathcal P_{0,1,1}$.
+The gap pays for the basis-changing data ACT between anticommuting
+row factors. Even total first-order parity is required by the
+two-sector character matrix. The two odd proper-even tails are
+required by the actual owner-axis FM1 faults: a tail of length
+$s=2,4$ is a nontrivial logical unless the other raw flips.
+The same conditions hold in the actual literal frames; no
+canonical physical data word is assumed.
+The exact six/six certificate enumerates all tuple
+pairs and all $6!$ relative data matchings:
+\[
+\begin{array}{c|rrrrrrr}
+ H&24&25&26&27&28&29&30\\ \hline
+ |\mathcal T_6(H)|&1&7&28&84&210&462&924\\
+ \text{surviving matchings}&0&0&0&0&0&0&162
+\end{array}
+\]
+Thus six/six is absent at the required sub-30 horizons. The
+$H=30$ row is a positive control of the necessary predicate;
+the separately verified native $D=15$ witness supplies attainment.
+In particular, this certificate is not a statement that every
+abstract survivor is a realizable native history.
+
+\paragraph{R and RR: contact rays, phases, and the full fault predicate.}
+There is no HH contact in these branches. Each owner must write
+one first data-dependent rank-one raw after its RETURN; a
+disconnected spectator cannot replace that writer. The
+complete-refinement reader argument gives two nonzero entering
+sector amplitudes, a transverse effective read axis, and, with
+the actual task-row assignment,
+\begin{equation}\label{n6:reader-ratios}
+ U_{1b}U_{0b}^{\dagger}=\kappa_A G_A,\qquad
+ U_{a1}U_{a0}^{\dagger}=\kappa_B G_B .
+\end{equation}
+Here $a,b$ are owner sectors and $G_A,G_B$ are the actual signed
+full rows after the fixed raw permutation/XOR interpretation.
+No physical row-basis or local-Clifford operation is performed.
+
+At each datum use its two anticommuting row rays as notation
+$A=(1,0)$, $B=(0,1)$, $C=A+B$ in $\mathbb F_2^2$, with
+$\langle(x,z),(x',z')\rangle=xz'+zx'$.
+For each contact $c$, let $v_c$ be the ray obtained by inserting
+physical Z there and conjugating through the actual later data
+Clifford suffix. It is nonzero. A single A contact has ray A,
+and a single B contact ray B. A repeated A datum has rays
+$(B,C)$ or $(C,B)$; a repeated B datum has $(A,C)$ or $(C,A)$.
+These exhaust the possibilities because the product ray on
+that datum must equal the owner's target row factor.
+Exactness also requires the complete cross-sector condition
+\begin{equation}\label{n6:cross-phase}
+ \chi=
+ \sum_{\substack{c\in A,\ d\in B\\i(c)=i(d),\ t_c<t_d}}
+       \langle v_c,v_d\rangle=0\pmod2 .
+\end{equation}
+Indeed the ratio on toggling A's sector acquires
+$(-1)^\chi$ when B's sector is toggled, whereas
+\eqref{n6:reader-ratios} is independent of that sector.
+This phase condition is not replaced by pairwise commutation.
+
+At a repeated datum two distinct Hermitian Pauli factors
+multiply to $\pm i$ times the target factor, so a repeated
+seven-contact owner has $\kappa_E=\pm i$. With only one
+pre-IN coherence ACT, the allowed preparations from $|0\rangle$
+have real sector ratio, and a direct MX has real overlap ratio.
+MZ cannot be the required transverse read. Thus the owner
+needs at least one additional outside-residence ACT to obtain
+the imaginary coefficient ratio demanded by exactness.
+A replacement after the data interaction cannot preserve the
+required correlation. Consequently repeated-owner tuples
+belong to the smaller necessary domain
+\begin{equation}\label{n6:phase-calendar}
+ \Gamma_7(H)=
+ \{t\in\mathcal T_7(H):t_1\ge4\ \text{or}\ t_7+7\le H\}.
+\end{equation}
+This extra condition is for R owners, not for a seven-contact
+H owner. The finite tuple counts are
+\[
+\begin{array}{c|rrr}
+ H&27&28&29\\ \hline
+ |\mathcal T_6(H)|&84&210&462\\
+ |\mathcal T_7(H)|&1&8&36\\
+ |\Gamma_7(H)|&0&2&15
+\end{array}
+\]
+For every pair of contacts on the same datum, impose
+\begin{equation}\label{n6:local-ray-gap}
+ |t_c-t_d|\ge3,\qquad
+ v_c\ne v_d\ \Longrightarrow\ |t_c-t_d|\ge4 .
+\end{equation}
+Different suffix rays require an intervening charged
+basis-changing ACT. No converse or joint ACT-word realizability
+condition is imposed: unrealizable abstract assignments may
+remain, which enlarges the necessary superset.
+
+For $(7,6)$-R designate the repeated owner A, name its repeated
+actual datum 0 and its other data $1,\ldots,5$ in A-contact
+order. Enumerate every $a\in\Gamma_7(H)$,
+$b\in\mathcal T_6(H)$, all $\binom72$ repeated-slot pairs,
+both repeated-ray orders, and all $6!$ B data orders.
+There are $21\cdot2\cdot6!=30\,240$ assignments per calendar
+pair. For $(7,7)$-RR take two ordered tuples in $\Gamma_7(H)$
+and additionally enumerate B's repeated datum (all six choices,
+including datum 0), its two slots and ray order, and all $5!$
+orders of its other data. There are
+$(21\cdot2)(6\cdot21\cdot2\cdot5!)=1\,270\,080$
+assignments per calendar pair.
+These are exhaustive induced names for concrete histories,
+not a quotient by hardware or placement symmetry.
+
+The remaining predicate tests every allowed post-data-QRCZ
+Pauli. At such a cut on owner E and datum $i$, write its owner
+ray as $M_E^uZ_E^r$, where $M_E$ is the actual effective
+transverse read axis and $(u,r)\in\mathbb F_2^2$.
+The datum component has an arbitrary final suffix ray
+$e\in\{0,A,B,C\}$. The fifteen triples
+$(u,r,e)\ne(0,0,0)$ are exactly the nonidentity two-carrier
+Pauli rays at that actual cut.
+Initialize $w_i=e$, other $w_j=0$,
+$(u_E,r_E)=(u,r)$, and the other owner's pair to $(0,0)$.
+Process every later contact $(O,j,v)$ using
+\begin{equation}\label{n6:fault-recurrence}
+ r_O\leftarrow r_O+\langle w_j,v\rangle,\qquad
+ w_j\leftarrow w_j+u_Ov .
+\end{equation}
+The transverse bits $u_O$ stay fixed. This is exact CZ
+propagation in suffix coordinates, including the repeated
+datum's self-back-action. Simultaneous disjoint contacts may
+be processed in either order.
+Define
+\[
+ s_A=\sum_i\langle w_i,A\rangle,\qquad
+ s_B=\sum_i\langle w_i,B\rangle\pmod2 .
+\]
+A fault is unsafe exactly when
+\begin{equation}\label{n6:unsafe}
+ r_A=r_B=s_A=s_B=0
+ \quad\text{and}\quad
+ (w_0,\ldots,w_5)\ \text{is not constant}.
+\end{equation}
+The constant strings are precisely the four stabilizer rays;
+every other zero-syndrome string is a nontrivial logical.
+Thus the final necessary predicate is
+\emph{no unsafe fault for either owner, any contact slot,
+or any of the fifteen triples}.
+Fixed signs/XORs affect expected values, not these raw-change
+and syndrome tests. Global Pauli phases do not affect the CP
+classification on arbitrary encoded data--reference input.
+
+The repeated-contact certificate applies the tests in the order
+\eqref{n6:local-ray-gap}, \eqref{n6:cross-phase}, owner-tail
+faults $(u,r,e)=(1,0,0)$ at every contact, and then all fifteen
+faults. An early rejection supplies an allowed witness; all
+types need only be exhausted if no witness has been found.
+The retained exact results are:
+\begin{center}\small
+\begin{tabular}{crrrrr}
+\toprule
+Branch, $H$ & Assignments & Local gap & Phase & Tail safe & All safe\\
+\midrule
+R, $27$ &0&0&0&0&0\\
+RR, $27$&0&0&0&0&0\\
+R, $28$ &12\,700\,800&835\,850&331\,470&1\,246&0\\
+RR, $28$&5\,080\,320&141\,992&61\,764&25\,660&0\\
+R, $29$ &209\,563\,200&16\,559\,426&6\,799\,990&27\,865&0\\
+RR, $29$&285\,768\,000&10\,842\,482&4\,822\,754&1\,877\,708&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The assignment column counts the phase-capable calendar/ray
+domain before the subsequent tests. The zero final columns
+certify the specified finite predicates, not an unstated
+Clifford grammar or a larger horizon range.
+
+\paragraph{H and HH: spectators, reader obligations, and matching.}
+Every nonzero complete target refinement uses all four sector
+coefficients. Equivalently its four nonzero conditional hidden
+environment vectors are collinear with the target coefficients.
+If an owner's HH endpoints are only nonowner spectators,
+their operations are block diagonal in the held owner's Z
+sector. They cannot provide its required off-diagonal read
+bra. Tracing an owner without an informative post-RETURN
+rank-one read either removes a required sector or sums two
+independent Pauli directions incoherently. Both contradict
+the target CP ray. Exactly two public raws therefore force
+one owner read each and prohibit a spectator task raw.
+
+For a degree-one spectator S, purify every replacement and
+retain its private environments. Let $|\phi\rangle$ be its
+purified state before its only HH, and $V$ its later isometry.
+Collinearity requires $V|\phi\rangle\parallel VZ_S|\phi\rangle$.
+Injectivity implies $Z_S|\phi\rangle=\lambda|\phi\rangle$,
+$\lambda=\pm1$. Thus the full purified support, not an
+average or a mixture of opposite eigenvalues, is
+Z-deterministic at the contact. If the same spectator
+receives one edge from each owner, its four environment
+vectors have the form $VZ_S^bWZ_S^a|\phi\rangle$.
+Comparing the $(0,0)$ vector to $(1,0)$ and $(0,1)$, with
+$V,W$ isometries, gives Z-determinism both before the
+first edge and on $W|\phi\rangle$ before the second.
+Distinct spectators satisfy the degree-one argument
+separately. These HHs supply only separate linear sector
+phases, never an owner--owner bilinear phase. A selected
+transverse owner-tail fault deposits only spectator Z,
+which is scalar there; it gains no additional flag.
+This argument does not remove the HH record or its faults.
+
+For spectator-inert $(7,6)$-H, enumerate
+$a_7\in\mathcal T_7(H)$, each HH slot $h_A\in[7]$,
+and $b_6\in\mathcal T_6(H)$.
+Remove the HH entry from the abstract tuple $a_7$ to
+obtain its six data starts $a$; retain all actual dates.
+For $(7,7)$-HH enumerate both full tuples in
+$\mathcal T_7(H)$ and both HH slots, obtaining $a,b$.
+In each case test
+\begin{equation}\label{n6:inert-predicate}
+ \mathsf M(a,b;\mathcal P_{0,1,1},\mathcal P_{0,1,1}).
+\end{equation}
+The proof of even total order and odd two-/four-tails
+is unchanged by the spectator's linear phase.
+All eight patterns and all relative data matchings
+are included. The number of tuple/HH-slot pairs admitting
+at least one such matching is:
+\[
+\begin{array}{c|rrrr}
+ H&27&28&29&30\\ \hline
+ |\mathcal T_6(H)|&84&210&462&924\\
+ |\mathcal T_7(H)|&1&8&36&120\\
+ (7,6)\text{-H survivors}&0&0&0&288\\
+ (7,7)\text{-HH survivors}&0&0&0&512
+\end{array}
+\]
+The last column is a positive control for this necessary
+predicate and does not assert native feasibility.
+
+\paragraph{Direct owner--owner HH: the entire boundary domain.}
+A seven-contact residence lasts $25$ half-units.
+If both owners have seven contacts, a direct HH before
+the other owner's IN needs at least $2+3+25=30$;
+after its RETURN it needs at least $25+3+2=30$.
+This excludes direct owner endpoints in the RH and HH
+seven/seven branches below $H=30$.
+For $(7,6)$-H call the seven-contact owner A and the
+other owner B. A direct HH must meet B before IN or
+after RETURN. Both owners need coherence before IN
+and their own informative reads; no second read of a
+factorized pointer can replace the other syndrome.
+
+In PRE, let the HH start at $e$. A's coherence and IN
+give $e\ge3$. If B's coherence came after this edge,
+the remaining B chain would force $H\ge30$.
+With B prepared beforehand, its post-edge IN, six
+contacts, RETURN and read cost $23$, so $H\ge e+26\ge29$.
+Equality forces the HH $[3,6)$,
+$b=(8,11,14,17,20,23)$, and all six-entry A data
+tuples with $6\le a_1$, $a_{j+1}\ge a_j+3$,
+$a_6\le23$. There are $28$ such tuples.
+In POST, B's coherence, IN, six contacts and RETURN
+give $e\ge23$; the HH and A's RETURN/read then give
+$H\ge e+6\ge29$. Equality forces
+$b=(3,6,9,12,15,18)$, HH $[23,26)$, and all A
+data tuples with $3\le a_1$, $a_{j+1}\ge a_j+3$,
+$a_6\le20$, again $28$ tuples. B's read occurs
+after the edge. Neither direct case exists at
+$H=27,28$.
+
+The direct edge adds one quadratic phase $(-1)^{ab}$,
+so exactness requires odd total A-first order.
+For PRE the proper-even tail fault lies after that
+edge and still requires odd cross-raw tails.
+For POST its transverse owner component crosses
+the edge once, adding one Z to the other transverse
+read; the tails must instead be even.
+The two complete finite tests at $H=29$ are therefore
+\begin{align}
+ \text{PRE:}\quad&
+ \mathsf M(a,b;\mathcal P_{1,1,1},\mathcal P_{1,1,1}),
+ \label{n6:direct-pre}\\
+ \text{POST:}\quad&
+ \mathsf M(a,b;\mathcal P_{1,0,0},\mathcal P_{1,0,0}).
+ \label{n6:direct-post}
+\end{align}
+Both enumerate all relative data orders and all pattern
+pairs. The retained result is zero surviving tuple
+pairs for PRE ($28\times1$) and POST ($28\times1$).
+The argument uses each actual effective transverse
+read Pauli, not an uncharged canonical MX conversion.
+
+\paragraph{RH: a fault-preserving necessary-image projection.}
+The direct-endpoint timing exclusion forces the H
+owner's sole HH to a degree-one nonowner spectator S.
+The reader and purified-support arguments above force
+one post-RETURN raw on each owner, no spectator raw,
+and $Z_S|\phi\rangle=\lambda|\phi\rangle$ at the HH.
+Let R be the repeated-data owner and T the H owner.
+Project only the \emph{abstract contact list}: R's
+seven data starts become A's repeated-owner tuple,
+and T's six data starts become B's six-contact tuple
+in the $(7,6)$-R domain. No actual record, date, DAG
+edge, raw, hidden refinement, or FM1 cut is deleted.
+The tuples inherit~\eqref{n6:tuples} and
+\eqref{n6:local-ray-gap}. R retains its imaginary
+sector phase and~\eqref{n6:phase-calendar}.
+The spectator adds only $\lambda^t$, independent
+of R's sector, so~\eqref{n6:cross-phase} remains zero.
+
+For every tested post-data-QRCZ Pauli on this abstract
+image, use the same allowed actual owner/datum Pauli
+at the original record. Initially it has no S component.
+At the sole HH, an owner transverse component can
+deposit only $Z_S$, which is scalar on the full
+purified state; an owner Z commutes. This covers
+faults before or after HH, combined owner/datum
+errors, and repeated-datum self-back-action.
+Every later spectator channel preserves equality
+up to that scalar and supplies neither raw nor hidden
+flag. After factoring out the linear spectator phase,
+the owner read axis changes at most by a sign and the
+same recurrence~\eqref{n6:fault-recurrence} gives
+the two original raw changes and final data rays.
+Thus every unsafe witness~\eqref{n6:unsafe} in the
+R certificate is an allowed silent logical fault
+of the original RH history. The retained HH faults
+need not be tested to establish this exclusion:
+one allowed data-QRCZ witness already violates SFED.
+This is a projection into a larger necessary
+predicate, not an assertion that physical record
+deletion preserves SFED.
+
+\paragraph{Certificate interpretation and source correspondence.}
+The checker found no satisfying instance in the five named cases. The reductions above
+are what turn those zero counts into exclusions for native histories. Literal signs,
+either output order, fixed raw XORs, arbitrary actual
+Clifford words and schedules, hidden replacements,
+and terminal traces remain quantified throughout.
+Hardware constraints may remove abstract candidates;
+they cannot create an image outside the specified
+finite domains. No conclusion is drawn for $H\ge30$,
+$m\ge6$, additional public raws, multiple faults,
+or noisy following-round recovery.
+
+The exact finite inputs, sources, counters and witnesses accompany this
+archived evidence. Their zero counts supply exclusion only after the stated
+full-history reductions. Combined with the analytic $D=15$ witness,
+they establish precisely $D_{\rm MM,SFED}^{\star}(6)=15$ at the
+reference profile; they are not a general native instrument oracle.
+
+\input{selected_adaptive_scope.tex}
+
+\section{Further mode-resource consequences for the fixed task}
+\subsection{Installed modes and fixed even mode counts}
+
+For a fixed installed-mode price $\mu\ge0$, define
+\[
+ F^{\rm mode}_{\lambda,\mu}(T_n)
+ =\inf_{H\in\mathcal H(T_n)}
+       \{m(H)+\lambda D(H)+\mu R_{\rm inst}(H)\}.
+\]
+For each comparison, specify how \(R\) is counted: an upper bound on installed modes, an
+exact installed count allowing idle modes, or the exact number of modes that host an
+episode. Let \(F_{\lambda,R}(T_n)\) denote the corresponding infimum of \(m+\lambda D\).
+
+\begin{corollary}[Mode-resource consequences for the fixed task]
+\label{ft:priced-fixed}
+For fixed $\mu\ge0$,
+\begin{equation}\label{ft:priced-law}
+ F^{\rm mode}_{\lambda,\mu}(T_n)
+ =2\sqrt{2(2+\mu)\lambda bn}+O(\log n).
+\end{equation}
+For every fixed even $R\ge2$, under each of the three mode-count
+semantics,
+\begin{equation}\label{ft:fixed-mode-law}
+ F_{\lambda,R}(T_n)=\frac{2\lambda b}{R}n+O_R(1)
+ \quad\text{if }\lambda(b-L)\le2R.
+\end{equation}
+All remainders may depend on the fixed profile and prices.
+\end{corollary}
+\begin{proof}
+The lower arguments of Theorems~\ref{rp:fixed}
+and~\ref{rp:priced} apply with $u=n$. In particular, with $V=m/2$
+and $R$ an upper bound on the hosting count,
+\[
+ C_\lambda\ge2V+\frac\lambda R
+          \left[VL+b\max\{2n-V,n+1\}\right].
+\]
+If $c_R=2+\lambda(L-b)/R\ge0$, this is at least
+$2\lambda bn/R+c_RV\ge2\lambda bn/R$. For the priced lower take
+$R$ to be the actual hosting count. Then $V\ge R$ and
+$R_{\rm inst}\ge R$ give
+\[
+ m+\lambda D+\mu R_{\rm inst}
+ \ge(2+\mu)R+\frac{2\lambda bn}{R}+\lambda(L-b)
+ \ge2\sqrt{2(2+\mu)\lambda bn}+\lambda(L-b).
+\]
+Only finitely many positive integer $R$ have $c_R<0$; for those,
+$RD\ge b(n+1)$ gives a linear lower bound. For all sufficiently
+large $n$ these bounds exceed the displayed square-root lower,
+uniformly over that finite set of counts. The priced lower therefore
+holds uniformly over all hosting counts in the asymptotic range.
+
+For the priced upper, the tree installs exactly $2p$ modes, giving
+$(4+2\mu)p+\lambda bn/p+O(\log p)$. Choose an integer near
+$\sqrt{\lambda bn/(4+2\mu)}$; its minimum-width condition is
+eventually satisfied, and rounding contributes only a bounded
+amount. This proves~\eqref{ft:priced-law}. For fixed even
+$R=2p$, use that fixed $p$ in Lemma~\ref{ft:calendar}: every one of
+the $R$ installed modes actually hosts its owner, $m=2R$, and
+$D\le(2b/R)n+O_R(1)$. The same witness satisfies all three
+counting semantics and matches their lower under the stated condition.
+\end{proof}
+
+The fixed-count result applies to even \(R\) in the stated price region, with
+connectivity optimized. Its extension to odd \(R\) or to prices outside this region
+remains open here.
+

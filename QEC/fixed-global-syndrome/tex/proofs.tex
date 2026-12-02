@@ -1,0 +1,98 @@
+% Core native, fixed-task and parametric-price proofs.
+\appendix
+
+\section*{Guide to the appendices}
+\label{b:app-guide}
+
+For the fixed-task cost law, read
+Appendices~\ref{app:fixed-task}--\ref{app:fixed-task-second-order} in sequence. For four
+MOVEs, Appendices~\ref{app:parametric-prices} and~\ref{app:n6-parametric} give the
+parametric prices, while Appendices~\ref{app:minmove} and~\ref{app:safe-growth}
+characterize reference-profile equality and the diagnostic endpoint.
+Table~\ref{b:tab-appendix-guide} lists the proof dependencies. Appendix~\ref{app:qec-native} fixes
+the native execution contract and the complete instrument used by all proofs,
+and Appendix~\ref{app:fault} defines the single-round diagnostic.
+
+\begin{table}[!htb]
+\caption{Results and proof routes.}
+\label{b:tab-appendix-guide}
+\begin{ruledtabular}
+\begin{tabular}{L{.22\textwidth}L{.16\textwidth}L{.15\textwidth}L{.41\textwidth}}
+Result & Content & Proof & Main steps\\
+Common operator span and row reduction &
+Shared native lemmas & Ref.~\cite{companionsingle} & Lemmas 1 and 4\\
+Product and cut laws, Eqs.~\eqref{prx:eq-singleton}--\eqref{prx:eq-cut-capacity} &
+singleton demand and protected time & Appendices~\ref{app:proof-toolbox}
+and~\ref{app:growth} &
+Lemmas~\ref{gr:singleton}--\ref{gr:active-core}, Proposition~\ref{gr:product},
+Corollary~\ref{gr:cross-mode}\\
+Theorem~\ref{prx:thm-fixed-task} & fixed global task, ideal &
+Appendix~\ref{app:fixed-task} &
+Theorem~\ref{ft:leading}; refined lower bound
+(Corollary~\ref{ft:refined-cost-cor}); eight-MOVE witness
+(Proposition~\ref{ft:v2})\\
+Theorem~\ref{prx:thm-fixed-safe} & fixed global task, diagnostic &
+Appendix~\ref{app:fixed-task-sfed} & Theorem~\ref{fs:leading}\\
+Theorem~\ref{ft:log-remainder} & logarithmic remainder, ideal and diagnostic &
+Appendix~\ref{app:fixed-task-log} &
+backward cone, two episodes per datum, tail ledger
+(Lemmas~\ref{ft:log-cone}--\ref{ft:log-ledger}, Proposition~\ref{ft:log-depth})\\
+Theorem~\ref{prx:thm-bounded-diagnostic-premium} and
+Corollary~\ref{prx:cor-reference-premium} & common logarithmic coefficient
+and bounded premium & Appendix~\ref{app:fixed-task-second-order} &
+ordered trees, two local sources, joint capacity, reference lattice\\
+Theorem~\ref{prx:thm-parametric-price} &
+four-MOVE prices for two resonators &
+Appendix~\ref{app:parametric-prices} &
+Theorem~\ref{pp:price}; global comparison at $n=4$
+(Corollary~\ref{pp:global})\\
+Corollary~\ref{prx:cor-parametric-six} & six-data parametric price &
+Appendix~\ref{app:n6-parametric} &
+Theorem~\ref{pp6:exact}; native reduction and finite repeated-contact
+bound (Lemma~\ref{pp6:finite})\\
+Theorems~\ref{bu-cell:one-mode-theorem} and~\ref{safe:onemode-exact} &
+one-mode catalogue values &
+Appendices~\ref{support:common-b} and~\ref{app:safe-secondary} &
+catalogue-specific comparison; the whole-family optima are in
+Ref.~\cite{companionsingle}\\
+Theorem~\ref{prx:thm-scaling} (App.~\ref{b:secondary-resources}) & logical-capacity laws &
+Appendices~\ref{app:growth}, \ref{app:resource-prices}
+and~\ref{app:safe-secondary} &
+Theorems~\ref{rp:fixed} and~\ref{rp:priced}; even shifts
+(Proposition~\ref{rp:shift})\\
+Corollary~\ref{prx:cor-fixed-budget} (App.~\ref{b:secondary-resources}) & fixed MOVE budget &
+Appendix~\ref{app:fixed-task} & Corollary~\ref{ft:budget}; mode-resource
+consequences (Corollary~\ref{ft:priced-fixed})\\
+Theorem~\ref{prx:thm-adaptive-leading} & finite feedback, ideal &
+Appendix~\ref{app:adaptive-scope} & Theorem~\ref{as:leading}\\
+Theorem~\ref{prx:thm-minmove} and Eq.~\eqref{sup:eq-mm-safe} &
+minimum-MOVE endpoint and its diagnostic & Appendices~\ref{app:minmove}
+and~\ref{app:safe-growth} &
+equality calendar (Lemma~\ref{mm:calendar}); safe-block parities;
+earlier six-data reference predicates (Appendix~\ref{app:reference-predicates})\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\section{Full task and native execution contracts}\label{app:qec-native}
+\input{selected_native_foundations.tex}
+\input{selected_native_contracts.tex}
+\input{selected_distance.tex}
+\input{selected_common_B.tex}
+\input{selected_general_B.tex}
+\section{A complete native cost-seven witness}\label{app:native-witness}
+\input{selected_witness.tex}
+\input{selected_modes.tex}
+\input{proof_toolbox.tex}
+\input{selected_fault_safety.tex}
+\input{selected_minmove.tex}
+\input{selected_fixed_task.tex}
+\input{selected_fixed_task_sfed.tex}
+\input{selected_fixed_task_logremainder.tex}
+\input{selected_fixed_task_second_order.tex}
+\input{selected_safe_growth.tex}
+\input{selected_parametric_prices.tex}
+
+\input{supplement_proofs.tex}
+
+\input{additional_resource_regimes.tex}

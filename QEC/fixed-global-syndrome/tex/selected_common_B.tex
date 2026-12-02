@@ -1,0 +1,315 @@
+\section{Common lower-bound lemmas for the incidence catalogue}\label{app:bu-b}\label{support:common-b}
+
+\subsection{Domain and notation}\label{bu-b-identity-scope-notation-and-result}
+
+We use the finite CSS incidence catalogue $B$ of
+Section~\ref{bu:domains}, with the profile and complete instrument/native
+contract of Appendix~\ref{app:qec-native}. The common bounds below apply
+to all six helper/mode cells. The complete witness in
+Section~\ref{bu-b-complete-native-cost-seven-witness} attains seven with
+two helpers and two modes and has an admitted three-mode extension;
+Appendix~\ref{app:bu-cells} supplies the further cell-specific bounds.
+
+Notation used throughout:
+
+The episode count \(V\) below is distinct from the task-value notation
+\(V(P)\) and the family value \(V_\star(B)\).
+
+\begin{itemize}
+\tightlist
+\item
+  \(r=\operatorname{rank}H_X+\operatorname{rank}H_Z=n-2\) after passage to an actual independent presentation.
+\item
+  A \textbf{residence episode} is the interval from one \texttt{IN(c,r)} record through its matching \texttt{RETURN(c,r)} record, including every QRCZ for which \(c\) is the held owner during that residency.
+\item
+  \(V\) is the number of residence episodes. Endpoint legality gives \(\#\mathrm{IN}=\#\mathrm{RETURN}=V\), so \(m=2V\).
+\item
+  \(q_e\) is the number of QRCZ records owned by episode \(e\); \(q=\sum_e q_e\).
+\item
+  \(V_{DH}\) is the number of episodes containing at least one data-helper QRCZ.
+\item
+  For data coordinate \(i\), \(E_i\) is the number of episodes containing at least one QRCZ incident to that coordinate.
+\item
+  \(q_{DD}\), \(q_{DH}\), and \(q_{HH}\) count data-data, data-helper, and helper-helper QRCZs.
+\end{itemize}
+
+\subsection{Arbitrary finite presentations: a multihelper physical deletion theorem}\label{bu-b-arbitrary-finite-presentations-a-multihelper-physical-deletion-theorem}
+
+We first prove physical reduction to an actual independent presentation. The full-footprint retiming argument in Section~\ref{bu-b-full-footprint-same-history-retiming-transfers-taskwise} is a separate operation.
+
+\subsubsection{Actual signed row-position sublist}\label{bu-b-actual-signed-row-position-sublist}
+
+Fix any admitted B task \(P\). In each CSS type, scan the listed rows in their original order and retain a row position precisely when its binary row increases the span of the already retained rows of that type. Keep the actual row, actual sign, and inherited order. Reindex the retained public labels canonically to obtain a task \(Q\) on the same width, hardware, placement, and roles.
+
+The retained rows are independent within type and together have total length
+
+\[b_Q=r_X+r_Z=n-2.\]
+
+For every omitted row, its binary vector has a unique coefficient vector on the retained basis. Signed dependency consistency says that the same product of retained signed checks has exactly the omitted signed check's sign. Therefore each retained output assignment has exactly one compatible completion of all omitted public bits. All other full assignments have zero target projector. Repeated rows and \(+I\) rows are included: a repeated bit is a fixed XOR of retained bits, and a \(+I\) bit is fixed to zero after its sign convention.
+
+\subsubsection{Zero target branches vanish refinement by refinement with all helpers}\label{bu-b-zero-target-branches-vanish-refinement-by-refinement-with-all-helpers}
+
+Fix an incompatible full public output of \(P\). Refine every PREP/RESET replacement channel by a Kraus index and refine the terminal trace of \textbf{every} helper by choosing a product trace bra. Let \(K_\alpha\) be the resulting effective data Kraus operators. Exactness of the public branch gives
+
+\[\sum_\alpha |K_\alpha\rangle\!\rangle\langle\!\langle K_\alpha|=0.\]
+
+Every summand is positive semidefinite, so every \(K_\alpha\) is individually zero. This statement is unchanged by having two helpers: the refinement index simply contains both terminal trace-bra choices and all hidden replacement indices. No cancellation between helpers or between hidden branches is available.
+
+\subsubsection{Coherent deletion of omitted readouts}\label{bu-b-coherent-deletion-of-omitted-readouts}
+
+Starting from any legal exact history for \(P\), delete, for each omitted row,
+
+\begin{itemize}
+\tightlist
+\item
+  its MX/MZ native record;
+\item
+  the bound computational occurrence;
+\item
+  the written raw slot; and
+\item
+  its public binding entry.
+\end{itemize}
+
+Do not delete, commute, or reorder any other quantum record. For surviving computational vertices \(u,v\), put \(u<_{G_Q}v\) whenever \(v\) was reachable from \(u\) in the original predecessor DAG. This restricted-reachability splice preserves every indirect predecessor relation and the required total reachability order on each carrier. Reindex retained labels and restrict the raw permutation/XOR binding accordingly.
+
+At the chronological slot of a deleted QND readout, the shortened refined operator contains the identity on that helper. Write it coherently as
+
+\[I=P_0+P_1.\]
+
+Expanding all deleted slots gives a coherent sum of the original fully outcome-refined operators over all omitted public assignments. For a fixed retained assignment, exactly one completion is target-compatible. Every other fully refined summand is individually zero by Section~\ref{bu-b-zero-target-branches-vanish-refinement-by-refinement-with-all-helpers}. Thus the shortened complete refined operator equals the unique compatible original operator, which has the form \(c_\alpha\Pi_y\); its scalar need not be one. Summing the original scalar weights over all hidden replacement indices and all final helper trace bras gives the retained public CP map
+
+\[\rho\longmapsto (\Pi_y\otimes I_{Ref})\rho(\Pi_y\otimes I_{Ref})\]
+
+for the retained task \(Q\), including arbitrary reference input.
+
+This is physical deletion, not merely ignoring a label. It remains valid if a deleted measurement was followed by further operations on the same helper: the identity is inserted at the original slot and the unique-compatible-completion argument is at the complete refined-operator level.
+
+\subsubsection{Native legality and cost after deletion}\label{bu-b-native-legality-and-cost-after-deletion}
+
+No operation takes a previously written raw bit as a classical input. Deleting an
+omitted readout therefore removes no classical control needed by a later operation. A readout changes neither occupancy nor mode state. Removing its record and footprint cannot invalidate any surviving start guard. The reachability splice preserves occurrence order and predecessor completion. Every surviving ACT/QRCZ still has a unique bound occurrence; IN/RETURN remain the only unbound records. Every carrier still returns to its own anchor and every mode ends ready-empty.
+
+No move is deleted, hence
+
+\[m_Q=m_P.\]
+
+Let \(\delta\) be the first surviving record start and \(\beta\) the last surviving record completion at the original dates. Translate every surviving date by \(-\delta\). Then
+
+\[D_Q=\beta-\delta\le D_P,
+ \qquad C_Q\le C_P.\]
+
+For each implementation of the original task, the construction gives an implementation
+of the reduced task with the same MOVE count and no later endpoint. The two optimal
+costs may differ.
+
+\subsubsection{Family-level conclusion}\label{bu-b-family-level-conclusion}
+
+Let \(F_B\) be the full B family of all finite presentations and \(I_B\) its actual independent-presentation subfamily. Since \(I_B\) is a subset of \(F_B\),
+
+\[\inf_{P\in F_B}V(P)\le \inf_{Q\in I_B}V(Q).\]
+
+Conversely, the constructions above map every valid implementation of every \(P\) to a valid implementation of an actual \(Q(P)\) on the same hardware and placement with no greater cost. Therefore
+
+\[\boxed{\inf_{P\in F_B}V(P)=\inf_{Q\in I_B}V(Q).}\]
+
+No global row cap, free RREF operation, parity decoder, or taskwise equality is asserted.
+
+At fixed \(n\), the independent signed ordered presentations form a finite set: their total row count is \(n-2\), and the binary rows, signs and orders have finitely many choices. Together with the finite labelled hardware and placement catalogues, this gives a finite independent-task catalogue. This catalogue is logically distinct from the cost-sublevel record bound below.
+
+\subsection{Same-history retiming and finite attainment}\label{bu-b-what-a2-does-and-does-not-transfer-to-b}
+
+\subsubsection{Full-footprint same-history retiming transfers taskwise}\label{bu-b-full-footprint-same-history-retiming-transfers-taskwise}
+
+Fix a legal history in the original domain $B$, with its actual $G$,
+placement, raw binding and full typed resource orders.
+Theorem~\ref{qec:fixed-circuit}, proved in
+Section~\ref{appqec:finite-proof}, applies taskwise because $B$ retains
+the same native/output contract within its CSS domain. It gives
+half-grid dates with unchanged records, $G$, modes, directions, MOVE
+count, raw binding, hidden channels, terminal helper trace and complete
+public instrument, with $D^*\le D$ and $C^*\le C$.
+No unique-helper or path assumption is used.
+
+\subsubsection{Uniform record and presentation bounds on a finite cost sublevel}\label{bu-b-uniform-record-and-presentation-bounds-on-a-finite-cost-sublevel}
+
+Every record locks at least one of the \(N=n+h\) carriers for at least \(1/2\). Therefore, for total record count \(H_{\mathrm{rec}}\),
+
+\[H_{rec}\le N\lfloor 2D\rfloor.\]
+
+If \(C\le B\), then \(D\le3B\), hence
+
+\[H_{rec}\le N\lfloor 6B\rfloor,
+ \qquad |G|\le H_{rec},
+ \qquad b\le |G|\le H_{rec}.\]
+
+The last inequality uses the exact one-writer-per-label rule. A helper-specific readout bound is also available:
+
+\[b\le h\lfloor 2D\rfloor,\]
+
+because all public readouts occupy one of the \(h\) helper carrier footprints for \(1/2\).
+
+These necessary bounds follow from the cost threshold. For fixed finite \(B\), full-footprint retiming leaves only finitely many presentations and history shapes below \(B\). The bounds alone neither construct a cheaper implementation of a dependent presentation nor prove equality with the independent subfamily; the physical deletion argument in Section~\ref{bu-b-arbitrary-finite-presentations-a-multihelper-physical-deletion-theorem} supplies that conclusion.
+
+\subsubsection{Readout-count bounds with two helpers}\label{bu-b-the-old-one-helper-inequality-db2-does-not-transfer}
+
+With one helper, all public readouts protect the same carrier, so their total duration gives \(D\ge b/2\). With two helpers, readouts may run concurrently, and the helper-count bound above is the general consequence.
+
+A concrete valid B countermodel to \(D\ge b/2\) can be built from the cost-seven witness in Section~\ref{bu-b-complete-native-cost-seven-witness}. After its two syndrome readouts finish at time \(9\), concurrently RESET\_Z both helpers on \([9,9.5)\), then perform eighteen pairs of concurrent MZ readouts, one on each helper, on \([9.5,18.5)\). Add eighteen \(+I\) X rows and eighteen \(+I\) Z rows and bind the thirty-six deterministic-zero raws to those labels. The two full-check labels remain unchanged. The resulting admitted presentation has
+
+\[b=38,\qquad D=18.5<19=b/2.\]
+
+The resets occur after the full-check projection, the repeated MZs retain \(\lvert0\rangle\) pointers, and all added target bits are deterministic zero. Thus the failure is not merely syntactic.
+
+\subsubsection{Finite-family attainment}\label{bu-b-finite-family-attainment}
+
+Two arguments prove finite-family attainment.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Threshold route.} Given any valid family upper \(U\), the record bound gives a finite set of possible presentations and full-footprint retiming gives a finite set of half-grid semantic representatives below \(U\). A minimum over that nonempty finite valid set is attained. Presentations outside the threshold remain in the family; they simply cannot improve the chosen upper.
+\item
+  \textbf{Deletion route.} Physical deletion reduces the global infimum exactly to a finite independent-task catalogue. The same-history representative theorem gives taskwise attainment for every nonempty member; a finite minimum over the nonempty members is attained.
+\end{enumerate}
+
+Full-footprint retiming retains the same records and the same \(G\). Physical deletion changes those records but does not discretize real dates. Both operations are therefore required for the stated reduction.
+
+
+\subsection{Complete-refinement and episode-sector lemmas for arbitrary B hardware}\label{bu-b-complete-refinement-and-episode-sector-lemmas-for-arbitrary-b-hardware}
+
+\subsubsection{Rank-one branch rigidity with all helpers}\label{bu-b-rank-one-branch-rigidity-with-all-helpers}
+
+For any nonzero target public branch, refine all replacement channels and choose one terminal trace bra for every helper. Exactness gives
+
+\[\sum_\alpha |K_\alpha\rangle\!\rangle\langle\!\langle K_\alpha|
+ =|\Pi_z\rangle\!\rangle\langle\!\langle\Pi_z|.\]
+
+The right side has rank one, so each complete effective data Kraus operator is
+
+\[K_\alpha=c_\alpha\Pi_z,\]
+
+possibly with \(c_\alpha=0\), and at least one coefficient is nonzero. Every support/rank argument below first chooses a nonzero complete refinement. The refinement includes the terminal trace basis of every helper.
+
+\subsubsection{One binary sector per residence episode}\label{bu-b-one-binary-sector-per-residence-episode}
+
+During a residence episode, the held owner cannot ACT. Every QRCZ owned by that episode has the form
+
+\[CZ_{c,d}=P^Z_{0,c}\otimes I_d+P^Z_{1,c}\otimes Z_d.\]
+
+Records not owned by that episode are disjoint from the held owner while it is resident. Expand all QRCZs of the episode. If two such expansions choose different owner bits, the product contains \(P_0P_1=0\); if they choose the same bit, all owner projectors collapse to one. Intervening operations on other carriers do not spoil this reduction because they act trivially on the held owner. Thus the entire episode contributes at most one binary sector variable, even when
+
+\begin{itemize}
+\tightlist
+\item
+  another helper stores quantum memory;
+\item
+  data-data or helper-helper QRCZs occur;
+\item
+  different episodes overlap and interleave;
+\item
+  helper replacement channels and retained measurement pointers occur elsewhere; and
+\item
+  all terminal helpers are traced.
+\end{itemize}
+
+This statement does not say that the sector is necessarily used with nonzero amplitude; it is an upper bound on the available operator span.
+
+\subsubsection{Data-versus-helper common-span bound}\label{bu-b-data-versus-helper-common-span-bound}
+
+Refine every hidden channel, fix all public readout outcomes, and fix all terminal helper trace bras. Expand only the episodes containing a data-helper QRCZ. For a fixed assignment \(\sigma\) of their sector bits, every remaining elementary factor is either data-only or helper-only, so the chronological product factors as a data operator times a helper operator. Contracting the fixed initial helper state and final helper bras gives
+
+\[K_{z,\alpha}=\sum_{\sigma\in\{0,1\}^{V_{DH}}}
+       \beta_{z,\alpha,\sigma} A_\sigma,\]
+
+where the data operators \(A_\sigma\) depend on the fixed history and sector assignment but not on the public or hidden helper branch. Therefore all complete refined data Kraus operators for all public outputs lie in one common data-operator span of dimension at most \(2^{V_{DH}}\).
+
+For an independent rank-\(r\) stabilizer measurement, the \(2^r\) syndrome projectors are nonzero, mutually orthogonal, and linearly independent. Rank-one rigidity supplies at least one nonzero complete refinement proportional to each. Hence
+
+\[2^r\le 2^{V_{DH}},
+ \qquad\boxed{V_{DH}\ge r=n-2.}\]
+
+In particular every such episode contains a distinct data-helper QRCZ, so
+
+\[q_{DH}\ge r.\]
+
+The bound treats the whole helper subsystem at once; it does not require the absence of memory in an individual helper.
+
+\subsubsection{Singleton episode-rank bound}\label{bu-b-singleton-episode-rank-bound}
+
+Fix data coordinate \(i\) and cut that persistent data factor from every other factor. Let \(E_i\) count residence episodes containing at least one QRCZ incident to \(i\). Repeating the sector expansion across this cut gives, for every complete refined data Kraus operator,
+
+\[\operatorname{OSR}_{i|\bar i}(K_\alpha)\le 2^{E_i}.\]
+
+For an active coordinate, the stabilizer restriction space on the singleton has dimension two and no stabilizer is supported only there. The syndrome projector therefore has singleton operator-Schmidt rank four. Rank-one rigidity then gives
+
+\[E_i\ge2\qquad\text{for every active coordinate.}\]
+
+For the width-four full-check task every coordinate is active. If \(V=2\), both episodes must consequently be incident to every one of the four data coordinates.
+
+\subsection{Topology-independent contact, gate, move, and time bounds}\label{bu-b-topology-independent-contact-gate-move-and-time-bounds}
+
+\subsubsection{Active and frozen data coordinates}\label{bu-b-active-and-frozen-data-coordinates}
+
+At a data coordinate, the local restriction of the stabilizer space has dimension one or two. A zero restriction would make both single-qubit X and Z normalizers; the ordinary-distance condition would force both into the abelian stabilizer, which is impossible. A one-dimensional CSS restriction is X-only or Z-only, and its commuting weight-one Pauli must itself be a stabilizer by the same distance condition.
+
+\begin{itemize}
+\tightlist
+\item
+  Dimension one means that a weight-one X- or Z-type stabilizer freezes that factor.
+\item
+  Otherwise the coordinate is active and has no weight-one stabilizer.
+\end{itemize}
+
+Factoring the frozen one-qubit stabilizers leaves a CSS active core of length \(u\) encoding the same two logical qubits and still having no weight-one logical. In that core every X-check and Z-check matrix must have positive rank: if a Z-check column vanished at an active coordinate, the distance condition would force the corresponding weight-one X into the X stabilizer row space, contradicting activity, and conversely. Since
+
+\[r_X+r_Z=u-2\]
+
+and both ranks are at least one, \(u\ge4\).
+
+For an active singleton, a nonzero target projector has OSR four across that singleton cut. Every incident QRCZ has OSR at most two and local operations do not increase it, so at least two QRCZs are incident to that coordinate. If a frozen coordinate had no incident QRCZ, its complete refined Kraus factor would be a nonzero one-qubit unitary, whereas the target has a rank-one frozen factor; hence a frozen coordinate needs at least one contact.
+
+Let \(f=n-u\). The total number \(T\) of data endpoints of QRCZs therefore obeys
+
+\[T\ge2u+f=n+u\ge n+4.\]
+
+Since
+
+\[T=2q_{DD}+q_{DH}\]
+
+and Section~\ref{bu-b-data-versus-helper-common-span-bound} gives \(q_{DH}\ge n-2\),
+
+\[q_{DD}+q_{DH}=\frac{T+q_{DH}}2\ge n+1.\]
+
+Helper-helper gates can only increase the total, so
+
+\[\boxed{q\ge n+1.}\]
+
+\subsubsection{Episode and scalar lower bounds}\label{bu-b-episode-and-scalar-lower-bounds}
+
+Endpoint legality pairs every IN with one matching RETURN, hence
+
+\[m=2V.\]
+
+Every QRCZ belongs to exactly one held-owner episode. In episode \(e\), its IN, all \(q_e\) QRCZs, and its RETURN share both the held carrier and the mode, so they are serialized. The episode span is at least
+
+\[2+\frac32q_e.\]
+
+By the pigeonhole principle,
+
+\[D\ge 2+\frac32\left\lceil\frac qV\right\rceil.\]
+
+Combining \(V\ge n-2\) and \(q\ge n+1\) gives
+
+\[C\ge 2V+\frac23+\frac{1}{2}\left\lceil\frac{n+1}{V}\right\rceil.\]
+
+For \(V\ge3\) the right side is strictly greater than seven. The only smaller case is \(n=4,V=2\), where it is
+
+\[4+\frac23+\frac32=\frac{37}{6}.\]
+
+Thus the first topology-independent bound is
+
+\[\boxed{V_\star(B)\ge37/6.}\]
+
+These move and duration inequalities hold simultaneously for each history.

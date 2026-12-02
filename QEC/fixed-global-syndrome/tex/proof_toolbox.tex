@@ -1,0 +1,222 @@
+% Shared lower laws and the arbitrary-profile block used in the main proofs.
+\section{Full-instrument cut laws and a native block}
+\label{app:proof-toolbox}
+
+The cut laws below apply to the finite general-stabilizer family of
+Section~\ref{sec:universal}, with literal presentations, complete public
+instruments and arbitrary data--reference inputs. Hardware is finite
+for each task and may grow. In this section write
+$a=\delta_{\rm ACT}>0$, $b=\delta_Q>0$,
+$L=\iota+\varrho>0$ and $C_\lambda=m+\lambda D$.
+The lower laws impose no relative-duration condition.
+
+\subsection{Singleton cuts, frozen factors and actual episodes}
+
+We call a data qubit frozen if a nonidentity stabilizer acts on that qubit alone. Write $f$ for the number
+of frozen data and $u=n-f$ for the remaining, non-frozen data. For the
+actual history, let $V=m/2$ include every residence episode, including
+charged empty ones; let $q_e$ count QRCZ records owned by episode $e$,
+and $q=\sum_e q_e$. Let $E_i$ count distinct episodes containing a
+QRCZ incident to datum $i$. Installed neighbours and repeated contacts
+do not create additional episodes.
+
+\begin{lemma}[Complete-refinement singleton bound]\label{gr:singleton}
+For every nonzero full syndrome projector and every non-frozen datum,
+\[
+ \operatorname{OSR}_{i\mid\bar i}(\Pi_z)=4,\qquad E_i\ge2.
+\]
+For each frozen datum, $E_i\ge1$. These statements hold at arbitrary
+stabilizer rank and for all owner and contact types.
+\end{lemma}
+\begin{proof}
+Let $\mathsf S$ be the binary stabilizer space, of rank $r$. Its local
+image at a non-frozen datum has dimension two. Dimension zero would
+give a weight-one logical Pauli. In dimension one, the nonzero local
+Pauli commutes with the whole stabilizer; distance at least two forces
+its weight-one label into $\mathsf S$, making the datum frozen.
+
+For a compatible full output, the actual signed presentation gives a
+character $\chi_z$ on its generated group $\mathcal S$, and
+\[
+ \Pi_z=2^{-r}\sum_{g\in\mathcal S}\chi_z(g)g
+       =\sum_{P\in\{I,X,Y,Z\}}P_i\otimes B_P.
+\]
+All four local classes occur. Restriction of $\mathsf S$ to the
+complement of $i$ is injective: a collision would give a weight-one
+stabilizer on $i$. Consequently the four $B_P$ are nonzero sums with
+disjoint complementary Pauli supports. They are linearly independent,
+so the operator-Schmidt rank is four. Signs, repeated rows, dependent
+rows and positive identity labels only determine which full strings
+are compatible; none is deleted in this argument.
+
+Fix a public branch and refine every hidden replacement channel and
+the terminal helper trace. Expand all QRCZs owned by every episode
+incident to $i$ in the physical-Z sectors of their held owner:
+\[
+ \mathrm{CZ}_{od}=P^Z_{0,o}\otimes I_d+
+                  P^Z_{1,o}\otimes Z_d.
+\]
+The owner cannot ACT or serve as a local operand while resident.
+Thus all of its projectors in one episode collapse to one binary
+sector. Fixing these $E_i$ sectors separates every factor across
+$i\mid\bar i$, whether $i$ is the owner or a local operand. Repeated
+contacts and interleaved data ACTs change the singleton product;
+data--data and helper--helper contacts, hidden Kraus operators and
+terminal trace contractions change the complementary product. In
+particular, that complementary factor may be an operator on other
+data, rather than a scalar. Each complete data Kraus operator has
+\[
+ K_{z,\alpha}=\sum_{\sigma\in\{0,1\}^{E_i}}
+ M_i(\sigma)\otimes N_{\bar i;z,\alpha}(\sigma),
+ \qquad \operatorname{OSR}(K_{z,\alpha})\le2^{E_i}.
+\]
+Exactness of the public branch gives the rank-one Choi identity
+\[
+ \sum_\alpha|K_{z,\alpha}\rangle\!\rangle
+ \langle\!\langle K_{z,\alpha}|
+ =|\Pi_z\rangle\!\rangle\langle\!\langle\Pi_z|.
+\]
+Positivity forces each refinement to be $c_{z,\alpha}\Pi_z$, with a
+nonzero one when $\Pi_z\ne0$. Hence $4\le2^{E_i}$.
+
+For a frozen datum, every nonzero projector factors as a rank-one
+one-qubit eigenprojector tensor a complementary projector. If $E_i=0$,
+only fixed unitary data ACTs act there, so every nonzero refinement has
+an invertible one-qubit factor $U_i$. It cannot be proportional to the
+target's rank-one factor. Thus $E_i\ge1$.
+\end{proof}
+
+\begin{lemma}[Algebraic active core]\label{gr:active-core}
+Every admitted task obeys $u\ge k_{\rm code}+2$. For a threshold
+$k_{\rm code}\ge k\ge1$ it obeys the sharper bound
+\begin{equation}\label{gr:K}
+ u\ge K_k:=k+2+\mathbf1_{\{k\text{ odd}\}}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The $f$ weight-one stabilizer labels have disjoint supports and are
+independent. Multiplying other generators by them clears all frozen
+coordinates algebraically. The residual stabilizer has $u$ coordinates,
+rank $r'=r-f$, the same $k_{\rm code}=u-r'$, no weight-one stabilizer
+and no weight-one logical. Rank zero leaves a weight-one logical.
+At rank one, an untouched coordinate does so immediately; otherwise
+the generator's own local Pauli on one coordinate commutes with it and
+is outside the full generator. Thus $r'\ge2$.
+If $r'=2$, the local image is two-dimensional everywhere, so the two
+generators anticommute locally at every residual coordinate. Global
+commutation makes $u$ even and therefore $k_{\rm code}=u-2$ even.
+Equality $u=k+2$ for an odd threshold would force $r'=2$ and
+$k_{\rm code}=k$, which is impossible. This proves~\eqref{gr:K}.
+The factorization is an algebraic proof step; it removes no physical
+datum, output, operation or native charge.
+\end{proof}
+
+\begin{proposition}[Contact and real-date product laws]\label{gr:product}
+Every complete admitted history satisfies
+\begin{align}
+ q&\ge2u+f-V,\label{gr:q-frozen}\\
+ D&\ge L+b\max\!\left(0,
+       \left\lceil\frac{2u+f-V}{V}\right\rceil\right),
+                                                        \label{gr:D-frozen}\\
+ m(D-L+b)&\ge2(2u+f)b\ge4ub.                 \label{gr:product-eq}
+\end{align}
+At the base profile these give $m(D-\tfrac12)\ge6u+3f$.
+If $A$ counts nonempty episodes owned by non-frozen data, an independent
+owner- and rank-aware refinement is
+\begin{equation}\label{gr:q-rank}
+ q\ge\max\{2u-A,\ u+\lceil r/2\rceil\},\qquad A\le V.
+\end{equation}
+For $R$ hosting modes, one also has $RD\ge VL+bq$.
+\end{proposition}
+\begin{proof}
+Lemma~\ref{gr:singleton} gives $\sum_iE_i\ge2u+f$.
+An episode with $q_e$ contacts meets at most $q_e+1$ distinct data:
+each non-owner requires a separate local-operand record and only the
+data owner can add one. An empty episode has no incidence at all.
+Summing proves~\eqref{gr:q-frozen}. For non-frozen incidences the extra
+one is available only in the $A$ counted episodes, giving $q\ge2u-A$.
+Counting non-frozen endpoints with multiplicity gives
+$2u\le2q_{DD}+q_{DH}$. Lemma 1 of Ref.~\cite{companionsingle} applies directly to the
+full rank-$r$ projector family, so $q_{DH}\ge V_{DH}\ge r$. Hence
+$2q\ge2u+r$, proving~\eqref{gr:q-rank}.
+
+Within each episode, IN, all QRCZ contacts made by its owner, and RETURN run in sequence
+on the same carrier and mode. Its protected span is at least $L+bq_e$, regardless of
+real start dates or unrelated interleavings. Therefore
+$D\ge L+b\max_eq_e\ge L+b\lceil q/V\rceil$, which proves
+\eqref{gr:D-frozen}. Averaging the same spans yields
+$V(D-L)\ge bq\ge b(2u+f-V)$; multiplying by two gives
+\eqref{gr:product-eq}. Episodes on one capacity-one mode have disjoint
+spans, so their summed spans are at most $RD$, proving the mode law.
+\end{proof}
+
+Let $C_\lambda^\star(k_{\rm code}\ge k)$ denote the infimum over this
+whole finite family with the indicated threshold. Combining
+\eqref{gr:K}, \eqref{gr:q-rank} and $r\ge2$ yields the discrete lower
+envelope
+\begin{equation}\label{gr:discrete}
+ C_\lambda^\star(k_{\rm code}\ge k)\ge
+ \min_{V\in\mathbb Z,\ V\ge2}\left\{2V+\lambda\left[
+ L+b\left\lceil\frac{\max\{2K_k-V,K_k+1\}}{V}
+ \right\rceil\right]\right\}.
+\end{equation}
+In particular, $y=D-L+b>0$ and~\eqref{gr:product-eq} give
+\begin{equation}\label{gr:analytic-lower}
+ C_\lambda=m+\lambda y+\lambda(L-b)
+ \ge4\sqrt{\lambda bK_k}+\lambda(L-b).
+\end{equation}
+The lower bound uses actual incidences and full refined instruments;
+it does not require a grid, a compilation template or a chosen code
+family.
+
+\subsection{An arbitrary-profile native block}
+
+\begin{proposition}[Even shifts for arbitrary positive durations]
+\label{rp:shift}
+Put $h=\lceil a/b\rceil$ and $s=2\lceil(h+1)/2\rceil$.
+For every even $n\ge s+h+1$, two helpers on two modes implement the
+positive ordered checks $X^{\otimes n},Z^{\otimes n}$ with
+\[
+ m=4,\qquad D=2a+L+nb.
+\]
+The instrument is the complete labelled projector instrument, with no
+feedback or uncharged frame operation.
+\end{proposition}
+\begin{proof}
+Use $n$ data at private anchors and two helpers $h_Z,h_X$. Each
+helper has its own mode, incident to it and all data. The helpers start
+in $|0,0\rangle$ and both modes are ready-empty.
+Prepare both helpers on $[0,a)$ and enter their distinct modes on
+$[a,a+\iota)$. Set $T_j=a+\iota+jb$. In layer $j$, put the Z-owner
+contact on datum $j$ and the X-owner contact on datum $(j+s)\bmod n$,
+each on $[T_j,T_{j+1})$. Both RETURNs occupy
+$[T_n,T_n+\varrho)$ and both MX records occupy
+$[T_n+\varrho,T_n+\varrho+a)$. Each raw binds directly to its
+corresponding check, with zero XOR.
+
+For $j\ge s$, place the first data H on $[0,a)$ and its restoring H
+on $[T_{j-s+1},T_{j-s+1}+a)$. For $j<s$, put the two H records on
+$[T_{j+1},T_{j+1}+a)$ and
+$[T_{n-s+j+1},T_{n-s+j+1}+a)$. The intervening contact gaps have
+lengths $(s-1)b\ge a$ and $(n-s-1)b\ge a$. The two contacts in a
+layer use distinct data, owners and modes. The last H finishes before
+the final MX endpoint. These chains specify all occurrences and their
+carrier orders; IN and RETURN are the only auxiliaries. Every datum
+returns in its original basis and every mode ends ready-empty.
+
+The $s$ wrapped sites have the opposite chronological controlled-X/Z
+order. Exchanging these same-site factors produces a formal CZ on the
+two helper controls for each wrapped site. The controls are diagonal,
+so these formal factors commute with every controlled contact and
+their product is $\mathrm{CZ}^{s}=I$. No helper--helper gate is
+executed. The actual public data Kraus operator is consequently
+\[
+ K_{x,z}=\frac{I+(-1)^xX^{\otimes n}}2
+         \frac{I+(-1)^zZ^{\otimes n}}2=\Pi_{x,z}.
+\]
+Summing every preparation index and tracing the retained normalized
+helper pointers gives the required subnormalized CP block on every
+data--reference input. The record count and endpoint give the stated
+cost.
+\end{proof}
+

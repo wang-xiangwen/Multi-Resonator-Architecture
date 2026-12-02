@@ -1,0 +1,64 @@
+\section{Single-round diagnostic and fault-preserving retiming}\label{app:fault}
+
+\subsection{Fault channels and the acceptance test}\label{sf:definition}
+
+The diagnostic fault set, denoted FM1, consists of exactly one of the
+following insertions: a nonidentity single-carrier Pauli after an ACT,
+IN or RETURN record; one of the fifteen nonidentity two-carrier Paulis
+after a QRCZ record; or a flip of one individual measurement raw.
+The Pauli acts on the record's actual persistent carrier factors.
+In particular, $P\otimes I$ is an allowed QRCZ fault.  For a measurement ACT, the Pauli acts on the retained carrier after the measurement
+writes its bit. A separate FM1 alternative flips the recorded bit.  There is no
+fault on a separate mode Hilbert space, since the native model has no
+such factor.  FM1 enumerates faults attached to records. Sec.~\ref{prx:sec-diagnostic} gives the
+conditions under which an isolated Pauli during an idle gap is equivalent to one of
+those faults. Intra-record noise, loss, and multiple faults lie outside FM1.
+
+Let $P$ be the signed code projector and let $r_0$ be the full raw string
+fixed by the original output binding on a code-space input.  The
+single-fault error-detection criterion, SFED, is tested on every input
+$\rho$ supported on the code, including an arbitrary untouched
+reference.  A raw different from $r_0$ is detected.  On raw $r_0$, a
+nonzero residual stabilizer syndrome is credited as detected by one
+subsequent \emph{ideal} syndrome round.  The remaining accepted CP map
+must be a scalar multiple of the identity code channel:
+\begin{equation}\label{sf:accepted-cp}
+ (P\otimes I_{\rm Ref})\,
+ \mathcal I^f_{r_0}(\rho)\,
+ (P\otimes I_{\rm Ref})=p_f\rho,
+ \qquad p_f\ge0,
+\end{equation}
+with $p_f$ independent of the code state.  A stabilizer residual is
+harmless, whereas an unchanged-raw nontrivial logical Pauli violates
+\eqref{sf:accepted-cp}.  For the Pauli histories used below the residual
+has a definite syndrome, so this CP formulation agrees with the
+explicit raw/syndrome/harmless classification.  The following ideal
+round is part of the diagnostic, rather than an additional native
+round included in $D$.  SFED does not assert recovery or protection
+through a noisy following round.
+
+\subsection{Fault-preserving retiming}
+\label{sf:retiming}
+
+\begin{lemma}\label{sf:decorated-retiming}
+The earliest half-grid retiming of the same closed resource-order
+branch preserves every full faulty CP instrument in FM1 when the
+fault is attached to the same indexed record, persistent carrier
+Pauli or raw ID.
+\end{lemma}
+\begin{proof}
+Decorate the selected completion analytically with a zero-duration
+fault-map node, after that record and before every later operation
+sharing its affected carrier or raw.  This is an analysis node,
+not a new native record.  The earliest-schedule construction keeps
+all these resource/dependency orders.  Operations whose completions
+become tied have disjoint full footprints and commute with the
+fault map; a tied start follows completions in both schedules.
+Shared-carrier operations cannot cross a protected order edge.
+IN and RETURN preserve the same carrier tensor factor while
+changing its classical location.  A post-measurement Pauli follows
+the measurement channel and write, and a raw flip stays attached
+to the same write.  Induction along the decorated DAG preserves
+all branch maps, hidden sums, raw registers and the final helper
+trace.  Absolute idle time introduces no channel in FM1.
+\end{proof}

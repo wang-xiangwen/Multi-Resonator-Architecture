@@ -1,0 +1,258 @@
+\section{Endpoint equality on a growing minimum-MOVE face}\label{app:minmove}
+
+This appendix characterizes the histories attaining the shortest four-MOVE endpoint for
+one growing block (Theorem~\ref{thm:minmove-fault}). The hardware may have any finite
+number of helpers, modes and incidences.
+Throughout this appendix the primitive durations are the base profile
+of~\eqref{eq:cost}.
+
+\subsection{Task, comparison domain and endpoint}
+
+Fix an even integer $n\ge4$. The two labelled checks are
+\begin{equation}\label{mm:task}
+ S_X=(-1)^{s_X}X^{\otimes n},\qquad
+ S_Z=(-1)^{s_Z}Z^{\otimes n},\qquad s_X,s_Z\in\{0,1\}.
+\end{equation}
+Either fixed row order is permitted. There are exactly two requested
+outputs, with the original raw permutation and individual XOR masks.
+The checks commute, have rank two and define an $[[n,n-2,2]]$ code:
+every single-qubit Pauli anticommutes with at least one check, whereas
+$Z_iZ_j$ for distinct $i,j$ is a nonstabilizer normalizer element.
+The full ideal instrument is the labelled projector instrument
+for~\eqref{mm:task}, including arbitrary data--reference inputs.
+
+Let $\mathcal M_n$ consist of all complete admitted histories for this
+task in the arbitrary finite incidence envelope, with
+\begin{equation}\label{mm:face}
+ m=4.
+\end{equation}
+No bound is imposed on the installed finite helper or mode counts,
+and unused resources are allowed. Owner roles, contact orders, literal
+ACT words, output masks and nonnegative real dates remain variable.
+All original records and both outputs are retained. By
+Lemma 1 of Ref.~\cite{companionsingle}, every exact rank-two history has $V\ge2$ and
+$m=2V\ge4$, so~\eqref{mm:face} is the globally minimum-MOVE stratum,
+without being the full fixed-task comparison domain. Write
+\[
+ D_{\rm MM}^\star(n)=\inf_{H\in\mathcal M_n}D_{\rm all}(H),
+ \qquad
+ C_{\rm MM}^\star(n)=4+\frac13D_{\rm MM}^\star(n).
+\]
+
+\begin{proposition}[Exact endpoint on the minimum-MOVE face]\label{mm:endpoint}
+For every even $n\ge4$ and either row order and sign choice
+in~\eqref{mm:task},
+\begin{equation}\label{mm:value}
+ D_{\rm MM}^\star(n)=3+\frac{3n}{2},\qquad
+ C_{\rm MM}^\star(n)=5+\frac n2.
+\end{equation}
+Both values are attained.
+\end{proposition}
+
+\begin{proof}
+At the base profile, $a_{\rm init}=a_u=a_r=1/2$, $b=3/2$ and
+$\iota=\varrho=1$, so the cone~\eqref{pp:cone} holds and
+$D_0(n)=3+3n/2$. Equation~\eqref{pp:ideal} gives the positive-task
+value and a complete physical-input attainer. Fixed signs and either
+row order use only the original fixed XOR masks and raw permutation;
+they change neither dates nor records. Their inverses identify the
+comparison domains, proving the same optimum for~\eqref{mm:task}.
+For later equality analysis, the required residence load is
+\begin{equation}\label{mm:residency}
+ E=2+\frac{3n}{2},\qquad D_{\rm MM}^{\star}=E+1.
+\end{equation}
+\end{proof}
+
+\subsection{Equality structure and literal reader identities}
+
+\begin{lemma}[Equality calendar and readers]\label{mm:calendar}
+An equality history in Proposition~\ref{mm:endpoint} has two distinct
+helper owners in two distinct modes. Each owner has exactly one
+contact with every datum, one pre-IN coherence ACT and one
+post-RETURN MX that writes its task raw. There are no other owner
+ACTs or QRCZs. Its owner chains use the following synchronized
+calendar, with $j=0,\ldots,n-1$:
+\begin{equation}\label{mm:calendar-table}
+\begin{array}{c|c}
+\text{coherence ACT}&[0,1/2)\\
+\mathrm{IN}&[1/2,3/2)\\
+\text{QRCZ layer }j&[3/2+3j/2,\,3+3j/2)\\
+\mathrm{RETURN}&[3/2+3n/2,\,5/2+3n/2)\\
+\mathrm{MX}&[5/2+3n/2,\,3+3n/2).
+\end{array}
+\end{equation}
+Disconnected spectator operations do not affect the complete data
+instrument.
+\end{lemma}
+
+\begin{proof}
+Lemma~\ref{pp:structure}, applied at the base profile and
+$D_{\rm all}=D_0<E+2$, gives distinct helper owners and modes,
+exactly the $2n$ data contacts, and one genuine post-RETURN raw on
+each owner. Its product-space and first-coherence arguments apply
+after the same fixed relabelling as above. One owner cannot write both: two readouts
+would give it serial load $1/2+E+1>E+1$. Each owner therefore writes
+one raw, and every term of its load $1/2+E+1/2$ saturates. This fixes
+\eqref{mm:calendar-table}, with no idle or extra owner ACT.
+
+The owner's single operation before IN must create coherence in the physical \(Z\)
+basis. In the native
+palette acting on $|0\rangle$, the only possible one-ACT coherent
+outputs are X eigenstates, obtained by H, $Y_+$, $Y_-$ or
+\texttt{PREP\_X}. The owner receives only diagonal CZ controls
+during its episode. An MZ marginal is consequently independent of
+the data, so its compulsory nonidentity raw must be MX. A
+\texttt{PREP\_X} acting on the initial $|0\rangle$ has only one
+nonzero hidden Kraus branch. Any other helper has no QRCZ to the
+data or to an owner; its operations factor from the data and trace
+to scalar one. It cannot write an additional raw, because the fixed
+bijection already binds both and only task outputs.
+\end{proof}
+
+Name the two owners $A,B$. Let $P_A,P_B$ be the distinct positive
+checks $X^{\otimes n},Z^{\otimes n}$, assigned according to the
+actual raw permutation, and absorb the check signs and raw XORs into
+$t_A,t_B\in\{0,1\}$. In raw order the target projectors are
+\begin{equation}\label{mm:raw-projectors}
+ \Pi_{xy}=\frac14
+ (I+(-1)^{x+t_A}P_A)(I+(-1)^{y+t_B}P_B).
+\end{equation}
+Write $\eta_A,\eta_B\in\{\pm1\}$ for the X eigenvalues of the
+prepared helpers, and $U_{ab}$ for the data unitary when their held
+physical-Z sectors are fixed to $a,b\in\{0,1\}$. There are no
+remaining data--data gates, so each $U_{ab}$ factors over data.
+The literal two-reader Kraus operator is
+\begin{equation}\label{mm:walsh}
+ K_{xy}=\frac14\sum_{a,b=0}^1
+       (-1)^{xa+yb}\eta_A^a\eta_B^b U_{ab}.
+\end{equation}
+Lemma~\ref{mm:calendar} accounts for all hidden preparation labels,
+spectator traces and normalized MX pointers, so this is the complete
+data branch, tensor identity on an arbitrary reference. Exact
+instrument equality gives
+\begin{equation}\label{mm:kraus-phase}
+ K_{xy}=c_{xy}\Pi_{xy},\qquad |c_{xy}|=1.
+\end{equation}
+Invert~\eqref{mm:walsh}. Orthogonality of the four projectors and
+\eqref{mm:raw-projectors} cancel the branch phases in the ratios:
+\begin{equation}\label{mm:sector-ratios}
+ U_{10}U_{00}^{\dagger}=\kappa_A P_A,\qquad
+ U_{01}U_{00}^{\dagger}=\kappa_B P_B,
+ \qquad \kappa_A,\kappa_B\in\{\pm1\}.
+\end{equation}
+For example $U_{00}=\sum_{x,y}c_{xy}\Pi_{xy}$ and
+$\eta_AU_{10}=\sum_{x,y}(-1)^x c_{xy}\Pi_{xy}$, yielding the first
+identity with $\kappa_A=\eta_A(-1)^{t_A}$. This establishes the
+sector identities for arbitrary even $n$ directly; it does not
+extend a width-four equality classification by assumption.
+
+\begin{lemma}[A middle basis change on every datum]\label{mm:middle}
+If $a_i,b_i\in\{0,\ldots,n-1\}$ are the contact layers of owners
+$A,B$ at datum $i$, then an equality history satisfies
+\begin{equation}\label{mm:separation}
+ |a_i-b_i|\ge2\qquad\text{for every }i.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Split the literal unitary ACT word on datum $i$ into $L_i$ before
+its first contact, $M_i$ between its two contacts and $R_i$ after
+its second. If $A$ contacts first, the local factors of the two
+ratios in~\eqref{mm:sector-ratios} are, respectively,
+\[
+ R_iM_i ZM_i^{\dagger}R_i^{\dagger},\qquad
+ R_i ZR_i^{\dagger}.
+\]
+If $B$ contacts first their assignments swap. Tensor-factor
+uniqueness in~\eqref{mm:sector-ratios} makes these, up to signs,
+the local factors of $P_A$ and $P_B$. Those factors anticommute.
+Thus $M_iZM_i^{\dagger}$ anticommutes with $Z$, requiring at least
+one charged basis-changing ACT between the contacts. A simultaneous
+pair violates the datum footprint. Adjacent synchronized QRCZ
+layers leave no positive interval for an ACT of duration $1/2$.
+This proves~\eqref{mm:separation} for all literal data words.
+\end{proof}
+
+\subsection{Two forced silent logical faults}
+
+\begin{proposition}[Branchwise fault identity at endpoint equality]\label{mm:fault}
+Let $H\in\mathcal M_n$ attain~\eqref{mm:value}. Number the
+contacts of owner $A$ chronologically from one through $n$, and
+let $i_{n-1},i_n$ be its last two targets. Insert the FM1 QRCZ
+fault $F_A=X_A\otimes I$ immediately after its $(n-2)$-nd contact.
+For every raw branch $(x,y)$ and arbitrary data--reference input,
+\begin{equation}\label{mm:fault-identity}
+ \begin{split}
+ \mathcal I^{F_A}_{xy}(\rho_{DR})={}&
+ (L_A\otimes I_R)(\Pi_{xy}\otimes I_R)\rho_{DR}
+ (\Pi_{xy}\otimes I_R)(L_A^{\dagger}\otimes I_R),\\
+ L_A={}&\ \pm(P_A)_{i_{n-1}}(P_A)_{i_n}.
+ \end{split}
+\end{equation}
+The residual $L_A$ is a nontrivial weight-two logical Pauli.
+The same result holds with $A,B$ exchanged. Every endpoint equality
+history therefore fails SFED.
+\end{proposition}
+
+\begin{proof}
+First, $B$ has already contacted both final $A$ targets by the
+time of their respective $A$ contacts. At $A$'s final target,
+there is no later layer and the same-layer contact is forbidden.
+At its penultimate target, the only later possibility is $B$'s
+final layer, which is adjacent and excluded by
+Lemma~\ref{mm:middle}. This uses no prescribed contact permutation.
+
+Propagate the inserted Pauli using
+\[
+ \mathrm{CZ}_{A,i}X_A=X_AZ_i\mathrm{CZ}_{A,i}.
+\]
+It creates physical $Z$ on exactly the last two $A$ targets.
+Neither target has a later two-qubit gate: its $B$ contact was
+earlier and each helper contacts it only once. Its literal data
+suffix therefore changes the propagated operator to
+$R_i ZR_i^{\dagger}$. At these $B$-first sites this is the local
+$A$-sector ratio in~\eqref{mm:sector-ratios}, hence equals
+$\pm(P_A)_i$. The data residual is precisely $L_A$ in
+\eqref{mm:fault-identity}.
+
+The surviving $X_A$ commutes with the final MX. In the branch
+with raw $x$ it contributes only the pointer eigenvalue phase.
+It flips neither raw and does not act on $B$. Summing the hidden
+labels and tracing the normalized pointers gives exactly the
+same-label CP identity~\eqref{mm:fault-identity}. In particular
+every raw branch probability is unchanged for arbitrary input,
+including entangled data--reference states. A disjoint other-owner
+QRCZ completing at the same date commutes with this record-post
+insertion, in accordance with the completion-first event semantics.
+
+Finally $L_A$ commutes with $P_A$, and commutes with $P_B$ because
+it has two local anticommutations. It is in the stabilizer
+normalizer. The three nonidentity stabilizers generated by
+\eqref{mm:task} have full support $n\ge4$, so none equals this
+weight-two Pauli. It is therefore a nonidentity logical operator.
+The subsequent ideal round has zero residual syndrome. On an
+encoded maximally entangled state with a logical reference its
+action differs from identity, establishing a silent logical fault
+for the arbitrary-code-input SFED criterion. Exchanging the owner
+names gives the second specified fault.
+\end{proof}
+
+\paragraph{Scope.}
+This is an equality obstruction on the minimum-MOVE face. The
+proof retains original raw labels, hidden refinements, real dates
+and arbitrary installed finite resources; it does not restrict
+the histories to the attaining shift-two construction. Its order
+consequence depends on endpoint saturation. With timing slack,
+additional gaps can change that consequence. Equation~\eqref{mm:value}
+itself does not compare histories with $m\ge6$, which may trade
+more visits for a shorter endpoint. Appendix~\ref{app:fixed-task}
+separately establishes the unrestricted ideal leading cost and the
+leading duration at fixed budgets $m\le4p$ for this same global
+task. Appendix~\ref{app:fixed-task-sfed} separately determines the
+reference-profile safe leading coefficient for that task. The exact safe endpoint on this four-MOVE face is the reference
+specialization of Theorems~\ref{pp:price} and~\ref{pp6:exact}. A full
+frontier over arbitrary MOVE and mode budgets, including a bounded
+additive optimal safety premium for the unrestricted growing task,
+is not determined here.
+The fault itself is a record-attached Pauli diagnostic, without
+an assumed identification with idle errors or resonator loss.

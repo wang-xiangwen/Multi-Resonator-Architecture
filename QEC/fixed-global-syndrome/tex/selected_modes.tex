@@ -1,0 +1,478 @@
+% Selected one-mode proofs from the frozen integrated v1.5 source.
+
+\section{Exact one-mode resource cells}\label{app:bu-cells}
+
+Fix exactly \(h\) placement-complement helpers and \(R\) installed
+capacity-one modes within domain \(B\) of Definition~\ref{def:domains}.
+The task, full labelled instrument, native histories and cost retain the
+contracts of Section~\ref{sec:qec} and Appendix~\ref{app:qec-native}.
+Write \(V_{h,R}\) for this cell's family infimum; an empty implementation
+set has value \(+\infty\). Unused installed modes remain part of the
+labelled graph, and a cell value is not asserted for every fixed graph.
+Put \(D=D_{\mathrm{all},Q}\), \(m=m_Q\), and \(C=m+D/3\).
+
+\subsection{The one-mode comparison}\label{bu-cell:comparison}
+
+\begin{theorem}[One-mode cell optima]\label{bu-cell:one-mode-theorem}
+The two one-mode values are attained and equal to
+\begin{equation}\label{bu-cell:one-mode-values}
+ \boxed{V_{1,1}=\frac{59}{6},\qquad V_{2,1}=\frac{29}{3}.}
+\end{equation}
+Both attaining tasks have the positive ordered checks
+\(X^{\otimes4},Z^{\otimes4}\), exact \(k=2\) and ordinary distance
+two, with data placement \((c_0,c_1,c_2,c_3)\).
+The witnesses have, respectively,
+\[
+ (m,D)=(4,35/2),\qquad (m,D)=(4,17).
+\]
+\end{theorem}
+
+\subsection{Common reductions and one-mode loads}\label{bu-cell:parents}
+
+We use the following proved interfaces of Appendix~\ref{app:bu-b},
+Sections~\ref{bu-b-arbitrary-finite-presentations-a-multihelper-physical-deletion-theorem}, \ref{bu-b-rank-one-branch-rigidity-with-all-helpers}, \ref{bu-b-one-binary-sector-per-residence-episode}, \ref{bu-b-data-versus-helper-common-span-bound}, and~\ref{bu-b-active-and-frozen-data-coordinates}.
+
+First, physical deletion of omitted QND readouts reduces every finite
+presentation to an actual signed independent sublist, on the same hardware
+and placement with unchanged moves and no greater endpoint. It preserves
+all hidden replacement refinements, every terminal helper trace bra and
+the inherited ordered rows; it is not free RREF or output parity.
+For each shortened branch the complete refined term is the compatible
+original \(c_\alpha\Pi_{\boldsymbol y}\), with the original scalar weights
+summed to recover the exact CP map. Thus a lower for all independent
+subpresentations transfers pointwise to every original implementation.
+After reduction, the list length and stabilizer rank are
+\(r=n-2\), and each listed row is nonidentity.
+
+Second, for a nonzero public target projector \(P_\chi\), exactness
+implies
+\[
+ K_{\chi,\alpha}=c_{\chi,\alpha}P_\chi
+\]
+for every complete effective Kraus operator, with at least one nonzero
+coefficient. This follows from a positive Choi sum of rank one.
+The index \(\alpha\) contains all replacement Kraus indices and all
+final helper trace bras. No selected partial hidden path is assumed
+correct by itself.
+
+Third, a residence episode lasts from IN through its matching RETURN.
+Its held owner cannot ACT. Resolving that owner's physical-Z sector
+supplies at most one binary variable for all its owned QRCZs, including
+repeated contacts and arbitrary interleavings on the other carriers.
+Let \(v\) count all episodes and \(e\) those with a data--helper contact.
+The common data-operator span for all public/hidden branches has
+dimension at most \(2^e\), so
+\begin{equation}\label{bu-cell:export}
+ e\ge r,\qquad v\ge r,\qquad q_{DH}\ge r,\qquad m=2v .
+\end{equation}
+Here \(q_{DH}\) counts data--helper QRCZs.
+For a data coordinate \(i\), let \(E_i\) count every residence episode
+containing at least one QRCZ incident to \(i\), regardless of whether that
+episode is data-owned or helper-owned. Repeating the one-sector expansion
+across the singleton cut \(i|\bar i\) gives
+\(\operatorname{OSR}_{i|\bar i}(K_{\chi,\alpha})\le2^{E_i}\)
+for each complete effective Kraus operator. For an active datum,
+choose a nonzero \(K_{\chi,\alpha}=c_{\chi,\alpha}\Pi_\chi\),
+where \(\Pi_\chi:=P_\chi\) is a nonzero target projector and
+\(c_{\chi,\alpha}\ne0\). Its singleton operator-Schmidt rank is four,
+so \(4\le2^{E_i}\) and \(E_i\ge2\). Every QRCZ incident to \(i\) crosses this singleton cut,
+but ``crossing'' does not define a narrower episode class. A frozen datum
+requires at least one contact and hence one episode. There are at least
+four active data coordinates. These statements allow ordinary-distance
+degeneracy, data owners, helper--helper processing and both helper
+memories.
+
+With a single mode, the degree constraints force every carrier to be incident on that
+mode.
+
+Let \(q\) count all QRCZs. Every move and QRCZ protects this same mode,
+so even with arbitrary disjoint local ACT overlap,
+\begin{equation}\label{bu-cell:mode-load}
+ D\ge2v+\frac32q,\qquad
+ C\ge\frac83v+\frac12q.
+\end{equation}
+Empty episodes and extra gates are included. These are simultaneous
+inequalities on one history, not sums of separately optimized minima.
+The active/frozen endpoint count in Appendix~\ref{app:bu-b} also gives
+\begin{equation}\label{bu-cell:q-basic}
+ q\ge n+1.
+\end{equation}
+In brief, if \(u\ge4\) coordinates are active, then
+\(2q_{DD}+q_{DH}\ge n+u\), and \(q_{DH}\ge n-2\).
+Consequently
+\(q_{DD}+q_{DH}\ge n+1\); helper--helper gates can only increase \(q\).
+
+\subsection{Lower bound with one helper}\label{bu-cell:one-helper-lower}
+
+For \(h=1,R=1\), equations
+\eqref{bu-cell:export}--\eqref{bu-cell:q-basic} imply
+\begin{equation}\label{bu-cell:one-helper-width}
+ C\ge\frac83(n-2)+\frac12(n+1)=\frac{19n-29}{6}.
+\end{equation}
+For widths five through eight, the respective lower bounds are
+\[
+ 11,\quad 85/6,\quad 52/3,\quad 41/2,
+\]
+all strictly greater than \(59/6\). They are only lower bounds for
+those widths, not exact width values.
+
+At \(n=4\), ordinary distance forces ranks \((1,1)\) and the full
+X/Z rows. Indeed, if one type rank were zero, all four unit vectors
+would have to belong to the other rank-two row space. If a nonzero Z
+row vanished at \(i\), the distance test
+\eqref{bu:ordinary-distance} would force the X row to be \(e_i\);
+then distinct unit vectors \(e_j\), \(j\ne i\), would all lie in the
+one-dimensional Z span. Thus both rows are \(1111\).
+Their signs only change fixed output XORs. Let
+\[
+ P_Z=Z^{\otimes4},\qquad P_X=X^{\otimes4}.
+\]
+We have \(v\ge2,q\ge5\). If \(v\ge3\), the one-mode load gives
+\[
+ C\ge\frac83\cdot3+\frac12\cdot5=\frac{21}{2}>\frac{59}{6}.
+\]
+It remains to treat \(v=2\).
+
+Every active singleton needs both episodes, and both episodes cross
+the data/helper cut by \eqref{bu-cell:export}. Hence each touches all
+four data and the helper. A helper owner needs at least four QRCZs.
+A data owner needs contacts with the other three data and a helper,
+also at least four. Therefore \(q\ge8\), independently of a star
+compiler template.
+
+\paragraph{Excluding a data owner.}
+Suppose datum \(d\) owns an episode; choose another datum \(f\) and
+cut \(\{d,f\}\) from the other two data, placing the helper on the
+complement. Choose a nonzero complete refinement
+\(K=cP_\chi\), \(c\ne0\). The target has operator-Schmidt rank four
+across this cut and intrinsic left support
+\[
+ \mathcal S=\operatorname{span}
+ \{I\otimes I,\ X\otimes X,\ Z\otimes Z,\ (XZ)\otimes(XZ)\}.
+\]
+Resolve the held sectors of both episodes. All owned CZs then become
+one-carrier factors, and every other ACT or refined helper map is local.
+Thus
+\[
+ K=\sum_{s,t\in\{0,1\}}L_{st}\otimes R_{st},
+ \qquad L_{st}=L^{(d)}_{st}\otimes L^{(f)}_{st}.
+\]
+Rank four with at most four terms forces all four terms nonzero and
+both lists independent. Applying dual functionals on the right gives
+\(L_{st}\in\mathcal S\) for every pair.
+
+A product operator in \(\mathcal S\) has a rank-one coefficient matrix
+in the one-qubit Pauli basis \((I,X,Z,XZ)\), and that matrix is
+diagonal. A nonzero rank-one diagonal matrix has exactly one nonzero
+entry. Each \(L_{st}\) is therefore an invertible matched Pauli product.
+But fixing the \(d\)-owned episode inserts a rank-one projector into
+its \(d\) factor. Multiplication by any other sector-fixed one-qubit
+factors cannot increase that rank. Every such \(L_{st}\) is singular,
+a contradiction. This includes arbitrary data ACTs, repeated contacts,
+hidden helper replacements and the terminal helper contraction.
+
+Both episodes are consequently helper-owned. All \(q\ge8\) QRCZs and
+all four move records protect that helper. Its two independent public
+labels require two MX/MZ ACTs. At least one further ACT is necessary
+before the first data-dependent read: with initial \(\lvert0\rangle\),
+CZs and Z-preserving helper actions alone give a fixed MZ or an
+input-independent MX. An initial MX used to create coherence cannot
+itself report a nontrivial independent check. All these charged records
+share the helper carrier, so
+\begin{equation}\label{bu-cell:one-helper-tail}
+ D\ge4+8\left(\frac32\right)+3\left(\frac12\right)=\frac{35}{2},
+ \qquad C\ge4+\frac{35}{6}=\frac{59}{6}.
+\end{equation}
+Together with the width and \(v\ge3\) branches, this is exhaustive over
+the entire one-helper, one-mode cell.
+
+\subsection{Lower bound with two helpers}\label{bu-cell:two-helper-lower}
+
+A stronger appearance count is useful with two helpers. Let \(E_i\)
+count episodes incident to datum \(i\), and \(t_j\) the number of
+distinct data touched by episode \(j\). Active/frozen singleton bounds
+give
+\[
+ \sum_i E_i=\sum_j t_j\ge n+4 .
+\]
+For a data--helper-crossing episode, \(t_j\le q_j\): a helper owner
+needs a gate per datum, while a data owner spends one gate on a helper,
+offsetting the owner's own appearance. A noncrossing episode has
+\(t_j\le q_j+1\). Helper--helper gates do not add touched data.
+Summing and using \(e\ge r=n-2\) yields
+\begin{equation}\label{bu-cell:appearance}
+ n+4\le q+(v-e)\le q+v-r,\qquad q\ge2n+2-v.
+\end{equation}
+No restriction to helper owners, fresh pointers or nonempty episodes
+has been made. Combining with the sole-mode load,
+\begin{equation}\label{bu-cell:two-helper-width}
+ C\ge\frac83v+\frac12(2n+2-v)
+    =\frac{13}{6}v+n+1
+    \ge\frac{19n-20}{6}.
+\end{equation}
+For \(n=5,6,7,8\) the lower bounds are
+\[
+ 25/2,\quad47/3,\quad113/6,\quad22,
+\]
+all greater than \(29/3\). At \(n=4\), the same static argument gives
+the full two rows. If \(v\ge3\), the penultimate bound in
+\eqref{bu-cell:two-helper-width} gives \(C\ge23/2\).
+If \(v=2,q\ge9\), \eqref{bu-cell:mode-load} gives
+\(C\ge59/6>29/3\). Only \(v=2,q=8\) remains.
+
+Both episodes are data--helper crossing; each datum needs both episodes.
+Each episode consequently has exactly four gates and touches all four
+data. A helper owner has exactly one gate per datum and no helper--helper
+gate; a data owner has three other-data gates and one helper gate.
+
+\paragraph{Four-product saturation.}
+Resolve the two held sectors. Every complete refined data operator has
+the form
+\[
+ K_{\chi,\alpha}=\sum_{s,t}\beta_{\chi,\alpha;st}L_{st},\qquad
+ L_{st}=\bigotimes_{i=0}^3L^{(i)}_{st}.
+\]
+The product operators \(L_{st}\) are common to every public and hidden
+helper branch: all such dependence is in scalar contractions. Every
+nonzero syndrome projector belongs to their span by complete-refinement
+rigidity. The four projectors span
+\[
+ \mathcal T=\operatorname{span}
+       \{I,X^{\otimes4},Z^{\otimes4},(XZ)^{\otimes4}\}.
+\]
+Four available directions therefore force
+\(\operatorname{span}\{L_{st}\}=\mathcal T\), with all four nonzero
+and independent. A four-fold product in this matched algebra has a
+rank-one four-index Pauli coefficient tensor supported only on diagonal
+tuples \((p,p,p,p)\). Two nonzero diagonal tuples would force a mixed
+tuple as well. Hence only one survives, so every nonzero product is a
+matched Pauli tensor, invertible on every datum. A data owner's fixed
+rank-one sector would make its local factor singular. Thus both
+residual owners are helpers, without assuming they are the same helper
+or that a particular helper writes a particular output.
+
+\paragraph{The two exterior half units.}
+The sole-mode load is now
+\[
+ 2(1+4\cdot3/2+1)=16 .
+\]
+Before the first episode its helper owner has no quantum contact and
+starts in \(\lvert0\rangle\). Without a pre-IN ACT, that episode
+supplies only its fixed Z sector and the common data span has dimension
+at most two, contradicting \(\dim\mathcal T=4\). A charged ACT must
+finish before the first IN, placing the entire mode load after time
+\(1/2\).
+
+At least one informative public read must occur on the last episode's
+owner after that episode. If the two owners coincide, an independent
+second check requires a new data contact after a first rank-one
+readout; no further contact exists after the last episode, and no
+read is allowed during it. If the owners differ, the last owner had
+no earlier data contact, since the first episode spends all four gates
+on data and has no helper--helper gate. Its early raw would therefore
+be input-independent. Both outputs cannot instead come from the first
+helper: after its first rank-one read it is a fixed pointer product
+with the conditional complement, and the other owner's episode acts
+only on that complement. Without another contact, its second read
+cannot be innovative. In both cases a required MX/MZ follows the last
+RETURN and adds another \(1/2\). This uses conditional instrument
+marginals and no-signalling; it does not erase the other helper's
+memory by assumption.
+
+Consequently, for this last residual,
+\begin{equation}\label{bu-cell:two-helper-tail}
+ D\ge\tfrac12+16+\tfrac12=17,\qquad
+ C\ge4+\frac{17}{3}=\frac{29}{3}.
+\end{equation}
+All width, episode, gate-count and owner cases have now been covered,
+including arbitrary real dates and boundary equality.
+
+\subsection{One-helper attaining history}\label{bu-cell:one-helper-witness}
+
+Use the complete mode \(r_0\) on \(c_0,\ldots,c_4\), data
+\((c_0,c_1,c_2,c_3)\), helper \(h=c_4\), and the positive full rows.
+This has exact \(k=2,d=2\) by the admission check in
+Section~\ref{bu-b-task-hardware-placement-and-admission}. All data stay at their own anchors.
+For \(i=0,1,2,3\), let \(Z_i\) name the first QRCZ to \(c_i\)
+and \(W_i\) the second. These are occurrence names; each actual
+QRCZ has held/local/mode arguments \((h,c_i,r_0)\).
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Interval & Native record\\
+\midrule
+\([0,1/2)\) & \(H(h)\)\\
+\([1/2,3/2)\) & \(\mathrm{IN}(h,r_0)\)\\
+\([3/2+3i/2,\,3+3i/2)\), \(0\le i\le3\)& \(Z_i\)\\
+\([15/2,17/2)\)& \(\mathrm{RETURN}(h,r_0)\)\\
+\([17/2,9)\)& \(\mathrm{MX}(h)\to z\)\\
+\([9,10)\)& \(\mathrm{IN}(h,r_0)\)\\
+\([10+3i/2,\,23/2+3i/2)\), \(0\le i\le3\)& \(W_i\)\\
+\([16,17)\)& \(\mathrm{RETURN}(h,r_0)\)\\
+\([17,35/2)\)& \(\mathrm{MX}(h)\to x\)\\
+\bottomrule
+\end{tabular}
+\caption{Complete helper/mode chain for \(V_{1,1}=59/6\).
+Each indexed row represents the four records \(i=0,1,2,3\).
+The sixteen local data ACTs are specified in the text.}
+\label{bu-cell:one-helper-schedule}
+\end{table}
+
+Immediately after \(Z_i\) completes at
+\(\tau_i=3+3i/2\), apply \(S(c_i)\) on
+\([\tau_i,\tau_i+1/2)\), then \(H(c_i)\) on
+\([\tau_i+1/2,\tau_i+1)\). After \(W_i\) completes at
+\(\upsilon_i=23/2+3i/2\), apply \(Y_-(c_i)\) and then \(S(c_i)\)
+on the corresponding successive half-unit intervals. The last first
+pair ends at \(17/2\); the last second pair ends at \(17\).
+They overlap only later contacts on other data or helper RETURN.
+
+The entire \(G_Q\) is specified as follows. Take the helper
+computational chain
+\[
+ H(h)<Z_0<Z_1<Z_2<Z_3<\mathrm{MX}_z
+       <W_0<W_1<W_2<W_3<\mathrm{MX}_x
+\]
+and each data chain
+\[
+ Z_i<S_i<H_i<W_i<(Y_-)_i<S'_i .
+\]
+Also put every \(H_i<\mathrm{MX}_z\) and every
+\(S'_i<\mathrm{MX}_x\). The DAG is the union of these edges;
+the displayed times respect it and give total carrier reachability.
+No operation uses a raw bit as a classical input. Each of the two MX operations writes
+its own output bit. Bind
+\(X{:}0\leftarrow x\), \(Z{:}0\leftarrow z\), XOR zero.
+There are 27 bound computational occurrences and four auxiliary move
+records, 31 records in total.
+
+Every helper ACT follows its return or precedes its IN, every datum
+is local, and every held/local pair is incident to \(r_0\).
+Concurrent pairs have disjoint full carrier/\allowbreak{}anchor/\allowbreak{}mode/\allowbreak{}occurrence/\allowbreak{}raw
+footprints. Exact ties use completions before starts: in particular
+the last data frame and helper return finish before each MX.
+Both episodes return to \(a_h\); at \(35/2\) all occurrences and raws
+are complete, all carriers are at their same anchors and all transient
+ownership state is empty with \(r_0\) ready-empty and frame \(F_0\).
+
+For completeness, the instrument algebra is
+\[
+ V(P)=\lvert0\rangle\langle0\rvert_h\otimes I+
+       \lvert1\rangle\langle1\rvert_h\otimes P,\qquad
+ \langle\chi_b|V(P)|\chi_a\rangle
+      =\Pi_P(a\oplus b).
+\]
+The initial H prepares \(\chi_0\). With
+\(U=(HS)^{\otimes4}\), first-phase local frames commute only past
+contacts on other data, giving retained pointer and data operator
+\(\lvert\chi_z\rangle_h U\Pi_{P_Z}(z)\).
+The second local pair has matrix
+\(S(ZH)=S^\dagger H=(HS)^\dagger\). Hence
+\[
+ K_{xz}=U^\dagger\Pi_{P_Z}(z\oplus x)U\Pi_{P_Z}(z)
+       =\Pi_{P_ZP_X}(z\oplus x)\Pi_{P_Z}(z)
+       =\Pi_{P_X}(x)\Pi_{P_Z}(z).
+\]
+We used \(U^\dagger P_ZU=(-Y)^{\otimes4}=P_ZP_X\).
+The XOR is carried by the retained quantum pointer, not by an
+unpermitted public parity map. There is no PREP/RESET hidden index.
+The last MX leaves normalized pointer \(\chi_x\); its terminal trace
+therefore gives exactly
+\((\Pi_{xz}\otimes I_{\mathrm{Ref}})\rho
+(\Pi_{xz}\otimes I_{\mathrm{Ref}})\) for every input and raw pair.
+All probabilities, including input-supported zero branches, follow
+without normalization. Four moves and the last read completion give
+\(m=4,D=35/2,C=59/6\), attaining \eqref{bu-cell:one-helper-tail}.
+
+\subsection{Two-helper attaining history}\label{bu-cell:two-helper-witness}
+
+Use the complete mode on \(c_0,\ldots,c_5\), with data
+\((c_0,c_1,c_2,c_3)\), helpers \(h_X=c_4,h_Z=c_5\), and the same
+positive full rows. The graph is simple, connected, and has carrier
+degree one and mode degree six. Both helpers start in product zero.
+Table~\ref{bu-cell:two-helper-schedule} lists all mode/helper records.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Interval & Native record(s)\\
+\midrule
+\([0,1/2)\)& \(\mathrm{PREP}_X(h_X),\mathrm{PREP}_X(h_Z)\);
+                  \(H(c_i)\), \(0\le i\le3\)\\
+\([1/2,3/2)\)& \(\mathrm{IN}(h_X,r_0)\)\\
+\([3/2+3i/2,\,3+3i/2)\), \(0\le i\le3\)&
+                    \(\mathrm{QRCZ}(h_X,c_i,r_0)\)\\
+\([15/2,17/2)\)& \(\mathrm{RETURN}(h_X,r_0)\)\\
+\([17/2,9)\)& \(\mathrm{MX}(h_X)\to x\)\\
+\([17/2,19/2)\)& \(\mathrm{IN}(h_Z,r_0)\)\\
+\([19/2+3i/2,\,11+3i/2)\), \(0\le i\le3\)&
+                    \(\mathrm{QRCZ}(h_Z,c_i,r_0)\)\\
+\([31/2,33/2)\)& \(\mathrm{RETURN}(h_Z,r_0)\)\\
+\([33/2,17)\)& \(\mathrm{MX}(h_Z)\to z\)\\
+\bottomrule
+\end{tabular}
+\caption{A native \(C=29/3\) history in the two-helper, one-mode cell.
+The first MX overlaps the second IN on disjoint full footprints.
+The four local post-Hs are specified below.}
+\label{bu-cell:two-helper-schedule}
+\end{table}
+
+After its first contact completes at \(\tau_i=3+3i/2\), datum \(c_i\)
+has a local post-H on \([\tau_i,\tau_i+1/2)\). Each is disjoint from
+the later first-block contacts or RETURN; the last finishes at \(8\).
+There are twenty computational occurrences: two preparations, eight
+data-Hs, eight QRCZs and two MXs, plus four auxiliary moves.
+The predecessor graph contains each data chain
+\[
+ H_i^{\rm pre}<Q_i^X<H_i^{\rm post}<Q_i^Z,
+\]
+the helper chains
+\[
+ \begin{aligned}
+ &\mathrm{PREP}_X(h_X)<Q_0^X<Q_1^X<Q_2^X<Q_3^X<\mathrm{MX}_x,\\
+ &\mathrm{PREP}_X(h_Z)<Q_0^Z<Q_1^Z<Q_2^Z<Q_3^Z<\mathrm{MX}_z,
+ \end{aligned}
+\]
+the barrier \(H_i^{\rm post}<\mathrm{MX}_x\) for each \(i\),
+and \(\mathrm{MX}_x<Q_0^Z\).
+This specifies an acyclic complete \(G_Q\) and carrier-wise order.
+No operation uses an earlier measurement result as a classical input. The two reads
+supply $X{:}0=x$ and $Z{:}0=z$ with zero XOR masks.
+
+At \(17/2\), RETURN has completed and releases the mode before either
+new start. MX on \(h_X\) protects its own carrier, anchor, occurrence
+and raw; IN on \(h_Z\) protects a different carrier/anchor and the
+released mode. Neither start supplies the other's guard. The first
+Z-block QRCZ starts at \(19/2\), after both its IN and its declared
+MX predecessor. All helper ACTs are local, mode occupancy is serial,
+and local post-Hs protect different carriers from concurrent contacts.
+At \(17\), all 24 records, occurrences and raws are complete, both
+helpers are at their own anchors, the mode is ready-empty, temporary
+ownership state is cleared and \(F_0\) is unchanged.
+
+For one full fanout,
+\[
+ \left\langle b_X\left|
+       \prod_i\mathrm{CZ}_{h,c_i}\right|+\right\rangle
+       =\Pi_{P_Z}(b).
+\]
+The first helper's pre/post data-Hs therefore implement
+\(\Pi_{P_X}(x)\); moving a post-H past later first-block contacts
+uses disjoint data operands only. The second helper implements
+\(\Pi_{P_Z}(z)\). The two full checks commute, so their complete
+data operator is
+\[
+ K_{xz}=\Pi_{P_Z}(z)\Pi_{P_X}(x)=\Pi_{xz}.
+\]
+Summing both PREP hidden indices on the specified product-zero input
+prepares product \(\lvert+,+\rangle\); it is not postselection.
+Both MXs retain normalized pointers, and both terminal helper traces
+contribute one. Tensoring the reference identity gives every exact
+subnormalized branch, including zero-support inputs, with no parity,
+feedback, hidden readout or freshness assumption. The four moves and
+endpoint read give \(m=4,D=17,C=29/3\), attaining
+\eqref{bu-cell:two-helper-tail} and completing the proof of
+Theorem~\ref{bu-cell:one-mode-theorem}.

@@ -1,0 +1,673 @@
+\begin{abstract}
+We measure the two global Pauli checks \(X^{\otimes n}\) and \(Z^{\otimes n}\)
+on an even number \(n\ge4\) of data qubits using capacity-one resonators. A round
+returns two actual readout bits without feedback and implements the projected
+data states and outcome probabilities on arbitrary data--reference inputs.
+We minimize MOVE count plus \(\lambda>0\) times completion time. The
+single-fault diagnostic credits a changed output bit or a residual syndrome
+revealed by a subsequent ideal test.
+
+At fixed positive operation durations, when the finite hardware may grow with
+\(n\), the ideal and diagnostic optima both have cost
+\(4\sqrt{\lambda bn}+\Theta(\log n)\), where \(b\) is the controlled-\(Z\) duration.
+When all local operations share a duration, the two optima also share the
+logarithmic coefficient. The additional cost of the diagnostic therefore
+stays bounded as the check width grows.
+
+With four MOVEs and two resonators, the diagnostic adds exactly two
+local-unitary durations at even widths other than six under timing
+conditions that allow long readout. At width six, four expressions
+determine the minimum on a narrower timing domain. One branch uses an
+unmeasured local ancilla. We also derive bounds with fixed MOVE or
+resonator budgets and with a cost for each installed resonator.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{prx:sec-introduction}
+
+A resonator can hold one qubit state while it mediates a sequence of
+controlled-$Z$ gates. The scheduler can shorten this window by loading
+additional states and distributing the contacts across more resonators.
+We study this trade-off for
+the ordered task $T_n=(X^{\otimes n},Z^{\otimes n})$ at even $n\ge4$.
+A correct round supplies two actual readout bits and the corresponding
+projected state for every data--reference input. We charge one unit per
+entry or return MOVE and $\lambda>0$ per unit of completion time $D$,
+including the last readout. For code-space inputs the diagnostic accepts
+detection by a changed readout or by a residual syndrome revealed in a
+subsequent ideal test. The timed round ends before that test.
+
+First allow the finite hardware, connectivity, and number of MOVEs to vary with
+$n$. The shared product bound $m(D-L+b)\ge4bn$ relates the MOVE count $m$ to
+the CZ duration $b$ and the combined entry and return time $L$~\cite{companionsingle}.
+It gives the leading cost $4\sqrt{\lambda bn}$. Two coherent trees attain
+this term by sharing each root's control across groups of data qubits.
+After the contacts, they uncompute the copied controls and measure only
+the two roots. Propagating the controls and bringing their information back
+to the readouts also costs logarithmic time.
+When local operations have a common duration, propagation toward the data and
+back toward the readouts fixes its coefficient for both the ideal and diagnostic
+optima. Their weighted cost difference is therefore bounded as the width grows
+(Theorem~\ref{prx:thm-bounded-diagnostic-premium}).
+
+Next fix the MOVE count at its minimum of four and install two resonators.
+Under the timing conditions of Sec.~\ref{prx:sec-prices}, the diagnostic
+increases the shortest completion time by twice the duration of a local unitary
+for every even $n\ge4$ other than six. At width six, four branches give the
+optimum on a narrower timing domain. One branch uses a third, unmeasured
+ancilla to mediate a coherent phase at its anchor. Each comparison allows all
+admitted finite choices of ancillas, connections, native operations, and start
+times within the stated hardware budget. The corresponding one-resonator price
+is due to Ref.~\cite{companionsingle}.
+
+Superconducting qubit--resonator star architectures use a shared resonator
+to mediate interactions~\cite{renger2026,vigneau2025}, following early
+demonstrations of resonator-bus coupling~\cite{majer2007,sillanpaa2007}.
+Vigneau et al.\ identify a resident bit flip that can spread to an undetected
+logical error and discuss an additional flag qubit~\cite[App.~K]{vigneau2025}.
+They also simulate star, flag-star, and superdense extraction circuits at
+check weights 4, 6, 8, and 10~\cite[App.~L]{vigneau2025}. Mutual flagging
+appears in Iceberg circuits~\cite{self2024} and parallel syndrome
+extraction~\cite{reichardt2021}. Superdense circuits collect overlapping
+$X$ and $Z$ checks in a Bell pair of ancillas~\cite{gidneyjones2023}.
+Other flag constructions detect dangerous propagated faults under different
+ancilla and connectivity constraints~\cite{chaoreichardt2018,chamberlandbeverland2018,ankermarvian2024,laoalmudever2020}.
+
+Verified cat states have long been used for syndrome extraction~\cite{shor1996ft}.
+Our construction uses coherent fanout, a primitive of parallel and shallow
+quantum circuits~\cite{moorenilsson1998,hoyerspalek2005}. Its depth depends on
+the gate set and ancillas~\cite{fang2006fanout} and, on nearest-neighbor grids,
+on access to a classical controller~\cite{rosenbaum2013}. Here each edge of a
+copy tree requires scheduled native operations, and the two roots must supply
+the complete public measurement record.
+
+Connectivity and crossing checks give lower bounds for syndrome extraction
+circuits~\cite{delfosse2021}. Related bounds quantify the long-range
+interactions of high-performance codes~\cite{baspinkrishna2022} and the qubit
+overhead of geometrically local recovery~\cite{baspinfawzishayeghi2023}.
+Approaches to realizing nonlocal checks include layered planar
+connectivity~\cite{tremblay2022,bravyi2024bb}, lattice surgery~\cite{horsman2012},
+and reconfigurable atom arrays~\cite{xu2024arrays}. Circuit compilers optimize
+a supplied circuit or a specified synthesis domain~\cite{li2019sabre,tan2020olsq,hopf2026,zhang2026,mazzetti2026,jin2026}.
+Our lower bounds range over every admitted computation that realizes the same
+labelled measurement instrument.
+
+Bipartite resource measures include the Schmidt strength and the communication
+and entanglement costs of nonlocal gates~\cite{nielsen2003strength,eisert2000nonlocal}.
+For measurements, existing results address localizability~\cite{beckman2001causal},
+the entanglement needed to reproduce outcome probabilities~\cite{bandyopadhyay2009},
+and heralded projective measurements with an entangled meter~\cite{brodutchcohen2016}.
+With free local processing, Chu's stabilizer cut quantity $\chi_U$ gives
+optimal costs of $\chi_U$ Bell pairs, $\chi_U$ crossing CNOTs, or
+$\lceil\chi_U/2\rceil$ arbitrary crossing two-qubit instruments, in the
+respective comparison classes~\cite[Theorem~3.8]{chu2026}. At a singleton cut
+of $T_n$, $\chi_U=2$ and the conditional projector has operator Schmidt rank
+four. In our native model a crossing residence episode supplies at most one
+binary sector. Charging the time it occupies gives the duration bound in
+Eq.~\eqref{prx:eq-cut-capacity}.
+
+Section~\ref{prx:sec-model} defines the task, native costs, and diagnostic.
+Section~\ref{prx:sec-mechanisms} gives the lower bounds used in
+Sec.~\ref{prx:sec-fixed-task} to compare ideal and diagnostic costs as $n$
+grows. Sections~\ref{prx:sec-prices} and~\ref{b:sec-endpoint} fix the MOVE
+count at four, characterize the endpoint, and identify the faults forced
+at ideal equality. Section~\ref{prx:sec-devices} compares the timing
+conditions with device data and reports the finite checks.
+Table~\ref{b:tab-appendix-guide} gives the proof routes.
+
+\section{Native model and measurement contract}
+\label{prx:sec-model}\label{sec:qec}\label{bu:domains}
+
+\subsection{Complete instrument and two-output task}
+An ordered task is a finite list of commuting signed Hermitian Pauli
+checks $\mathbf S=(S_1,\ldots,S_\ell)$ whose generated group excludes
+$-I$. Write $r$ for its stabilizer rank,
+$k_{\rm code}=n-r$ for its logical dimension in qubits and $d$ for
+ordinary Pauli distance~\cite{gottesman}. The prescribed instrument is
+\begin{equation}\label{prx:eq-instrument}
+ \Pi_z=\prod_{j=1}^{\ell}\frac{I+(-1)^{z_j}S_j}{2},\qquad
+ \mathcal E(\rho)=\sum_z\Pi_z\rho\Pi_z\otimes|z\rangle\langle z|.
+\end{equation}
+For every public string $z$, the implemented map must give the prescribed subnormalized
+state on every data--reference input~\cite{davieslewis,ozawa1984}. The public map sums
+over hidden preparation outcomes and traces out the terminal ancillas. This equality
+includes zero branches. Signs, order, dependent or repeated rows, and
+positive identity rows belong to the task presentation.
+
+Every native read writes one fresh raw bit. A fixed permutation assigns the raw bits to labels, with a fixed XOR mask on each
+assigned bit:
+\begin{equation}\label{prx:eq-binding}
+ z_j=r^{\rm raw}_{\pi(j)}\oplus\epsilon_j.
+\end{equation}
+This single-round interface has no feedback or parity decoder combining
+raw bits. For $T_n$ there are exactly two actual reads.
+All resource optima in this paper use this single-round interface
+unless an explicitly enlarged ideal interface is stated. The global code of $T_n$ is $[[n,n-2,2]]$ for even $n\ge4$.
+
+Its four-qubit member underlies proposed small fault-tolerance
+experiments~\cite{gottesman2016small}. Linke et al.\ demonstrated fault-tolerant error
+detection~\cite{linke2017}, and Takita et al.\ demonstrated fault-tolerant state
+preparation~\cite{takita2017}. The reference-profile family comparisons
+below retain the broader literal-presentation domain as stated there.
+
+\subsection{Native operations and costs}
+Each carrier is a persistent qubit with a fixed data or ancilla role
+and a private anchor. Ancillas start in product zero. A resonator
+hosts at most one carrier, the episode owner, and contributes no
+additional persistent factor in this operating abstraction.
+An IN operation moves a carrier from its anchor into an incident resonator that is empty
+and ready. The anchor stays reserved until RETURN brings the carrier back. Both MOVEs
+preserve the carrier's quantum state. A QRCZ applies CZ between the held owner and a
+distinct anchor-local carrier incident to the same resonator.
+An owner cannot undergo a local ACT while held or serve as the local
+operand of another QRCZ. Data--data and ancilla--ancilla contacts are
+admitted when these guards hold.
+
+Anchor-local data ACTs are unitary decorations
+$H,S,X,Z,Y_+=HZ,Y_-=ZH$; the last two names denote those matrices,
+not Pauli Y. Ancillas additionally admit zero/plus replacement and
+QND MX/MZ. A replacement sums all private Kraus indices. A read
+retains its pointer qubit and writes a raw bit. A finite directed acyclic graph (DAG) specifies the computational operations. Each ACT
+or QRCZ executes a distinct vertex, and the vertices on any one carrier are totally
+ordered. IN and RETURN are
+the only auxiliary records. Every basis change and preparation is
+therefore an actual paid operation.
+
+Records occupy positive half-open intervals and protect their full
+carrier, anchor, resonator, occurrence and raw footprints. Compatible
+completions precede simultaneous new starts. Quantum maps act at
+completion. At completion, all prescribed operations have finished, every required measurement bit
+is available, and all carriers are back at their anchors with the resonators empty. All ancillas are then
+traced, without a final-zero requirement. Full native semantics are
+given in Appendix~\ref{app:qec-native} and summarized in
+Fig.~\ref{fig:star-model}.
+
+\input{fig_star.tex}
+
+Unitary ACT, PREP$_X$, MX/MZ, CZ, IN and RETURN have respective
+positive durations $a_u,p_x,a_r,b,\iota,\varrho$. Zero replacements
+have their own fixed positive durations. Define
+\begin{equation}\label{prx:eq-price-notation}
+ a_{\rm init}=\min(a_u,p_x),\qquad L=\iota+\varrho,\qquad C_\lambda=m+\lambda D.
+\end{equation}
+Starting from $|0\rangle$, either H or PREP$_X$ attains $a_{\rm init}$, according to
+which operation is faster. Each complete episode pays two MOVEs, so $m=2V$.
+$D$ is the last completion time with leading idle removed.
+Installed carriers, edges and resonators are unpriced in the main
+results. Hardware is finite at each width and may depend on $n$.
+For a fixed installed-mode budget, incidence and local ancilla count
+remain optimized. This distinction is essential to the third-ancilla
+six-data attainer.
+
+\begin{table}[t]
+\caption{Principal notation. In proofs, an ancilla is also called a
+helper and a resonator a mode; these refer to the same native roles.}
+\label{prx:tab-notation}
+\begin{ruledtabular}
+\begin{tabular}{p{.18\columnwidth}p{.69\columnwidth}}
+Symbol & Meaning\\\hline
+$m,\ V$ & MOVE count; complete episode count $m/2$\\
+$D,\ q$ & Completion time; actual CZ contact count\\
+$R$ & Installed resonator budget\\
+$a_u,p_x,a_r$ & Unitary, plus-preparation, readout durations\\
+$b=\delta_Q$ & CZ duration (native QRCZ)\\
+$\iota,\varrho,L$ & Entry, return and their sum\\
+$a_{\rm init}$ & Minimum time to create coherence from $|0\rangle$\\
+$p,\lambda$ & Nodes per tree; weight per unit of time\\
+$T_n$ & Positive ordered $(X^{\otimes n},Z^{\otimes n})$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Single-round single-fault diagnostic}\label{prx:sec-diagnostic}
+Spacetime stabilizer codes formulate the correction of faults in a
+Clifford circuit as a decoding problem for a stabilizer
+code~\cite{delfossepaetznick2023}.
+
+In our single-fault model (FM1), exactly one fault occurs. It is a nonidentity
+one-carrier Pauli after ACT, IN, or RETURN, one of the fifteen nonidentity Pauli pairs
+after QRCZ, or a flip of one measurement bit. A Pauli after MX/MZ is distinct from a raw flip
+and acts on the retained measured qubit. Ideal exactness is required
+on arbitrary physical inputs. We test single-fault error detection (SFED) on every code-space input, including inputs
+entangled with a reference.
+
+Let $P$ be the code projector and $r_0$ its required raw string.
+A changed raw is detected. If the output bits are unchanged, we credit a nonzero residual syndrome to a subsequent
+ideal syndrome test. Every remaining accepted faulty channel must satisfy
+\begin{equation}\label{prx:eq-sfed}
+ (P\otimes I_{\rm Ref})\mathcal I^f_{r_0}(\rho)
+ (P\otimes I_{\rm Ref})=p_f\rho,\qquad p_f\ge0,
+\end{equation}
+with $p_f$ independent of the encoded state. An accepted logical
+Pauli violates this condition; a stabilizer residual is harmless.
+Appendix~\ref{sf:definition} gives the channel definition.
+
+The record model also represents an isolated Pauli on a resident
+state during an operation-free held gap. If its preceding touching
+record ends at $\tau$, every intervening map acts on other factors
+and commutes with that Pauli. Moving the insertion to immediately
+after $\tau$ preserves all refined channels, raw probabilities and
+charges. This includes the held-state hook mechanism discussed in
+Ref.~\cite{vigneau2025}, within the completion-map model. It does not
+identify a fault inside a primitive with a record-post fault.
+The steady criterion $\mathrm{SFED}_{\rm str}$ in the companion
+manuscript~\cite{companionsteady} requires detection from actual native records
+or a physically trivial action with compatible memory by a specified deadline.
+Reference~\cite{companionmaintenance} treats continuous check-energy
+maintenance under an explicit noise model.
+
+\section{Two lower-bound mechanisms}\label{prx:sec-mechanisms}\label{sec:universal}
+
+The bounds compare complete real-date histories, including data owners,
+repeated contacts, hidden replacement outcomes and terminal traces.
+For the code-family conclusions we retain $k_{\rm code}\ge1$ and ordinary
+distance $d\ge2$; the fixed task $T_n$ satisfies these conditions.
+
+\subsection{Shared span and row reduction}
+
+For a complete Kraus refinement with public output $z$,
+equality of the target instrument gives
+\begin{equation}\label{prx:eq-choi-ray}
+ \sum_\alpha |K_{z,\alpha}\rangle\!\rangle
+ \langle\!\langle K_{z,\alpha}|
+ =|\Pi_z\rangle\!\rangle\langle\!\langle\Pi_z|.
+\end{equation}
+For a fixed data-side operation sequence, a rank-$r$ presentation requires at least $r$ episodes containing a data--helper contact (Lemma~1 of Ref.~\cite{companionsingle}). For $T_n$,
+it follows that $m\ge4$. The companion's row reduction (Lemma 4)
+keeps actual signed row positions and their raw bindings; it is
+an ideal-instrument reduction. Our finite-feedback extension has
+its own complete-path lower bound in
+Appendix~\ref{prx:sec-adaptive}.
+
+\subsection{Local demand and protected time}
+
+The singleton and active-core bounds of Ref.~\cite{companionsingle}
+(Lemmas 5--6) apply to the finite stabilizer tasks with
+$k_{\rm code}\ge1$ and $d\ge2$ considered here. Write $u,f$ for
+the counts of non-frozen and frozen data, where a frozen datum has
+a weight-one stabilizer. For every nonzero syndrome projector, the operator Schmidt rank (OSR) across the cut
+separating a non-frozen datum \(i\) from the remaining data is four.
+\begin{equation}\label{prx:eq-singleton}
+ \operatorname{OSR}_{i\mid\bar i}(\Pi_z)=4.
+\end{equation}
+Proposition 2 of that work gives the corresponding contact and
+product laws, in terms of the number $V=m/2$ of complete episodes,
+including empty episodes:
+\begin{align}
+ q&\ge2u+f-V,\label{prx:eq-contact-demand}\\
+ m(D-L+b)&\ge2(2u+f)b.\label{prx:eq-product}
+\end{align}
+For $T_n$ we have $u=n$, $f=0$ and $r=2$. The same proposition
+counts the episodes containing a data--ancilla contact and gives
+$q\ge2n+2-V$. Combining this with $V(D-L)\ge bq$ gives the
+finite-width bound $m(D-L+b)\ge4b(n+1)$ for this exact task.
+If the history uses at most $R$
+hosting resonators, summing the protected episode spans also gives
+$RD\ge VL+bq$. For $T_n$ this also gives $D\ge b(n+1)/R$ (Corollary~\ref{ft:priced-fixed}). Both inequalities hold for the same execution history. We use the product bound for the
+leading cost and the hosting bound when the number of available resonators is fixed. Some of the finite-size arguments use the local forms in
+Appendix~\ref{app:proof-toolbox}.
+
+The same episode count can be localized to a fixed hardware cut.
+Assign every persistent carrier, including every ancilla, to one
+side of $\mathcal L\sqcup\mathcal R$, and let $U$ be its left data.
+Write $\chi_U=r-r_U-r_{\bar U}$, where $r_U$ is the rank of the
+stabilizer subgroup supported entirely on $U$. Let $R_\times$ be the set of modes whose
+declared neighbourhood meets both carrier sides. Then, if
+$|R_\times|>0$,
+\begin{equation}\label{prx:eq-cut-capacity}
+ D\ge(L+b)\left\lceil\frac{\chi_U}{|R_\times|}\right\rceil.
+\end{equation}
+If $R_\times$ is empty and $\chi_U>0$, no correct history exists.
+The cut is on persistent quantum factors; it does not follow moving
+locations or assign a quantum factor to a mode. The proof is the
+episode cut demand followed by capacity-one span accounting
+(Corollary~\ref{gr:cross-mode}). This can expose a bottleneck hidden
+by the total installed mode count, as illustrated by the fixed-incidence family in Appendix~\ref{gr:shared-bus}.
+
+\section{The fixed global task beyond minimum movement}\label{prx:sec-scaling}
+\label{prx:sec-fixed-task}
+
+For each even $n\ge4$, keep precisely the positive ordered task
+$T_n=(X^{\otimes n},Z^{\otimes n})$. Let $C_\lambda^\star(T_n)$
+be the infimum over all complete correct histories for this task,
+with arbitrary finite hardware and no MOVE cap. Its stabilizer rank
+and number of public outputs stay two as $n$ grows. Equality of the
+instrument still holds on every physical data--reference input.
+
+\begin{theorem}[Fixed global task at the universal leading cost]
+\label{prx:thm-fixed-task}
+For every fixed positive primitive duration profile and $\lambda>0$,
+as even $n\to\infty$,
+\begin{equation}\label{prx:eq-fixed-task}
+ C_\lambda^\star(T_n)=4\sqrt{\lambda bn}+\Theta(\log n).
+\end{equation}
+The matching construction uses $\Theta(\sqrt n)$ installed modes and
+as many helpers. Exactly two native raws bind to the two global labels
+without an intermediate parity decoder or postselection.
+\end{theorem}
+
+The lower specializes the shared product law to $u=n$ and $f=0$:
+$m(D-L+b)\ge4bn$. Thus
+$C_\lambda\ge4\sqrt{\lambda bn}+\lambda(L-b)$ for every history
+of this fixed task. For the upper bound, we copy the two coherent root controls down separate binary trees.
+Each node controls the contacts on its data chunk. Reversing the copy operations
+restores the intermediate helpers to zero, so only the roots need to be measured. For $p$ nodes per tree,
+$m=4p$ and $D\le bn/p+O(\log p)+O(1)$, with profile-dependent
+constants uniform in the feasible range. Choosing
+$p\sim\tfrac12\sqrt{\lambda bn}$ matches the leading lower.
+Appendix~\ref{app:fixed-task} supplies the actual calendars, guards,
+and complete-instrument proof.
+
+For this full-support task an additional all-history refinement
+distinguishes helpers that have undergone a coherence-producing ACT
+before entry and accounts for external contacts of data owners.
+Corollary~\ref{ft:refined-cost-cor} gives
+\begin{equation}\label{prx:eq-refined-fixed-lower}
+ C_\lambda^\star(T_n)\ge
+ \min\{2n,\,4\sqrt{\lambda bn}+\lambda L\}.
+\end{equation}
+Thus, for each fixed common-ACT profile and $\lambda$, all sufficiently large
+even $n$ have remainder at least $\lambda L$. The exact statement
+uses $m(D-L)\ge4bn$ when $D\ge L+2b$ and $m\ge2n$ otherwise;
+it imposes no tree or single-episode restriction on competitors.
+This refinement improves the finite-width lower bound. Appendix~\ref{app:fixed-task-log}
+bounds the growing correction by tracing both readouts back through the same history. For every fixed positive profile and
+$\lambda$, all sufficiently large even $n$ also satisfy
+$C_\lambda^\star(T_n)\ge4\sqrt{\lambda bn}
++\tfrac{\lambda b}{2}\log_2(\lambda bn)+\lambda\iota-6\lambda b$
+(Theorem~\ref{ft:log-remainder}). Each datum needs two effective
+residence episodes in the backward cone of the two reads, and the cone
+entering the last $\tau$ before $D$ at most doubles per CZ duration, so
+this gives a logarithmic lower correction even when the ACT durations
+differ. Theorem~\ref{prx:thm-bounded-diagnostic-premium} sharpens it for a
+common ACT duration using a constraint on the beginning of the history.
+
+Appendix~\ref{b:secondary-resources} and Corollary~\ref{ft:priced-fixed}
+give the fixed-MOVE-budget and installed-mode consequences in their
+respective resource domains.
+
+Now restrict the same history set to those satisfying the original
+FM1/SFED criterion and denote its cost infimum by
+$C_{\lambda,\rm SFED}^\star(T_n)$. The ideal instrument is still
+required on arbitrary physical data--reference inputs; only the
+additional diagnostic uses the global code-input promise.
+\begin{theorem}[Safety at the same fixed-task leading cost]
+\label{prx:thm-fixed-safe}
+For every fixed positive duration profile and $\lambda>0$, as even
+$n\to\infty$,
+\begin{equation}\label{prx:eq-fixed-safe}
+ C_{\lambda,\rm SFED}^\star(T_n)
+ =4\sqrt{\lambda bn}+\Theta(\log n).
+\end{equation}
+The matching construction uses $\Theta(\sqrt n)$ installed modes and
+as many helpers, and exactly two actual raws bind to the two global
+labels. H, preparation and readout may have different fixed positive
+durations.
+\end{theorem}
+
+For this construction, each of the two trees has an odd number \(p\) of nodes. Every
+helper enters and returns once, for a total of \(4p\) MOVEs. With a common ACT duration $a$,
+\begin{align}\label{prx:eq-safe-symbolic-calendar}
+ D\le{}&bn/p+(8a+4b+2\iota+\varrho)\lfloor\log_2p\rfloor
+          \nonumber\\
+       &+7a+L+4b.
+\end{align}
+For separate H, PREP$_X$ and MX durations replace $a$ in this
+upper by their maximum $A$. Each actual ACT completes within its
+allocated $A$ slot, leaving identity idle slack. Per-carrier quantum
+words and every record-post FM1 cut are preserved. The lower uses
+the ACT-price-independent product law; this padding does not extend
+the refined coherence-charge lower to arbitrary split prices.
+Each node receives a data chunk whose width parity and contact-order
+phase form a two-bit charge. The two charge components identify copy faults that change an output bit or produce a
+nonzero residual syndrome. A separate suffix argument covers faults at the data
+contacts. Only the two roots are read. All terminal
+helpers, including measured pointers, retain the original trace
+contract. Choosing $p=\tfrac12\sqrt{\lambda bn}+O(1)$ proves the
+upper; the ideal all-history lower applies to the safe subset.
+Appendix~\ref{app:fixed-task-sfed} supplies the full calendar,
+instrument and actual-record fault proof.
+
+The order of the logarithmic corrections leaves their difference undetermined.
+We now compare the coefficients for the two classes at the same native prices.
+
+\subsection{Common logarithmic coefficient and bounded diagnostic premium}
+
+Use a common duration $a$ for the ACT palette, contact duration $b$,
+entry and return times $\iota,\varrho$, and a time price $\lambda$.
+These parameters are strictly positive and fixed while $n$ grows.
+For $u=\iota,\varrho$ let $r_u$ be the unique positive solution of
+\begin{equation}\label{prx:eq-directional-tree-rate}
+ e^{-r_u b}+e^{-r_u(b+a+u)}=1,\qquad
+ S=r_\iota^{-1}+r_\varrho^{-1}.
+\end{equation}
+Use the same ideal and SFED history sets as above, with
+$\Delta_\lambda(n)=
+C_{\lambda,\rm SFED}^\star(T_n)-C_\lambda^\star(T_n)$.
+
+\begin{theorem}[Common logarithmic cost and bounded diagnostic premium]
+\label{prx:thm-bounded-diagnostic-premium}
+For $s=\sqrt{\lambda bn}$ and even $n\to\infty$,
+\begin{align}
+ C_\lambda^\star(T_n)&=4s+\lambda S\ln s+O(1),\notag\\
+ C_{\lambda,\rm SFED}^\star(T_n)&=4s+\lambda S\ln s+O(1).
+ \label{prx:eq-common-logarithm}
+\end{align}
+Consequently \(0\le\Delta_\lambda(n)=O(1)\).
+The constants are uniform in width at each fixed profile and price.
+The upper uses $\Theta(\sqrt n)$ helpers and modes.
+\end{theorem}
+
+The lower bound counts how quickly two independent control signals can reach the data
+and how early each datum must contribute to the final readouts. Both constraints use the
+capacity of the same history. For the matching upper bound, copying and uncopying may
+use different ordered trees. After tracing out the unmeasured helpers, the root readouts
+induce the same maps on the data.
+Figure~\ref{fig:ordered-trees} shows a finite example. Appendix~\ref{app:fixed-task-second-order} proves that the two classes share the coefficient.
+
+\input{fig_ordered_trees.tex}
+
+\begin{corollary}[Reference-profile premium]\label{prx:cor-reference-premium}
+At $(a,b,\iota,\varrho,\lambda)=(1/2,3/2,1,1,1/3)$ both costs are
+\[
+ 4\sqrt{n/2}+\frac{\ln2}{2\ln\varphi}\log_2 n+O(1),
+ \qquad \varphi=\frac{1+\sqrt5}{2}.
+\]
+For all sufficiently large even $n$,
+\(\Delta_{1/3}(n)\le13\).
+\end{corollary}
+
+\input{finite_width_comparison.tex}
+
+\section{Exact single-round diagnostic prices on the minimum-MOVE face}
+\label{prx:sec-prices}
+
+Fix \(T_n\), four MOVEs, and exactly \(R\) installed resonators. Let
+\(D^{(4)}_{R,\mathrm I}\) and \(D^{(4)}_{R,\mathrm S}\) be the infima of the ideal and
+diagnostic completion times over all admitted finite choices of connectivity, ancillas,
+operations, and start times. The common-span bound makes four
+MOVEs the minimum. Define $D_0(n)=a_{\rm init}+L+nb+a_r$.
+
+\paragraph{One-resonator comparison.}
+In the sufficient timing window
+\begin{equation}\label{prx:eq-one-windows}
+ a_u\le L,\qquad a_u\le\varrho+a_r,
+\end{equation}
+the single-resonator ideal endpoint is $a_{\rm init}+2L+2nb+a_r$ and SFED
+adds $2b$ (Theorem 1 of Ref.~\cite{companionsingle}).
+
+\subsection{Two resonators: a local-unitary price and the six-data exception}
+\label{prx:sec-two-resonators}
+
+For the regular two-resonator law use the sufficient windows
+\begin{equation}\label{prx:eq-two-windows}
+ b\ge2a_u,\qquad a_u\le a_{\rm init}+\iota,\qquad a_u\le\varrho+a_r.
+\end{equation}
+There is no upper bound on readout duration in these conditions.
+
+\begin{theorem}[Two-resonator prices with unrestricted readout length]
+\label{prx:thm-parametric-price}
+Under~\eqref{prx:eq-two-windows}, for all even $n\ge4$,
+$D_{2,\rm I}^{(4)}(n)=D_0(n)$. For even $n\ne6$,
+\begin{equation}\label{prx:eq-parametric-price}
+ D_{2,\rm S}^{(4)}(n)=D_0(n)+2a_u.
+\end{equation}
+At fixed $m=4$ this time increment of $2a_u$ contributes $2\lambda a_u$ to the weighted cost. The ideal and regular-width safe attainers use two ancillas and
+$2n$ contacts.
+\end{theorem}
+
+To bound completion time from below, consider the operations on the helpers after the
+last RETURN. If that episode's owner were never measured after returning, its sector
+would be fixed in a terminal Kraus refinement, leaving only two independent data
+operators where the target projector requires four. Thus an informative
+read of duration $a_r$ follows the last RETURN, even with a hidden or
+entangled suffix. Appendix~\ref{app:parametric-prices} gives the full
+argument and rechecks the extra-contact and continuous-slack bounds
+under~\eqref{prx:eq-two-windows}.
+
+\begin{corollary}[Six-data completion time under the stronger timing condition]
+\label{prx:cor-parametric-six}
+If, in addition, the stronger conditions
+\begin{equation}\label{prx:eq-price-cone}
+ b\ge2a_u+a_r,\qquad a_u\le a_{\rm init}+\iota,\qquad a_u\le\varrho+a_r
+\end{equation}
+hold, then
+\begin{equation}\label{prx:eq-parametric-six}
+ \begin{split}
+ D_{2,\rm S}^{(4)}(6)=D_0(6)+\min\{&b+a_u+\iota,\ b+a_u+\varrho,\\
+                                  &b+3a_u,\ 2b\}.
+ \end{split}
+\end{equation}
+The last branch has an attainer with a third local ancilla, two moving
+owners, two resonators and two raw outputs. The six-data diagnostic formula holds under~\eqref{prx:eq-price-cone}.
+\end{corollary}
+
+The regular-width safe calendar changes the contact order and pays
+two additional local-unitary gaps. No additional CZs are needed.
+The lower uses literal reader constraints and real-date slack,
+covering histories outside this attaining grammar. At six data,
+the first two branches use a direct ancilla--ancilla CZ before one
+owner enters or after it returns. A twelve-contact calendar gives
+the third branch.
+
+For the fourth branch a local ancilla C, prepared in plus, undergoes
+\begin{equation}\label{prx:eq-mediated-phase}
+ Z_C^uH_CZ_C^vH_CZ_C^u|+\rangle=(-1)^{uv}|+\rangle.
+\end{equation}
+The phase cancels the odd data-order phase while both owners remain
+resident. The preparation and two Hs on C are paid, but C never
+moves or writes a raw. The two resident owners perform eight and seven CZ contacts, respectively. The resulting
+endpoint is \(D_0+2b\). Within the narrower cone, in the strict region
+$b<3a_u$ and $\min(\iota,\varrho)>b-a_u$, every optimizer has maximum
+episode load eight; the proof does not classify its total contacts
+or minimum ancilla count. Appendix~\ref{app:n6-parametric} gives
+the full-instrument attainers, their faults and the matching lower.
+The repeated-contact component of that lower is computer-assisted.
+
+\subsection{Reference-profile corollaries}
+
+The dimensionless reference prices are
+\begin{equation}\label{eq:cost}
+ a_u=p_x=a_r=\tfrac12,\quad b=\tfrac32,\quad
+ \iota=\varrho=1,\quad C=m+D/3.
+\end{equation}
+They satisfy both timing regions. Theorems above specialize to
+\begin{align}
+ D_{2,\rm I}^{(4)}(n)&=3+3n/2,\label{prx:eq-mm-ideal}\\
+ D_{2,\rm S}^{(4)}(n)&=3n/2+4+2\mathbf1_{\{n=6\}}.
+ \label{prx:eq-mm-safe}
+\end{align}
+The equality-calendar and branchwise logical-fault statements at
+the ideal endpoint are proved separately in
+Appendix~\ref{app:minmove}.
+
+\begin{definition}[Finite CSS incidence catalogue]\label{def:domains}
+Catalogue B contains $4\le n\le8$ CSS tasks with exactly two logical
+qubits and $d\ge2$, one or two ancillas, and one, two or three
+labelled installed resonators. Its simple connected carrier--resonator
+graph has carrier degree one or two and resonator degree at least
+two. Ordered data placements and all finite literal task
+presentations and native computations are admitted. Let $V_{h,R}$
+be the ideal infimum of C at exactly h ancillas and R resonators.
+\end{definition}
+
+The one-resonator catalogue values at the reference prices are
+given in Theorem~\ref{bu-cell:one-mode-theorem} and
+Theorem~\ref{safe:onemode-exact}. The separate whole-family
+ideal and diagnostic optima are in Theorems 3 and 4 of
+Ref.~\cite{companionsingle}.
+
+\begin{table*}[t]
+\caption{Reference-profile two-resonator histories at $n=4$.
+Each realizes the exact complete instrument. The last column counts undetected logical faults among all FM1 faults for each history.
+The ideal history supplies a negative control for the diagnostic.}
+\label{prx:tab-finite}\label{prx:tab-verified-protocols}
+\begin{ruledtabular}
+\begin{tabular}{lrrrrr}
+History & $m$ & $q$ & $D$ & $C$ & Undetected / tested\\\hline
+Two resonators, ideal &4&8&9&$7$&$4/170$\\
+Two resonators, SFED &4&8&10&$22/3$&$0/170$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+Under the original narrower cone~\eqref{prx:eq-price-cone}, the four-data
+safe value is globally optimal over extra MOVE purchases in the sufficient region
+\begin{equation}\label{prx:eq-price-global-region}
+ \lambda(a_{\rm init}+a_r+2a_u+7b/3)\le2,
+\end{equation}
+as proved in Corollary~\ref{pp:global}; this condition is specific to
+four data, rather than uniform in n.
+
+\input{secondary_results.tex}
+
+\section{Timing interpretation and computational evidence}
+\label{prx:sec-devices}
+
+The one- and regular two-resonator price laws use the separate windows
+\eqref{prx:eq-one-windows} and~\eqref{prx:eq-two-windows}; both permit long
+readout. Only the exact six-data branches retain the stronger cone
+\eqref{prx:eq-price-cone}. A calibrated application must match primitive
+maps, ownership, incidence, local-frame prices, actual readout completion
+and concurrency. Hardware optimized with $n$ in the leading theorem is
+not automatically available on a fixed sparse device.
+
+\input{device_timing_context.tex}
+\input{computational_evaluation.tex}
+
+\section{Scope and open questions}\label{prx:sec-discussion}
+
+For the fixed global task and a common local-operation duration, the ideal and
+diagnostic costs have the same square-root and logarithmic coefficients
+(Theorem~\ref{prx:thm-bounded-diagnostic-premium}). The bounded remainders
+are unknown, as is whether the difference of the two optima converges along
+even widths. Table~\ref{b:tab-finite-width} gives upper bounds at individual
+widths, each obtained from explicit safe histories and an ideal lower bound.
+
+Two other questions remain open. The finite-width frontier over additional MOVE
+purchases is known only in the stated four-data region. The exact six-data
+diagnostic formula holds on a narrower timing domain than the regular-width
+result. All these comparisons optimize over the admitted finite hardware.
+A prescribed sparse incidence graph can have its own bottleneck
+(Appendix~\ref{gr:shared-bus}). The family comparisons of
+Appendix~\ref{b:secondary-resources} also optimize the task presentation.
+
+The full instrument acts on arbitrary physical data--reference inputs.
+The additional single-fault diagnostic uses code-space inputs and credits a
+subsequent ideal syndrome test outside the timed round (Sec.~\ref{prx:sec-diagnostic}).
+It excludes leakage, multiple faults, and intra-record noise. A Pauli in a
+held gap can be moved to the preceding touching record only in the absence
+of evolution on that carrier during the gap. The finite-feedback extension
+in Appendix~\ref{app:adaptive-scope} establishes an ideal worst-path result
+under its stated measurement and local-unitary assumptions. Repeated noisy
+rounds require a separate detection and memory contract~\cite{companionsteady}.
+
+\section*{Data and code availability}\label{b:availability}
+The standalone benchmark \path{code/finite_width.py} regenerates all four
+rows of Table~\ref{b:tab-finite-width}. It computes the cost bounds and checks the
+native calendars for the ordered-tree construction at the listed widths.
+The research archive~\cite{datasetB} records the additional predicate programs,
+their inputs, the certificates, and the witness checks used in
+Secs.~\ref{b:sec-endpoint} and~\ref{prx:sec-devices} and in the appendices.
+Its full replay entry point is \path{code/replay.py}.
+

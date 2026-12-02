@@ -1,0 +1,419 @@
+
+\subsection{Signed projectors, records and full Choi equality}\label{appqec:target-proof}
+
+\paragraph{Signed lists and trace preservation.}
+For every listed Hermitian involution \(S_j\), the two operators
+\(P_{j,b}=(I+(-1)^bS_j)/2\) are self-adjoint projectors,
+\(P_{j,0}P_{j,1}=0\) and \(P_{j,0}+P_{j,1}=I\).
+All such projectors commute. Therefore every
+\(\Pi_{\boldsymbol z}^{\mathrm{syn}}=\prod_jP_{j,z_j}\) is a projector,
+two products with different strings are orthogonal, and
+\[
+ \sum_{\boldsymbol z}\Pi_{\boldsymbol z}^{\mathrm{syn}}
+ =\prod_j(P_{j,0}+P_{j,1})=I.
+\]
+It follows that
+\(\sum_{\boldsymbol z}(\Pi_{\boldsymbol z}^{\mathrm{syn}})^
+\dagger\Pi_{\boldsymbol z}^{\mathrm{syn}}=I\). These are the Kraus
+operators of the complete labelled target, so the map is CP and trace
+preserving. Tensoring them with the identity on any reference preserves
+the conclusion.
+
+If a subset of signed checks multiplies to \(I\), its eigenvalue parity
+must be even; an incompatible output has projector zero. More generally
+the consistent output strings specify a character of the generated
+signed stabilizer group. Excluding \(-I\) ensures its common +1 code
+space is nonzero. Let \(r_{\rm stab}=\operatorname{rank}H_X+\operatorname{rank}H_Z\). The common \(+1\)
+eigenspace has dimension \(2^{n_Q-r_{\rm stab}}\). Every other consistent syndrome
+projector has the same rank. A positive identity row forces
+its output bit zero, and a repeated row enforces the corresponding
+equality of labelled bits. Neither constraint deletes a label. A
+nonzero projector may also have probability zero on a particular input;
+that input-dependent zero is not a missing channel branch. No branch
+is normalized, postselected or discarded in the correctness equation.
+For an empty list, the empty product is \(I\) and there is a single
+empty-string output.
+
+\paragraph{The output interpretation.}
+The unique-writer contract assigns one raw slot to every MX/MZ
+occurrence. Let \(\ell\) be the number of these slots. The prescribed output map
+\(f:\{0,1\}^{\ell}\to\{0,1\}^{\ell}\) is a permutation followed by a fixed
+bit translation. It is bijective, and the induced classical basis
+permutation sends \(\lvert\boldsymbol r\rangle\langle\boldsymbol r\rvert\)
+to \(\lvert f(\boldsymbol r)\rangle\langle f(\boldsymbol r)\rvert\).
+Applying this same map to two complete raw instruments preserves and
+reflects equality. A many-raw parity map would generally lose information
+and does not have that reflection property. Helper trace is the same
+partial trace on both instruments, in the fixed ordered complement of
+the data placement. It is an output map; it does not change ownership
+or authorize a free native release or preparation.
+
+\paragraph{Choi inversion.}\label{appqec:choi-proof}
+The output space includes the data and all classical labels, represented
+by diagonal registers. Expanding \(\lvert\Phi_d\rangle\langle\Phi_d\rvert\)
+gives the expression in Proposition~\ref{qec:choi}, with inversion
+\[
+ \mathcal F(\lvert a\rangle\langle b\rvert)
+ =d_{\mathrm{Hilb}}\operatorname{Tr}_{\mathrm{Ref}_0}
+ \bigl[(I\otimes\lvert b\rangle\langle a\rvert)J(\mathcal F)\bigr].
+\]
+Thus equality of full Choi states is equivalent to equality of maps on
+all matrix units. For an arbitrary reference operator write
+\(\rho_{D\mathrm{Ref}}=\sum_{a,b}\lvert a\rangle\langle b\rvert\otimes
+X_{ab}\). The two extended maps agree term by term, proving equality
+on every joint input. The reverse direction follows by taking the Bell
+input itself. This uses no sampling or assumption on the reference
+dimension.
+
+The signed stabilizer representation is supported by the stabilizer
+formalism and simulation literature \cite{gottesman,aaronsongottesman}.
+Full stabilizer-circuit verification \cite{kbp} provides a related
+equivalence methodology. The comparison here retains all prescribed
+output factors and signs.
+
+For a normalized mixed stabilizer state on \(q_{\mathrm{Choi}}\) ordered
+qubit factors, a complete consistent signed Pauli group \(\mathscr S_J\)
+determines the density operator exactly:
+\begin{equation}\label{appqec:pauli-choi}
+ J=2^{-q_{\mathrm{Choi}}}\sum_{g\in\mathscr S_J}g.
+\end{equation}
+The identity coefficient fixes normalization and the Pauli basis is
+orthogonal. Hence equal complete signed groups on the same ordered
+output factors give equal Choi states. Rank alone, unsigned spans,
+partial generators without their signs, or output probabilities do
+not provide this equality. 
+
+
+\subsection{The full ideal operation and state contract}\label{appqec:contracts}
+
+Write \(\mathcal H_{C_Q}=\bigotimes_{c\in C_Q}\mathbb C_c^2\) in the
+declared carrier order. A location tags these same factors. Its
+identification \(J_\ell\) preserves the carrier labels; it adds no
+host-vacuum or mediator-qubit factor. For a legal location map,
+\(\ell(c)\in\{a_c\}\cup I_Q(c)\), and no two carriers occupy the same
+typed mode. A resident is exactly a carrier with \(\ell(c)\in R_Q\).
+Define
+\begin{align*}
+ \eta_{\mathrm{entry}}(c)&=a_c\quad\text{exactly for residents},\\
+ Z_{\mathrm{host}}&=\{a_c:\ell(c)\in R_Q\},\\
+ V_{\mathrm{mode}}&=R_Q\setminus\ell(C_Q),\\
+ \operatorname{res}_\sigma(a_c)&=c\quad\text{exactly when }c
+ \text{ is resident}.
+\end{align*}
+These are equalities of the ideal RETURN state, not independent
+certificates that can be inserted arbitrarily. Since all anchors are
+private and distinct, a resident's anchor is unowned and reserved only
+by that carrier. The frame is \(F_0\); no syndrome-dependent frame value
+is defined.
+
+\paragraph{Common start requirements.}
+Every argument exists with its declared type. Every record has the
+fixed positive profile duration, protected throughout its half-open
+extent. Its entire derived footprint is free from continuing active
+records and from other starts in its batch. A computational record
+binds one uncompleted, inactive occurrence with exactly matching kind,
+ordered arguments, decoration, predecessors, empty classical reads and
+raw writes. All declared predecessors have completed before that start.
+IN/RETURN have no computational occurrence, decoration or raw access.
+Readout writes exactly one still-unwritten raw slot. No operation can
+use a reference operand, read a raw value as control, or choose a
+duration from that value.
+
+In the following table the typed symbols are
+\(\mathsf C_c=(\mathrm{CARRIER},c)\),
+\(\mathsf H_c=(\mathrm{HOST},a_c)\),
+\(\mathsf M_r=(\mathrm{MODE},r)\),
+\(\mathsf O_g=(\mathrm{OCCURRENCE},g)\) and
+\(\mathsf B_u=(\mathrm{RAW},u)\). Equality includes the type; a carrier
+and a host with the same string are not one resource. The footprint
+protects all occupancy, entry, zero, readiness and reservation
+coordinates belonging to its resources.
+
+\small
+\begin{longtable}{@{}L{.13\textwidth}L{.38\textwidth}L{.42\textwidth}@{}}
+\caption{Complete four-kind native contract. Common start requirements
+above apply to every row. Quantum maps act at completion.}
+\label{appqec:operation-table}\\
+\toprule
+Kind/\newline arguments & Additional guard & Completion and full footprint\\
+\midrule
+\endfirsthead
+\toprule Kind/\newline arguments & Additional guard & Completion and full footprint\\
+\midrule
+\endhead
+ACT\newline \((g;c,U)\) &
+\(\ell(c)=a_c\), with no entry memory; decoration in the finite palette;
+nonunitary decoration only on a helper; the measurement slot is fresh. &
+Apply the declared channel or instrument, publish a readout bit if
+present, and mark \(g\) complete. Occupancy, entry, zero, readiness and
+\(F_0\) are unchanged. Footprint
+\(\{\mathsf C_c,\mathsf H_c,\mathsf O_g\}\cup
+\{\mathsf B_u:u\text{ written}\}\). Duration \(1/2\), MOVE signature 0.\\
+\addlinespace
+IN\newline \((c,r)\) &
+\(\ell(c)=a_c\), no entry memory, \(a_c\) unreserved,
+\((c,r)\in I_Q\), and \(r\) unowned in \(V_{\mathrm{mode}}\). &
+Set \(\ell(c)=r\), \(\eta_{\mathrm{entry}}(c)\allowbreak =a_c\), add \(a_c\)
+to \(Z_{\mathrm{host}}\), remove \(r\) from \(V_{\mathrm{mode}}\),
+and derive the reservation. Factor map is identity. Footprint
+\(\{\mathsf C_c,\mathsf H_c,\mathsf M_r\}\).
+Duration 1, MOVE signature 1.\\
+\addlinespace
+RETURN\newline \((c,r)\) &
+\(\ell(c)=r\), \(\eta_{\mathrm{entry}}(c)\allowbreak =a_c\), mode owned by \(c\),
+and \(a_c\) unowned, known-zero and reserved by \(c\). There is no
+alternative destination. &
+Set \(\ell(c)=a_c\), remove entry memory and \(a_c\)'s zero
+certificate, add \(r\) to \(V_{\mathrm{mode}}\), and remove the derived
+reservation. Factor map is identity. Footprint
+\(\{\mathsf C_c,\mathsf M_r,\mathsf H_c\}\).
+Duration 1, MOVE signature 1.\\
+\addlinespace
+QRCZ\newline \((g;c,d,r)\) &
+\(c\ne d\), held \(c\) owns \(r\) and has entry \(a_c\),
+local \(d\) has no entry memory, and both carriers are incident to \(r\).
+The held entry \(a_c\) is unowned, zero and reserved by \(c\). &
+Apply \(\mathrm{CZ}_{cd}=\allowbreak\operatorname{diag}(1,1,1,-1)\), mark \(g\)
+complete, and change no location, entry, zero, readiness, record or
+frame coordinate. Footprint
+\(\{\mathsf C_c,\mathsf C_d,\mathsf M_r,
+\mathsf H_c,\mathsf H_d,\mathsf O_g\}\).
+Duration \(3/2\), MOVE signature 0.\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+RETURN has its original entry anchor as its sole destination. The held/local orientation in
+QRCZ remains a guard and binding field despite CZ's symmetric matrix.
+Completion releases its footprint. Initial state is all-local with
+empty progress, raw and activity. A complete endpoint has all
+occurrences completed exactly once, all raw slots available, no active
+record, \(\ell(c)=a_c\) for every carrier, empty entry/reservation/zero
+coordinates, \(V_{\mathrm{mode}}=R_Q\) and frame \(F_0\). This endpoint
+does not inspect final helper zero states.
+
+\paragraph{ACT matrices and channels.}\label{appqec:act-palette}
+With column vectors and usual right-to-left composition, the unitary
+palette is
+\[
+ H=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix},\quad
+ S=\begin{pmatrix}1&0\\0&i\end{pmatrix},\quad
+ X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+ Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix},
+\]
+\[
+ U_{\mathrm{Y+}}=HZ=\frac1{\sqrt2}
+ \begin{pmatrix}1&-1\\1&1\end{pmatrix},\qquad
+ U_{\mathrm{Y-}}=ZH=\frac1{\sqrt2}
+ \begin{pmatrix}1&1\\-1&1\end{pmatrix}.
+\]
+The symbols $Y_+$ and $Y_-$ denote these matrices, rather than the Pauli $Y$ operator. Each is one charged ACT of duration
+\(1/2\), even when displayed as a matrix product. Its action is
+\(\omega\mapsto U_c\omega U_c^\dagger\), with identities on every other
+carrier, reference and existing raw register. These six unitary
+decorations admit either carrier role.
+
+For \(\lvert\psi\rangle=\lvert0\rangle\) or \(\lvert+\rangle\),
+replacement is
+\[
+ \mathcal R_c^\psi(\omega)=\lvert\psi\rangle\langle\psi\rvert_c
+ \otimes\operatorname{Tr}_c\omega,
+\]
+where the factor is reinserted at its original ordered position.
+Its Kraus operators are \(\lvert\psi\rangle\langle0\rvert\) and
+\(\lvert\psi\rangle\langle1\rvert\), tensor identities elsewhere.
+\texttt{PREP\_Z} and \texttt{RESET\_Z} have the same zero-replacement
+channel while retaining different compulsory decorations;
+\texttt{PREP\_X} uses the plus replacement. The unobserved Kraus
+outcomes are summed and create no public record. This formula remains
+valid for an entangled helper input and can remove its correlations.
+
+For \(P=X\) or \(Z\), the readout instrument is
+\[
+ \mathcal M_c^P(\omega)=\sum_{b=0}^1P_{c,b}^P\omega P_{c,b}^P
+       \otimes\lvert b\rangle\langle b\rvert_u,\qquad
+ P_{c,b}^P=\frac{I+(-1)^bP_c}{2}.
+\]
+MX/MZ retain the carrier in its pointer state and write exactly one
+fresh public slot \(u\). Replacements and readouts admit helpers only,
+are computational occurrences, and each consumes duration \(1/2\).
+Neither reset nor measurement frees that carrier or changes mode
+readiness. There are no migration, exchange, virtual tracking,
+allocation/free or general data-nonunitary operations in this palette.
+A SWAP must be expanded into its actual bound operations.
+
+\paragraph{Simultaneous events.}
+At a date \(t\), collect completions and require their full footprints
+and writes to be compatible. Apply their effects and channels, publish
+readouts, complete their occurrences and release their footprints.
+Only then inspect every start against the one resulting committed
+state. Starts must be pairwise footprint-disjoint and disjoint from
+continuing active records. Their guards are not tested against a
+serially modified state of other starts. Finally register those starts
+as active with their fixed end dates. In particular, a start cannot
+make a carrier resident early so that another same-date start passes a
+held guard. Full protection and positive durations also ensure that
+completion effects remain applicable after their start guards.
+
+The quantum--classical state may be written
+\[
+ \Omega=\sum_{\boldsymbol r}\omega_{\boldsymbol r}
+ \otimes\lvert\boldsymbol r\rangle\langle\boldsymbol r\rvert,
+\]
+using subnormalized positive blocks. The location/entry/zero/readiness
+ledger, progress, raw-availability domain and active schedule are
+identical for all outcome strings. Raw values and
+\(\omega_{\boldsymbol r}\) generally differ. This branch-independent
+control projection does not make the full state branch-independent.
+
+\subsection{Fixed-circuit instrument and timing representatives}\label{appqec:finite-proof}
+
+\paragraph{Record balance and control branches.}
+Computational bijection accounts for exactly \(g_Q\) records; every
+other record is one entry or return with unit MOVE signature.
+For each carrier its residency indicator starts at zero, rises from
+zero to one on entry, falls to zero on return, and is unchanged by
+ACT/QRCZ. The all-local endpoint forces equal entry and return
+counts on each carrier. Hence \(h_Q=g_Q+m_Q\) and \(m_Q\) is an
+even nonnegative integer. Nonnegative duration implies \(m_Q\le C_{\lambda_Q}\).
+The weak and strict record bounds in Theorem~\ref{qec:fixed-circuit}
+follow by taking the floor of a weak real bound and
+\(\lceil\theta\rceil-1\) for a strict positive bound on an integer.
+One may strengthen the weak allowance to
+\(g_Q+2\lfloor U/2\rfloor\). A nonpositive strict threshold has no
+improver, and no negative allowance is needed.
+
+There are finitely many public raw outcome strings, including zero
+CP blocks. Hidden reset Kraus outcomes are summed and do not add
+control records. A helper-only reset/readout still binds a compulsory
+occurrence, so zero MOVE price for ACT does not create unbounded
+computational padding at this fixed \(G_Q\). The bounded endpoint
+interpretation is one prescribed output map, rather than a
+repeatable zero-time native operation.
+
+\paragraph{Instrument invariance at fixed \(G_Q\).}
+The computational completion order of any complete legal history is
+a linear extension of the finite DAG. MOVE channels are identity and
+can be removed from this factor composition. Incomparable occurrences
+cannot share a carrier, because that carrier's occurrences are
+totally ordered by reachability. Their quantum supports and unique
+raw writes are therefore disjoint. On tensor matrix units their CP
+branch maps commute, and linearity extends this to arbitrary joint
+states and to the full instruments.
+
+To compare two linear extensions, take the first element of the
+second extension. In the first extension all elements preceding it
+are incomparable to it: a predecessor would have to precede it in
+both extensions, and a successor could not precede it in either.
+Move it left by adjacent swaps of those incomparable elements.
+Remove that common first element and repeat on the smaller DAG.
+Induction connects the extensions entirely by commuting swaps.
+The factor composition is unchanged, as are the final helper trace,
+data placement and complete label interpretation. Call the resulting
+instrument \(\mathcal I_{G_Q}\). If it equals the target, every
+complete legal history for this \(G_Q\) is correct. If it does not,
+changing routing or dates cannot repair it. Equality with the target remains a separate mathematical requirement.
+
+\paragraph{Removing leading idle.}
+For a nonempty real history let
+\(t_{\mathrm{first},Q}=\min_i s_i^Q\). Subtract that number from
+every start and end. Relative event order, durations, ties and
+nonoverlap are unchanged. The initial idle has no evolution and
+no absolute-clock guard observes the translation, so legality,
+initial/final states and the full instrument are preserved.
+MOVE count is unchanged and the new origin-zero duration is
+\(\beta_Q-t_{\mathrm{first},Q}\), weakly below the old \(\beta_Q\).
+Thus the new cost is no larger. For an empty history the separate
+zero convention applies; no minimum of an empty start set is taken.
+
+\paragraph{Closed resource-order branches.}
+Fix a normalized legal history's full indexed record table,
+arguments, bindings and static typed footprints. For every pair of
+intersecting footprints, nonoverlap and positive durations select
+a unique order, for example \(e_i^Q\le s_j^Q\). Add an edge
+\(i\to j\), and add every computational predecessor edge. These
+give non-strict difference constraints
+\[
+ s_j^Q\ge s_i^Q+\delta_i,\qquad s_i^Q\ge0.
+\]
+There is no directed cycle: summing its constraints would give
+\(0\ge\sum\delta_i>0\), contradicted by the original legal dates.
+These finite rows define a closed difference polyhedron; selecting
+which record has start zero gives a finite union of closed branches
+when that normalization is explicitly retained.
+
+Any dates satisfying these rows preserve the complete operation
+order at every protected resource. For a carrier, its location and
+entry memory therefore undergo the same preceding effects. For a
+mode, its owner and readiness do so; for an anchor, its occupancy,
+zero and reservation do so. An operation reads all mutable guard
+coordinates inside its footprint, so no disjoint update changes a
+read coordinate. The only exception, monotone predecessor progress,
+is protected by the explicit predecessor edge. Raw values never
+enter a guard. Induction in the combined resource/dependency DAG
+shows that every start has the same relevant preceding updates,
+hence the same true guard. The endpoint undergoes exactly the
+same complete effect sequences; all occurrences/raw slots finish
+and no activity remains.
+
+Changing dates can coalesce event batches. If two footprints share
+a resource and \(i\to j\), then
+\(e_i^Q\le s_j^Q<e_j^Q\), so their completions cannot coalesce.
+Completions that do coalesce have disjoint footprints, effects,
+carrier supports and writes and therefore commute. A completion
+and a following start may meet at equality, which the
+completion-first rule accepts. Shared-footprint starts cannot
+coalesce because their order edge and positive duration forbid it.
+The branch thus includes its boundary without a strict gap, stale
+event-order annotation or partial-operation state. Full instrument
+invariance established above is preserved on that boundary.
+
+\paragraph{Longest paths and the half-grid.}
+Adjoin a virtual source and compute
+\[
+ s_j^*=\max\bigl(0,\max_{i\to j}(s_i^*+\delta_i)\bigr).
+\]
+The graph is finite and acyclic, so this recurrence defines starts.
+Induction in a topological order gives \(s_j^*\le s_j^Q\) for every
+original feasible date vector and verifies every difference row.
+The closed-branch argument proves that this earliest schedule is
+legal. Its complete instrument is \(\mathcal I_{G_Q}\), its MOVE
+count is unchanged, and
+\(D^*=\max_j(s_j^*+\delta_j)\le D_{\mathrm{all},Q}\).
+At least one record starts at zero in a nonempty graph.
+Durations in \eqref{qec:profile} are positive multiples of \(1/2\),
+so recurrence and induction place every start/end in
+\(\tfrac12\mathbb Z_{\ge0}\), a subset of
+\(\tfrac16\mathbb Z_{\ge0}\). Each path uses at most \(h\) record
+durations, each at most \(3/2\), giving \(e_j^*\le3h/2\).
+This is exact rescheduling subject to full resource order, not
+independent rounding of dates or a physical clock assumption.
+
+\paragraph{Finite shapes and conditional attainment.}
+If the valid fixed-circuit domain is nonempty, choose one of its
+finite witnesses of cost \(U\). Histories with cost at most \(U\)
+have at most \(g_Q+\lfloor U\rfloor\) records. Hardware, palette,
+computational metadata and possible auxiliary arguments are
+finite. At the fixed record allowance there are finitely many
+record shapes and pairwise resource-order orientations. Arbitrary
+private operation-ID strings can be renamed by array index in
+these mathematical representatives, leaving task, occurrence and
+raw identities fixed. This relabelling changes only auxiliary record names, not task, occurrence
+or raw identities.
+
+Every feasible shape has the legal earliest representative just
+proved. Its instrument is unchanged and its cost no larger.
+Equivalently, bounded record count, finite operands and a half-grid
+with horizon \(3(g_Q+\lfloor U\rfloor)/2\) leave finitely many
+representatives. Their finite nonempty valid set has a least cost,
+and witnesses above \(U\) cannot improve it. Therefore
+\[
+ \inf_{X_{QG}^{\mathrm{real}}}C_{\lambda_Q}
+ =\min_{X_{QG}^{\mathrm{half-grid}}}C_{\lambda_Q}
+ =\min_{X_{QG}^{1/6\text{-grid}}}C_{\lambda_Q}.
+\]
+This is conditional on nonempty validity. If the target equality
+fails for that fixed circuit or no legal complete routing exists,
+its domain is empty, its value is \(+\infty\), and there is no
+optimizer. The proof gives no finite-record theorem for the whole
+task when \(G_Q\) is allowed to vary.

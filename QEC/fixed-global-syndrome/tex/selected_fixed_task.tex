@@ -1,0 +1,592 @@
+\section{A fixed full-support task beyond the minimum-MOVE face}
+\label{app:fixed-task}
+
+Fix positive primitive durations $a,b,\iota,\varrho$ and a positive
+weight $\lambda$, all independent of $n$, and put $L=\iota+\varrho$.
+For each even $n\ge4$, retain the literal task
+\begin{equation}\label{ft:task}
+ T_n=(X^{\otimes n},Z^{\otimes n}),\qquad
+ \Pi_{x,z}=\frac{I+(-1)^xX^{\otimes n}}2
+           \frac{I+(-1)^zZ^{\otimes n}}2.
+\end{equation}
+It has stabilizer rank two, actual logical capacity $n-2$ and distance
+two. The requested instrument has exactly the two displayed labels
+and, for each $(x,z)$, the subnormalized map
+$(\Pi_{x,z}\otimes I_{\rm Ref})\rho
+ (\Pi_{x,z}\otimes I_{\rm Ref})$ on arbitrary physical
+data--reference input.
+
+Let $\mathcal H(T_n)$ contain all complete correct histories for this
+same task in the general finite native envelope of
+Definition~\ref{def:general-b-stabilizer-domain}, with the stated
+durations. Hardware, finite helper and mode counts, ordered data
+placement, computational circuit and real dates may vary; the task
+and its two public labels do not. Every helper starts in $|0\rangle$,
+all terminal helpers are traced, and every carrier and mode must
+satisfy the original endpoint contract. In particular, all actual raws
+bind bijectively to the two labels by a fixed permutation and
+individual XORs. Define
+\begin{align}
+ C_\lambda^\star(T_n)
+   &=\inf_{H\in\mathcal H(T_n)}\{m(H)+\lambda D(H)\},
+                                                    \label{ft:value}\\
+ D^\star(T_n;M)
+   &=\inf\{D(H):H\in\mathcal H(T_n),\ m(H)\le M\}.
+                                                    \label{ft:budget-def}
+\end{align}
+These are complete endpoint quantities, not repeated-cycle periods.
+
+\begin{theorem}[Leading cost of the fixed global task]
+\label{ft:leading}
+For every fixed positive profile and $\lambda>0$, as even $n$ grows,
+\begin{equation}\label{ft:leading-law}
+ C_\lambda^\star(T_n)=4\sqrt{\lambda bn}+O(\log n).
+\end{equation}
+The constants in the remainder may depend on the profile and
+$\lambda$; Theorem~\ref{ft:log-remainder} shows that the remainder is
+$\Theta(\log n)$. For every even $n\ge4$ the all-history lower bound is
+\begin{equation}\label{ft:lower}
+ C_\lambda^\star(T_n)\ge4\sqrt{\lambda bn}+\lambda(L-b).
+\end{equation}
+\end{theorem}
+
+The upper-bound construction copies the controls coherently, acts on the data chunks in
+parallel, and reverses the copy operations, following the fanout construction of
+Ref.~\cite{moorenilsson1998}. The
+native construction below makes every helper use one residence
+episode for its data work and all contacts it owns with its children.
+A nonroot's contacts with its parent occur before entry or after
+return, when that nonroot is anchor-local. Only the two roots are
+read. No collection of local syndrome measurements or
+classical parity decoder replaces~\eqref{ft:task}.
+
+\subsection{A complete coherent-tree calendar}
+
+Put
+\begin{equation}\label{ft:shift}
+ h=\lceil a/b\rceil,\qquad s=2\lceil(h+1)/2\rceil.
+\end{equation}
+Thus $s$ is even and $(s-1)b\ge a$. Choose integers $p\ge1$ and
+$\beta\ge2$ such that
+\begin{equation}\label{ft:width-condition}
+ n\ge p(s+h+1).
+\end{equation}
+Partition the named data into contiguous sets $S_j$, $0\le j<p$,
+of balanced sizes $n_j\in\{\lfloor n/p\rfloor,\lceil n/p\rceil\}$.
+Every node receives data, including internal nodes. These are
+coherent-control subsets; they are not separately requested syndrome
+tasks. In particular $n_j$ may be odd.
+
+Use the $\beta$-ary heap on nodes $0,\ldots,p-1$, with children
+\[
+ \operatorname{ch}(j)=\{\beta j+1,\ldots,\beta j+\beta\}
+                         \cap\{0,\ldots,p-1\}.
+\]
+Write $k_j=|\operatorname{ch}(j)|$ and $\ell_j$ for the depth. Its
+height is
+\begin{equation}\label{ft:depth}
+ \delta=\max_j\ell_j
+ =\left\lfloor\log_\beta\bigl((\beta-1)(p-1)+1\bigr)\right\rfloor.
+\end{equation}
+For binary trees $\delta=\lfloor\log_2p\rfloor$; in general
+$\delta\le\lceil\log_\beta p\rceil$.
+
+Node $j$ has helpers $z_j,x_j$ and two distinct modes
+$r^z_j,r^x_j$. The neighbours of $r^g_j$, for $g\in\{z,x\}$,
+are exactly $g_j$, the data in $S_j$, and the helpers $g_c$ with
+$c\in\operatorname{ch}(j)$. There are no other edges. Every
+carrier has its own private anchor. There are $2p$ helpers and $2p$
+installed modes. Data have degree two, nonroot helpers degree two,
+and root helpers degree one.
+
+\begin{lemma}[Coherent-tree realization]
+\label{ft:calendar}
+Under~\eqref{ft:width-condition}, this hardware admits a complete
+history for $T_n$ with only two raws and
+\begin{equation}\label{ft:calendar-bound}
+ m=4p,\qquad
+ D\le2a+L+\lceil n/p\rceil b
+              +\delta(2\beta b+2a+L).
+\end{equation}
+It implements the full labelled instrument on arbitrary physical
+data and reference inputs.
+\end{lemma}
+\begin{proof}
+\emph{Dates.}
+Let $R_j$ be the completion time of the IN of each helper of node
+$j$. Set
+\begin{align}
+ R_0&=a+\iota,\qquad
+ R_c=R_j+ib+a+\iota
+       &&\text{for the $i$th child $c$ of $j$},\nonumber\\
+ t_s&=a+\iota+\delta(\beta b+a+\iota),\qquad
+ t_e=t_s+\lceil n/p\rceil b,\nonumber\\
+ \widehat E_\delta&=t_e+\varrho,\qquad
+ \widehat E_\ell=\widehat E_{\ell+1}+a+\beta b+\varrho
+       &&(0\le\ell<\delta),\nonumber\\
+ E_j&=\begin{cases}
+       t_e+\varrho,&k_j=0,\\
+       \widehat E_{\ell_j+1}+a+k_jb+\varrho,&k_j>0.
+      \end{cases}                                      \label{ft:dates}
+\end{align}
+Here $E_j$ is the RETURN completion time. All intervals below are
+half-open and all quantum effects occur at completion. Both axes
+$g=z,x$ use the same dates.
+
+The roots perform PREP\_X on $[0,a)$ and IN to their own modes on
+$[a,R_0)$. Each nonroot child $c$, the $i$th child of $j$, executes
+\begin{align*}
+ H(g_c)&:\ [0,a),\\
+ \mathrm{QRCZ}(g_j,g_c,r^g_j)&:
+        [R_j+(i-1)b,R_j+ib),\\
+ H(g_c)&:\ [R_j+ib,R_j+ib+a),\\
+ \mathrm{IN}(g_c,r^g_c)&:\ [R_j+ib+a,R_c).
+\end{align*}
+The parent is held and the child anchor-local during this contact.
+The two Hs and CZ implement CNOT from parent to child, with all Hs
+charged. Initial Hs can be done together because their carriers and
+anchors are distinct. The child's post-H and IN may overlap its
+parent's contact with a different child.
+
+Write the data of $S_j$ as $d_{j,0},\ldots,d_{j,n_j-1}$. For each
+$0\le l<n_j$ execute
+\begin{align*}
+ \mathrm{QRCZ}(z_j,d_{j,l},r^z_j),\quad
+ \mathrm{QRCZ}(x_j,d_{j,(l+s)\bmod n_j},r^x_j)
+ \quad\text{on }[t_s+lb,t_s+(l+1)b).
+\end{align*}
+There are two actual H ACTs on each datum $d_{j,i}$. For $i\ge s$
+they occupy
+\[
+ [0,a),\qquad
+ [t_s+(i-s+1)b,\ t_s+(i-s+1)b+a),
+\]
+and for $i<s$ they occupy
+\[
+ [t_s+(i+1)b,\ t_s+(i+1)b+a),\qquad
+ [t_s+(n_j-s+i+1)b,\ t_s+(n_j-s+i+1)b+a).
+\]
+These are the even-shift data windows of
+Proposition~\ref{rp:shift}, now used with already held, coherently
+correlated controls and without local preparations or readouts.
+
+For every internal node $j$ at depth $\ell$ and its $i$th child $c$,
+the uncopy records are
+\begin{align*}
+ H(g_c)&:\ [\widehat E_{\ell+1},\widehat E_{\ell+1}+a),\\
+ \mathrm{QRCZ}(g_j,g_c,r^g_j)&:
+   [\widehat E_{\ell+1}+a+(i-1)b,
+    \widehat E_{\ell+1}+a+ib),\\
+ H(g_c)&:\ [\widehat E_{\ell+1}+a+ib,
+           \widehat E_{\ell+1}+2a+ib).
+\end{align*}
+All children can do the first of these Hs together. Every helper
+returns from its own mode on $[E_j-\varrho,E_j)$. Finally the roots
+perform MX on $[E_0,E_0+a)$, writing $\mathrm{raw}_Z$ and
+$\mathrm{raw}_X$. These are the only two public writers. Bind them
+directly to the Z and X labels by the fixed permutation, with zero
+XOR.
+
+\emph{Guards, footprints and endpoint.}
+Induction in the tree gives
+\begin{equation}\label{ft:copy-ready}
+ R_j\le a+\iota+\ell_j(\beta b+a+\iota),\qquad
+ R_j+k_jb\le t_s.
+\end{equation}
+For the second inequality an internal node has
+$\ell_j\le\delta-1$ and $k_j\le\beta$; a leaf has $k_j=0$.
+Thus all copying contacts precede the data phase. Downward induction
+also gives
+\begin{equation}\label{ft:return-ready}
+ E_j\le\widehat E_{\ell_j}.
+\end{equation}
+A leaf obeys this because $\widehat E_\delta\le
+\widehat E_{\ell_j}$; the internal-node case follows directly
+from~\eqref{ft:dates}. Therefore each child has returned before its
+parent's first uncopy H or contact. A parent remains held throughout
+all its children's work, including their RETURNs, and returns only
+after its own final owned contact. Every helper has exactly one
+IN/RETURN pair. Its Hs are before its entry or after its return; no
+resident ACTs or serves as a local operand.
+
+All contacts have the required incidence and ordered held/local
+roles. Each mode hosts one episode, remains owned through idle gaps,
+and becomes ready-empty only upon its owner's RETURN. Private entry
+anchors remain zero and reserved until that same owner's return.
+The two axes have different helper and mode resources. Cross-node
+copy and uncopy contacts share parent and child resources, but the
+helper orders just proved serialize every such use. Remaining
+cross-node records have disjoint carriers, anchors and modes.
+Sibling Hs use different helpers; a previous child's H or IN does
+not protect the parent's mode used for its next child contact.
+
+Data never leave their anchors. At $i\ge s$ the X contact precedes
+the Z contact with gap $(s-1)b\ge a$; at $i<s$ the Z contact precedes
+the X contact with gap $(n_j-s-1)b\ge hb\ge a$. Hence every data H
+fits between its own contacts or outside them, and the two contacts
+in one layer use different data because $0<s<n_j$. Data Hs may
+overlap contacts only on other data; helper preparation and cleanup
+act on disjoint supports. All
+records use their full native footprints and positive profile
+durations, with completions committed before tied starts.
+
+Give every computational occurrence a distinct ID and join
+consecutive computational occurrences on each carrier into a chain.
+The union is an acyclic admitted DAG: every edge follows the displayed
+positive-time order and all predecessors finish before the next
+start. IN/RETURN are separate charged records. The schedule reserves two fresh output slots. No operation uses an earlier measurement
+result as a classical input.
+
+The endpoint is $D=E_0+a$. It includes restoring Hs even when
+$a>\varrho$: every data H ends by $t_e+a\le D$. For an internal
+node $j$, the last post-uncopy H on its children ends at
+$E_j+a-\varrho\le E_0+a=D$, using
+$E_j\le\widehat E_{\ell_j}<E_0$ for nonroot internal nodes.
+No tail operation is omitted. All occurrences and raws are complete,
+there is no active record, all carriers are home, entries,
+reservations and zero coordinates are empty, all modes are
+ready-empty and $F_0$ is unchanged. The ledger imposes no final
+helper-zero test.
+
+Since every one of the $2p$ helpers enters and returns once,
+$m=4p$. For $p=1$ the dates give $D=2a+L+nb$. For $p\ge2$ they give
+\begin{equation}\label{ft:calendar-exact}
+ D=2a+L+\lceil n/p\rceil b
+       +\delta(2\beta b+2a+L)-(\beta-k_0)b,
+\end{equation}
+which proves~\eqref{ft:calendar-bound}. Every MOVE, H, preparation
+and readout has been included.
+
+\emph{Complete instrument, including odd subsets.}
+The helper--helper H--CZ--H words can be combined algebraically
+into CNOTs. Their Hs need not be adjacent in physical time: between
+an H and its associated contact no other nonidentity factor touches
+that target helper. Only those one-carrier Hs are commuted through
+factors that are trivial on their carrier. Likewise a restoring data
+H that overlaps cleanup can be moved through helper-only factors.
+A child's last H may overlap a parent RETURN or root readout, but
+those effects have disjoint quantum supports. No entire episode is
+reordered, and no operation's actual date or native permission is
+changed by this algebraic calculation.
+
+Let $\theta_Z,\theta_X\in\{0,1\}$ be the root computational
+control values after this combination. By depth induction each
+nonroot helper, initially zero, equals its axis root value after
+copying and until uncopying; after uncopying it is zero again. All
+of its data contacts lie in that middle interval. This statement
+is about the combined CNOT word, not the intermediate state inside
+an uncombined H--CZ--H window. It holds coherently by linearity,
+without measuring or cloning an unknown state.
+
+For fixed root values, on datum $d_{j,i}$ the paid Hs convert the
+X-owner contact to $X^{\theta_X}$ and the Z-owner contact gives
+$Z^{\theta_Z}$. If $i\ge s$, their chronological word is
+$Z^{\theta_Z}X^{\theta_X}$. If $i<s$, it is
+$X^{\theta_X}Z^{\theta_Z}
+ =(-1)^{\theta_Z\theta_X}Z^{\theta_Z}X^{\theta_X}$.
+There are exactly $s$ latter sites in every subset, so on all data
+the accumulated operator is
+\begin{equation}\label{ft:global-control}
+ W_{\boldsymbol\theta}
+ =(-1)^{\theta_Z\theta_X E}
+       (Z^{\otimes n})^{\theta_Z}(X^{\otimes n})^{\theta_X},
+ \qquad E=ps.
+\end{equation}
+The exponent $E$ is even. This is a global calculation on the two
+root values; it does not assume that an odd subset's X and Z
+products commute or that it defines a simultaneous local syndrome
+measurement. The full $n$ is even, so the two requested global
+checks do commute.
+
+Uncopying restores all nonroot helpers to $|0\rangle$ in every
+root-control sector. Consequently, on the specified zero-auxiliary
+input, the complete word is root-controlled global Z and X,
+with zero nonroot output. This is an intertwining identity on that
+input subspace, not a root-only unitary identity for arbitrary
+initial auxiliary states. Ancestors may be held while descendants
+compute and uncompute; the elementary support argument above
+justifies the CNOT combination despite their overlapping episodes.
+
+Each initial root PREP\_X has hidden Kraus operators
+$|+\rangle\langle\alpha|$, $\alpha=0,1$. Since the roots are
+untouched $|0\rangle$ inputs, only $\alpha_Z=\alpha_X=0$ is
+nonzero. The three other hidden strings remain zero Kraus
+operators. In the surviving preparation branch the two MX outcomes
+$r_Z,r_X$ give
+\begin{align*}
+ K_{r_X,r_Z}
+ &=\frac14\sum_{\theta_Z,\theta_X}
+   (-1)^{r_Z\theta_Z+r_X\theta_X}
+   (Z^{\otimes n})^{\theta_Z}(X^{\otimes n})^{\theta_X}\\
+ &=\Pi_{r_X,r_Z}.
+\end{align*}
+Before the terminal trace the retained helper state is the normalized
+product
+\[
+ |r_Z^X\rangle_{z_0}|r_X^X\rangle_{x_0}|0\cdots0\rangle,
+\]
+where $|r^X\rangle=(|0\rangle+(-1)^r|1\rangle)/\sqrt2$.
+To make its trace explicit, a computational terminal bra with any
+nonroot bit one gives zero. The four remaining terminal bras give
+\[
+ \langle\eta_Z|r_Z^X\rangle\langle\eta_X|r_X^X\rangle
+       \Pi_{r_X,r_Z},
+ \qquad \eta_Z,\eta_X\in\{0,1\}.
+\]
+Each coefficient has magnitude $1/2$, and their squared magnitudes
+sum to one. Thus summing every hidden and terminal refinement gives
+exactly $\Pi_{r_X,r_Z}\rho\Pi_{r_X,r_Z}$ for each unnormalized
+public branch, with the identity on an arbitrary reference. The
+auxiliary zeros are proved outputs, not a postselection condition.
+All four projectors resolve the identity. There is no intermediate
+measurement, raw compression, feedback or free reset.
+\end{proof}
+
+\subsection{A refined lower for the same task}
+\label{ft:refined-lower}
+
+For this full-support task the product accounting can distinguish
+helpers that have incurred a coherence-producing ACT before entry.
+Call a helper-owned episode \emph{Z-classical} if
+its owner has completed none of H, $Y_+$, $Y_-$, PREP$_X$ or MX
+before that IN starts; otherwise call it coherent. Completions
+precede tied starts. The two $Y_\pm$ are the charged rotation
+matrices in the native palette, not Pauli Y. Count all data-owned
+episodes with a QRCZ and all coherent helper-owned episodes; denote
+this set by $\mathcal E'$, and its helper-owned subset by
+$\mathcal H_{\rm coh}$. Let $E_i'$ count its episodes incident to
+datum $i$.
+
+\begin{proposition}[Refined incidence--span bound]
+\label{ft:refined-span}
+For every complete correct history of $T_n$ and every fixed
+positive profile,
+\begin{align}
+ D\ge L+2b&\ \Longrightarrow\quad
+ m(D-L)\ge4bn+2a|\mathcal H_{\rm coh}|,\label{ft:refined-product}\\
+ D<L+2b&\ \Longrightarrow\ m\ge2n.\label{ft:short-span}
+\end{align}
+No tree, degree, readout-position or single-episode assumption is
+imposed on the competing histories.
+\end{proposition}
+\begin{proof}
+A Z-classical helper is, in each fixed hidden/raw refinement up
+to its RETURN completion, either zero or a product
+$|s\rangle\otimes T$, with $s\in\{0,1\}$ independent of the data
+input. Indeed it starts in zero; S and Z give phases, X changes
+the fixed value, and PREP$_Z$, RESET$_Z$ and MZ preserve this form
+or give a zero refinement. A CZ with that carrier on either end
+acts on its partner by the fixed operator $Z^s$. There is no
+coherence-producing ACT before entry, and none is legal while
+held. Thus its owned contacts introduce no binary sector into
+the singleton-cut expansion. This removes a sector variable,
+not a physical record or raw.
+
+Expand one binary owner sector for each of the $E_i'$ counted
+episodes incident to $i$, exactly as in the proof of
+Lemma~\ref{gr:singleton}. The remaining factors are local on one
+side of $i|\bar i$, so every refined Kraus operator has operator
+Schmidt rank at most $2^{E_i'}$. The target branch is a rank-one
+Choi map, hence some nonzero refinement is a scalar multiple of
+$\Pi_{x,z}$. Its singleton-cut operator Schmidt rank is four for
+$n\ge4$. Consequently $E_i'\ge2$ for every datum.
+
+Write $q_e$ for owned contacts and $s_e$ for the complete IN-to-
+RETURN span. If $t_e$ is the number of incident data, then
+$t_e\le q_e$ for a helper owner and $t_e\le q_e+1$ for a data
+owner. Let $A$ be the number of counted data-owned episodes and
+$q'=\sum_{e\in\mathcal E'}q_e$. Summing the singleton demand gives
+\begin{equation}\label{ft:refined-demand}
+ 2n\le\sum_iE_i'=\sum_{e\in\mathcal E'}t_e\le q'+A.
+\end{equation}
+Every episode satisfies $s_e\ge L+bq_e$. A coherent helper's IN
+starts at least $a$, so $s_e\le D-a$. If a datum owns exactly one
+episode $e$ and $e\in\mathcal E'$, the second incident episode
+required by $E_i'\ge2$ has that datum as local target. Its
+duration-$b$ contact cannot overlap $e$, including its IN/RETURN
+footprints. Hence $s_e\le D-b$.
+
+If $D<L+2b$, all $q_e\le1$. With $V$ total episodes,
+\eqref{ft:refined-demand} gives $2n\le2|\mathcal E'|\le2V=m$.
+For $D\ge L+2b$, split counted data-owned episodes into $A_1$
+whose owner has exactly one episode in the whole history and
+$A_2$ whose owner has at least two. Let $O_2$ be the number of
+owners in the second class and $V_2$ their total episode count,
+including uncounted episodes. Then
+\[
+ O_2\le A_2,\qquad
+ V_2\ge\max\{2O_2,A_2\}\ge O_2+A_2/2.
+\]
+Spans of episodes on one carrier are disjoint. Combining their
+upper bounds with $\sum_{\mathcal E'}(s_e-L)\ge bq'$ yields, with
+$h=|\mathcal H_{\rm coh}|$,
+\[
+ 2bn\le h(D-a-L)+A_1(D-L)+O_2D+A_2(b-L).
+\]
+Since $V\ge h+A_1+V_2$ and $D-L>0$,
+\begin{align*}
+ V(D-L)-2bn
+ &\ge ah+V_2(D-L)-O_2D-A_2(b-L)\\
+ &\ge ah+A_2\bigl((D-L)/2-b\bigr)+(A_2-O_2)L\\
+ &\ge ah.
+\end{align*}
+Multiplying by two proves~\eqref{ft:refined-product}.
+All refinements, legal charged replacements and allowed readout
+positions remain in the argument; the task still has exactly
+two actual raws under its original output contract.
+\end{proof}
+
+\begin{corollary}[Refined fixed-task cost lower]
+\label{ft:refined-cost-cor}
+For every fixed positive profile, every $\lambda>0$ and every even
+$n\ge4$,
+\begin{equation}\label{ft:refined-cost}
+ C_\lambda^\star(T_n)
+ \ge\min\{2n,\,4\sqrt{\lambda bn}+\lambda L\}.
+\end{equation}
+In particular, if $2n\ge4\sqrt{\lambda bn}+\lambda L$, the
+remainder above the leading term is at least $\lambda L$.
+The same lower applies to the SFED subset. It holds alongside
+\eqref{ft:lower}; neither lower replaces the other in parameter
+ranges where the short-duration branch makes the minimum weaker.
+\end{corollary}
+\begin{proof}
+In the long-duration branch, AM--GM applied to
+$m+\lambda(D-L)+\lambda L$ and
+$m(D-L)\ge4bn$ gives the second term in the minimum.
+In the short-duration branch the cost is at least $m\ge2n$.
+Taking the infimum proves the claim. For fixed profile and
+$\lambda$, the stated threshold holds for all sufficiently
+large even $n$.
+\end{proof}
+
+\subsection{Cost and MOVE budgets for the same task}
+
+\begin{proof}[Proof of Theorem~\ref{ft:leading}]
+For $n\ge4$ none of the three nonidentity stabilizers of $T_n$ has
+weight one. Hence $u=n,f=0$ in Proposition~\ref{gr:product}, and
+every complete correct history satisfies
+\begin{equation}\label{ft:product}
+ m(D-L+b)\ge4bn.
+\end{equation}
+With $y=D-L+b>0$, AM--GM gives
+$m+\lambda y\ge2\sqrt{\lambda my}\ge4\sqrt{\lambda bn}$,
+proving~\eqref{ft:lower} over all native histories, not merely the
+tree construction.
+
+For the upper choose $\beta=2$ and
+$p=\lceil\sqrt{\lambda bn}/2\rceil$. Because the profile and
+$\lambda$ are fixed, $p(s+h+1)\le n$ for all sufficiently large
+even $n$. The calendar then gives
+\begin{align*}
+ m+\lambda D
+ &\le4p+\lambda b\lceil n/p\rceil
+        +\lambda(2a+L)
+        +\lambda(4b+2a+L)\lfloor\log_2p\rfloor\\
+ &\le4\sqrt{\lambda bn}+O(\log n).
+\end{align*}
+Indeed $4p\le2\sqrt{\lambda bn}+4$ and
+$\lambda b\lceil n/p\rceil\le2\sqrt{\lambda bn}+\lambda b$;
+the remaining tree height is $O(\log n)$. The finitely many small
+even widths are feasible by Proposition~\ref{sp:serial}, which has
+the same two global outputs for every positive profile. They do not
+require applying the even-shift calendar outside its width range.
+Together with the lower bound this proves~\eqref{ft:leading-law}.
+\end{proof}
+
+\begin{corollary}[Fixed MOVE-budget leading duration]
+\label{ft:budget}
+For fixed $p\ge1$, as even $n$ grows,
+\begin{equation}\label{ft:budget-law}
+ D^\star(T_n;4p)=\frac bp\,n+O_p(1).
+\end{equation}
+More explicitly, whenever~\eqref{ft:width-condition} holds,
+\[
+ L-b+\frac{bn}{p}
+ \le D^\star(T_n;4p)
+ \le2a+L+\lceil n/p\rceil b+\delta(2\beta b+2a+L).
+\]
+The remainder may also depend on the fixed profile and chosen fixed
+$\beta$. This is the budget $m\le4p$, not a restriction that all
+competitors have exactly $m=4p$.
+\end{corollary}
+\begin{proof}
+For any competing history $m\le4p$,~\eqref{ft:product} gives
+$D\ge L-b+4bn/m\ge L-b+bn/p$. Lemma~\ref{ft:calendar}
+supplies an upper with exactly $4p$ MOVEs. At fixed $p,\beta$ its
+height and rounding error are bounded.
+\end{proof}
+
+At the reference durations, \(p=1\) gives the exact four-MOVE case. For fixed larger
+budgets, the corollary gives the leading duration as the width grows. It does not assert an
+exact finite-$n$ frontier, values
+for every intervening even MOVE budget, or the optimal coefficient of the
+logarithmic remainder, whose order is fixed by
+Theorem~\ref{ft:log-remainder}. Both the old minimum-MOVE face and the new
+leading cost concern the same task, whereas the balanced-block upper
+in~\eqref{gr:balanced-envelope} optimizes the task as well.
+
+\subsection{A finite witness off the minimum-MOVE face}
+
+\begin{proposition}[A two-node upper witness]
+\label{ft:v2}
+If $n$ is even and $n/2-1\ge s+h+1$, the same two-node hardware
+with subset sizes $n/2+1$ at the root and $n/2-1$ at its child has a
+complete history with $m=8$ and
+\begin{equation}\label{ft:v2-duration}
+ D=2a+L+(n/2+1)b+\max\{2b,2a+L\}.
+\end{equation}
+At the reference durations with $\lambda=1/3$ it has
+$D=3n/4+15/2$ and $C=n/4+21/2$. In particular, for every even $n\ge24$,
+\[
+ C_{1/3}^\star(T_n)\le n/4+21/2<5+n/2=C^\star_{\rm MM}(n).
+\]
+At $n=22$ this witness ties the minimum-MOVE face; no global
+optimality of the witness is claimed.
+\end{proposition}
+\begin{proof}
+Keep the root preparations, entries and the single child-copy
+contact of Lemma~\ref{ft:calendar}. Put
+\begin{align*}
+ R_0&=a+\iota,& R_1&=R_0+b+a+\iota,\\
+ \tau_0&=R_0+b,& \tau_1&=R_1,\\
+ n_0&=n/2+1,&n_1&=n/2-1,\\
+ c_{\rm end}&=\tau_1+n_1b,&
+ u&=\max\{\tau_0+n_0b,\ c_{\rm end}+\varrho+a\}.
+\end{align*}
+Node $j$ starts its contact layers at $\tau_j$ and uses the same
+actual data-H windows with $t_s$ replaced by $\tau_j$. The child
+RETURNs on $[c_{\rm end},c_{\rm end}+\varrho)$, does H on
+$[c_{\rm end}+\varrho,c_{\rm end}+\varrho+a)$, receives the
+parent-owned uncopy CZ on $[u,u+b)$, and does its final H on
+$[u+b,u+b+a)$. The root RETURNs on $[u+b,u+b+\varrho)$ and its
+MX occupies $[u+b+\varrho,u+b+\varrho+a)$, on both axes.
+
+Root data work begins after its copy CZ; simultaneous child H/IN
+uses different carrier, anchor and mode resources. At uncopy,
+$u$ is after both nodes' last data CZ and after the child's
+RETURN and first uncopy H. All data Hs fit by the same two gap
+inequalities as before. Late restoring data Hs commute with
+helper-only cleanup, and the child post-H can overlap the root
+RETURN or MX on disjoint carriers. All such tails finish by
+$D=u+b+\varrho+a$. Carrier chains define the same admitted DAG
+and complete ledger endpoint as in Lemma~\ref{ft:calendar}.
+
+Every data contact remains between its helper's copy and uncopy.
+The global root-control argument still has $E=2s$ even, including
+when both subset sizes are odd; the hidden and terminal
+normalization is unchanged. Thus the full instrument is still
+$T_n$, not two subset measurements. Substitution in the expression
+for $u$ gives~\eqref{ft:v2-duration}. At the reference durations with $\lambda=1/3$,
+its cost differs from $5+n/2$ by $11/2-n/4$, yielding the stated
+strict inequality and tie.
+\end{proof}
+
+Fixed signs and row order follow from the permitted raw XORs and
+permutation, retaining both labels and every public branch without
+extra measurements. These ideal complete-endpoint results concern
+the same distance-two task. A separate reference-profile SFED
+leading law is proved in Appendix~\ref{app:fixed-task-sfed}.
+The results do not establish a fixed-graph optimum, a full finite
+Pareto frontier or the optimal coefficient of the logarithmic
+correction; Theorem~\ref{ft:log-remainder} fixes its order.

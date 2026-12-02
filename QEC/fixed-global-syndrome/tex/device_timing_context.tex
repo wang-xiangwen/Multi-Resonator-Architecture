@@ -1,0 +1,62 @@
+\paragraph{Published timings and theorem applicability.}
+Renger et al. report single-qubit, readout-pulse, MOVE and
+qubit--resonator CZ durations for one six-qubit processor
+\cite{renger2026}; the values here are from Table~S4 of preprint
+version~3. A complete modeled readout includes its pulse, and additional
+acquisition or basis-change time can increase $a_r$. We use the pulse
+only as an optimistic lower bound on that parameter.
+
+\begin{table*}[t]
+\caption{Conditional timing-window comparison using one reported device:
+40-ns single-qubit pulse, 800-ns readout pulse, MOVE 80--96 ns and CZ
+80--112 ns~\cite{renger2026}. All entries are in nanoseconds. The substitutions test sufficient timing conditions
+using the reported pulse durations. Applying a two-resonator theorem to a device also
+requires the assumed connectivity and concurrent operations.}
+\label{prx:tab-device-timing}
+\begin{ruledtabular}
+\begin{tabular}{p{0.27\textwidth}p{0.31\textwidth}p{0.30\textwidth}}
+Sufficient condition & Same-device substitution & Assessment\\\hline
+$a_u\le L=\iota+\varrho$
+& $40\le80+80=160$
+& Compatible with the one-mode window.\\
+$a_u\le\varrho+a_r$
+& $40\le80+800=880$, $a_r\ge800$
+& Compatible; longer readout preserves it.\\
+$b\ge2a_u$ and $a_u\le a_{\rm init}+\iota$
+& $b\ge80=2(40)$; $40<\iota\le a_{\rm init}+\iota$
+& Compatible with the regular two-mode duration windows.\\
+$b\ge2a_u+a_r$
+& $b\le112<2(40)+800=880$
+& The narrower six-data cone is not satisfied.\\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+Hopf et al. quote 89.33 ns for MOVE and 90.67 ns for CZ
+\cite{hopf2026}, agreeing with the arithmetic means of the corresponding
+six entries in that table. We use these means for the homogeneous timing example below. Individual MOVE and CZ
+durations on the reported processor vary across qubits. The regular two-resonator theorem no longer
+requires $a_r<b$; the six-data exact branches still require their
+stronger cone. Complete readout, local frame charges, incidence and
+concurrency must be checked separately. The fixed-global-task construction additionally allows finite hardware
+to grow with width; this is not an assertion of that hardware on the
+reported six-qubit device.
+
+\paragraph{Relation to the steady companion problem.}
+At the descriptive durations $\iota=\varrho=89.33$~ns, $b=90.67$~ns,
+$a_u=p_x=40$~ns and $a_r=800$~ns, both windows~\eqref{prx:eq-one-windows}
+and~\eqref{prx:eq-two-windows} hold. The one-resonator diagnostic price of
+Theorem 1 of Ref.~\cite{companionsingle} is then $2b=181.34$~ns for every
+readout duration, and the two-resonator price of
+Theorem~\ref{prx:thm-parametric-price} is $2a_u=80$~ns for every even
+$n\ne6$. The companion manuscript~\cite{companionsteady} optimizes a
+different quantity: the steady period of repeated rounds with unreset
+helpers, in which every single fault must be detected by the next round's
+actual readouts or act trivially. For one resonator and two helpers its
+premium equals $2b$ only for short readouts, grows with $a_r$, and is
+$t_M+5b=542.68$~ns for four data at $a_r=800$~ns, with $t_M=\iota=\varrho$.
+For two resonators and four data its premium is again $2a_u$, attained by
+a change of contact order of the same kind. For four data qubits, both models give a two-resonator time premium of \(2a_u\). With
+one resonator, their premiums coincide for short readout and differ at the 800-ns
+example. Each manuscript proves
+its lower bound under its own instrument and detection contract.

@@ -1,0 +1,61 @@
+\section{Reference endpoint equality and the safety endpoint}\label{b:sec-endpoint}
+
+Keep the four-MOVE budget, but now allow any finite installed hardware. At the reference
+durations we determine both the shortest ideal completion time and the structure of
+every history that attains it.
+\begin{theorem}[Minimum-MOVE endpoint and equality obstruction]
+\label{prx:thm-minmove}\label{thm:minmove-fault}
+For even $n\ge4$, fix precisely the two full-support
+checks $X^{\otimes n},Z^{\otimes n}$ and require $m=4$,
+while allowing arbitrary finite incidence and native
+choices. This is the minimum-MOVE face by the common-span
+bound. At the reference profile its attained ideal endpoint
+is
+\begin{equation}\label{sup:eq-mm-ideal}
+ D_{\rm MM}^\star(n)=3+\frac{3n}{2}.
+\end{equation}
+Every equality history has two distinct ancilla owners in distinct
+resonators. Each owner has one pre-entry coherence ACT, one contact
+with every datum, and one post-return MX writing its task raw.
+Both owner chains saturate $a+\iota+nb+\varrho+a$ at the reference
+profile. For each owner chain there is an allowed single fault that leaves both output bits
+unchanged and induces a nontrivial logical Pauli.
+\end{theorem}
+The equality structure is forced by the complete instrument, not a
+chosen fanout template (Lemma~\ref{mm:calendar}). Each datum undergoes a paid basis change between its two contacts. In an equality
+history, its two contact layers therefore differ in index by at least two. After an owner's $(n-2)$-nd contact an allowed
+owner fault exports a two-target logical tail, while the
+other owner has already passed those targets. Both output bits remain unchanged. This obstruction applies to ideal equality histories.
+
+The matching safe endpoint on that face is
+\begin{equation}\label{sup:eq-mm-safe}
+ D_{\rm MM,SFED}^\star(n)
+ =\frac{3n}{2}+4+2\mathbf1_{\{n=6\}}.
+\end{equation}
+Here exactly two literal full-support outputs, either
+sign pair and either order, are retained. The exceptional
+$n=6$ term $+2$ is a \emph{computer-assisted theorem}.
+Its lower bound combines the full-history analytic
+reduction, including repeated contacts and
+ancilla--ancilla alternatives, with exhaustive exact
+finite predicates. Section~\ref{n6:predicates} states
+those predicates and the bridge from the quantified
+native histories to their necessary finite image;
+the associated inputs, programs, and recorded outputs
+are retained in the frozen evidence archive~\cite{datasetB}; see the
+Data and code availability statement.
+Equations~\eqref{sup:eq-mm-ideal} and
+\eqref{sup:eq-mm-safe} themselves do not optimize competitors with
+$m\ge6$. The ideal leading comparison beyond that face is given by
+Theorem~\ref{prx:thm-fixed-task} and
+Corollary~\ref{prx:cor-fixed-budget}; the separate general-profile
+SFED leading law is Theorem~\ref{prx:thm-fixed-safe}.
+At the reference profile, a
+four-resonator, eight-MOVE witness has
+$C=n/4+21/2$, strictly below the minimum-MOVE cost $5+n/2$ for every
+even $n\ge24$ (Proposition~\ref{ft:v2}). This eight-MOVE construction bounds the optimal ideal cost from above when the MOVE
+count is unrestricted. The full face equality and fault proofs are in
+Appendices~\ref{app:minmove} and~\ref{app:safe-growth}.
+They show why a movement objective alone can conceal a
+precisely quantifiable safety cost.
+

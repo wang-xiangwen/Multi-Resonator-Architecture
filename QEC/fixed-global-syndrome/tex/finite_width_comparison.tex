@@ -1,0 +1,33 @@
+Table~\ref{b:tab-finite-width} compares safe witnesses at the reference
+prices. For each tree construction we minimize its calendar cost over
+feasible $p$ using the actual largest chunk, with odd $p\ge3$ in
+Eq.~\eqref{fs:duration} and all feasible $p\ge2$ in Eq.~\eqref{so:duration}.
+At $n=64,256,1024$ the Appendix~\ref{app:fixed-task-second-order} tree
+lowers the cost by $4/3,14/3,7$, respectively, at the same $p=3,5,11$
+as the Appendix~\ref{app:fixed-task-sfed} tree, with $4p$ MOVEs, $2p$
+helpers and $2p$ modes. At $n=1024$, the ordered trees with $p=11$ and $p=12$ have equal weighted cost. Four
+extra MOVEs save 12 units of completion time at $\lambda=1/3$. At $n=32$,
+the $p=2$ tree ties the two-mode witness while using four modes and
+eight MOVEs. Section~\ref{prx:sec-computation} reports the finite checks of the native calendars and the fault classifications of selected tree witnesses. The exact arithmetic
+and native tree calendars are checked by the standalone
+\path{code/finite_width.py} benchmark.
+
+\begin{table}[tb]
+\caption{Finite bounds for $C=m+D/3$ at $(a,b,\iota,\varrho)=(1/2,3/2,1,1)$.
+$L_{\rm I}$ rounds the lower bound~\eqref{prx:eq-refined-fixed-lower}
+up to the $1/6$ cost grid. The J and L columns minimize the cost within the binary-tree and ordered-tree
+constructions of Appendices~\ref{app:fixed-task-sfed} and~\ref{app:fixed-task-second-order}, respectively. The two-resonator column gives the exact diagnostic cost with
+four MOVEs. The last column subtracts \(L_{\rm I}\) from the smallest of these three
+upper bounds.}
+\label{b:tab-finite-width}
+\begin{ruledtabular}
+\begin{tabular}{rrrrrr}
+$n$ & $L_{\rm I}$ & J tree & L tree & Two modes & $\Delta$ upper\\
+\hline
+$32$   & $50/3$  & $74/3$  & $64/3$  & $64/3$   & $14/3$\\
+$64$   & $70/3$  & $181/6$ & $173/6$ & $112/3$  & $11/2$\\
+$256$  & $46$    & $115/2$ & $317/6$ & $400/3$  & $41/6$\\
+$1024$ & $274/3$ & $641/6$ & $599/6$ & $1552/3$ & $17/2$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}

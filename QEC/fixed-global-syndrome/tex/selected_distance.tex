@@ -1,0 +1,15 @@
+\subsection{Ordinary static Pauli distance}\label{app:ordinary-distance}
+For a signed CSS presentation satisfying Definition~\ref{qec:scope},
+the Pauli $X^uZ^v$ normalizes the stabilizer exactly when
+$H_Zu=0$ and $H_Xv=0$. It is a stabilizer exactly when
+$u\in\operatorname{Row}H_X$ and $v\in\operatorname{Row}H_Z$, up to
+its consistent stabilizer sign. Ordinary distance at least two means
+that every weight-one normalizer is already a stabilizer. In particular,
+for every coordinate $i$,
+\begin{equation}\label{bu:ordinary-distance}
+ e_i\in\ker H_Z\Longrightarrow e_i\in\operatorname{Row}H_X,
+ \qquad
+ e_i\in\ker H_X\Longrightarrow e_i\in\operatorname{Row}H_Z.
+\end{equation}
+A qubit supporting a weight-one stabilizer is called \emph{frozen}. The distance
+condition permits such qubits without assuming purity or nondegeneracy.

@@ -1,0 +1,217 @@
+% Formal declarations retained from the frozen v1.8, with their stable labels.
+\begin{definition}[Fresh signed CSS task]\label{qec:scope}
+For \(n_Q\ge1\), specify finite ordered binary row lists \(H_X,H_Z\),
+one sign bit and one distinct public label for every row. The Hermitian
+checks
+\[
+ S_j=(-1)^{s_j}X^{h_j}\quad\hbox{or}\quad
+ S_j=(-1)^{s_j}Z^{h_j}
+\]
+commute and their signed dependencies do not generate \(-I\). Row order,
+dependent rows, repetitions and positive identity rows are retained;
+the label order is the X list followed by the Z list. Fix finite
+hardware \(P_Q=(C_Q,R_Q,I_Q)\) and an ordered injection
+\(\operatorname{placement}_Q:[n_Q]\to C_Q\). All carriers outside the data placement are helpers. Each starts in \(\lvert0\rangle\),
+independently of the others. The data input may be entangled with an arbitrary
+untouched reference \(\mathrm{Ref}\). Initially and finally every carrier
+is at its own private anchor, no operation is active and the frame is
+the fixed \(F_0\). Initially no occurrence has completed and no raw value
+is available; the computational occurrences and raw slots are nevertheless
+declared. There are no pre-round operations. The output retains the
+same ordered data factors and every labelled outcome, and traces all
+helper factors. It does not require fresh terminal helpers.
+\end{definition}
+
+Instrument language keeps outcome probabilities and conditional states
+together \cite{davieslewis}.
+
+\begin{definition}[Complete target instrument]\label{qec:target}
+For each full labelled string \(\boldsymbol z\), define
+\[
+ \Pi_{\boldsymbol z}^{\mathrm{syn}}
+ =\prod_j\frac{I+(-1)^{z_j}S_j}{2}.
+\]
+The base channel \(\mathcal E:D\to D\otimes Z_{\mathrm{labels}}\),
+extended by \(\mathrm{id}_{\mathrm{Ref}}\) and with the fixed output
+order data, reference, labels, must satisfy
+\begin{equation}\label{qec:target-equation}
+ \mathcal E_{\mathrm{Ref}}(\rho_{D\mathrm{Ref}})
+ =\sum_{\boldsymbol z}
+  (\Pi_{\boldsymbol z}^{\mathrm{syn}}\otimes I_{\mathrm{Ref}})
+  \rho_{D\mathrm{Ref}}
+  (\Pi_{\boldsymbol z}^{\mathrm{syn}}\otimes I_{\mathrm{Ref}})
+  \otimes\lvert\boldsymbol z\rangle\langle\boldsymbol z\rvert .
+\end{equation}
+Equality holds for every input, reference and full output, including
+zero branches, as equality of subnormalized conditional states.
+\end{definition}
+
+These commuting projectors are mutually orthogonal across different
+strings and sum to identity. Signed dependencies may make some products
+zero without removing their labels. A \(+I\) row has deterministic bit
+zero; omitting that bit changes the task. Empty check lists give the
+identity target. Appendix~\ref{appqec:target-proof} proves these statements,
+including signed dependencies.
+
+Let \(\ell=|H_X|+|H_Z|\) be the number of listed checks and hence the number of public
+labels.
+Every native measurement writes one fresh raw bit. A fixed permutation
+and fixed XOR bits interpret all raws bijectively as all labels:
+\begin{equation}\label{qec:record-bijection}
+ z_j=r_{\pi(j)}^{\mathrm{raw}}\mathbin\oplus\epsilon_j .
+\end{equation}
+Thus the external output determines every raw value, with no extra
+independent output register. Many-raw parity, compression, omitted
+labels and outcome-dependent quantum actions are excluded. A subsequent
+fixed reset does not erase a raw already published.
+
+\begin{proposition}[Full Choi correctness criterion]\label{qec:choi}
+Let \(d_{\mathrm{Hilb}}=2^{n_Q}\) and
+\[
+ \lvert\Phi_d\rangle=d_{\mathrm{Hilb}}^{-1/2}
+ \sum_a\lvert a\rangle_D\lvert a\rangle_{\mathrm{Ref}_0}.
+\]
+Let \(\mathcal F\) be the executed base data-to-data/labels channel after
+all helper traces and output interpretation. Then
+\(\mathcal F=\mathcal E\) on arbitrary inputs and references if and
+only if
+\[
+ (\mathcal F\otimes\mathrm{id})(\lvert\Phi_d\rangle\langle\Phi_d\rvert)
+ =(\mathcal E\otimes\mathrm{id})(\lvert\Phi_d\rangle\langle\Phi_d\rvert),
+\]
+using the same fixed permutation to data, reference and all labelled
+output factors. Syndrome probabilities alone are insufficient.
+\end{proposition}
+
+\begin{proof}
+Set $J(\mathcal F)=(\mathcal F\otimes\mathrm{id})
+(|\Phi_d\rangle\langle\Phi_d|)$ with the normalization above
+\cite{jamiolkowski,choi}. The complete matrix-unit inversion under
+\hyperref[appqec:choi-proof]{``Choi inversion''} recovers the channel
+and every reference extension.
+\end{proof}
+
+\subsection{A native RETURN kernel}\label{qec:native-model}
+
+\begin{definition}[Persistent factors and private anchors]\label{qec:native}
+Every carrier \(c\in C_Q\) has one persistent factor
+\(\mathbb C_c^2\) and a distinct typed anchor \(a_c\). A mode
+\(r\in R_Q\) is a capacity-one ownership resource, not another persistent
+quantum factor. A carrier is at its anchor or an incident mode. Host
+and carrier names are different typed resources even if their spelling
+coincides. An optional incident geometric home cell defines neither
+\(a_c\) nor the stored entry host.
+\end{definition}
+
+Carrier roles and private anchors never change. Computational SWAPs can transport information only
+through actual computational operations; they change no carrier identity,
+role or anchor. In particular, a role-legal helper reset can destroy
+information that the target must preserve.
+
+\begin{definition}[Control state and event semantics]\label{qec:control}
+The committed coordinates are
+\[
+ \sigma_{\mathrm{ctl}}=(\ell,\eta_{\mathrm{entry}},Z_{\mathrm{host}},
+ V_{\mathrm{mode}},F_0,G_{\mathrm{done}},
+ \mathrm{Raw}_{\mathrm{available}},\mathrm{Active}_Q).
+\]
+The location map is injective. A resident \(c\) stores
+\(\eta_{\mathrm{entry}}(c)=a_c\) and reserves that anchor;
+\(Z_{\mathrm{host}}\) is exactly the set of resident carriers' anchors.
+\(V_{\mathrm{mode}}\) is exactly the unowned ready-empty modes.
+Reservations are derived from location and entry memory. Initially
+entry memory, reservations and \(Z_{\mathrm{host}}\) are empty and
+\(V_{\mathrm{mode}}=R_Q\). A finite indexed native history has a record set $I_W$, nonnegative starts
+$s_i^Q\ge0$, and ends $e_i^Q=s_i^Q+\delta_i$ at the fixed durations.
+Operations protect their complete typed footprints on half-open intervals \([s_i^Q,e_i^Q)\). At a common date,
+compatible completions commit and release footprints before starts are
+tested. All tied starts see the same post-completion state; starting
+registers activity without applying completion effects. Every record's
+control reads field is empty. Mutable guard coordinates remain protected,
+and explicit predecessor completion protects monotone occurrence flags.
+\end{definition}
+
+The quantum denotation is a separate block-diagonal state on persistent
+carriers, reference and available raw records. Known-zero host and
+ready-empty mode certificates describe ideal occupancy, not a helper's
+quantum state. An MX/MZ readout does not remove or free a persistent
+carrier: after an anchor-local readout, its retained pointer factor remains
+at that anchor. No ACT, including readout, is legal while the carrier is
+resident. If a carrier is measured at its anchor and later enters a mode,
+it occupies that mode until the matching RETURN restores it to the recorded
+anchor. This occupancy model imposes no oscillator-level or leakage
+dynamics.
+
+Table~\ref{appqec:operation-table} and the explicit channels under
+\hyperref[appqec:act-palette]{``ACT matrices and channels''} specify the
+complete four-kind kernel and closed palette, including helper-only
+replacement/readout with all hidden indices summed. Held carriers
+cannot ACT or be local QRCZ operands; data--data and helper--helper
+contacts remain admitted when their guards hold. There is no free
+SWAP, extra $S^\dagger$ primitive, frame update, migration, allocation
+or feedback.
+
+
+A finite native \(G_Q\) contains every compulsory ACT/QRCZ occurrence
+with exact ordered operands, decoration, mediator/direction, predecessors
+and raw write. On each carrier the occurrences are totally ordered by
+DAG reachability. Computational records and occurrences bind bijectively
+in both directions; only IN and RETURN are auxiliary. No unbound
+preparation, reset, measurement or computational gate may be added.
+Every measurement uniquely writes its previously unavailable raw slot.
+All channels act at completion, with no partial-operation observer,
+idle evolution, noise or absolute-clock guard.
+
+\begin{definition}[Valid implementation]\label{qec:validity}
+A complete history is legal if its native contracts, occurrence binding
+and endpoint hold. It is valid if, in addition, its full external
+channel is \(\mathcal E\), equivalently
+\eqref{qec:target-equation} for every data/reference input.
+\end{definition}
+
+The common synthetic profile is
+\begin{equation}\label{qec:profile}
+ \delta_{\mathrm{ACT}}=\tfrac12,\qquad
+ \delta_Q=\tfrac32,\qquad
+ \delta_{\mathrm{IN}}=\delta_{\mathrm{RETURN}}=1,\qquad
+ \lambda_Q=\tfrac13 .
+\end{equation}
+All nonunitary ACTs are charged. With origin zero and final completion
+\(\beta_Q=\max_i e_i^Q\), including every read and return,
+\begin{equation}\label{qec:cost}
+ T_Q=D_{\mathrm{all},Q}=\beta_Q,\qquad
+ m_Q=N_{\mathrm{IN}}+N_{\mathrm{RET}},\qquad
+ C_{\lambda_Q}=m_Q+\tfrac13D_{\mathrm{all},Q}.
+\end{equation}
+The empty history has all values zero. A represented nonempty history
+has \(\min_i s_i^Q=0\); mathematical histories can have leading idle
+until normalization. Leading idle is removed before comparing represented durations. These are synthetic units,
+not measured device durations.
+
+
+
+\subsection{Same-history timing representatives}
+\begin{theorem}[Fixed-circuit records and representatives]\label{qec:fixed-circuit}
+Fix \(G_Q\), its loci, order and output binding, and all task/profile
+data. Let $I_W$ be the finite index set of all native records in a history,
+and write \(g_Q=\lvert G_Q\rvert\). Complete histories satisfy
+\[
+ h_Q=\lvert I_W\rvert=g_Q+m_Q,\qquad
+ N_{\mathrm{IN}}=N_{\mathrm{RET}},\qquad m_Q=2N_{\mathrm{IN}}.
+\]
+Thus \(C_{\lambda_Q}\le U\) implies
+\(h_Q\le g_Q+\lfloor U\rfloor\), while \(C_{\lambda_Q}<\theta\),
+\(\theta>0\), implies \(h_Q\le g_Q+\lceil\theta\rceil-1\).
+The complete instrument depends only on fixed \(G_Q\), not its routing
+or dates. Every real-date history has a legal same-\(m_Q\),
+same-instrument representative of no larger cost on
+\(\tfrac12\mathbb Z_{\ge0}\), with ends at most \(3h/2\) if it has at
+most \(h\) records. A nonempty valid fixed-circuit domain attains its
+scalar infimum.
+\end{theorem}
+
+\begin{proof}
+The complete record-balance, instrument-invariance, closed-branch,
+longest-path and conditional-attainment proof is in
+Section~\ref{appqec:finite-proof}.
+\end{proof}

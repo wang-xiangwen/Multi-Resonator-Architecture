@@ -1,0 +1,5 @@
+width,ideal_lower,appendix_j_upper,appendix_l_upper,two_mode_four_move_cost,premium_upper
+32,50/3,74/3,64/3,64/3,14/3
+64,70/3,181/6,173/6,112/3,11/2
+256,46,115/2,317/6,400/3,41/6
+1024,274/3,641/6,599/6,1552/3,17/2

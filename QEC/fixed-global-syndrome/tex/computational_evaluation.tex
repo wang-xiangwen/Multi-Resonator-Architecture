@@ -1,0 +1,101 @@
+\subsection{Recorded finite checks}\label{prx:sec-computation}
+
+We use computation to check dated witnesses and to exclude finite cases in selected
+lower-bound proofs. In each exclusion proof, an analytic reduction first shows that any
+improving native history would appear among the cases tested. The research
+archive~\cite{datasetB} records the inputs, programs and expected outputs
+for these checks. The standalone benchmark reproduces the finite costs in
+Table~\ref{b:tab-finite-width}.
+
+\paragraph{Finite costs for the fixed global task.}
+For Table~\ref{b:tab-finite-width} we counted MOVEs and read off the
+last completion time from the generated records for each feasible $p$
+in the Appendix~\ref{app:fixed-task-second-order} construction.
+The widths $32,64,256,1024$ admit $11,23,93,380$ choices,
+respectively, giving 507 calendars. At $n=1024$ the two minimizing
+calendars have $(p,m,D)=(11,44,335/2)$ and $(12,48,311/2)$.
+Both calendars attain $C=m+D/3=599/6$ within this tree construction. With the ideal lower bound $274/3$, this gives
+$\Delta_{1/3}(1024)\le17/2$ at that width.
+
+\paragraph{Single faults in the tree constructions.}
+Five binary-tree instances from Appendix~\ref{app:fixed-task-sfed}
+have 8,026 actual-record fault alternatives with no undetected logical
+case. A separate operator calculation checks the full physical
+instrument of a tree witness and an unsafe control.
+For six ordered-tree instances from
+Appendix~\ref{app:fixed-task-second-order}, including cases with
+unequal entry and return times, two implementations agreed on all
+four FM1 counts. Of the 13,356 single faults in these six histories, 9,204 changed a current
+output bit, 2,574 were detectable by the credited syndrome test, and 1,578 were
+harmless. The two implementations found no undetected logical fault in these histories.
+The forward and reverse capacity checks covered 1,591,476 cut triples
+across these six calendars, four copy-out calendars, a history with
+a data owner and a history with both raw reads on one carrier.
+Appendix~\ref{app:fixed-task-second-order} proves the safety and cost
+bounds for the construction at general widths.
+
+\paragraph{Four-data ideal and diagnostic controls.}
+For the two reference histories in Table~\ref{prx:tab-finite}, an
+operator-basis implementation compares all 256 data matrix units
+in each of the four public branches. Forward and independently
+implemented backward/encoded-reference calculations agree on all
+170 safe FM1 alternatives: 116 changed-raw, 38 residual-syndrome-only
+and 16 harmless cases. The ideal negative control has four
+undetected logical faults.
+
+\paragraph{Replay at two readout durations.}
+We retimed these two words to the homogeneous prices of the device
+comparison, with $a_r=100$ and $800$~ns. The replay programs
+check all protected-resource intervals and occurrence dependencies
+in exact rational arithmetic. The order on every shared resource
+is preserved, so reordering disjoint records leaves the complete
+instrument and each word's classification of FM1 faults unchanged.
+Table~\ref{prx:tab-readout-replay} gives the two-mode endpoints.
+The research archive stores the schedules and fault rows under
+\texttt{code/benchmark/readout\_pairs}~\cite{datasetB}.
+
+\begin{table}[tb]
+\caption{Four-MOVE completion times for the four-data instrument with two helpers and two
+resonators, obtained by retiming the two native histories. All times are in nanoseconds.
+\(\Delta D\) is the diagnostic time minus the ideal time.}
+\label{prx:tab-readout-replay}
+\begin{ruledtabular}
+\begin{tabular}{rrrrr}
+$R$ & $a_r$ & $D_{\rm I}$ & $D_{\rm S}$ & $\Delta D$ \\
+\hline
+2 & 100 & 681.34 & 761.34 & 80.00 \\
+2 & 800 & 1381.34 & 1461.34 & 80.00 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\paragraph{Independent checks at larger widths.}
+For $n=8$ and $n=10$, the separate Pauli-frame implementation archived in
+\texttt{code/independent} checks dated two-mode words in both the
+reference and the 800-ns timing profiles. The safe words have 314 and
+386 FM1 alternatives, respectively, with zero undetected logical
+errors in each profile. The ideal controls have 12 and 16 such faults.
+These checks track the response to Pauli generators and enumerate faults
+of the fixed words. The complete-instrument and optimality proofs are
+given in Appendix~\ref{app:parametric-prices}.
+
+\paragraph{The six-data proof domains.}
+On the parametric cone~\eqref{pp:cone}, Appendix~\ref{app:n6-parametric}
+reduces native histories with four MOVEs, two modes and two literal raws
+for the positive ordered task $T_6$ to cases by contact type.
+The reduction maps the repeated-contact cases, including the projected
+RH case, to necessary finite traces. Lemma~\ref{pp6:finite} turns their
+path and cycle witnesses into the symbolic bound $D\ge D_0+b+3a_u$.
+The checker visits 97,977,600 reflection representatives. The analytic reflection pairs each one with its partner, extending coverage to 195,955,200 traces.
+The parametric no-repeat branch uses a separate symbolic path test
+with 5,760 base objects. The earlier reference-endpoint predicates
+use their own reduction and denominators in
+Appendix~\ref{app:reference-predicates}.
+
+The local-mediated six-data attainer has 38 records and 296 FM1
+alternatives. Two quantum-channel realizations, using plus replacement
+or H initialization, give 288 complete refined Kraus maps, including
+224 zero maps. Both have the 210/62/24/0 split into changed raw,
+residual-only, harmless and undetected logical cases. Seven timing
+profiles are legality checks on these words, not seven independent
+fault enumerations.

@@ -1,0 +1,162 @@
+\section{Additional resource comparisons}\label{b:secondary-resources}
+\subsection{Logical capacity and installed modes}
+
+Retain $\mathcal B_{\rm stab}^{\rm fin}$ and require
+$k_{\rm code}\ge k$. Now allow any fixed positive primitive
+durations and use $C_\lambda=m+\lambda D$, $\lambda>0$.
+All duration and price parameters remain fixed as $k$ grows. The hardware is
+finite for each instance but is optimized along with the
+task and history.
+
+\begin{theorem}[Logical-capacity laws with mode resources]\label{prx:thm-scaling}\label{thm:growth}
+For a fixed resonator count $R\ge1$,
+\begin{equation}\label{prx:eq-fixed-law}
+ F_{\lambda,R}(k)=\frac{2\lambda b}{R}k+O(1)
+ \quad\text{if }\lambda(b-L)\le2R.
+\end{equation}
+The fixed-\(R\) formula holds under each of the three counting conventions: an
+installed-mode budget, an exact installed count allowing idle modes, and an exact
+hosting count. If each installed resonator is instead
+charged $\mu\ge0$, then
+\begin{equation}\label{prx:eq-priced-law}
+ F^{\rm mode}_{\lambda,\mu}(k)
+ =2\sqrt{2(2+\mu)\lambda b k}+O(1).
+\end{equation}
+At the reference durations and any fixed $\lambda>0$, FM1/SFED
+on growing finite hardware obeys
+\begin{equation}\label{prx:eq-safe-law}
+ C_{\lambda,\rm SFED}^\star(k_{\rm code}\ge k)
+ =4\sqrt{\lambda(3/2)k}+O(1).
+\end{equation}
+\end{theorem}
+
+The unpriced ideal family law $4\sqrt{\lambda bk}+O(1)$ is
+Theorem 5 of Ref.~\cite{companionsingle}. The fixed-task theorem in
+Sec.~\ref{prx:sec-fixed-task} minimizes over hardware and histories
+for just $T_n$, whose logarithmic remainder follows from the
+two-output constraint. The unpriced family upper uses separate
+blocks and the complete set of their block outputs.
+
+For fixed $R$, summing residence loads on those resonators
+gives $RD\ge VL+bq$. The resulting lower is linear under
+the condition in \eqref{prx:eq-fixed-law}. Matching native
+constructions use parallel two-resonator blocks and, when
+$R$ is odd, one serial one-resonator block. Odd counts
+therefore require an actual serial construction rather
+than formal padding. At the reference durations $L>b$,
+so the condition holds for every positive $\lambda$ and
+fixed $R$, including a single resonator. Outside that
+condition we do not assert the same coefficient.
+
+The priced law balances a per-installed-mode charge
+against the shorter load obtained by distributing work.
+It prices resonators only: carriers and incidence remain
+unpriced and optimized. The proofs of the fixed and priced
+laws are Theorems~\ref{rp:fixed} and~\ref{rp:priced}.
+These family formulas do not state the cost of an arbitrary
+fixed code on an arbitrary fixed graph. The fixed-global-task theorem of Sec.~\ref{prx:sec-fixed-task} instead
+keeps one explicit global task while optimizing its finite hardware.
+In particular,
+the growing upper is not a construction on tiled star
+hardware where each qubit is restricted to one resonator.
+A prescribed incidence can retain a serial bottleneck even as the total
+number of resonators grows. Appendix~\ref{gr:shared-bus} gives one
+explicit product-code family with $n=4t$, $k_{\rm code}=2t$, $2t$
+ancillas and $R=t+1$, whose ideal endpoint infimum at the reference
+profile satisfies $7t\le D^\star_{H_t}\le7t+14$.
+This is a result for that fixed task, placement and incidence, whereas
+the preceding cost laws optimize those choices.
+These laws retain their separate hardware and price domains.
+
+
+
+The safe growing upper replaces each ideal block by a
+complete FM1/SFED block with only a bounded additional
+time per component. Because the components run in parallel,
+that change does not alter the leading square-root term.
+Their instrument tensor product remains exact even for
+inputs entangled across components. The ideal lower
+continues to apply to the safe subset, proving
+\eqref{prx:eq-safe-law}. This reasoning supplies no noisy
+repeated-round protection or increasing-distance claim.
+
+
+\subsection{Additional fixed-task resource consequences}
+\begin{samepage}
+\begin{corollary}[Fixed MOVE-budget leading duration]
+\label{prx:cor-fixed-budget}
+Define $D^\star(T_n;4p)=\inf\{D:m\le4p\}$ over the same task
+and hardware domain. For every fixed integer $p\ge1$, as even
+$n\to\infty$,
+\begin{equation}\label{prx:eq-fixed-budget}
+ D^\star(T_n;4p)=\frac{b}{p}n+O_p(1).
+\end{equation}
+\end{corollary}
+\end{samepage}
+The lower is $D\ge L-b+bn/p$; a fixed tree matches its leading
+term. The $O_p(1)$ remainder is not uniform for growing $p$.
+This gives neither the full finite frontier nor the intervening
+budgets congruent to two modulo four.
+Corollary~\ref{ft:priced-fixed} gives mode-price and fixed-even-$R$
+consequences under their separate hypotheses.
+
+
+\subsection{Finite feedback and the ideal worst-path cost}
+\label{prx:sec-adaptive}
+
+For this subsection only, enlarge the base interface as follows.
+A finite causal classical tree may use completed measurements and
+map its full internal transcript to the two original public labels.
+All branches are retained. Allow arbitrary specified, charged,
+anchor-local one-carrier unitaries, while retaining unitary-only
+data ACTs, product-zero ancillas, their complete terminal trace,
+and every held-owner and MOVE/CZ guard. One finite hardware and
+ancilla list is declared for each tree. The durations used by the
+original H/PREP/MX upper remain fixed independently of $n$.
+Appendix~\ref{app:adaptive-scope} gives the full contract.
+
+A leaf $\gamma$ is possible when at least one complete physical
+data Kraus refinement is nonzero. Define the cost of a tree and
+its optimum by
+\begin{align}\label{prx:eq-worst-path-cost}
+ C_{\rm wc}(\mathcal T)&=
+   \max_{\gamma\ {\rm possible}}(m_\gamma+\lambda D_\gamma),
+   \nonumber\\
+ C_{{\rm wc,ad}}^\star(T_n)&=\inf_{\mathcal T}C_{\rm wc}(\mathcal T).
+\end{align}
+Both resources come from the same complete leaf. The objective is
+not an average over a chosen input distribution.
+
+\begin{theorem}[Ideal leading cost with finite classical control]
+\label{prx:thm-adaptive-leading}
+In this enlarged domain, for each fixed positive profile and
+$\lambda>0$, as even $n\to\infty$,
+\begin{equation}\label{prx:eq-adaptive-leading}
+ C_{{\rm wc,ad}}^\star(T_n)
+ =4\sqrt{\lambda bn}+O(\log n).
+\end{equation}
+\end{theorem}
+
+Exactness of each coarse public CP block forces every nonzero
+complete path refinement to be $c\Pi_z$. Singleton sector demand
+therefore gives
+$m_\gamma(D_\gamma-L+b)\ge4bn$ on each possible leaf.
+First take the maximum cost over complete branches of each strategy. Taking the infimum
+of these worst-branch costs over strategies preserves the lower bound.
+The original nonadaptive tree embeds in this domain with identical
+records and cost on all four raw leaves, supplying the upper.
+Thus neither feedback nor a larger local-unitary palette lowers
+this ideal leading coefficient under the stated native guards.
+
+The common-space rank bound has a stricter domain. A concrete
+implementation of the same four-data task first uses paid
+data--data gates to decode the two checks, then adaptively selects
+their joint eigenspaces. Its first possible accepting leaf uses
+one data--ancilla episode, although the task rank is two; all
+data--data episodes remain charged. This disproves a per-leaf
+$V_{DH}\ge r$ extension, not the original fixed-history lemma.
+Appendix~\ref{app:adaptive-scope} supplies the controlled-reflection
+synthesis and full instrument. No finite optimum or SFED claim is
+transferred to this coarse-transcript model. A Pauli idle-gap
+placement equivalence is stated there only when a preceding record
+exists and no own evolution occurs in that gap.

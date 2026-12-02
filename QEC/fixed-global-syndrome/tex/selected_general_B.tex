@@ -1,0 +1,166 @@
+\section{Scope and shared span bound for general stabilizer tasks}\label{support:general-b}
+
+\subsection{Width-free reduction and operator span}
+\label{bu:extension-preliminaries}
+
+In this appendix we allow any finite width and any consistent signed commuting Pauli
+presentation. We keep the native durations, resource reservations, return condition, and
+complete labelled instrument specified above.
+
+\begin{lemma}[Actual sublists and a common data-operator span]
+\label{bu:extension-reduction-span}
+Consider any finite consistent signed commuting Pauli presentation of
+rank \(r\), on any finite incidence hardware with the native and complete
+instrument contract of this paper.  An actual independent signed
+row-position sublist has an implementation on the same hardware and
+placement with unchanged MOVE count and no greater endpoint.  After this
+reduction, if \(V\) counts all residence episodes and \(V_{DH}\) counts
+those containing a data--helper QRCZ, then
+\[
+ m=2V,\qquad V\ge V_{DH}\ge r.
+\]
+The reduction is cost-nonincreasing for \(m+\lambda D_{\rm all}\) for
+every \(\lambda>0\).
+\end{lemma}
+
+\begin{proof}
+Scan the actual row positions in order, retaining a signed Pauli exactly
+when its binary symplectic label increases the retained span.  The
+retained operators \(T_1,\ldots,T_r\) keep their original signs, labels
+and order.  Every omitted row has a unique binary expression in them.
+Its signed operator equals that product: the opposite sign would put
+\(-I\) in the original generated group.  Thus every retained syndrome
+has exactly one compatible completion of all omitted public bits,
+including repeated rows and positive identities.
+
+Refine every hidden replacement channel by a Kraus index and every final
+helper trace by a product trace bra.  For an incompatible full output,
+the target branch is zero, so its complete effective data operators obey
+\[
+ \sum_\alpha |K_\alpha\rangle\!\rangle
+                    \langle\!\langle K_\alpha|=0.
+\]
+Positivity makes every complete refinement vanish separately.  Physically
+delete the omitted readout records, bound occurrences, raw slots and
+binding entries, keeping every other quantum record.  At each deleted
+readout position insert \(I=P_0+P_1\).  Expanding these identities gives
+the coherent sum of old outcome-refined operators.  For fixed retained
+bits, all terms vanish except the unique compatible old completion.
+Summing the original hidden indices and terminal helper trace bras then
+recovers exactly the retained instrument on arbitrary data/reference
+input.  This is physical deletion, not a free parity decoder or row-basis
+change.
+
+In the reduced graph, retain a precedence relation between surviving operations whenever
+the original graph contains a directed path between them.
+No raw controls any later operation; each deleted measurement leaves
+occupancy unchanged.  Removing its footprint preserves the guards and
+orders of all surviving records.  All IN and RETURN records survive,
+and the terminal anchors and ready-empty modes are unchanged.  Retaining
+the surviving dates, then removing leading idle, preserves \(m\) and
+cannot enlarge \(D_{\rm all}\).
+
+For the span bound, expand all owned QRCZs in every episode containing a
+data--helper gate.  Its held owner cannot ACT or be another gate's local
+operand.  The expansion
+\[
+ \operatorname{CZ}_{c,d}
+   =P^Z_{0,c}\otimes I_d+P^Z_{1,c}\otimes Z_d
+\]
+therefore has only one binary owner sector per episode: unequal choices
+give \(P_0P_1=0\).  This also applies when the episode contains
+data--data or helper--helper gates and interleaves with other episodes.
+After fixing all selected sectors \(\sigma\), every remaining elementary
+factor is data-only or helper-only.  Refine all hidden channels, fix all
+public outcomes and contract all terminal helper trace bras.  Across all
+these branches the resulting data operators have the common expansion
+\[
+ K_{z,\alpha}
+   =\sum_{\sigma\in\{0,1\}^{V_{DH}}}
+       \beta_{z,\alpha,\sigma}A_\sigma,
+\]
+where \(A_\sigma\) depends on the fixed history and sectors, not on the
+public or hidden helper branch.  All \(2^r\) syndrome projectors of an
+independent rank-\(r\) presentation are nonzero, orthogonal and linearly
+independent.  Exactness gives
+\[
+ \sum_\alpha |K_{z,\alpha}\rangle\!\rangle
+                 \langle\!\langle K_{z,\alpha}|
+       =|\Pi_z\rangle\!\rangle\langle\!\langle\Pi_z|.
+\]
+Rank-one positivity makes every refinement a scalar multiple of
+\(\Pi_z\), with at least one nonzero multiple for each \(z\).  All
+\(2^r\) projectors must therefore lie in the common span of dimension
+at most \(2^{V_{DH}}\).  Hence \(V_{DH}\ge r\).  Endpoint legality
+pairs each IN with a RETURN, giving \(m=2V\).  The final monotonicity
+statement follows from the separate MOVE and endpoint inequalities.
+\end{proof}
+
+\subsection{Arbitrary finite incidence and general stabilizer checks}
+\label{sec:general-b-stabilizer-extension}
+
+\begin{definition}[Finite arbitrary-incidence stabilizer domain]
+\label{def:general-b-stabilizer-domain}
+A task contains a finite ordered list
+\(\mathbf S=(S_1,\ldots,S_b)\) of commuting signed Hermitian
+\(n\)-qubit Pauli operators.  The signed group generated by the list
+must not contain \(-I\).  Repetitions, dependencies, positive identity
+rows, arbitrary signs and arbitrary row order are retained.  Let
+\(\mathsf S\subseteq\mathbb F_2^{2n}\) be the binary symplectic span of
+the listed Pauli labels, let \(r=\dim\mathsf S\), and put \(k=n-r\).
+We require
+\[
+ k\ge 1,
+ \qquad
+ d:=\min\{\operatorname{wt}(p):p\in\mathsf S^{\perp_s}
+                         \setminus\mathsf S\}\ge2 .
+\]
+Thus the domain contains ordinary stabilizer codes only; subsystem and
+non-stabilizer codes are not included.
+
+The hardware consists of arbitrary finite labelled sets of persistent
+qubit carriers \(C\) and capacity-one modes \(R\), together with an
+arbitrary incidence relation \(I\subseteq C\times R\).  The relation is
+simple in the set-theoretic sense, but the graph need not be connected,
+there are no degree bounds, and distinct labelled modes may have the
+same neighbourhood.  An ordered injection
+\(\iota:[n]\hookrightarrow C\) designates the data carriers; every
+carrier in \(C\setminus\iota([n])\) is a helper.  The numbers of helpers
+and modes are arbitrary finite nonnegative integers.  Isolated or
+unused carriers and modes are admitted: untouched carriers remain at
+their private anchors, unused modes remain ready-empty, and every
+terminal helper is traced.  A hardware/task pair with no valid history
+has value \(+\infty\).
+
+All remaining semantics are exactly the native RETURN/full-instrument
+contract: helpers start in the product state \(\lvert0\rangle\), data
+may be entangled with an arbitrary untouched reference, data admit only
+the charged single-qubit unitary ACT palette, helper-only
+preparation/reset/readout is charged, every readout writes one raw bit,
+and a fixed permutation and fixed one-bit XORs bind all raws
+bijectively to all public labels.  There is no free entanglement, gate,
+frame update, local-Clifford transport, SWAP, migration, feedback or
+postselection.  Held owners cannot ACT or serve as the local operand of
+another QRCZ.  Every carrier returns to its own anchor and every mode
+ends ready-empty.  The durations and objective are
+\[
+ \delta_{\rm ACT}=\tfrac12,
+ \qquad \delta_Q=\tfrac32,
+ \qquad \delta_{\rm IN}=\delta_{\rm RETURN}=1,
+ \qquad C=m+\frac{D_{\rm all}}3 .
+\]
+For every full public string \(z\), the executed subnormalized map on
+arbitrary data/reference input must equal
+\[
+ \rho\longmapsto
+ (\Pi_z\otimes I_{\rm Ref})\rho(\Pi_z\otimes I_{\rm Ref}),
+ \qquad
+ \Pi_z=\prod_{j=1}^b\frac{I+(-1)^{z_j}S_j}{2},
+\]
+after all hidden Kraus indices are summed and all terminal helpers are
+traced.  Denote the infimum over this complete family by
+\(V_\star(B_{\rm stab}^{\rm fin})\).
+\end{definition}
+
+The whole-family ideal cost at these reference prices is established in
+Theorem 3 of Ref.~\cite{companionsingle}.

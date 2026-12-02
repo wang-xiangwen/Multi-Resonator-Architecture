@@ -1,0 +1,192 @@
+\section{Safe-block parities and the reference endpoint}
+\label{app:safe-growth}
+
+We use the record-level fault model and the subsequent ideal syndrome test of
+Appendix~\ref{app:fault}. The four-MOVE constructions below retain both output bits. The implemented ideal instrument is still
+required on arbitrary data--reference inputs. Ordinary distance remains
+two; SFED is an additional diagnostic requirement. The durations are the
+base durations in~\eqref{eq:cost}. A fault after a measurement acts after
+its channel and raw write. All fault statements retain the original
+record index, full raw string and terminal helper trace.
+
+\subsection{A complete safe-block grammar}\label{safe:block-grammar}
+
+Fix even $n\ge4$ and the positive full-support checks
+$S_X=X^{\otimes n},S_Z=Z^{\otimes n}$.
+Use two helpers $A,B$ and two distinct complete incidence modes
+$r_A,r_B$, with data $d_1,\ldots,d_n$ at their private anchors.
+$A$ writes the Z-check raw and $B$ writes the X-check raw.
+Both helpers start in $|0\rangle$. Time in this subsection is measured
+in half-units: ACT, QRCZ and IN/RETURN have lengths $1,3,2$.
+
+Let $A$ contact the data in their displayed order at integer starts
+$\alpha_1,\ldots,\alpha_n$, and let $B$ use order
+$\pi_1,\ldots,\pi_n$ at starts $\beta_1,\ldots,\beta_n$.
+Write $j(i)=\pi^{-1}(i)$. Require
+\begin{equation}\label{safe:calendar}
+ \alpha_1,\beta_1\ge3,\qquad
+ \alpha_{i+1}-\alpha_i\ge3,\quad
+ \beta_{j+1}-\beta_j\ge3,\qquad
+ |\alpha_i-\beta_{j(i)}|\ge4.
+\end{equation}
+Both PREP$_X$ records occupy $[0,1)$, both IN records occupy $[1,3)$,
+and each QRCZ occupies its displayed start plus three half-units.
+When $A$ contacts $d_i$ first, place its two data-H records on
+$[\alpha_i+3,\alpha_i+4)$ and
+$[\beta_{j(i)}+3,\beta_{j(i)}+4)$.
+When $B$ is first, place them on
+$[\beta_{j(i)}-1,\beta_{j(i)})$ and
+$[\beta_{j(i)}+3,\beta_{j(i)}+4)$.
+Each owner's RETURN starts at its final contact completion and lasts
+two half-units, followed by its MX of length one. Bind the raws by
+$x=r_B^{\rm raw}$ and $z=r_A^{\rm raw}$.
+
+The computational DAG is the union of the two helper chains
+PREP--contacts--MX and the chronological four-occurrence chain on
+each datum. At a shared occurrence, take the union of these
+predecessors. Thus every ACT/QRCZ has exactly one bound occurrence,
+and only IN/RETURN are auxiliary. The full footprints are those of
+Appendix~\ref{appqec:contracts}. Equations~\eqref{safe:calendar}
+separate every shared datum and leave each helper local for its
+ACTs. All other concurrent records have disjoint carriers, anchors,
+modes, occurrences and raw slots. The RETURN endpoint is complete,
+with all carriers back at their own anchors and both modes ready-empty.
+There are $4n+8$ records and
+\begin{equation}\label{safe:block-cost}
+ m=4,\qquad D=\frac{\max(\alpha_n,\beta_n)+6}{2}.
+\end{equation}
+
+Define $\epsilon_i=1$ when $A$ is first on $d_i$ and
+$\eta_j=1-\epsilon_{\pi_j}$, so $\eta_j=1$ means that $B$
+is first on its $j$th target.
+\begin{lemma}[Instrument and safety parities]\label{safe:parity}
+The displayed grammar implements the positive two-label instrument
+if and only if $\sum_i\epsilon_i$ is even.
+Conditional on exactness, it is SFED if and only if every proper
+positive even suffix in either owner's order contains an odd number
+of targets at which that owner was first:
+\begin{equation}\label{safe:suffix}
+ \sum_{i=n-s+1}^{n}\epsilon_i
+ =\sum_{j=n-s+1}^{n}\eta_j=1\pmod2,
+ \qquad s=2,4,\ldots,n-2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Resolve the entering physical-Z sectors of $A,B$ as $a,b$.
+The local data word is $X_i^bZ_i^a$ at an A-first datum and
+$Z_i^aX_i^b$ at a B-first datum. Hence, with
+$E=\sum_i\epsilon_i$,
+\[
+ U_{ab}=(-1)^{abE}S_Z^aS_X^b,\qquad
+ K_{xz}=\frac14\sum_{a,b}(-1)^{za+xb+abE}S_Z^aS_X^b.
+\]
+The four group directions are independent, so the latter equals the
+required projector for all outputs exactly when $E$ is even.
+PREP$_X$ is the actual replacement channel; its unused hidden
+indices vanish on the specified initial state. After MX the two
+helpers are normalized pointers. Refining their terminal traces by
+$\langle t_A,t_B|$ gives
+$2^{-1}(-1)^{zt_A+xt_B}\Pi_{xz}$, whose four squared scalar
+magnitudes sum to one. The full public CP map is therefore
+$\rho\mapsto(\Pi_{xz}\otimes I_{\rm Ref})\rho
+(\Pi_{xz}\otimes I_{\rm Ref})$, including zero blocks.
+
+Propagate a record-attached Pauli through the actual Clifford suffix.
+Every refined faulty branch has the form
+$c_\gamma i^\ell E_D\Pi_{x\oplus u_x,z\oplus u_z}$.
+An individual raw flip is detected; a post-MX Pauli acts only on a
+traced pointer and is harmless. A pre-read helper Z component flips
+that helper's MX raw. A data-only component stays on one datum,
+possibly depositing helper Zs; if the raws are unchanged, a
+nonidentity one-site residual has nonzero syndrome.
+
+A helper X after $r$ of A's contacts deposits Z on its remaining
+$s=n-r$ targets. Its own raw is unchanged, and the B raw changes by
+the number of A-first targets in that suffix. Odd $s$ gives nonzero
+syndrome; $s=0,n$ gives identity or the full stabilizer. A proper
+positive even suffix is a nontrivial logical and must flip B's raw.
+This is precisely A's condition in~\eqref{safe:suffix}; the B
+condition follows by exchanging X and Z.
+
+This also exhausts the two-carrier QRCZ faults. For an A contact,
+$X_A\otimes Z_i$ is the propagated owner-X fault just before the
+contact; $X_A\otimes X_i$ and $X_A\otimes Y_i$ leave a single
+X-containing current-site factor and therefore nonzero Z-check
+syndrome unless already detected. Owner Z/Y cases flip the own raw.
+The B cases exchange X and Z. Thus all fifteen two-carrier types,
+all ACT/MOVE Pauli insertions and all measurement/raw cases satisfy
+SFED exactly under~\eqref{safe:suffix}. A failed suffix condition
+itself supplies an allowed unchanged-raw logical fault, proving
+necessity on code inputs entangled with a reference.
+\end{proof}
+
+Here are closed calendars for every even width. For $n\ne6$ use
+the same owner slot times
+\[
+ T_1=3,\qquad T_i=3i+1\ (2\le i\le n-1),\qquad
+ T_n=3n+2,\qquad \alpha_i=\beta_i=T_i.
+\]
+Specify $p(i)$ as the B slot occupied by datum $i$, so $\pi=p^{-1}$.
+A pair block swaps its two slots and has both first-order bit strings
+$10$. A quad swaps its first and second pairs, with slot map
+$(1,2,3,4)\mapsto(3,4,1,2)$ relative to its start and both strings
+$1100$. A hexad has relative map
+$(1,2,3,4,5,6)\mapsto(3,4,5,6,1,2)$, with A and B strings
+$111100$ and $110000$.
+For $n\equiv0\pmod4$, concatenate a leading pair, quads and a
+trailing pair. For $n\equiv2\pmod4$, $n\ge10$, concatenate a
+leading pair, a hexad, quads and a trailing pair.
+The pairs have time gap four; all quad/hexad displacements have gap
+at least six. Both total first-order weights are even. Every proper
+even suffix contains the trailing pair's odd contribution; every
+earlier even terminal block segment has even weight. Therefore
+Lemma~\ref{safe:parity} applies, and $D=3n/2+4$.
+
+For $n=6$, instead take
+\[
+ \alpha=(3,7,10,13,16,24),\quad
+ \beta=(3,7,14,17,20,23),\quad
+ \pi=(2,1,3,4,6,5).
+\]
+The same-datum gaps are $(4,4,4,4,7,4)$; the first-order strings
+are $101110$ and $100010$. Their proper even suffixes have odd
+weight and both total weights are even. This gives $(m,D,C)=(4,15,9)$.
+The same displayed native and DAG rules specify each six-data record.
+
+\subsection{The exact minimum-MOVE safety endpoint}\label{safe:mm-face}
+
+Keep $\mathcal M_n$ from~\eqref{mm:face}: exactly four MOVEs,
+the two full-support checks, exactly two literal outputs, arbitrary
+finite incidence hardware, legal native words and real dates.
+Fixed signs and either row order are implemented by the permitted
+fixed raw permutation/XOR binding.
+
+\begin{theorem}[Exact safe endpoint on the four-MOVE face]
+\label{safe:mm-exact}
+For every even $n\ge4$,
+\begin{align}
+ D_{\rm MM,SFED}^\star(n)
+ &=\frac{3n}{2}+4+2\mathbf1_{\{n=6\}},\label{safe:mm-duration}\\
+ C_{\rm MM,SFED}^\star(n)
+ &=\frac n2+\frac{16}{3}+\frac23\mathbf1_{\{n=6\}}.
+ \label{safe:mm-cost}
+\end{align}
+These are attained optima over the whole stated face, not an
+optimization over histories with six or more MOVEs.
+\end{theorem}
+\begin{proof}
+Substitute $a_{\rm init}=a_u=a_r=1/2$, $b=3/2$ and
+$\iota=\varrho=1$ in Theorem~\ref{pp:price}. For $n\ne6$ this gives
+$D_0+2a_u=3n/2+4$. For $n=6$, Theorem~\ref{pp6:exact} gives
+\[
+ D_0+\min\{b+a_u+\iota,b+a_u+\varrho,b+3a_u,2b\}
+ =12+3=15.
+\]
+These lower bounds compare the whole four-MOVE face with arbitrary
+finite helpers; no two-helper restriction is inserted. The calendars
+of Section~\ref{safe:block-grammar} attain the reference values using
+two helpers. Fixed signs and row order merely relabel the original
+raws by the permitted bijection and XORs. This leaves fault detection,
+stabilizer scalarity and both costs unchanged. Finally
+$C=4+D/3$ gives~\eqref{safe:mm-cost}.
+\end{proof}

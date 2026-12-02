@@ -1,0 +1,400 @@
+\subsection{A shared-bus bottleneck on fixed incidence}
+\label{gr:shared-bus}
+
+In the preceding bounds the hardware and the task are both optimized. Here we hold the
+hardware, placement, and task fixed and construct a family with a serial bottleneck even
+as the total number of installed modes grows. The required localization is a cut version
+of the episode-sector argument used in Lemma~\ref{gr:singleton}.
+
+\begin{lemma}[Episode demand across a fixed carrier cut]
+\label{gr:carrier-cut}
+Fix a partition $\mathcal C=\mathcal L\sqcup\mathcal R$ of the
+persistent carrier factors, assigning each helper explicitly to one
+side. Write $\mathcal D$ for the data carriers,
+$U=\mathcal L\cap\mathcal D$, and $\bar U=\mathcal D\setminus U$.
+Let $e_{\mathcal L}$ count residence episodes containing at least one
+QRCZ whose carrier endpoints lie on opposite sides of this cut, once
+per episode. For every completely refined data Kraus operator,
+\begin{equation}\label{gr:cut-kraus}
+ \operatorname{OSR}_{U\mid\bar U}(K_\beta)\le2^{e_{\mathcal L}}.
+\end{equation}
+Here the refinement fixes every public outcome, every hidden
+replacement Kraus index, and every terminal helper trace-basis bra;
+$\operatorname{OSR}(0)=0$. If the complete history realizes the full
+stabilizer instrument, then
+\begin{equation}\label{gr:cut-demand}
+ e_{\mathcal L}\ge\chi_U,
+ \qquad
+ \chi_U=r-r_U-r_{\bar U}
+       =\operatorname{rank}\mathsf H_U
+        +\operatorname{rank}\mathsf H_{\bar U}-r,
+\end{equation}
+where $r$ is the stabilizer rank, $r_U,r_{\bar U}$ are the ranks of
+its subgroups supported on the indicated data sides, and $\mathsf H_U$
+restricts a binary symplectic generator matrix to both Pauli coordinate
+types on $U$.
+\end{lemma}
+\begin{proof}
+For a fixed refinement, write the full-carrier operator as the product
+of its primitive quantum effects in their actual completion order.
+Compatible simultaneous effects have disjoint supports, so their
+order in this expression is immaterial. A replacement contributes its
+chosen one-carrier Kraus matrix; a readout contributes its chosen
+projector and retains its carrier. IN and RETURN contribute identity
+factor maps. They do not supply a quantum factor on a mode.
+
+Select the $e_{\mathcal L}$ crossing episodes. Expand \emph{all}
+QRCZs owned by each selected episode, including its same-side contacts,
+as
+\[
+ \mathrm{CZ}_{od}=P^Z_{0,o}\otimes I_d+P^Z_{1,o}\otimes Z_d.
+\]
+Keep every unselected episode's CZs unexpanded; all of those contacts
+are on one side. Between two consecutive owned contacts of a selected
+episode its owner remains resident, cannot ACT, and cannot serve as
+another contact's local operand. All intervening factors therefore act
+trivially on that owner. Commuting only its one-carrier projectors
+through those intervening factors shows that unequal consecutive
+owner-sector choices give $P_0P_1=0$. Thus a surviving term has just one
+bit $\sigma_E$ per selected episode, even when episodes overlap and
+interleave. Distinct episodes of a reused owner have distinct bits;
+no projector is moved through an ACT between its episodes.
+
+For fixed $\sigma$, each expanded contact is a product across
+$\mathcal L\mid\mathcal R$, every unexpanded contact is side-local,
+and every other refined primitive is side-local. The chronological
+product consequently has the form
+\[
+ T_\beta=\sum_{\sigma\in\{0,1\}^{e_{\mathcal L}}}
+             A_{\sigma,\beta}\otimes B_{\sigma,\beta}.
+\]
+This uses $(A_N\otimes B_N)\cdots(A_1\otimes B_1)
+=(A_N\cdots A_1)\otimes(B_N\cdots B_1)$, not a reordering of
+entire episodes. Initial product-zero helper injection and each
+terminal product-basis helper bra factor across the same cut. Applying
+these local rectangular maps leaves at most $2^{e_{\mathcal L}}$
+product terms on $U\mid\bar U$, proving~\eqref{gr:cut-kraus}.
+All hidden indices are retained in their incoherent Kraus sum; only
+the $\sigma$ sum within one refinement is coherent. Earlier readout
+pointers have not been traced before their actual endpoint.
+
+For every nonzero compatible stabilizer projector, Chu's cut formula~\cite[Lemma~3.4]{chu2026} gives
+\begin{equation}\label{gr:cut-projector}
+ \operatorname{OSR}_{U\mid\bar U}(\Pi_s)=2^{\chi_U}
+ \quad\text{for every nonzero compatible }\Pi_s.
+\end{equation}
+For a direct proof, fix the compatible syndrome character and let $P_U,P_{\bar U}$
+be the two local-subgroup projectors. Expand the group projector using
+representatives of $\mathcal S/(\mathcal S_U\mathcal S_{\bar U})$.
+There are $2^{\chi_U}$ product terms, with nonzero character and Pauli
+phase coefficients, and local factors $P_Uq_U$ and
+$P_{\bar U}q_{\bar U}$. The restrictions $q_U$ commute with $P_U$.
+Expanding $P_U$ in its local Pauli subgroup shows that the
+Hilbert--Schmidt inner product for two left factors vanishes unless
+$q_U^\dagger q'_U$ belongs to that subgroup up to phase. If it does,
+the global product $q^\dagger q'$ can be multiplied by a $U$-only
+stabilizer to become $\bar U$-only, so the representatives belong to
+the same coset. The right factors obey the same argument. Their norms
+are nonzero because the compatible local projectors have positive
+trace. Hence the terms are pairwise orthogonal on both sides and
+give exactly the rank in~\eqref{gr:cut-projector}. Finally,
+$r_U=r-\operatorname{rank}\mathsf H_{\bar U}$ and the analogous
+identity for $r_{\bar U}$ give~\eqref{gr:cut-demand}'s expression
+for $\chi_U$.
+
+For a nonzero full public block, exactness is the Choi identity
+\[
+ \sum_{\beta\,\mathrm{reports}\,s}
+ |K_\beta\rangle\!\rangle\langle\!\langle K_\beta|
+ =|\Pi_s\rangle\!\rangle\langle\!\langle\Pi_s|.
+\]
+Positivity and the rank-one right side force every refinement in that
+block to be $c_\beta\Pi_s$, with at least one nonzero coefficient.
+This is the complete-instrument rigidity also used in
+Ref.~\cite{chu2026}; it uses all physical inputs, not an encoded or
+postselected input. Combining that nonzero refinement with
+\eqref{gr:cut-kraus} and~\eqref{gr:cut-projector} proves
+$e_{\mathcal L}\ge\chi_U$. All statements retain arbitrary reference
+entanglement.
+\end{proof}
+
+\begin{corollary}[Capacity of the modes crossing a fixed carrier cut]
+\label{gr:cross-mode}
+Keep the fixed persistent-carrier partition of
+Lemma~\ref{gr:carrier-cut}, including the assigned side of every
+helper. For an installed mode $r$, let
+$N(r)=\{c:r\in I_Q(c)\}$, and define
+\begin{align*}
+ \mathcal R_{\rm cross}(\mathcal L)
+   &=\{r\in R_Q:N(r)\cap\mathcal L\ne\varnothing,
+                   \ N(r)\cap\mathcal R\ne\varnothing\},\\
+ q_{\rm cross}&=|\mathcal R_{\rm cross}(\mathcal L)|.
+\end{align*}
+This set counts modes whose incidence admits a crossing contact,
+whether or not a particular history uses them. For positive
+$b,\iota,\varrho$, put $L=\iota+\varrho$. Every complete correct
+history on this fixed hardware satisfies $m\ge2\chi_U$. If
+$q_{\rm cross}>0$, it also satisfies
+\begin{equation}\label{gr:cross-mode-duration}
+ D\ge(L+b)\left\lceil\frac{\chi_U}{q_{\rm cross}}\right\rceil
+   \ge\frac{(L+b)\chi_U}{q_{\rm cross}}.
+\end{equation}
+If $q_{\rm cross}=0$ and $\chi_U>0$, no complete correct history
+exists and the fixed-task infimum is $+\infty$. When $\chi_U=0$
+the corollary gives only the trivial zero lower, including when
+$q_{\rm cross}=0$; no division by zero is taken.
+\end{corollary}
+\begin{proof}
+Every one of the $e_{\mathcal L}$ crossing episodes is hosted on
+one mode in $\mathcal R_{\rm cross}(\mathcal L)$. Its complete
+IN-to-RETURN span contains a QRCZ and has length at least $L+b$.
+A gap between its records still leaves that mode occupied, so
+another episode cannot use the gap. Counted spans on one
+capacity-one mode have disjoint interiors inside the full endpoint
+interval. Thus
+\[
+ q_{\rm cross}D
+ \ge\sum_{e\ \mathrm{crosses}}\operatorname{span}(e)
+ \ge(L+b)e_{\mathcal L}\ge(L+b)\chi_U.
+\]
+If $q_{\rm cross}>0$, one such mode hosts at least
+$\lceil e_{\mathcal L}/q_{\rm cross}\rceil$ counted episodes,
+which proves the integer bound. Endpoint legality gives
+$m=2V\ge2e_{\mathcal L}\ge2\chi_U$, where $V$ counts all episodes.
+If no mode admits a crossing, $e_{\mathcal L}=0$, proving the
+stated empty-set alternative. The partition concerns persistent
+factors; moving a carrier does not change its side.
+\end{proof}
+
+Since $\chi_U\le r$, the existing common-span bound
+$m\ge2r$ in Lemma~\ref{bu:extension-reduction-span} already implies
+the MOVE consequence. The duration bound localizes the demand to
+the specified crossing modes, which may form a much smaller set
+than the installed hardware.
+
+\paragraph{The prescribed task and incidence.}
+For each integer $t\ge1$, fix disjoint data blocks
+$(A_{j0},A_{j1},A_{j2},B_j)$, $0\le j<t$, and two helpers
+$h_{Z,j},h_{X,j}$ per block. The positive checks are
+\[
+ S_{X,j}=X_{A_{j0}}X_{A_{j1}}X_{A_{j2}}X_{B_j},\qquad
+ S_{Z,j}=Z_{A_{j0}}Z_{A_{j1}}Z_{A_{j2}}Z_{B_j},
+\]
+listed with all X labels followed by all Z labels. The $2t$ checks are
+independent and commute. Every weight-one Pauli anticommutes with a
+check of its block, whereas a two-site X within a block is a logical
+Pauli. Thus $n=4t$, $r=k_{\rm code}=2t$ and $d=2$.
+
+A private mode $r_j$ is incident exactly to
+$A_{j0},A_{j1},A_{j2},h_{Z,j},h_{X,j}$. One shared mode
+$r_{\rm bus}$ is incident exactly to every $B_j,h_{Z,j},h_{X,j}$.
+There are no other edges. This hardware $H_t$ has $2t$ helpers and
+$R=t+1$ modes; each data carrier has degree one and each helper degree
+two. Fix all carrier roles, the ordered data placement, the block
+pairings, the labelled incidence, and private anchors. Neither the
+code pairing nor the placement is optimized below.
+
+\begin{proposition}[Fixed shared-bus duration]
+\label{gr:shared-bus-duration}
+Let $D^\star_{H_t}$ be the infimum of the origin-zero complete endpoint
+duration over all correct finite native histories for this prescribed
+task, roles, placement and incidence. At the reference durations,
+\begin{equation}\label{gr:shared-bus-law}
+ 7t\le D^\star_{H_t}\le7t+14.
+\end{equation}
+In particular $D^\star_{H_t}=7t+O(1)$ and
+$D^\star_{H_t}/t\to7$.
+\end{proposition}
+\begin{proof}
+Put every A and every helper on $\mathcal L$, and every B on
+$\mathcal R$. The restrictions of the full check matrix to the A
+data and to the B data both have rank $2t$, as does the full matrix:
+in each block the X and Z rows restrict to independent Pauli
+coordinates on either side. Hence $\chi_U=2t$. Only
+$r_{\rm bus}$ admits a crossing contact, so
+Lemma~\ref{gr:carrier-cut} forces at least $2t$ crossing bus episodes
+in \emph{every} correct history. Each counted episode contains an IN,
+at least one QRCZ, and its matching RETURN, with span at least
+$1+3/2+1=7/2$. As in Proposition~\ref{gr:product}, these spans have
+disjoint interiors on a capacity-one mode. During idle gaps the bus
+remains owned and is absent from $V_{\rm mode}$, so a second IN is
+also forbidden then. Consequently $D\ge(7/2)(2t)=7t$. This lower
+does not assume helper ownership, a block service order, or the upper
+template.
+
+For the upper, every block performs the following local prelude in
+parallel. Superscripts $-$ and $+$ designate actual Hadamards before
+and after the corresponding X contact. All displayed intervals are
+half-open, and every quantum effect is applied at completion.
+\begin{center}\small
+\begin{tabular}{@{}L{.63\linewidth}l@{}}
+\toprule
+Record in block $j$ & Interval\\
+\midrule
+Both helper PREP\_X occurrences & $[0,1/2)$ each\\
+$\mathrm{IN}(h_{Z,j},r_j)$ & $[1/2,3/2)$\\
+$\mathrm{QRCZ}(h_{Z,j},A_{j0},r_j)$ & $[3/2,3)$\\
+$\mathrm{QRCZ}(h_{Z,j},A_{j1},r_j)$ & $[3,9/2)$\\
+$\mathrm{QRCZ}(h_{Z,j},A_{j2},r_j)$ & $[9/2,6)$\\
+$\mathrm{RETURN}(h_{Z,j},r_j)$ & $[6,7)$\\
+$H^-_{j0}$ & $[3,7/2)$\\
+$H^-_{j1}$ & $[9/2,5)$\\
+$H^-_{j2}$ & $[6,13/2)$\\
+$\mathrm{IN}(h_{X,j},r_j)$ & $[7,8)$\\
+$\mathrm{QRCZ}(h_{X,j},A_{j0},r_j)$ & $[8,19/2)$\\
+$\mathrm{QRCZ}(h_{X,j},A_{j1},r_j)$ & $[19/2,11)$\\
+$\mathrm{QRCZ}(h_{X,j},A_{j2},r_j)$ & $[11,25/2)$\\
+$\mathrm{RETURN}(h_{X,j},r_j)$ & $[25/2,27/2)$\\
+$H^+_{j0}$ & $[19/2,10)$\\
+$H^+_{j1}$ & $[11,23/2)$\\
+$H^+_{j2}$ & $[25/2,13)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each pre-H is after its own Z contact and before its X contact; each
+post-H is after its X contact. Its overlaps involve only a different
+data contact or the helper's RETURN, with disjoint carrier and anchor
+footprints. At $T=27/2$ all carriers are anchor-local, the private
+modes are ready-empty, and the helpers retain their quantum memory.
+There is no local-stage readout or reset. Different blocks have
+disjoint resources throughout this prelude.
+
+Next service block $j$ at $s_j=T+7j$ using the shared bus. The dates
+in the next table are relative to $s_j$.
+\begin{center}\small
+\begin{tabular}{@{}L{.63\linewidth}l@{}}
+\toprule
+Record in block $j$ & Relative interval\\
+\midrule
+$\mathrm{IN}(h_{Z,j},r_{\rm bus})$ & $[0,1)$\\
+$\mathrm{QRCZ}(h_{Z,j},B_j,r_{\rm bus})$ & $[1,5/2)$\\
+$\mathrm{RETURN}(h_{Z,j},r_{\rm bus})$ & $[5/2,7/2)$\\
+$H^-_{B_j}$ & $[5/2,3)$\\
+$\mathrm{MX}(h_{Z,j})$, writing $\mathrm{raw}_{z_j}$ & $[7/2,4)$\\
+$\mathrm{IN}(h_{X,j},r_{\rm bus})$ & $[7/2,9/2)$\\
+$\mathrm{QRCZ}(h_{X,j},B_j,r_{\rm bus})$ & $[9/2,6)$\\
+$\mathrm{RETURN}(h_{X,j},r_{\rm bus})$ & $[6,7)$\\
+$H^+_{B_j}$ & $[6,13/2)$\\
+$\mathrm{MX}(h_{X,j})$, writing $\mathrm{raw}_{x_j}$ & $[7,15/2)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each helper's MX is after its RETURN. The Z-helper read overlaps the
+X-helper IN, and the X-helper read overlaps the next block's Z-helper
+IN when that block exists. The read and entry use different carriers
+and anchors; MX has no mode footprint. Each B Hadamard overlaps only
+a RETURN on a different carrier. Same-date completions commit before
+new starts, so the bus is ready-empty at each successive entry.
+
+All local operands remain at their private anchors, both endpoints of
+each contact have the declared incidence, and every held owner's
+entry reservation remains protected until its RETURN. No owner ACTs
+or acts as a local operand while resident. All computational
+occurrences have distinct bindings, every raw has one fresh writer,
+and all classical read sets are empty. Taking consecutive
+computational occurrences on each carrier as predecessor edges gives
+an acyclic DAG, since each edge follows the displayed positive-time
+order. IN and RETURN remain separate charged records. The endpoint
+has completed that DAG and every raw, has no active record, returns
+all carriers to their own anchors, empties all entry, reservation and
+zero coordinates, makes all modes ready-empty, and leaves $F_0$
+unchanged. The final bus RETURN ends at $T+7t$, and the final paid MX
+ends at
+\[
+ D=T+7t+1/2=7t+14.
+\]
+
+It remains to prove the full instrument of this calendar. Define
+$C_h(P)=|0\rangle\langle0|_h\otimes I+
+|1\rangle\langle1|_h\otimes P$, and put
+$X_{A,j}=\prod_{q=0}^2X_{A_{jq}}$ and
+$Z_{A,j}=\prod_{q=0}^2Z_{A_{jq}}$.
+Using $H_a\mathrm{CZ}_{ha}H_a=C_h(X_a)$ and the per-data order in the
+local table gives the product
+\[
+ C_{h_{X,j}}(X_{A,j})C_{h_{Z,j}}(Z_{A,j}).
+\]
+The bus contacts give
+$C_{h_{X,j}}(X_{B_j})C_{h_{Z,j}}(Z_{B_j})$.
+The middle factors in their chronological product have disjoint full
+supports: $C_{h_{Z,j}}(Z_{B_j})$ acts on $h_{Z,j},B_j$, whereas
+$C_{h_{X,j}}(X_{A,j})$ acts on $h_{X,j}$ and the A triple. Only
+these two factors are interchanged, giving
+\begin{align*}
+ &C_{h_{X,j}}(X_{B_j})C_{h_{Z,j}}(Z_{B_j})
+   C_{h_{X,j}}(X_{A,j})C_{h_{Z,j}}(Z_{A,j})\\
+ &\hspace{15mm}=C_{h_{X,j}}(S_{X,j})C_{h_{Z,j}}(S_{Z,j}).
+\end{align*}
+The odd-weight A-only X and Z products anticommute; no early
+simultaneous measurement of them has been used. The full four-site
+checks commute. Different blocks have disjoint persistent-carrier
+quantum supports, so their controlled operations tensor even though
+their bus use is serialized. This proves the all-$t$ factorization
+without treating the bus as an additional quantum factor.
+
+Every initial PREP\_X is refined into
+$R_\alpha=|+\rangle\langle\alpha|$, $\alpha\in\{0,1\}$.
+Since each helper starts in $|0\rangle$ before any interaction, only
+the all-zero hidden preparation string survives. Every other hidden
+string is retained as a zero Kraus operator. After a helper's final
+contact, all later nonidentity quantum effects other than its MX act
+on different carriers; its RETURN contributes an identity factor map.
+Its readout projector can therefore be moved algebraically
+to the end without changing the branch, its charged dates, or its
+retained pointer. For $|b_X\rangle=(|0\rangle+(-1)^b|1\rangle)/\sqrt2$,
+\[
+ P_b^X C_h(P)(|+\rangle_h\otimes\psi)
+ =|b_X\rangle_h\otimes\frac{I+(-1)^bP}{2}\psi.
+\]
+Thus for every public pair $(\boldsymbol x,\boldsymbol z)$ the
+retained-helper branch is the product of its normalized X-pointer
+vectors tensor the data operator
+\[
+ \Pi_{\boldsymbol x,\boldsymbol z}
+ =\prod_{j=0}^{t-1}
+   \frac{I+(-1)^{x_j}S_{X,j}}2
+   \frac{I+(-1)^{z_j}S_{Z,j}}2.
+\]
+For an explicit terminal computational-basis helper string $\eta$,
+the surviving refined data Kraus operator is
+\begin{align*}
+ K_{\eta,\boldsymbol x,\boldsymbol z}
+   &=c_{\eta,\boldsymbol x,\boldsymbol z}
+       \Pi_{\boldsymbol x,\boldsymbol z},\\
+ c_{\eta,\boldsymbol x,\boldsymbol z}
+   &=\prod_j\langle\eta_{h_{X,j}}|x_{j,X}\rangle
+             \langle\eta_{h_{Z,j}}|z_{j,X}\rangle.
+\end{align*}
+There are $2^{2t}$ terminal strings, each with $|c|=2^{-t}$, so
+$\sum_\eta|c|^2=1$. Summing every hidden index and tracing all
+retained pointers therefore gives exactly
+\[
+ (\Pi_{\boldsymbol x,\boldsymbol z}\otimes I_{\rm Ref})\rho
+ (\Pi_{\boldsymbol x,\boldsymbol z}\otimes I_{\rm Ref})
+\]
+for every unnormalized public block and every physical
+data--reference input. The projectors resolve identity, so the sum
+over all labels is trace-preserving. The physical read order
+$z_0,x_0,\ldots,z_{t-1},x_{t-1}$ is bound to all X labels followed
+by all Z labels by a fixed permutation with zero XOR. There is no
+parity decoder, feedback or postselection. This proves the upper
+in~\eqref{gr:shared-bus-law}.
+\end{proof}
+
+The cut argument localizes the existing episode-sector method and the
+known projector cut rank; the duration charge uses the existing
+capacity-one span law. Their application here matches the leading
+duration for one prescribed topology. Since $r=2t$ and the helper
+count also grows, it does not replace the hardware-optimized cost
+laws. It asserts neither a finite-$t$ optimum intercept nor a MOVE or
+total-cost optimum. The result is ideal and specific to the reference
+profile; the terminal helper trace supplies no free reset for another
+round, so it is not a cycle-period, SFED or noisy-memory claim.
+
+Two independent exact implementations checked the $t=1$ instance's
+64 hidden-preparation, public-outcome and terminal-bra combinations,
+including its 48 zero and 16 nonzero refined operators. Calendars were
+also checked at $t=1,2,4,8,16$. These finite checks are distinct from
+the analytic all-$t$ proof above. For $t>1$ the tasks lie outside the
+old fixed-$k=2$ software catalogue; no enlargement of that oracle is
+assumed.

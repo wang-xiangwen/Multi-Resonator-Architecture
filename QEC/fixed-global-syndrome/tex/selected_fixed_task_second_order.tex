@@ -1,0 +1,364 @@
+\section{The common logarithmic coefficient for the fixed task}
+\label{app:fixed-task-second-order}
+
+We prove Theorem~\ref{prx:thm-bounded-diagnostic-premium} in the
+history set of Appendix~\ref{app:fixed-task}, with a common ACT
+duration \(a>0\). The ordered task, physical input, two raw slots,
+and SFED diagnostic are the same. Let \(V=m/2\) count all complete
+residences, and write \(s=\sqrt{\lambda bn}\).
+
+\subsection{Separate ordered trees for copying and uncopying}
+
+For \(u=\iota,\varrho\), let \(c_u=b+a+u\). In the infinite ordered
+tree give the \(i\)-th child edge length \(c_u+(i-1)b\). The number
+\(F_u(v)\) of nodes at weighted depth at most \(v\), set to zero for
+\(v<0\), satisfies
+\[
+ F_u(v)=1+\sum_{i\ge1}F_u(v-c_u-(i-1)b)\qquad(v\ge0).
+\]
+It is one on \(0\le v<c_u\), and for \(v\ge c_u\) it satisfies
+\(F_u(v)=F_u(v-b)+F_u(v-c_u)\). Induction over time intervals of
+length \(b\) gives
+\[
+ e^{r_u(v-c_u)}\le F_u(v)\le e^{r_uv}\qquad(v\ge0),
+\]
+since \(e^{-r_ub}+e^{-r_uc_u}=1\). The first \(p\) nodes in weighted
+depth order form a tree with ordered child prefixes and have depth
+at most \(\ln(p)/r_u+c_u\).
+
+Choose the ordered copy tree using the entry duration \(\iota\) and the ordered uncopy
+tree using the return duration \(\varrho\). The two trees have the same \(p\ge2\) nodes
+and the same root after identification, but a node may have different parents in the two
+trees. Write \(T_f\) and \(T_b\) for their respective maximum weighted depths. Each axis has one helper and one private mode
+per node. Its mode admits the union of the children in both trees
+as well as the owner's data chunk.
+
+Prepare and enter the roots. Every nonroot executes its first H on
+\([0,a)\). A parent ready at \(R_j\) makes its \(i\)-th forward CZ
+on \([R_j+(i-1)b,R_j+ib)\). The child follows it by H and IN,
+so \(R_{c_i}=R_j+ib+a+\iota\). Both axes are ready for data at
+\(t_s=a+\iota+T_f\). For data use the safe local word of
+Appendix~\ref{app:fixed-task-sfed} with \(w_{\max}\le n/p+2\) and
+\(W=bw_{\max}+2b+5a\). Let \(t_e=t_s+W\).
+In the reverse tree the root starts RETURN at \(Z_0=t_e+T_b\).
+If a parent \(j\) starts RETURN at \(Z_j\), its \(i\)-th child
+starts RETURN at \(Z_{c_i}=Z_j-ib-a-\varrho\). The parent contacts
+that child at \(Z_j-ib\) after the child's RETURN and first H.
+The child executes its second H immediately after this CZ.
+
+The earliest reverse RETURN is at least \(t_e\), because the
+weighted depth of each node is at most \(T_b\). A parent remains
+held until its last CZ. A child is anchor-local during each
+parent contact. Sibling CZs share one mode and run in order.
+The child H or transport on one edge uses different carriers,
+anchors and modes from concurrent work on other edges. In
+particular each child contact to its forward or reverse parent
+takes place on the corresponding side of its single residence,
+even if the parents differ. Each post-uncopy H ends by \(Z_0+a\).
+The two roots complete MX after their RETURNs. The complete
+calendar therefore has
+\begin{equation}\label{so:duration}
+ m=4p,\qquad D=2a+L+T_f+W+T_b .
+\end{equation}
+
+To extend the safe local words to arbitrary ordered forward
+trees, put \(t_0=0\) and use the two-component charges from
+Appendix~\ref{app:fixed-task-sfed}. At node \(j\), start with
+\(u_0=t_j\) and choose each child charge \(t_{c_i}\) nonzero and
+different from \(u_{i-1}\). Set \(u_i=u_{i-1}+t_{c_i}\) and
+\(h_j=(d_j,E_j)=u_{k_j}\) over \(\mathbb F_2\).
+Every node has \(h_j\ne0\). A subtree sums to its \(t_j\) and the
+whole tree sums to zero. Start with \(w_j=2+d_j\) and add pairs
+of data to the smallest chunks until their sum is \(n\).
+The initialization uses an even width at most \(3p\) and the
+width spread is at most two. The even-width chunks have \(E_j=1\),
+as required by the local words.
+
+For a fault at the forward edge \(j\to c_i\), conjugate its
+Pauli by the child's post-H. The child bit part reaches the
+child subtree, with charge \(t_{c_i}\). The parent bit part
+reaches the parent and the remaining subtrees, with charge
+\(u_i\). The sum is \(u_{i-1}\), nonzero except for the first
+edge from the root, when the sum corresponds to a full
+stabilizer. A nonzero charge changes the residual syndrome or,
+at zero syndrome, the opposite raw. Phase faults on this edge
+affect its own axis. A single local fault around the copy edge
+has the same output-Pauli description. Nonroot IN bit faults
+have charge \(t_j\), root IN bit faults act on all chunks, and
+root preparation faults have the original stabilizer or phase
+classification. For faults during data work the even-suffix
+and single-target proof of Appendix~\ref{app:fixed-task-sfed}
+applies with the new \(h_j,w_j\). These checks keep the original
+two raw bits and test all single-record alternatives.
+
+For a single axis let \(U_F,U_B\) be the binary matrices of
+the two forward CNOT words. Both preserve the root coordinate
+and send its unit vector to the all-ones vector. Hence
+\(U_B^{-1}U_F=1\oplus M\) in the root--nonroot decomposition.
+The quantum transformations are the corresponding basis
+permutations. Replacing \(U_F^{-1}\) by \(U_B^{-1}\) thus changes
+only a terminal unitary on unmeasured nonroots. Root measurements
+and their maps after the auxiliary trace agree for every joint
+state before uncopying, including states reached after an earlier
+single fault. On an encoded data--reference input, the fault-free
+data word finishes with that system in product with the helpers:
+the products of the controlled local words are the two global
+stabilizers with zero total cross phase. A fault during or after
+uncopying then acts only on helpers. Each accepted map on the
+code data is a state-independent scalar times its input.
+When the uncopy tree matches the copy tree, the two measured bits label four public
+branches. After tracing out the ancillas, each branch is the corresponding L\"uders map,
+as shown in Appendix~\ref{app:fixed-task-sfed}. The change of tree
+preserves this ideal statement on arbitrary physical inputs
+and the SFED condition on encoded inputs.
+
+Choose \(p=s/2+O(1)\). Its width condition holds for all
+sufficiently large even \(n\). Equation~\eqref{so:duration}
+and the ordered-depth bounds give
+\begin{align}\label{so:upper}
+ C_{\lambda,\rm SFED}^\star(T_n)
+ &\le 4s+\lambda S\ln s+\lambda U+o(1),\notag\\
+ U&=4b+7a+L+c_\iota+c_\varrho-S\ln2 .
+\end{align}
+Here \(4p+\lambda bn/p-4s=(2p-s)^2/p=o(1)\).
+
+\subsection{Local generators and the forward capacity}
+
+Use independent Bell pairs between the data and their untouched
+references. The sum of the four L\"uders maps is the uniform
+Pauli twirl over \(I,X^{\otimes n},Z^{\otimes n},X^{\otimes n}Z^{\otimes n}\).
+The output support consists of the four Bell product vectors
+having a common two-bit label on all pairs, with equal weights.
+
+The no-feedback ideal history with summed raw values has a pure
+Clifford dilation. For each local replacement, interchange the
+carrier with a fresh pure stabilizer factor and retain the old
+environment. For each summed readout, a fresh plus-state factor
+controls the measured Pauli \(X\) or \(Z\) and is then retained
+without further interaction. Every environment interacts with
+one persistent carrier in just one local record. All native
+unitaries are Clifford, and movement preserves the persistent
+carrier factor. Use the initial generating set with two
+generators per Bell pair and one per helper or fresh environment.
+
+Each propagated global stabilizer generator restricts on the
+data and reference to a Pauli preserving their reduced state.
+Its label shifts must therefore be common to all Bell pairs.
+If their span were proper in \(\mathbb F_2^2\), a nonzero
+dual character on one Bell pair would commute with the full
+pure-state stabilizer group. It would have definite sign in
+that state by maximality of the group, whereas the uniform
+single-pair state gives expectation zero. Thus two original
+generators have independent label shifts. Each one starts at
+one carrier, possibly together with that carrier's own reference.
+For an environment generator use the carrier that it contacts
+as its source, and allow that source from time zero for the
+upper bound on propagation.
+
+Track the two selected Pauli columns. Each carrier has a
+two-component \(X\) row and \(Z\) row. The \(X\) row of a held
+carrier is constant within its residence and must be present
+before IN. Define \(B\) to count visits whose held \(X\) row is
+zero. Exclude the at most \(V\) data that ever hold a mode and
+the at most two sources. The remaining data initially have no
+Pauli component from either column, and their references never
+receive a Pauli. At the output their two rows have rank two by
+the independent label shifts. Local Clifford operations only
+change the basis of the two rows. Each guest CZ adds at most
+one row, namely the owner's \(X\) row. At least two CZ contacts
+with nonzero transferred rows are necessary per such data
+carrier. Since each contact credits one guest and each relevant
+visit has at most \(D\) time, this gives
+\begin{equation}\label{so:forward-demand}
+ 2b(n-V-2)\le (V-B)D .
+\end{equation}
+
+\subsection{Backward effects and the two directional clocks}
+
+For each raw effect in the Heisenberg picture, premark both
+actual readout carriers active at the endpoint. Both readouts may occur on the same carrier. In that case the backward count starts with
+one distinct carrier. An unmarked carrier supports only
+the identity factor. A newly contacted carrier is marked
+diagonal, meaning its Pauli expansion uses only \(I,Z\) there,
+and at any later processed ACT it may be conservatively marked
+active. A reverse CZ with neither operand active commutes
+with the current effect and can be deleted. A reverse CZ with
+an active end preserves diagonality at a diagonal end and
+introduces only a diagonal factor at a new end. At a readout
+the appropriate two local projectors are applied on its
+already active carrier. All other single-carrier adjoints are
+unital on an unmarked factor. These rules preserve all four
+public effects. They include early reads and readout carrier
+reuse. The same marking rules overbound the support and
+nonzero \(X\) rows of the two forward Pauli columns, starting
+from the two local sources.
+
+The sector proof of Lemma~\ref{ft:log-two} needs equality only
+of the effects and applies after the backward deletions.
+An episode contributes its one fixed owner \(Z\) sector.
+With only one episode incident to a datum, its local factor
+in the effect is in the span of either two conjugate
+projectors (owner) or \(I,W,W^\dagger\) (guest), where \(W\)
+is a two-dimensional unitary. In both cases this span has
+dimension at most two, below the actual singleton Schmidt
+rank four. Thus each datum has two distinct retained
+associations. Let \(N_b(t)\) count the carriers marked
+within reverse time \(t\), including ties. Those data outside
+this set have both associations realized by original CZ
+records completing by \(D-t\). Writing \(q_{\le D-t}\) for
+the number of such original records, a retained contact
+credits at most one guest association and each visit credits
+at most one held association. It follows that
+\begin{equation}\label{so:backward-demand}
+ 2n\le q_{\le D-t}+V+2N_b(t),\qquad 2n\le q+V.
+\end{equation}
+
+Fix a window size \(T<D/2\). Let \(k_f\) count visits wholly
+in \([0,T]\), \(k_b\) count visits starting in \([D-T,D]\),
+and \(k=k_f+k_b\). Use the first CZ marking each carrier as
+its recruitment edge, and allow the owners of these short
+visits to be extra roots, credited from zero in the respective
+direction. This removes their entering edges. In either
+direction a remaining vertex first contacted as a held
+carrier must be a leaf within its window. Its newly diagonal
+row needs an ACT before recruiting, and the anchor-local
+guard puts this ACT after completing RETURN in forward
+time, or beyond the start of IN in reverse time. Such a visit
+would have been counted among the extra roots.
+
+For an ordinary vertex first contacted as a guest, recruiting
+a guest child needs the parent to hold a mode and to have
+undergone an ACT after its own marking. In forward time the
+first child's CZ completion is at least \(b+a+\iota\) after
+the parent's marking, by paying ACT, IN and the child's CZ.
+In reverse time, both marking timestamps are measured from
+completion dates. The parent's own marking CZ interval,
+ACT and RETURN must be crossed before the child's earlier CZ
+completion is reached. Their durations sum to \(b+a+\varrho\).
+In either direction the \(i\)-th guest child adds at least
+\((i-1)b\) to this first-edge time. Protected carrier intervals
+give this separation even across distinct modes.
+
+A root has only the separation charge and can waive
+\(c_u=b+a+u\) on its first edge along each path. Enumerating
+the guest children in discovery order injects these first-entry
+trees into the weighted ordered tree, with a slack of \(c_u\)
+per path. Thus the number of roots and guest vertices by time
+\(v\) is at most \((k+2)F_u(v+c_u)\). Every other vertex is
+a held leaf. The \((j+1)\)-th such leaf of a given parent
+requires that parent by time \(v-jb\). Summing over \(j\ge0\)
+(using zero completed parents at negative times) yields
+\begin{align}\label{so:rates}
+ N_f(v)&\le (k+2)A_\iota e^{r_\iota v},\qquad
+ N_b(v)\le (k+2)A_\varrho e^{r_\varrho v},\notag\\
+ A_u&=e^{r_uc_u}\left(1+\frac{1}{1-e^{-r_ub}}\right),
+ \qquad 0\le v\le T.
+\end{align}
+Here \(N_f\) is the forward marking count prior to the
+additional root relaxation, so it also bounds the reachable
+owners needed in the forward capacity.
+
+\subsection{Charging the two boundaries of one history}
+
+For the lower bound it suffices to consider
+\(C\le4s+A\ln n\) for any fixed \(A>\lambda S/2\).
+The bound \(2n\le q+V\) and \(bq\le VD\) give
+\(D\ge2bn/V-b\). Since
+\[
+ 2V+2\lambda bn/V-4s=2(V-s)^2/V,
+\]
+one has \(V/s\to1\), \(D/V\to2/\lambda\), and
+\(-b\le D-2bn/V\le A\ln n/\lambda\), uniformly on these
+histories. Use \(T=S\ln(V+2)\), so \(T<D/2\) eventually.
+The \(k\) short visits contribute at most \(T\) of contact
+time apiece. Combining \(bq\le (V-k)D+kT\) with
+\eqref{so:backward-demand}, and using \eqref{so:forward-demand}
+for \(B\), gives
+\[
+ k(D-T)\le V(D+b)-2bn,\qquad
+ BD\le VD-2bn+2b(V+2).
+\]
+In particular \(k,B=O(\ln n)\).
+
+For \(0\le h,t\le T\), contacts completed by \(D-t\) use the
+prefix \([0,h]\) and the middle \([h,D-t]\).
+In the prefix an effective owner must already have been
+reached in the forward process. QRCZ protects its carrier
+throughout each interval, so at most \(N_f(v)+B\) contacts can
+be active at time \(v\) in the prefix. In the middle the
+\(V-k\) other visits can each contribute \(D-h-t\), and
+short visits contribute at most \(T\) each. A contact
+straddling \(h\) is split by its actual occupancy time.
+Consequently
+\begin{equation}\label{so:joint}
+ bq_{\le D-t}\le\int_0^h (N_f(v)+B)\,dv
+                  +(V-k)(D-h-t)+kT .
+\end{equation}
+Both this upper and the backward demand refer to one native
+history. Forward reachability and reverse demand can use
+different records on a particular datum.
+
+Use \(r_f=r_\iota,r_b=r_\varrho,A_f=A_\iota,A_b=A_\varrho\), and set
+\[
+ h=\frac{\ln(V/(A_f(k+2)))}{r_f},\qquad
+ t=\frac{\ln(V/(2br_bA_b(k+2)))}{r_b}.
+\]
+The chosen cuts eventually lie in \([0,T]\) since \(k=O(\ln n)\).
+By \eqref{so:rates}, the prefix integral of \(N_f\) is at
+most \(V/r_f\), and \(2bN_b(t)\le V/r_b\). Also \(Bh/V=o(1)\).
+Combining \eqref{so:joint} and \eqref{so:backward-demand} gives
+\[
+ D\ge 2bn/V+h+t+\frac{k(D-h-t-T)}{V}-b-S-o(1).
+\]
+For all sufficiently large \(n\), the term with \(k\) is at
+least \(k/\lambda\), since \((D-h-t-T)/V\to2/\lambda\).
+Combining this with the \(-S\ln(k+2)\) term from the two cuts
+gives
+\begin{align}\label{so:lower-duration}
+ D&\ge 2bn/V+S\ln V-G-o(1),\notag\\
+ G&= b+S+\frac{\ln A_f}{r_f}
+       +\frac{\ln(2br_bA_b)}{r_b}
+       +\max_{x\ge0}\{S\ln(x+2)-x/\lambda\}.
+\end{align}
+The maximum occurs at \(x=\max(0,\lambda S-2)\).
+The estimates are uniform on the specified cost range and
+\(\ln V=\ln s+o(1)\). Histories outside that range exceed the
+desired lower for sufficiently large \(n\). Taking the
+infimum therefore gives
+\[
+ C_\lambda^\star(T_n)\ge4s+\lambda S\ln s-\lambda G-o(1).
+\]
+Together with \eqref{so:upper} and the inclusion of SFED
+histories in the ideal domain, this gives the common expansion
+and \(\limsup_{n\to\infty}\Delta_\lambda(n)\le\lambda(U+G)\)
+along even widths.
+
+\subsection{Reference-profile lattice}
+
+At the reference durations and \(\lambda=1/3\), write
+\(\varphi=(1+\sqrt5)/2\), \(v=\ln\varphi\) and
+\(A_0=\varphi^2(1+\varphi^2)\). Then \(r_f=r_b=v/b\).
+In \eqref{so:lower-duration} the maximizer is positive and
+\[
+ \lambda(U+G)=\frac{25}{3}
+     +\frac{\ln A_0-\tfrac12\ln(2v)}{v}
+     <13.046<\frac{79}{6}.
+\]
+For instance the inequality follows by enclosing \(\varphi\)
+between \(1.6180339887498\) and \(1.6180339887499\).
+For each log on an endpoint \(x>1\), set \(y=(x-1)/(x+1)\)
+and bound the tail of the first \(80\) terms of
+\(2\sum_{j\ge0}y^{2j+1}/(2j+1)\) by
+\(2y^{161}/(161(1-y^2))\). For \(x<1\) use the negative of
+the bound at \(1/x\).
+
+The resource-order half-grid retiming of
+Appendix~\ref{appqec:finite-proof} is applied to each finite
+history before taking the infimum. It keeps the ideal
+instrument and the MOVE cost, and does not increase \(D\).
+Lemma~\ref{sf:decorated-retiming} preserves all FM1 maps.
+Thus each nonempty cost set has an infimum equal to the
+minimum of its retimed values in \(\tfrac16\mathbb Z_{\ge0}\).
+The reference-profile difference belongs to
+\(\tfrac16\mathbb Z_{\ge0}\) as well. The strict gap to $79/6$, the next grid value after $13$, therefore gives
+$\Delta_{1/3}(n)\le13$ for all sufficiently large even $n$.

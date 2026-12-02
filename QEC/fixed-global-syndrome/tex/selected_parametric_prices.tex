@@ -1,0 +1,503 @@
+\section{Parametric prices on the minimum-MOVE face}
+\label{app:parametric-prices}
+
+Retain the positive ordered task $T_n=(X^{\otimes n},Z^{\otimes n})$,
+even $n\ge4$, its full physical data--reference instrument and exactly
+two actual raws. Only durations change. Every unitary ACT on either
+carrier role costs $a_u>0$, PREP$_X$ costs $p_x>0$, and MX/MZ cost
+$a_r>0$. Zero replacements have arbitrary fixed positive durations.
+QRCZ, IN and RETURN cost $b,\iota,\varrho>0$. Put
+\begin{equation}\label{pp:prices}
+ \begin{split}
+ a_{\rm init}&=\min(a_u,p_x),\qquad L=\iota+\varrho,\\
+ D_0(n)&=a_{\rm init}+L+nb+a_r.
+ \end{split}
+\end{equation}
+Starting from $|0\rangle$, either H or PREP$_X$ attains this minimum initialization time by preparing $|+\rangle$. All parameters are fixed
+as $n$ varies. The native palette, immutable carrier roles, product-zero
+helpers, full terminal trace and raw-label bijection are unchanged.
+No feedback or coarse raw decoding is added.
+
+Write $D_{\rm I}^{(4)}(n)$ and $D_{\rm S}^{(4)}(n)$ for the ideal and
+SFED endpoint infima over all complete four-MOVE histories of this
+same task, allowing arbitrary finite hardware, words and real dates.
+For exactly one installed mode we add the subscript~1, writing
+$D_{1,\rm I}^{(4)}$ and $D_{1,\rm S}^{(4)}$.
+These are incidence-optimized quantities, not guarantees on a prescribed
+sparse graph. A four-MOVE history visits at most two modes. Idle installed modes
+are allowed, but do not improve these duration infima. The one-mode lower bound proved below is already larger than the
+two-mode safe uppers used here. The equality attainers asserted below
+use two modes. No bound on the number of local helpers
+is imposed on the comparison domain.
+The diagnostic retains its global-code/reference promise and credited
+subsequent ideal syndrome test; ideal equality remains physical-input
+equality. The regular-width two-mode laws use the sufficient window
+\begin{equation}\label{pp:long-window}
+ b\ge2a_u,\qquad
+ a_u\le a_{\rm init}+\iota,\qquad a_u\le\varrho+a_r.
+\end{equation}
+There is no comparison between $b$ and the readout duration $a_r$.
+For the exceptional six-data equality we retain the stronger cone
+\begin{equation}\label{pp:cone}
+ b\ge2a_u+a_r,\qquad
+ a_u\le a_{\rm init}+\iota,\qquad a_u\le\varrho+a_r.
+\end{equation}
+The latter implies~\eqref{pp:long-window} and includes the reference
+profile. Its stronger first inequality is not silently removed from
+the six-data proof or the other results stated on that cone.
+
+\begin{theorem}[Four-MOVE prices without a readout-duration comparison]
+\label{pp:price}
+Under~\eqref{pp:long-window}, for every even $n\ge4$,
+\begin{equation}\label{pp:ideal}
+ D_{\rm I}^{(4)}(n)=D_0(n).
+\end{equation}
+For even $n\ge4$, $n\ne6$,
+\begin{equation}\label{pp:safe}
+ D_{\rm S}^{(4)}(n)=D_0(n)+2a_u.
+\end{equation}
+The ideal attainer, and the safe attainer for $n\ne6$, use two helpers,
+two modes and $q=2n$ QRCZs. Consequently, for $n\ne6$ the four-MOVE
+safety price is $2\lambda a_u$ in $m+\lambda D$, without additional
+contacts. At $n=6$ the same window gives the ideal equality and the
+safe lower bound $D_{\rm S}^{(4)}(6)\ge D_0(6)+2a_u$; it does not by
+itself give the exceptional exact safe price.
+\end{theorem}
+
+\begin{corollary}[Six-data price in the stronger cone]\label{pp:n6-price}
+Under~\eqref{pp:cone}, the six-data exact safe value is
+\begin{equation}\label{pp:n6}
+ \begin{split}
+ D_{\rm S}^{(4)}(6)=D_0(6)+\min\{&b+a_u+\iota,\ b+a_u+\varrho,\\
+                               &b+3a_u,\ 2b\}.
+ \end{split}
+\end{equation}
+The $2b$ branch has an attainer with three helpers, two of which move;
+the third remains local and unmeasured. The complete proof, including
+the computer-assisted repeated-contact lower, is given in
+Section~\ref{app:n6-parametric}. No fixed-two-helper optimum is asserted
+for this branch, and the four-branch equality is not extended here to
+prices in~\eqref{pp:long-window} outside~\eqref{pp:cone}.
+\end{corollary}
+
+These are unrestricted four-MOVE infima, not optimization over a
+prescribed calendar. Their attaining two-mode geometry has one mode
+for each moving episode owner, incident to it and all data. No equality
+on an arbitrary prescribed incidence graph is implied.
+
+\subsection{All-history structure below the candidate endpoint}
+
+\begin{lemma}[Price-independent common words]\label{pp:word-space}
+In every ideal-exact four-MOVE history, both episode owners are helpers
+and both episodes meet every datum. Their four common DATA words form
+the independent matched-Pauli space~\eqref{pp:product-space}. Every
+nonzero complete refinement of a selective target block is a scalar
+projector with four nonzero coefficients in these words. Each episode
+owner incurs coherence cost at least $a_{\rm init}$ before IN.
+\end{lemma}
+\begin{proof}
+There are exactly two episodes. Expand all their owned CZs in their
+held owners' physical-Z sectors, preserving chronological order.
+The held-owner restrictions collapse each episode to one bit, so
+every complete refined data Kraus operator has the form
+\[
+ K_{z,\alpha}=\sum_{s,t\in\{0,1\}}
+                 c_{z,\alpha}(s,t)W_{st}.
+\]
+The four $W_{st}$ are product data operators independent of the
+public/hidden helper outcomes; helper contractions only change the
+scalar coefficients. Rank-one Choi positivity makes every nonzero
+refinement a scalar $\Pi_z$. The four target projectors are independent,
+hence
+\begin{equation}\label{pp:product-space}
+ \operatorname{span}\{W_{st}\}
+ =\mathcal T_n
+ =\operatorname{span}\{I^{\otimes n},X^{\otimes n},
+                      Z^{\otimes n},(XZ)^{\otimes n}\}.
+\end{equation}
+Every $W_{st}$ is therefore nonzero. A nonzero tensor product in
+$\mathcal T_n$ is a scalar multiple of one displayed matched Pauli:
+otherwise its Cartesian local Pauli support contains an unmatched
+tuple. Its local factors are all invertible. A data owner would
+insert a rank-one sector projector at its own coordinate; multiplying
+by the remaining local factors cannot increase that rank. This
+contradicts~\eqref{pp:product-space}. It excludes either, both or a
+reused data owner, without a short-horizon assumption or a restriction
+to the attaining calendars.
+
+Both owners are helpers. Lemma~\ref{gr:singleton} now forces both
+episodes to meet every datum, so each has at least $n$ data contacts.
+Each must also have incurred coherence before entry. Before its first
+H, $Y_\pm$, PREP$_X$ or MX, a helper remains a fixed computational-basis
+product in every nonzero refinement: diagonal CZs on either end,
+S/Z/X, zero replacements and MZ preserve this property. If the first
+such ACT were MX, it would write a data-independent marginal.
+Neither target label has such a marginal on arbitrary physical input,
+and later trace-preserving maps cannot change a written raw marginal.
+The first coherence thus costs at least $a_{\rm init}$, even if $a_r<a_{\rm init}$.
+An episode with no prior coherence supplies only one fixed sector;
+the remaining episode would give a common operator space of dimension
+at most two, contrary to~\eqref{pp:product-space}.
+
+\end{proof}
+
+\begin{lemma}[Global final-RETURN readout charge]\label{pp:last-return}
+Let $R_1,R_2$ be the actual RETURN completion dates and
+$\tau=\max\{R_1,R_2\}$. The owner E of an episode ending at $\tau$
+must undergo an actual public read after that RETURN. For all positive
+primitive durations,
+\begin{equation}\label{pp:last-return-bound}
+ D\ge\tau+a_r\ge R_j+a_r\qquad(j=1,2).
+\end{equation}
+This does not assign a post-RETURN read to every earlier episode
+owner before any contact-count reduction.
+\end{lemma}
+\begin{proof}
+At $\tau$ both complete episodes have ended. Every QRCZ requires a
+resident owner and belongs to one of them; hence no QRCZ remains.
+The four-MOVE budget also leaves no future MOVE. All remaining
+quantum maps are local to their persistent carriers. E therefore has
+no further quantum interaction with another carrier.
+
+Suppose E has no actual public read after $\tau$. Sum its entire
+unobserved local suffix, including every replacement environment,
+\emph{before} choosing Kraus refinements. This gives a trace-preserving
+channel $\Lambda_E$ followed by terminal trace. For each fixed public
+block on the other factors,
+$\operatorname{Tr}_E\circ\Lambda_E=\operatorname{Tr}_E$; E's channel
+also commutes with their maps. It may therefore be replaced, in that
+same public CP block, by tracing E at $\tau$. Reads on other helpers
+may finish earlier, coincide with $\tau$, straddle it or finish later;
+they stay in their original block. No individual hidden Kraus row is
+moved through a trace.
+
+Refine the new trace at $\tau$ by $\langle0|_E,\langle1|_E$.
+The RETURN is factor identity and the last held sector is physical Z.
+Rename the two episode indices so that $t$ denotes this last sector.
+After fixing a legitimate prefix refinement, the cut map has the form
+\begin{equation}\label{pp:terminal-joint}
+ |\psi\rangle\longmapsto
+ \sum_{s,t}U_{>}^{\dagger}W_{st}|\psi\rangle\otimes
+              |t\rangle_E\otimes|\eta_{s,t}\rangle.
+\end{equation}
+Here $U_{>}$ is the common deterministic DATA-local unitary suffix
+after $\tau$; references have implicit identity factors. All earlier
+guest entanglement, actual public values and private rows enter the
+remaining-helper vectors $\eta_{s,t}$, not the common DATA word.
+Thus a fixed Z bra on E fixes $t$. After applying $U_{>}$ and every
+remaining-helper refinement, each new complete DATA Kraus operator lies
+in the two-word space
+\begin{equation}\label{pp:terminal-span}
+             \operatorname{span}\{W_{0t},W_{1t}\}.
+\end{equation}
+If E owned both episodes, its earlier sector $s$ is still summed
+through the true interepisode transition; only its final sector $t$
+is fixed. Retained earlier pointers and all actual earlier raws remain.
+In particular, the DATA suffix in~\eqref{pp:terminal-joint} is not omitted.
+
+This is a Kraus representation of exactly the same public CP block,
+not a physical deletion or retiming of the history. Rank-one Choi
+positivity makes each nonzero new Kraus operator a scalar $\Pi_{xz}$.
+Lemma~\ref{pp:word-space} says that this projector has four nonzero
+$W$ coefficients and lies in neither space~\eqref{pp:terminal-span}.
+Every new Kraus operator would have to vanish, contradicting the
+nonzero target block. An actual public read on E after $\tau$ is
+therefore necessary. Its protected footprint forbids overlap with E's
+residence or RETURN, and its duration is $a_r$, proving the claim.
+\end{proof}
+
+The argument uses the last RETURN in the entire history. After an earlier RETURN the
+owner could change basis and participate in another owner's QRCZ. After $\tau$ no such
+contact remains. The lemma uses full physical
+instrument equality and the original two literal outputs. Code-space
+correctness alone, coarse raw decoding or feedback is not substituted.
+
+\begin{lemma}[Two-episode reduction]\label{pp:structure}
+In every correct four-MOVE history both owners are helpers and both
+episodes meet every datum. Under~\eqref{pp:long-window}, any such history
+with $D<D_0(n)+2a_u$ has two distinct owners and modes, exactly one
+contact per owner and datum, no other contacts, and one genuine
+post-RETURN raw on each owner. Each owner incurs at least $a_{\rm init}$ before
+IN and $a_r$ after RETURN.
+\end{lemma}
+\begin{proof}
+The price-independent assertions and first-coherence cost are
+Lemma~\ref{pp:word-space}. An episode with $q_j$ owned contacts has
+$R_j\ge a_{\rm init}+L+q_jb$. If $q_j\ge n+1$, the \emph{global} charge in
+Lemma~\ref{pp:last-return} gives
+\begin{equation}\label{pp:extra-contact-bound}
+ D\ge R_j+a_r\ge D_0(n)+b\ge D_0(n)+2a_u,
+\end{equation}
+contradicting the strict sublevel, including equality $b=2a_u$.
+Both episode loads are therefore exactly $n$, once per datum, with
+no helper--helper or repeated-data contact.
+
+Sharing a persistent owner or a used mode serializes the two complete
+protected spans. Their last RETURN then obeys
+$\tau\ge a_{\rm init}+2L+2nb$, and the same global charge yields
+\[
+ D\ge a_{\rm init}+2L+2nb+a_r=D_0(n)+L+nb>D_0(n)+2a_u.
+\]
+The last inequality follows from $L>0$, $n\ge4$ and $b\ge2a_u$;
+no comparison between $b$ and $a_r$ has been used.
+
+All nonowner helpers are now disconnected from the data. A spectator
+or pre-entry raw is input independent. Nor can one isolated owner
+write both labels: after its first rank-one read it is a fixed pointer
+conditional on that result, so later local outcomes have
+input-independent conditional probabilities. The two target effects
+at either fixed first label are nonproportional. Thus one
+information-bearing raw is written after each owner's RETURN.
+Reset before that read would erase its dependence. The paid owner
+chain gives the final assertion.
+\end{proof}
+
+
+\begin{lemma}[Literal reader and suffix constraints]\label{pp:parity}
+For a history classified in Lemma~\ref{pp:structure}, let $s_E(i)$ be
+owner E's contact start on datum $i$. Put
+$\epsilon_i=1$ if owner A acts first on datum $i$, and let $\eta_j=1$
+if B acts first on its $j$th target. Then
+\begin{align}
+ |s_A(i)-s_B(i)|&\ge b+a_u,                         \label{pp:gap}\\
+ \sum_i\epsilon_i&=0\pmod2.                        \label{pp:total}
+\end{align}
+If the history is SFED, every proper positive even suffix in either
+owner's order has odd first-owner parity.
+\end{lemma}
+\begin{proof}
+The two isolated helpers enter pure one-qubit stabilizer states.
+Their physical-Z amplitudes must both be nonzero, so they are
+equatorial. A Z read after their diagonal controlled contacts has
+input-independent populations; an effective information-bearing read
+must be transverse. Later local pointer
+operations disappear in the full terminal trace.
+
+For completeness, retain arbitrary allowed entry/read phases. After
+absorbing input-independent hidden scalars, the effective public data
+Kraus operator is
+\begin{equation}\label{pp:characters}
+ K_r=\frac14\sum_{s\in\mathbb F_2^2}(-1)^{r\cdot s}
+       f_A(s_A)f_B(s_B)W_s,\qquad |f_E(s_E)|=1.
+\end{equation}
+Here $r$ indexes the bound labels in owner order; the fixed row
+permutation only names $P_A,P_B$. Raw XORs are absorbed in $f_E$.
+Full CP equality gives $K_r=e^{i\phi_r}\Pi_r$.
+Inverse character expansion gives $W_{00}$, up to a fixed phase,
+as $\sum_r e^{i\phi_r}\Pi_r$.
+By~\eqref{pp:product-space}, $W_{00}$ is one matched Pauli, so these
+output phases form a character. The other inverse expansions then
+give the two literal checks as sector ratios:
+$W_{10}W_{00}^{-1}\propto P_A$ and
+$W_{01}W_{00}^{-1}\propto P_B$.
+Here $P_A,P_B$ are the two requested global checks in the owners'
+raw order. No canonical data ACT word has been substituted.
+
+On each datum split the actual unitary word as $L_i,M_i,R_i$ before,
+between and after its contacts. The two target local ratios
+anticommute. Without a basis-changing ACT in $M_i$, the physical-Z
+contacts would give commuting ratios. At least one duration-$a_u$
+basis change lies between them, proving~\eqref{pp:gap}. This statement
+uses the actual local word and does not assume an attaining grammar.
+Exchanging the chronological controlled factors at an A-first datum
+gives a formal owner--owner CZ. Their product is the joint sector phase
+$(-1)^{(\sum_i\epsilon_i)s_As_B}$. Separated entry/read phases
+in~\eqref{pp:characters} cannot remove an odd joint phase, proving
+\eqref{pp:total}.
+
+An actual owner-X/Y fault after one of its contacts deposits its target
+check's local Pauli on the remaining suffix. Multiplication by owner Z
+toggles only its own transverse raw, so one available X/Y alternative
+preserves that raw. A proper positive even suffix is a nontrivial
+logical support: it commutes with both global checks but is neither
+identity nor a full-support stabilizer. Only a later opposite-owner
+contact can flag a deposited factor, contributing its helper Z exactly
+at a first-owner site. Therefore its opposite raw changes by that
+suffix's first-owner parity. SFED requires this parity to be odd.
+The conclusion is necessary for the actual literal local words,
+rather than only for the upper grammar.
+\end{proof}
+
+\subsection{Continuous lower and attaining dates}
+
+\begin{proof}[Theorem~\ref{pp:price} and the six-data $q=12$ upper]
+The two price-independent lemmas give, for every ideal-exact history,
+\[
+ D\ge\tau+a_r\ge a_{\rm init}+L+nb+a_r=D_0(n).
+\]
+Thus the ideal lower does not itself require a duration comparison.
+
+For the safe lower, suppose $D<D_0+2a_u$. Put
+$\delta=D-D_0\in[0,2a_u)$ and $t_0=a_{\rm init}+\iota$.
+Same-owner serialization and the required final RETURN/read give
+the $j$th contact starts
+\begin{equation}\label{pp:slack}
+ c_E(j)=t_0+(j-1)b+e_E(j),\qquad
+ 0\le e_E(1)\le\cdots\le e_E(n)\le\delta.
+\end{equation}
+In particular $\delta<2a_u\le b<b+a_u$.
+A's last target cannot be A-first: even B's last start is less than
+$b+a_u$ later than A's last. The last-two suffix rule therefore forces
+A's penultimate target to be A-first. Only B's last slot can be
+sufficiently later, so
+\[
+ e_B(n)\ge a_u+e_A(n-1),\qquad e_A(2)<a_u.
+\]
+The even total parity and proper $(n-2)$-suffix parity imply that
+exactly one of A's first two targets is A-first.
+Its first target cannot be B-first: its start is less than $b+a_u$
+after any B start. Hence its second target is B-first, and only B's
+first slot can precede it sufficiently. This gives
+$e_A(2)\ge a_u+e_B(1)\ge a_u$, a contradiction.
+Thus $D_{\rm S}^{(4)}\ge D_0+2a_u$ for every even $n$.
+No decorated-retiming grid or integral start date was used.
+
+\emph{Ideal attainment.}
+Prepare both helpers in plus for $a_{\rm init}$, then IN for $\iota$.
+Set $T_j=t_0+jb$. In layer $j=0,\ldots,n-1$ perform Z-owner contact
+on datum $j$ and X-owner contact on $(j+2)\bmod n$, each for $b$.
+For $i\ge2$, the two H windows on datum $i$ are
+$[0,a_u)$ and $[T_{i-1},T_{i-1}+a_u)$.
+For $i<2$ they are
+$[T_{i+1},T_{i+1}+a_u)$ and
+$[T_{n-1+i},T_{n-1+i}+a_u)$.
+These are the shift-two dates of Proposition~\ref{rp:shift}.
+Interior gaps contain at least $b\ge a_u$; the first and last windows
+fit by~\eqref{pp:long-window}. RETURN followed by MX gives $D=D_0$.
+The two wrapped sites contribute an even formal cross phase, giving
+the exact labelled physical-input instrument.
+
+\emph{Safe attainment for $n\ne6$.}
+Give both owners the same slot sequence
+\begin{equation}\label{pp:slots}
+ \begin{split}
+ T_1&=t_0,\\
+ T_i&=t_0+(i-1)b+a_u\quad(2\le i\le n-1),\\
+ T_n&=t_0+(n-1)b+2a_u.
+ \end{split}
+\end{equation}
+A uses ascending datum order. Specify the B slot occupied by each
+datum using the following relative maps on consecutive blocks:
+\[
+ \begin{array}{c|l}
+ \text{pair}&(1,2)\mapsto(2,1)\\
+ \text{quad}&(1,2,3,4)\mapsto(3,4,1,2)\\
+ \text{hexad}&(1,2,3,4,5,6)\mapsto(3,4,5,6,1,2).
+ \end{array}
+\]
+For $n\equiv0\pmod4$ concatenate a leading pair, quads and a trailing
+pair. For $n\equiv2\pmod4$, $n\ge10$, use a leading pair, a hexad,
+quads and a trailing pair. These are precisely the complete words
+of Section~\ref{safe:block-grammar}: both total first-owner weights
+are even and all proper even suffix weights are odd.
+
+The paired boundary gaps are $b+a_u$; every quad/hexad displacement
+has gap at least $2b\ge b+a_u$. If A is first on a datum, place H
+immediately after its A contact and immediately after its B contact.
+If B is first, place H immediately before and after its B contact.
+Every H lasts $a_u$. The earliest window fits by $a_u\le t_0$ and
+the last restoring H by $a_u\le\varrho+a_r$.
+Owner contacts serialize; overlapping records on other data have
+disjoint carrier, anchor, mode and occurrence footprints.
+Both owners RETURN immediately after their last contact and then
+write MX. The complete endpoint is
+\[
+ T_n+b+\varrho+a_r=D_0+2a_u.
+\]
+There are two Hs and two CZs per datum and no helper--helper contact.
+Their exactness and all actual FM1 alternatives follow from the
+order/Clifford proof of Lemma~\ref{safe:parity}, whose quantum
+identities do not depend on the old half-unit dates.
+Using initial H rather than PREP$_X$ when it realizes $a_{\rm init}$ gives
+the same plus state and the same post-record Pauli states.
+All unused replacement indices and retained-pointer terminal bras
+remain in the CP sum; none is postselected.
+
+\emph{Six-data $q=12$ upper on the stronger cone.}
+For the separate corollary on~\eqref{pp:cone}, use B order $(2,1,3,4,6,5)$ and contact starts
+\begin{align}\label{pp:six-starts}
+ c_A(j)&=t_0+(j-1)b+
+       (0,a_u,a_u,a_u,a_u,b+3a_u)_j,\nonumber\\
+ c_B(j)&=t_0+(j-1)b+
+       (0,a_u,b+2a_u,b+2a_u,b+2a_u,b+2a_u)_j.
+\end{align}
+The same-datum gaps are
+$(b+a_u,b+a_u,b+a_u,b+a_u,2b+a_u,b+a_u)$.
+The first-owner strings $101110$ and $100010$ have even totals and
+odd proper even suffix weights. The same H rule is legal; the last
+B-target restoring H finishes by A's last CZ. This gives the upper
+$D_0(6)+b+3a_u$, one of the four branches in~\eqref{pp:n6}.
+The remaining attaining calendars and the full lower are proved in
+Theorem~\ref{pp6:exact}; this calendar alone does not prove the
+six-data equality.
+\end{proof}
+
+\subsection{One-mode bound used in the six-data comparison}
+
+\begin{lemma}[Serial contact and endpoint bound]\label{pp:one-mode-lower}
+For one resonator and two episodes, every ideal-exact history has
+$q\ge2n$ and $D\ge a_{\rm init}+2L+qb+a_r$. Every SFED history in that class
+has $q\ge2n+2$. These lower bounds are the claims for all positive
+durations in Theorem 1(i) of Ref.~\cite{companionsingle}.
+\end{lemma}
+
+\subsection{A sufficient global four-data region}
+
+\begin{corollary}[Global comparison at $n=4$]\label{pp:global}
+In~\eqref{pp:cone}, if
+\begin{equation}\label{pp:global-safe}
+ \lambda(a_{\rm init}+a_r+2a_u+7b/3)\le2,
+\end{equation}
+the unrestricted SFED optimum for $T_4$, including histories with
+more MOVEs, is
+\[
+ C_{\lambda,\rm SFED}^{\star}(T_4)
+   =4+\lambda(a_{\rm init}+L+4b+2a_u+a_r).
+\]
+The unrestricted ideal optimum is $4+\lambda D_0(4)$ under the
+weaker sufficient condition
+\begin{equation}\label{pp:global-ideal}
+ \lambda(a_{\rm init}+a_r+7b/3)\le2.
+\end{equation}
+\end{corollary}
+\begin{proof}
+The contact/rank laws of Proposition~\ref{gr:product} are independent
+of ACT prices. At $n=4$, any $V\ge3$ history has $q\ge5$, and
+averaging episode spans gives
+$D\ge L+5b/V$. Its cost is at least
+$2V+\lambda L+5\lambda b/V$.
+Under either displayed price condition, $\lambda b<6/7$, and
+\[
+ \bigl(2V+5\lambda b/V\bigr)-\bigl(6+5\lambda b/3\bigr)
+ =(V-3)\left(2-\frac{5\lambda b}{3V}\right)\ge0.
+\]
+Thus every $V\ge3$ competitor costs at least
+$6+\lambda L+5\lambda b/3$, which dominates the four-MOVE safe
+attainer by~\eqref{pp:global-safe}. This includes its non-strict
+boundary; only the strict condition excludes all $V\ge3$ equalities.
+The same calculation without $2a_u$ proves the ideal assertion.
+Rank excludes $V<2$.
+\end{proof}
+
+At the reference point with $\lambda=1/3$, the left side
+of~\eqref{pp:global-safe} is $11/6$ and the two attained global costs
+are $7$ and $22/3$. The conditions are sufficient, not a full phase
+diagram, and are for four data only. They cannot imply a uniform-in-$n$
+global optimum on the four-MOVE face: already at the reference profile,
+the fixed-task square-root law eventually beats its linear cost.
+
+The one-mode equality and its timing window are given in Ref.~\cite{companionsingle}.
+The two-resonator ideal law and the regular-width diagnostic law hold
+throughout~\eqref{pp:long-window}, which imposes no upper bound on $a_r$ relative to
+$b$.
+The six-data exact exception and the global four-data corollary above
+retain the stronger cone~\eqref{pp:cone}. The former is resolved below,
+including higher-contact competitors and an unmeasured local third
+helper; its exact price is not extended to the larger window here.
+These statements do
+not give a full positive-price phase diagram, an optimum on a prescribed
+sparse incidence graph, a fixed-two-helper optimum for the new branch,
+or a uniform global optimum over MOVE/mode budgets. The old capped-cell
+results retain their original domains.
+
+\input{selected_n6_parametric}

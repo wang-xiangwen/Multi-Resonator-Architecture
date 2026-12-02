@@ -1,0 +1,651 @@
+\section{The six-data parametric price}
+\label{app:n6-parametric}
+
+The six-data exception concerns the same positive ordered task
+$T_6=(S_X,S_Z)=(X^{\otimes6},Z^{\otimes6})$, its complete labelled
+projector instrument on arbitrary physical data--reference inputs,
+and exactly two actual raw bits. The diagnostic is tested on code-space inputs that may be entangled with a reference. A
+subsequent ideal syndrome test may detect the residual error. In this section
+write
+\begin{equation}\label{pp6:notation}
+ a=a_u,\quad  i=\iota,\quad r=\varrho,\quad
+ D_0=a_{\rm init}+i+r+6b+a_r.
+\end{equation}
+All prices are positive and satisfy~\eqref{pp:cone}. In particular
+$b>2a$ and $b>a_r$. The comparison has four MOVEs, two complete
+episodes and two installed capacity-one modes, but arbitrary finite
+helpers, incidence, native words and real dates. There is no feedback,
+coarse raw decoding or two-helper restriction.
+
+\begin{theorem}[Exact six-data price]\label{pp6:exact}
+On~\eqref{pp:cone} the ideal endpoint is $D_0$, and the SFED endpoint is
+\begin{equation}\label{pp6:value}
+ D_{\rm S}^{(4)}(6)
+ =D_0+\min\{b+a+i,\ b+a+r,\ b+3a,\ 2b\}.
+\end{equation}
+The four displayed branches have actual attaining protocols on the
+fixed two-mode face. The first three use two helpers; the last uses a
+third helper that remains local and unmeasured. The same value gives
+the unrestricted four-MOVE infimum: more than two modes cannot be
+visited by two episodes, and the one-mode ideal lower in
+the serial bound in Lemma~\ref{pp:one-mode-lower} already exceeds the two-mode safe upper
+$D_0+b+3a$.
+\end{theorem}
+
+The lower bound uses a computer-assisted exclusion. We first show which finite traces
+any improving native history would have to produce, then specify the reflection that
+covers the unenumerated partners. The attaining calendars and their
+full instrument and fault proofs are analytic. Neither part enlarges
+software admission or asserts an optimum on a prescribed two-helper
+hardware graph.
+
+\subsection{Endpoint charging and the six/seven-contact reduction}
+
+The price-independent part of Lemma~\ref{pp:structure} applies before
+any short-time reduction: both owners are helpers, each episode meets
+all six data, and every IN starts no earlier than $a_{\rm init}$. Resolving held Z
+sectors gives four common independent matched product words $W_{st}$.
+Every target $\Pi_{xz}$ has four nonzero coefficients in this basis.
+For an episode E with $q_E$ actual owned contacts and RETURN completion
+$R_E$,
+\begin{equation}\label{pp6:span}
+ R_E\ge a_{\rm init}+L+q_Eb.
+\end{equation}
+Same owner or same mode serializes both complete spans and gives
+$D\ge a_{\rm init}+2L+12b>D_0+b+3a$. Hence only distinct helper owners on distinct
+modes matter below that upper.
+
+\begin{lemma}[Read or export at the endpoint]\label{pp6:endpoint}
+For either of these owners,
+\begin{equation}\label{pp6:read-export}
+ D\ge R_E+a_r.
+\end{equation}
+This is a global endpoint inequality, not a requirement that every owner
+write its own raw immediately after RETURN.
+\end{lemma}
+\begin{proof}
+Suppose $D<R_E+a_r$. After RETURN neither an actual read of duration
+$a_r$ nor a quantum export through a QRCZ of duration $b>a_r$ can finish
+by D. Such records cannot overlap the active RETURN. MOVE is factor
+identity. The owner's remaining local maps and terminal trace therefore
+form a trace-preserving suffix with no retained output. For each complete
+public block trace that factor at RETURN and refine by its two physical-Z
+bras there, keeping all other public and private outcomes. One episode
+sector is fixed, so each resulting data Kraus operator lies in a
+two-word subspace. No nonzero such operator is a scalar $\Pi_{xz}$.
+Rank-one Choi positivity forbids their sum from being the nonzero target
+block. Prior guest entanglement or an earlier actual raw changes only
+the coefficients, not this two-word support. The complete refinement
+contradicts exactness. An early-read POST guest with enough time for
+later quantum processing is not excluded by this argument.
+\end{proof}
+
+It follows that if either $q_E\ge8$, then
+\begin{equation}\label{pp6:q8}
+ D\ge a_{\rm init}+L+8b+a_r=D_0+2b.
+\end{equation}
+No enumeration of eight-contact histories, or cancellation of a noisy
+spectator echo, is needed for this bound. We next prove that the
+remaining histories, with both loads at most seven, have exact minimum
+\begin{equation}\label{pp6:q7-value}
+ U=D_0+b+a+\min(i,r,2a).
+\end{equation}
+Together these bounds give $D\ge\min(U,D_0+2b)$.
+
+\subsection{A matched-pair clock}
+
+\begin{lemma}[Six-plus-six clock]\label{pp6:clock}
+Consider two lists of six duration-b contacts, with same-owner start
+gaps at least b and releases $0,\delta$, where $0<\delta\le b$.
+Each datum appears once in each list, and its matched starts differ
+by at least $b+a$. If each list's last two first-owner flags have odd
+sum, the latest contact completion is at least $6b+a+\delta$.
+\end{lemma}
+\begin{proof}
+Suppose all completions are strictly below $H=6b+a+\delta$.
+Number contacts by actual owner order. The starts satisfy
+\begin{align*}
+ (k-1)b&\le A_k<(k-1)b+a+\delta,\\
+ (j-1)b+\delta&\le B_j<(j-1)b+a+\delta.
+\end{align*}
+For a matched pair with $k=j$, its possible differences are less than
+a or $a+\delta\le a+b$, so neither orientation has the required gap.
+If $k<j$ and B were first, then
+$A_k-B_j<a-(j-k)b<b+a$, impossible. If $k>j$ and A were first, then
+$B_j-A_k<a+\delta-(k-j)b\le a<b+a$, also impossible.
+This uses the matched-datum constraint rather than inferring order
+from release bounds alone.
+
+Thus A's last contact is B-first; odd last-pair parity forces $A_5$
+to be A-first and matched to $B_6$. Odd last-pair parity on B forces
+$B_5$ to be B-first and matched to $A_6$. But
+$A_6-B_5<(5b+a+\delta)-(4b+\delta)=b+a$, a contradiction.
+Strict upper bounds also cover $\delta=b$. This is a real-date proof,
+without an integral retiming grid or an assumption of inverse native
+legality under time reversal.
+\end{proof}
+
+\subsection{Actual readers and helper--helper contacts below eight}
+
+With loads at most seven, each episode has six distinct data contacts
+and at most one repeat or HH. A direct HH with a seven-contact owner
+as local guest is too slow below U. In PRE order the delayed guest
+episode and~\eqref{pp6:read-export} give
+$D\ge a_{\rm init}+L+8b+i+a_r$; in POST order the guest span, HH, holder RETURN
+and~\eqref{pp6:read-export} give $D\ge a_{\rm init}+L+8b+r+a_r$.
+Writing $s=\min(i,r,2a)$, their excesses over U are respectively
+$b+i-a-s$ and $b+r-a-s$, each at least $b-a>0$.
+Consequently a direct HH survivor has loads seven/six. We supply the
+reader and environment reductions for all other guests first.
+
+\paragraph{No quantum export after RETURN.}
+Such an owner must write its own actual later raw. Otherwise its
+outputless local suffix can be traced and Z-refined at RETURN as in
+Lemma~\ref{pp6:endpoint}, now without a time assumption. Exactly two
+raws then require one on each no-export owner: after a first rank-one
+read an isolated pointer's further local outcomes only split its first
+effect by input-independent scalars, whereas the two target projectors
+at a fixed first label are nonproportional. A disconnected helper raw
+has an input-independent marginal. A hidden first rank drop cannot
+substitute for a public read; its independent input bras produce
+nonproportional arrays in the same rank-one public Choi block.
+
+\paragraph{Nonowner spectators.}
+Each owner has at most one HH. A spectator receives one edge or one
+edge from each independent owner, never a two-edge same-owner echo.
+Both owners have no later quantum export and hence supply both raws;
+the spectator has no public read. Keep its complete private environment.
+Before its first edge its state is a known pure ray $|\psi\rangle$.
+A single controlled Z requires $|\psi\rangle$ and $Z|\psi\rangle$ to
+be collinear: the two coefficients multiply independent matched data
+directions in a rank-one Choi block, and a subsequent trace-preserving
+Stinespring isometry cannot erase their distinction. The ray is Z
+determinate at that edge.
+
+For a shared spectator let J be its complete local isometry between
+the A and B edges, including all replacement environments. Its vectors
+are
+\[
+ e_{st}=(Z^t\otimes I)JZ^s|\psi\rangle.
+\]
+Owner entry/read contractions supply only nonzero one-bit scalars.
+All four $e_{st}$ must be collinear. Comparing $e_{00},e_{10}$ and
+using injectivity of J makes $|\psi\rangle$ Z determinate. Comparing
+$e_{00},e_{01}$ makes $J|\psi\rangle$ a product Z eigenray at the
+second edge. Thus the spectator supplies only real linear sector
+signs, not a hidden public flag or imaginary read phase. For a selected
+original data-CZ fault, the additional spectator Z is a scalar at its
+actual cut and remains so through J. This projects H/HH to the $q=12$
+necessary image and RH to the isolated-repeat image below. Actual HH
+times remain paid; this is not a physical deletion of their fault
+obligations. The independent-control premise is essential and will
+not be used for the three-edge attaining network.
+
+\paragraph{Direct PRE.}
+Let A own the sole HH with B local before B's IN. Both owners require
+their actual post-RETURN reads. After full private refinement the
+coefficients factor as $a_s(z)b_t(x)M_{st}$, with four nonzero entries.
+Character inversion of the complete labelled instrument forces literal
+owner data ratios and transverse readers. A separable M means an inert
+HH: an equatorial guest would give two orthogonal input rays, whose
+distinction a unitary preserves and a replacement retains privately.
+Otherwise M has a controlled-sign cross ratio; its bilinear phase
+cancels an odd data crossing parity. This allows arbitrary actual B
+entry Cliffords, not only a Z-preserving preparation.
+Explicitly, if $\varepsilon$ is that crossing parity, full character
+equality requires $M_{00}M_{11}/(M_{01}M_{10})=(-1)^\varepsilon$,
+with no zero entry.
+
+If any A data precedes HH, the delayed B entry, six contacts and actual
+RETURN/read give $D\ge D_0+2b+i>U$. Otherwise HH is first, completing
+at $C\ge a_{\rm init}+i+b$. Only after-HH data cuts are needed. Selecting an
+actual owner X/Y post-CZ alternative cancels its own raw; a proper
+even data tail must have odd first parity to avoid an accepted logical.
+The releases are C and at least $C+i$. Apply Lemma~\ref{pp6:clock}
+with $\delta=\min(i,2a)<b$, then RETURN/read, giving
+$D\ge D_0+b+a+\min(i,2a)\ge U$.
+
+\paragraph{Direct POST, including early guest reads.}
+B is home after its RETURN and A owns HH. A must supply its post-RETURN
+raw. The second raw cannot also be A's scalar pointer split or a
+disconnected spectator's input-independent bit, so B supplies it after
+its own RETURN, possibly BEFORE HH. If any A datum follows HH, then
+$D\ge D_0+2b+r>U$. It remains to consider HH last on A's quantum chain.
+
+For an early B raw, complete-environment collinearity requires its
+retained pointer to be a Z eigenray at HH; otherwise an unobserved
+environment records A's sector. A raw-dependent Z pointer is legal
+native quantum processing. It needs a charged basis-changing ACT a
+in addition to the read $a_r$ between B RETURN and HH: informative MZ
+needs a preceding basis change; an MX pointer needs a subsequent one.
+A pure-output replacement cannot restore raw dependence without
+feedback. This gives $D\ge D_0+b+a+r+a_r>U$. A constant Z pointer is
+an inert linear phase and has the $q=12$ lower.
+
+For a late B raw, a private first rank drop before that read retains
+orthogonal B-sector states in the same public block, which full Choi
+exactness forbids. Let V be its actual unitary from RETURN to HH.
+If $VZV^\dagger\ne\pm Z$, it costs a and gives
+$D\ge D_0+b+a+r\ge U$, without prescribing its sector row. Otherwise
+the HH remains a controlled sign, up to linear phases and a bit
+relabeling. Full labelled character inversion forces the literal
+ratios and odd total order. A selected owner X/Y data fault gains the
+actual future-HH opposite-raw flag; hence proper even data tails have
+even first parity. Reflect only the data-contact intervals about HH
+start e, reversing/complementing their flags. Their releases are at
+least $0,r$, their last-pair parities are odd, and all original data
+starts are at least $a_{\rm init}+i$. Lemma~\ref{pp6:clock} with
+$\delta=\min(r,2a)<b$ gives
+$e\ge a_{\rm init}+i+6b+a+\min(r,2a)$.
+Paying actual HH, A RETURN and A raw yields
+$D\ge D_0+b+a+\min(r,2a)\ge U$. No preparation/read channel or SFED
+implementation has been physically time-reversed.
+
+\subsection{The repeated-contact certificate}
+
+The remaining isolated R and RR cases, and projected RH, need a finite
+necessary image beyond the six-contact parity clock. We specify the
+bridge because checking a fixed calendar menu would not prove the
+all-history bound.
+
+Both owners have their own actual post-RETURN raws. Hidden first rank
+drops are excluded by the full four-term Choi argument. Character
+inversion fixes their literal global Pauli ratios and transverse
+reader phases. Use algebraic final-ray coordinates
+$\mathsf A=(1,0)$ for A's local ratio, $\mathsf B=(0,1)$ for B's,
+and $\mathsf C=\mathsf A+\mathsf B$; these name actual suffix-Clifford
+images, not free physical frame changes. At a twice-contacted A datum,
+the two nonzero rays must be BC or CB to have total A; for B they are
+AC or CA. Their intrinsic scalar is $\pm i$. Beyond first coherence $a_{\rm init}$
+and the actual read $a_r$, an extra unitary ACT a on that owner is
+necessary on the pre-IN or post-RETURN/pre-read side. A real raw XOR,
+cheap PX or a spectator's real linear phase cannot supply it. Retain
+both positions, and all four combinations when both owners repeat.
+
+For each actual contact c let $v_c$ be its ray and $l_c$ the XOR of
+opposite-owner rays later than c on that datum. Use the one-qubit
+symplectic form $\langle\ ,\ \rangle$. The ideal crossing condition is
+\begin{equation}\label{pp6:chi}
+ \chi=\sum_{c\in A}\langle v_c,l_c\rangle=0.
+\end{equation}
+For an owner cut c let w be its six-site suffix-ray string and let
+$e=\bigoplus_j w_j$. The actual current-site Pauli with final ray e
+is the unique choice clearing both global syndromes. An owner Z
+chooses its own raw without changing the data or opposite raw. If
+$w+e_c$ is nonconstant, it is a nontrivial zero-syndrome logical;
+the necessary detection condition is
+\begin{equation}\label{pp6:cut-test}
+ q_c=\sum_{d>c}\langle v_d,l_d\rangle+\langle e,l_c\rangle=1.
+\end{equation}
+Here $e_c$ means e on the current datum and zero elsewhere; d runs
+over that owner's later actual contacts. Current-site back-action at
+a repeat is included in this expression. It tests every allowed
+correlated data/owner ray: without a transverse owner component there
+is no data hook, and with a transverse component only the syndrome-clearing e
+can be silently logical. The own-raw X/Y choice is retained. Failure of the test identifies an allowed fault immediately after a data QRCZ that
+induces an undetected logical error. Omitting other fault locations only
+enlarges this necessary set and is legitimate for a lower.
+
+In R name the repeated owner A and its actual row $\mathsf A$; this
+changes no physical raw binding. Name A's repeated datum $0$ and its other
+five data by A order.
+The full finite domains are the following Cartesian sets. There are
+$\binom72\,2=42$ A repeat shapes, preserving the ordered ray pair.
+R has all $6!$ B orders, three two/one local merges and $2^5$ singleton
+orientations. RR with the same repeated datum has another 42 B shapes,
+$5!$ other-data orders, six two/two merges and $2^5$ orientations.
+RR with different repeated data has five choices, another 42 B shapes,
+$5!$ orders, two three-way merges and $2^4$ orientations.
+\begin{center}
+\begin{tabular}{lrr}
+\hline
+Domain & Full necessary traces & Direct representatives\\
+\hline
+R & $2\,903\,040$ & $1\,451\,520$\\
+RR, same datum & $40\,642\,560$ & $20\,321\,280$\\
+RR, different data & $152\,409\,600$ & $76\,204\,800$\\
+\hline
+Total & $195\,955\,200$ & $97\,977\,600$\\
+\hline
+\end{tabular}
+\end{center}
+Every original history maps to at least one such trace. Incidence,
+additional footprint constraints and unrealizable ray combinations
+may shrink the native set; none is needed to enlarge this image further.
+
+Use 13 or 14 contact-start nodes. Owner-neighbor edges have weight b;
+adjacent same-datum trace edges have weight b if their rays agree,
+and $b+a$ otherwise. Coincident constraints take their maximum, not
+their sum. A positive directed cycle is impossible on real dates.
+Nonadjacent local gaps follow from $2b\ge b+a$. Subtract the common
+$a_{\rm init}+L+a_r$; assign the repeated owner's extra a either to its source
+initialization or to its own endpoint read tail. A path with k nodes
+has cost $kb+\ell a$, including its last contact completion. Source
+charges are absolute initial bounds and are not recharged when a path
+changes owner; a tail charge applies only to its endpoint owner.
+
+\begin{lemma}[Finite repeated-contact bound]\label{pp6:finite}
+Every trace passing~\eqref{pp6:chi} and all actual-cut tests
+\eqref{pp6:cut-test} either has a positive cycle or, for each allowed
+outside-phase placement, has a retained path satisfying
+\begin{equation}\label{pp6:path-test}
+ k\ge7,\qquad \ell\ge0,\qquad 2(k-7)+\ell\ge3.
+\end{equation}
+Consequently every original R/RR history, and every projected RH
+history, has $D\ge D_0+b+3a$ on~\eqref{pp:cone}.
+\end{lemma}
+\begin{proof}[Computer-assisted part and analytic coverage]
+The complete literal factor tables, exact bit operations, graph
+constraints and saved path/cycle witnesses are retained in the
+frozen evidence archive described in Sec.~\ref{b:availability}. All direct representatives in the table are
+covered, with no surviving necessary phase object. Singleton masks are
+the complete 16/32-bit truth tables, not sampled assignments. Retained
+timing evidence has $907\,540$ cycle records and $480\,864$ path
+records. Every saved path satisfies~\eqref{pp6:path-test}; in particular
+the minimum recorded $\ell$ at $k=8$ is 2, and at $k=7$ it is 3.
+The verdict sum and each literal representative partition retain their
+complete denominator. These are necessary-image predicates, not a
+claim that the traces synthesize native protocols.
+
+For completeness the reflection covers the other half analytically.
+Reverse both owner lists and every datum's local order, then rename
+the five nonrepeated A data by $d\mapsto6-d$, leaving $0$ fixed.
+A repeat pair $(r,s)$ becomes $(6-s,6-r)$ with reversed ray order.
+The 42 A shapes have no fixed point because their two distinct rays
+reverse; the 21 selected lower members represent every two-element
+orbit. B repeats, all B permutations and all local merges remain in
+their full literal sets. This is an involution of necessary coordinates,
+not physical reversal or identification of hardware, raw labels or faults.
+
+Let $G_E$ be an owner's full constant six-site row. Even six gives
+$\langle G_A,G_B\rangle=0$, so complementing local crossings preserves
+\eqref{pp6:chi}. At a cut, write its old prefix P and suffix w.
+The reversed suffix is P and its syndrome-clearing ray is
+$e'=e+v_c$, since the six-site XOR of $G_E$ is zero. Hence
+\[
+ P+e'_c=G_E+(w+e_c).
+\]
+It preserves constant versus logical residuals. The opposite suffix
+is $l'_d=G_F+l_d$ locally. On $\chi=0$, expansion of
+\eqref{pp6:cut-test} gives $q'_c=q_c$: the difference is the old
+crossing sum plus
+$\langle\bigoplus_{d<c}v_d+e+v_c,G_F\rangle=0$.
+Thus the complete correlated-cut test is invariant, not just its
+separate owner-error subset.
+
+Graph edges reverse with the same symmetric weights. For each owner that repeats a contact, exchange the extra-phase positions before and
+after the sequence. In case R, keep both positions zero on the owner without a repeated
+contact. A reversed path has the same k
+and the same $\ell$; cycles remain cycles. Thus every partner has the
+same accepted necessary bound. Finally, for $b/a\ge2$,
+\[
+ kb+\ell a-(7b+3a)
+ =a\bigl((k-7)b/a+\ell-3\bigr)\ge0
+\]
+by~\eqref{pp6:path-test}. Adding $a_{\rm init}+L+a_r$ proves the assertion.
+The finite exclusion, its analytic partner map and the native bridge
+are all required; a no-hit in a smaller calendar menu would not suffice.
+\end{proof}
+
+The $q=12$ class has the same $D_0+b+3a$ lower: literal transverse
+readers give even total first parity and odd proper even suffixes,
+and the complete six-by-six permutation/ordering critical-path
+certificate excludes a smaller completion for all $b/a\ge2$.
+Its owner-chain and matched-datum edges are the no-repeat specialization
+above, without an outside-phase surcharge. The full $6!$ relative
+orders and all eight allowed first-parity patterns are retained; each
+acyclic graph's paths give an exact rational interval test in $b/a$.
+For each of the $6!\cdot8=5760$ base objects, B's induced parity must
+also be admissible. On an acyclic admissible graph a smaller endpoint
+would require $x=b/a\ge2$ and $(k-7)x+\ell-3<0$ for every directed
+path. Their exact rational intersection is empty for every such graph.
+No numerical ratio sample or half-unit calendar is used. The complete
+domain and witnesses are supplied alongside the repeated certificate.
+This is the computer-assisted $q=12$ lower paired with the actual
+calendar~\eqref{pp:six-starts}.
+
+The preceding cases exhaust every history with both loads at most
+seven, proving its lower U in~\eqref{pp6:q7-value}. Its upper will be
+the first three calendars below. For arbitrary histories, a load of
+eight or more instead gives~\eqref{pp6:q8}. Therefore
+\begin{equation}\label{pp6:lower}
+ D\ge\min(U,D_0+2b)
+   =D_0+b+a+\min(i,r,2a,b-a).
+\end{equation}
+
+\subsection{The two direct-HH attaining calendars}
+
+Use data $d_1,\ldots,d_6$, moving helpers A,B and two modes, each
+incident to these eight factors. Prepare both helpers in plus at
+$[0,a_{\rm init})$, using PX at ties, and bind actual MX B to x, actual MX A to z.
+Each data qubit undergoes the two Hadamard gates specified in~\eqref{pp:six-starts}.
+The following start times respect the required owner and data gaps throughout the timing domain.
+
+\paragraph{PRE branch.}
+Set $C=a_{\rm init}+i+b$, $M=\max(a,i)$ and $\epsilon=\max(0,i+a-b)$.
+IN A at $[a_{\rm init},a_{\rm init}+i)$, apply HH(A held,B local) at $[a_{\rm init}+i,C)$,
+and IN B at $[C,C+i)$. A's data order 1 through 6 starts at
+\begin{equation}\label{pp6:pre-dates}
+ \begin{split}
+ \alpha_1&=C,\quad\alpha_2=C+b,\\
+ \alpha_k&=C+(k-1)b+\epsilon\quad(k=3,4,5),\\
+ \alpha_6&=C+5b+a+i.
+ \end{split}
+\end{equation}
+B's order $(3,4,1,2,6,5)$ starts at
+$\beta_j=C+(j-1)b+i$ for $j\le5$ and
+$\beta_6=C+5b+M$. Every contact lasts b. Both first-owner strings
+are $110010$. The same-datum gaps are
+$2b+i,2b+i,2b-i+\epsilon,2b-i+\epsilon,b+M-\epsilon,b+a$,
+all at least $b+a$. If $\epsilon>0$, then $M=i$ and
+$M-\epsilon=b-a>a$; otherwise $M\ge a$. Owner gaps are at least b,
+including the final A gap $b+a+i-\epsilon$ and B gap $b+M-i$.
+RETURN/MX immediately after each owner's last contact gives
+\[
+ E_A=C+6b+a+i,\quad E_B=C+6b+M,\qquad
+ D_{\rm PRE}=E_A+r+a_r=D_0+b+a+i.
+\]
+The last data H ends by $E_B+a$; its excess above $E_A$ is at most
+$\max(0,a-i)\le r+a_r$. It is part of the complete endpoint.
+
+\paragraph{POST branch.}
+Let $t=a_{\rm init}+i$, $h=\min(r,a)$, $\eta=\max(0,r+a-b)$ and
+$E=t+r+6b+a$. IN A at $[a_{\rm init},a_{\rm init}+i)$ and B at $[a_{\rm init}+h,a_{\rm init}+h+i)$.
+A's order $(6,5,4,3,2,1)$ and B's order $(5,6,2,1,4,3)$ have starts
+\begin{align}\label{pp6:post-dates}
+ Z_6&:t,\nonumber\\
+ Z_5,Z_4,Z_3&:t+r+kb+a-\eta\quad(k=1,2,3),\nonumber\\
+ Z_2,Z_1&:t+r+kb+a\quad(k=4,5),\nonumber\\
+ X_5&:t+h,\nonumber\\
+ X_6,X_2,X_1,X_4,X_3&:t+kb+a\quad(k=1,\ldots,5).
+\end{align}
+Both first-owner strings are $101100$. Same-datum gaps in the displayed
+A order are $b+a,b+a+r-\eta-h,2b-r+\eta,2b-r+\eta,2b+r,2b+r$.
+They are at least $b+a$: if $\eta>0$, then $h=a$ and
+$r-\eta-h=b-2a>0$. All owner gaps are at least b. The earliest H is
+at $t+h-a\ge h>0$, and the last ends at $E-r+a<E+b$.
+RETURN B at $[E-r,E)$, apply HH(A held,B local) at $[E,E+b)$,
+then RETURN A at $[E+b,E+b+r)$. MX B starts at $E+b$, and MX A at
+$E+b+r$. Their full endpoint is
+\[
+ D_{\rm POST}=E+b+r+a_r=D_0+b+a+r.
+\]
+The guest is actually home at HH, its read is deliberately later, and
+all data Hs, raw writes and native endpoint coordinates finish.
+
+In either calendar owners do not ACT while held, all computational
+occurrences follow their per-carrier DAGs, and every allowed overlap
+has disjoint full typed footprints. The corrections $\epsilon,\eta$
+change only disjoint-support completion order, not any carrier's
+quantum word. Both have one actual HH whose phase cancels their odd
+data crossing parity. Their complete physical Kraus maps are
+$\delta_{\alpha,0}(-1)^{zt_A+xt_B}\Pi_{xz}/2$.
+
+Here is also the full correlated data-fault test. Let q be an owner's
+remaining DATA-tail size, c its tail first parity and f its current
+first flag. A post-data-CZ Pauli $X_h^uZ_h^vX_j^{r_0}Z_j^s$ has tuples
+\begin{align}\label{pp6:data-fault}
+ \Delta_A&=(u(c+g)+fs,\ v,\ uq+s,\ r_0),\nonumber\\
+ \Delta_B&=(v,\ u(c+g)+fs,\ r_0,\ uq+s),
+\end{align}
+with $g=0$ for PRE and $g=1$ for POST. Its data residual is respectively
+$X_j^{r_0}Z_R^uZ_j^s$ or $X_R^uX_j^sZ_j^{r_0}$.
+Zero detection forces $r_0=v=0$, $s=uq$. PRE flags $110010$ allow only
+the empty last-contact residual; POST flags $101100$ allow only the
+first-contact full matching stabilizer. Every other proper hook is
+detected. The actual PRE HH has tuple $(s+u,v+r_0,0,0)$ and full
+stabilizer residual; the POST HH has $(s,v,0,0)$ and residual I.
+Their zero kernels are harmless. Initial plus faults, all four
+actual MOVE cuts, one-site data-H faults, terminal post-MX Paulis
+and individual raw flips retain their original complete channels.
+Specifically one MOVE X has an opposite-raw flag and the other three
+are harmless or full stabilizers; MOVE Z changes its own raw.
+Data Hs retain nonidentity one-site syndrome, post-MX Paulis disappear
+only under complete terminal trace, and raw flips are detected.
+Thus all 257 alternatives give respectively $184/57/16$ and $192/49/16$
+in changed-raw/residual-only/harmless classes, with no logical fault.
+Each accepted refinement is a scalar identity on code/reference.
+Together with~\eqref{pp:six-starts}, these attain all three branches U.
+
+\subsection{The local-mediated eight/seven-contact attainer}
+
+The remaining branch requires a different helper network. Add a third
+helper C, always local at its own anchor, and let both modes be incident
+to all nine factors. Only A and B MOVE, once each. At $[0,a_{\rm init})$ prepare
+all three independently in plus, using PX when $p_x\le a$, including
+ties, otherwise H. Ancilla \(C\) stays at its anchor throughout the protocol. It undergoes no measurement
+or reset and writes no output bit.
+Its full terminal trace is retained; the endpoint has no helper-zero
+state requirement.
+
+Set $t=a_{\rm init}+i$ and IN both owners at $[a_{\rm init},t)$. Each entry in the table is a QRCZ start time measured from \(t\). Each contact lasts
+\(b\).
+\begin{equation}\label{pp6:mediated-dates}
+\begin{array}{c|rrrrrrrr}
+ A&F_1&Z_1&Z_2&Z_3&Z_4&Z_5&F_3&Z_6\\
+ \text{offset}&0&b&2b&3b&4b&5b&6b&7b\\ \hline
+ B&X_3&F_2&X_4&X_1&X_2&X_6&X_5&\\
+ \text{offset}&0&b+a&2b+a&3b+a&4b+a&5b+a&6b+a&
+\end{array}
+\end{equation}
+At \(F_1\) and \(F_3\), \(A\) is resident and \(C\) is local. At \(F_2\), \(B\) is
+resident and \(C\) is local. Each contact uses the resident owner's mode. On C put H at $[t+b,t+b+a)$ and at
+$[t+2b+a,t+2b+2a)$. Its second H ends before $t+3b<t+6b$.
+Use the two-H data rule above. Both data first-owner strings are $110010$;
+same-datum gaps are $2b+a,2b+a,3b,2b-a,b+a,2b-a$, at least $b+a$.
+The earliest H is $[t-a,t)$, legal since $a\le a_{\rm init}+i$. The last restoring H ends
+at $t+7b+2a<t+8b$. All shared-C contacts and ACTs serialize; other
+overlaps have disjoint carrier, anchor, mode and occurrence footprints.
+Both owners remain held, and all C ACTs are local nonowner operations.
+The independent-control two-edge spectator argument does not apply:
+A controls C twice and B once.
+
+RETURN/MX follows A's last contact at $E_A=t+8b$ and B's at
+$E_B=t+7b+a$. Bind MX B to x and MX A to z. All records finish by
+\begin{equation}\label{pp6:mediated-end}
+ D_8=E_A+r+a_r=D_0+2b.
+\end{equation}
+This counts all three plus preparations and both C Hs. Helper count
+has increased; MOVE and installed-mode counts have not.
+
+\paragraph{Full physical instrument.}
+For held sectors u,v, C's exact chronological word is
+\[
+ Z^uHZ^vHZ^u=(-1)^{uv}X^v.
+\]
+On its actual paid plus state it returns $(-1)^{uv}|+\rangle$.
+This is not an identity for an arbitrary unknown C input, but the
+physical DATA/ref input is unrestricted. The data crossing factor
+$(-1)^{3uv}$ cancels this phase. After the two actual MXs every
+complete refined map is
+\begin{equation}\label{pp6:mediated-kraus}
+ K_{xz}^{\alpha,t_A,t_B,t_C}
+  =\delta_{\alpha,0}\,
+       \frac{(-1)^{zt_A+xt_B}}{2\sqrt2}\Pi_{xz}.
+\end{equation}
+The eight terminal squared scalars sum to one. With three PX
+preparations there are 256 maps, 32 nonzero and 224 zero; with H
+preparations there are 32 actual maps, all nonzero, without fictitious
+replacement indices. Thus the full labelled physical/reference CP
+instrument and its probabilities are exact.
+
+\paragraph{All actual FM1 locations.}
+There are 15 QRCZs and 23 one-carrier records, including the four MOVEs
+and both retained MXs, so the full denominator is
+$15\cdot15+23\cdot3+2=296$.
+In~\eqref{pp6:data-fault}, all A-data cuts have $g=0$; a future $F_3$
+adds only a terminal C-Z, not a backwards flag through $F_2$.
+B's first $X_3$ cut has $g=1$: its owner X passes $F_2$ as C-Z, the
+second C H makes C-X, and $F_3$ adds A-Z. Its other five cuts have
+$g=0$. For that first cut $q=5,f=1,c=0$; its additional zero-detection
+case is the full $S_X$ stabilizer. Every proper logical tail remains
+detected. The twelve data-CZs therefore give $136/41/3$ in the three classes.
+
+For a post-HH Pauli in actual operands(owner,C), write
+$X_h^uZ_h^vX_C^{r_0}Z_C^s$. Its tuples and data are
+\begin{equation}\label{pp6:mediated-hh-faults}
+\begin{array}{c|c|c}
+ \text{cut}&\Delta&\text{data residual}\\ \hline
+ F_1&(u+s,v+r_0,0,0)&S_Z^u\\
+ F_2&(v,s,0,u)&X_R^u,\quad |R|=5\\
+ F_3&(0,v,u,0)&Z_6^u
+\end{array}
+\end{equation}
+At $F_1$ the full A support is a stabilizer. At $F_2$ and $F_3$ the
+remaining five- and one-site supports are odd: a correlated C Pauli
+cannot clear a DATA syndrome. These positions, not merely the ideal
+mediator identity, establish all 45 HH cases.
+
+After the first C H, X changes B's raw and Z changes A's; after the
+second C H, X changes A's raw while Z is only a private terminal C
+Pauli. Initial C-Z/Y changes its X eigenvalue and hence B's raw;
+initial plus-Xs are harmless. All four MOVE-Xs are harmless: both
+INs precede own data, and both RETURNs are after the owner's last
+quantum contact; MOVE-Z/Y changes its raw. A data-H fault remains
+a nonidentity one-site Pauli, and any exported helper Z commutes
+through the mediator. Finally the six post-MX Paulis are harmless under terminal
+trace and the two raw flips are separately detected. The full breakdown is
+\begin{center}
+\begin{tabular}{lrrr}
+\hline
+Actual locations & Raw changed & Residual only & Harmless\\
+\hline
+Data QRCZs &136&41&3\\
+$F_1,F_2,F_3$ &32&6&7\\
+Data Hs &21&15&0\\
+Plus preparations &6&0&3\\
+MOVEs &8&0&4\\
+C Hs &5&0&1\\
+Post-MX &0&0&6\\
+Raw flips &2&0&0\\ \hline
+Total &210&62&24\\ \hline
+\end{tabular}
+\end{center}
+Every unchanged-raw, zero-syndrome accepted refinement has residual I
+or a full global stabilizer. Its code/reference map is $c_\beta I$;
+summing complete private and terminal refinements gives $p_f\rho$
+with $p_f$ independent of the logical/reference state. This proves
+the original SFED channel criterion for all 296 alternatives, including
+all correlated actual HH faults and physical post-MX Paulis. It does
+not assert idle/intra-record protection or a noisy following-round law.
+
+\begin{proof}[Completion of Theorem~\ref{pp6:exact}]
+The lower~\eqref{pp6:lower} holds over every original four-MOVE,
+two-mode history. The actual PRE, POST, $q=12$ and mediated calendars
+attain its four candidate branches; choose a smallest one, retaining
+all boundary ties. Their minimum equals the lower identically.
+The ideal value is Theorem~\ref{pp:price}. The one-mode lower is larger,
+as stated after the theorem, so the unrestricted four-MOVE values agree.
+\end{proof}
+
+The safety-duration premium at six data is therefore
+$\min(b+a+i,b+a+r,b+3a,2b)$; multiply by $\lambda$ for its fixed-face
+cost premium. In the strict mediated region $b<3a$ and
+$\min(i,r)>b-a$, all protocols with both loads at most seven are
+slower, by~\eqref{pp6:q7-value}. A load of nine or more is also too
+slow by~\eqref{pp6:span}--\eqref{pp6:read-export}. Hence every optimizer
+there has maximum episode load exactly eight. The displayed attainer
+has loads eight/seven and 15 total contacts, but neither a unique total
+contact count nor a minimum helper count is proved. A separately fixed
+two-helper problem, or arbitrary prices outside~\eqref{pp:cone},
+remains a different optimization problem.

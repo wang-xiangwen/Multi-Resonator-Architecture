@@ -1,0 +1,206 @@
+% Candidate appendix for B v1.9 -> v1.10 (return v1.1). Input after
+% selected_fixed_task_sfed.tex in proofs.tex.  Uses only labels defined in
+% B v1.9 plus the new labels ft:log-*.
+\section{A logarithmic lower remainder for the fixed global task}
+\label{app:fixed-task-log}
+
+Fix $T_n$ from~\eqref{ft:task} and the native histories of
+Appendix~\ref{app:fixed-task}, with two actual measurement bits and no feedback. Fix the
+positive operation durations and the weight $\lambda>0$, and write $L=\iota+\varrho$ for
+the combined entry and return time. For a history $H$ let $V$ be its number of complete residence
+episodes, $m=2V$ its MOVE count and $D$ its endpoint. The result below
+applies to every history, without tree, degree, single-episode or
+hardware-size restrictions, and hence also to the SFED subset of
+Appendix~\ref{app:fixed-task-sfed}.
+
+\subsection{Backward cone of the two reads}
+
+Process the records of $H$ in decreasing order of completion time; records
+with equal completion act on disjoint carriers, so ties are immaterial.
+Maintain a carrier set $\mathcal S$, initially empty, and assign to each
+carrier at most one entry time $t_c$.
+\begin{enumerate}
+\item At an actual read whose carrier is not in $\mathcal S$, add the carrier
+ and let $t_c$ be the completion time of that read. A later-processed read
+ of a carrier already in $\mathcal S$, for instance the other read of the same
+ helper, keeps the old value.
+\item At a QRCZ $g$ with an operand in $\mathcal S$, call $g$ a cone gate; if
+ the other operand is not in $\mathcal S$, add it with $t_c=e(g)$, the
+ completion time of $g$.
+\item One-carrier records add no carrier.
+\end{enumerate}
+Thus $t_c$ is the completion time at which $c$ first enters $\mathcal S$ in
+the backward pass, and every cone record on $c$ completes no later than
+$t_c$. Put $t_c=-\infty$ for $c\notin\mathcal S$.
+
+\begin{lemma}[Cone locality]\label{ft:log-cone}
+For every public outcome $(x,z)$ the joint effect
+$E_{xz}=\sum_\alpha K_{xz,\alpha}^\dagger K_{xz,\alpha}$, summed over hidden
+replacement refinements and the terminal trace, equals $\Pi_{x,z}$ and is
+obtained from the cone gates, the one-carrier records on $c$ completing no
+later than $t_c$, the two read projectors, the initial helper kets and the
+terminal helper bras.
+\end{lemma}
+
+\begin{proof}
+By~\eqref{prx:eq-choi-ray}, as used in the proof of
+Lemma~\ref{gr:singleton} with the Choi criterion of
+Proposition~\ref{qec:choi}, every complete refinement satisfies
+$K_{xz,\alpha}=c_{xz,\alpha}\Pi_{x,z}$; trace preservation and the
+orthogonal resolution $\sum_{x,z}\Pi_{x,z}=I$ give
+$\sum_\alpha|c_{xz,\alpha}|^2=1$, hence $E_{xz}=\Pi_{x,z}$. In the Heisenberg
+picture $E_{xz}$ is the backward evolution of the two Lüders read
+projectors; a record that does not act on the current support commutes
+with it and cancels, and a record that acts on it enlarges the support to
+its operands. This backward pass bounds the support of the joint effect from above. A replacement
+$\mathcal R^\dagger(M)=\langle\psi|M|\psi\rangle\otimes I$ can only remove
+support, so the process gives a superset of the true support, and a
+superset computes the same effect. A pointer reused after the first read
+is covered by evaluating the second read projector between the two
+copies of the first.
+\end{proof}
+
+\subsection{Two cone episodes per datum}
+
+An episode $e$ with owner $o_e$ is cone-associated with datum $i$ if it owns
+a cone gate with guest $i$, or if $i=o_e$ and $e$ owns at least one cone
+gate. Let $E_i$ be the number of episodes cone-associated with $i$.
+
+\begin{lemma}[Sector demand]\label{ft:log-two}
+Every complete correct history has $E_i\ge2$ for every datum $i$.
+\end{lemma}
+
+\begin{proof}
+Let $\tilde K_{xz,\alpha}$ be the Kraus operators of the cone-reduced record
+list of Lemma~\ref{ft:log-cone}; they need not be proportional to
+$\Pi_{x,z}$, but $\sum_\alpha\tilde K_{xz,\alpha}^\dagger\tilde K_{xz,\alpha}
+=\Pi_{x,z}$. In every episode that owns a cone gate insert the owner's $Z$
+resolution $I=P_0+P_1$ at the completion of its IN. A held owner neither
+acts locally nor serves as a local operand, its cone gates in the episode
+are CZs it owns and are diagonal in its $Z$ basis, and IN/RETURN act as the
+identity on carrier factors; so $P_s$ passes through the episode and each
+owned CZ becomes $Z^s$ on its guest. Expanding the sector strings $\sigma$,
+\[
+ \tilde K_{xz,\alpha}=\sum_\sigma c_{\alpha,\sigma}\bigotimes_j A^{(j)}_\sigma ,
+\]
+where $c_{\alpha,\sigma}$ contracts all helper maps, read projectors, initial
+kets, replacement refinements and terminal bras, and $A^{(j)}_\sigma$ is a
+time-ordered product on datum $j$ that depends only on the sector bits of
+the episodes cone-associated with $j$. Unitaries on $i$ after $t_i$ cancel
+in $(A^{(i)}_\sigma)^\dagger A^{(i)}_{\sigma'}$. Hence the operator Schmidt
+rank of $\Pi_{x,z}$ across $i|\bar i$ is at most
+$\dim\operatorname{span}\{(A^{(i)}_\sigma)^\dagger A^{(i)}_{\sigma'}\}$.
+If $E_i=0$ the span is $\{I\}$. If $E_i=1$ and $i$ is a guest,
+$A^{(i)}_s=U_s$ depends on one bit and the span is
+$\operatorname{span}\{I,W,W^\dagger\}$ with $W=U_0^\dagger U_1$, which is at
+most two-dimensional by Cayley--Hamilton. If $E_i=1$ and $i$ owns the
+episode, $(A^{(i)}_s)^\dagger A^{(i)}_{s'}=\delta_{ss'}W^\dagger P_sW$ and the
+span is two-dimensional. Lemma~\ref{gr:singleton} gives operator Schmidt
+rank four for every singleton cut of $\Pi_{x,z}$. Repeated contacts share
+their episode's bit, a relay episode with guest $i$ adds one bit and is
+counted in $E_i$, and data owners, relays not touching $i$, helper--helper
+contacts and replacements enter only $c_{\alpha,\sigma}$ or the complement.
+\end{proof}
+
+\subsection{Tail growth and the tail ledger}
+
+\begin{lemma}[Cone growth]\label{ft:log-growth}
+For every $\tau\ge0$,
+$N(\tau):=\#\{c:\ t_c>D-\tau\}\le2^{\lceil\tau/b\rceil+1}$.
+\end{lemma}
+
+\begin{proof}
+Put $K=\lceil\tau/b\rceil$ and split $(D-\tau,D]$ into the left-open,
+right-closed bins $I_j=(D-\min\{jb,\tau\},\,D-(j-1)b]$, $j=1,\dots,K$, each
+of length at most $b$. Two QRCZs on one carrier complete at least $b$ apart
+and cannot complete in the same bin. Let $S_j$ be the carriers with entry
+time in $I_1\cup\dots\cup I_j$ and $\rho_j$ the number of read roots entering
+in $I_j$, so $\sum_j\rho_j\le2$. A carrier entering in $I_j$ through a cone
+gate $g$ is recruited by an operand $c'$ already present when $g$ is
+processed. If $c'$ had itself entered in $I_j$ through another cone gate,
+$c'$ would have two QRCZ completions in $I_j$; hence $c'$ lies in $S_{j-1}$
+or is a root of $I_j$, and each such carrier recruits at most once in
+$I_j$. Therefore $|S_j|\le2(|S_{j-1}|+\rho_j)$ and $|S_K|\le2^{K+1}$. The
+argument needs no relation between read and CZ durations and covers
+$\tau<b$, a helper read twice, and a root completing before $D-\tau$, which
+is not counted and recruits no tail carrier.
+\end{proof}
+
+\begin{lemma}[Tail ledger]\label{ft:log-ledger}
+For $\tau\ge0$ let $g(\tau)=\lfloor(D-\tau-\iota)/b\rfloor+1$ if
+$D-\tau-\iota\ge b$ and $g(\tau)=0$ otherwise. Then
+\[
+ 2n\le\sum_i\min\{2,E_i\}\le V\,g(\tau)+2^{\lceil\tau/b\rceil+2}.
+\]
+\end{lemma}
+
+\begin{proof}
+The first inequality is Lemma~\ref{ft:log-two}. Let
+$\mathcal L=\{i:\ t_i>D-\tau\}$. For $i\notin\mathcal L$ every cone gate
+touching $i$ completes no later than $D-\tau$, so each episode
+cone-associated with $i$ has a contact completing by $D-\tau$ that realizes
+the association, and different guest associations of one episode use
+different contacts. The $k$th contact of an episode completes no earlier
+than $\iota+kb$, so an episode has at most $\lfloor(D-\tau-\iota)/b\rfloor$
+such contacts and at most one owner association, and none if it has no
+early contact. Thus $\sum_{i\notin\mathcal L}\min\{2,E_i\}\le Vg(\tau)$,
+while $\sum_{i\in\mathcal L}\min\{2,E_i\}\le2N(\tau)$ by
+Lemma~\ref{ft:log-growth}.
+\end{proof}
+
+\begin{proposition}[History-wise tail bound]\label{ft:log-depth}
+Every complete correct history with $8\le m<4n$ satisfies
+\[
+ D\ge\frac{4bn}{m}+\iota+b\bigl(\lfloor\log_2(m/2)\rfloor-4\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+Put $V=m/2\in[4,2n)$, $k=\lfloor\log_2V\rfloor-2\ge0$ and $\tau=kb$. Then
+$2^{\lceil\tau/b\rceil+2}\le V$, and Lemma~\ref{ft:log-ledger} gives
+$2n\le Vg(\tau)+V$. Since $V<2n$, $g(\tau)>0$, so
+$g(\tau)\le(D-\tau-\iota)/b+1$ and $D\ge\tau+\iota+2bn/V-2b$.
+\end{proof}
+
+\subsection{Cost}
+
+\begin{theorem}[Logarithmic remainder]\label{ft:log-remainder}
+For every fixed positive duration profile and $\lambda>0$ there is $n_0$
+such that every even $n\ge n_0$ satisfies
+\begin{equation}\label{ft:log-lower}
+ C_\lambda^\star(T_n)\ \ge\ 4\sqrt{\lambda bn}
+ +\frac{\lambda b}{2}\log_2(\lambda bn)+\lambda\iota-6\lambda b .
+\end{equation}
+The same bound holds for $C^\star_{\lambda,\rm SFED}(T_n)$. Together with
+Theorems~\ref{ft:leading} and~\ref{fs:leading},
+\[
+ C_\lambda^\star(T_n)-4\sqrt{\lambda bn}=\Theta(\log n),\qquad
+ C_{\lambda,\rm SFED}^\star(T_n)-4\sqrt{\lambda bn}=\Theta(\log n).
+\]
+\end{theorem}
+
+\begin{proof}
+Let $s=\sqrt{\lambda bn}$ and note
+$m+4\lambda bn/m-4s=(m-2s)^2/m$. If $s\le m\le4s$, $s\ge8$ and $s<n$,
+Proposition~\ref{ft:log-depth} and $\lfloor x\rfloor\ge x-1$ give
+$m+\lambda D\ge4s+\lambda\iota+\lambda b(\log_2s-6)$. If $m<s$ or $m>4s$,
+the product law~\eqref{gr:product-eq} with $u=n$, $f=0$ gives
+$m+\lambda D\ge4s+(m-2s)^2/m+\lambda(L-b)\ge5s+\lambda(L-b)$. If $m\ge4n$,
+$m+\lambda D\ge4n$. Choose $n_0$ such that $s\ge8$, $s<n$,
+$s\ge\lambda b\log_2s+\lambda\iota-5\lambda b-\lambda L$ and
+$4n\ge4s+\lambda b\log_2s+\lambda\iota$. Each history is bounded before the
+infimum is taken. SFED histories are complete correct histories.
+\end{proof}
+
+With the calendars of Lemma~\ref{ft:calendar} and
+Eq.~\eqref{prx:eq-safe-symbolic-calendar}, the coefficients of $\log_2n$ lie
+in $[\lambda b/2,\ \lambda(4b+2a+L)/2]$ (ideal, common ACT duration $a$) and
+$[\lambda b/2,\ \lambda(8a+4b+2\iota+\varrho)/2]$ (SFED). For separate ACT
+durations, Corollary~\ref{fs:split} gives the logarithmic upper order; the
+ideal coefficient with the maximum ACT duration $A$ in place of $a$ requires
+the same slot padding as Appendix~\ref{app:fixed-task-sfed}. For a common
+ACT duration the sharp coefficient is given in
+Appendix~\ref{app:fixed-task-second-order}. At moderate $n$ the constant
+$\lambda L$ of Corollary~\ref{ft:refined-cost-cor} can exceed the additive
+term of~\eqref{ft:log-lower}; both lower bounds hold, so their maximum may
+be used.

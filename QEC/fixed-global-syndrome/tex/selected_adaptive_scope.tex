@@ -1,0 +1,373 @@
+\section{Local-unitary and finite-feedback scope of the ideal lower bound}
+\label{app:adaptive-scope}
+
+The episode-sector argument does not depend on the finite local-unitary
+alphabet. Its extension to feedback requires a distinction between a
+single complete path and an operator span shared by different outputs.
+We give the enlarged ideal contract, prove its worst-path leading law
+for the same global task $T_n$, and exhibit the limitation of the
+cross-output rank argument. The original literal-raw domain, its finite
+optima and its fault diagnostic remain separate.
+
+\subsection{A finite causal coarse-instrument contract}
+\label{as:contract}
+
+Retain persistent qubit factors, immutable data/helper roles and private
+anchors, the full native footprints, capacity-one modes, and all
+IN/RETURN and QRCZ guards. A mode is not an additional quantum factor.
+Write $b>0$ for the QRCZ duration, $\iota,\varrho>0$ for the MOVE
+durations, and $L=\iota+\varrho$. The only two-carrier primitive remains
+the actual CZ with a resident owner and an anchor-local operand. A held
+owner can neither ACT nor be another contact's local operand. IN and
+RETURN have identity factor maps; RETURN is to the stored entry anchor.
+
+Enlarge the unitary ACT alphabet to specified arbitrary one-carrier
+unitaries at anchors. Every such gate is an actual positively charged
+record; there is no free joint gate, SWAP, migration or role change.
+Data nonunitary operations remain forbidden. Role-legal helper
+replacements and readouts remain explicit charged records, with every
+hidden Kraus index retained. All helpers start in product $|0\rangle$,
+and the physical data input may have an arbitrary untouched reference.
+At every complete endpoint all carriers are home, no record is active,
+every applicable occurrence and raw write is complete, and every mode
+is ready-empty. All terminal helpers are traced, including unused
+helpers; no terminal zero test is imposed.
+
+For each instance declare one finite hardware and helper list for a
+finite causal classical decision tree. A decision may depend only on
+completed readouts. A complete observed transcript $\gamma$ fixes its
+actual legal record history, matrices, dates and endpoint. It does not
+depend on unobserved Kraus indices. Different recorded transcripts are
+not coherently recombined. A fixed classical map $f(\gamma)=z$ returns
+the original labelled target string. This permission to keep extra
+internal raws and coarsen them is an explicit relaxation of the
+original direct raw binding. Every outcome and leaf is retained:
+there is no abort, postselection or input-dependent normalization.
+
+Refine a leaf by all hidden helper indices $\alpha$ and a product-basis
+terminal trace bra $t$ for every helper. Exactness is the physical
+instrument identity
+\begin{equation}\label{as:coarse-exact}
+ \sum_{\substack{\gamma:f(\gamma)=z\\\alpha,t}}
+ K_{\gamma\alpha t}\rho K_{\gamma\alpha t}^{\dagger}
+ =\Pi_z\rho\Pi_z ,
+\end{equation}
+with identity on any reference. A leaf is \emph{possible} if some
+$K_{\gamma\alpha t}$ is a nonzero operator on the full physical input
+space. Let $m_\gamma$ and $D_\gamma$ count the full root-to-leaf
+native history, including its common causal prefix. The endpoint is
+measured from the tree's global time zero; time is not restarted at
+a branch decision or a selector. Define
+\begin{equation}\label{as:worst-cost}
+ C_{\rm wc}(\mathcal T)
+ =\max_{\gamma\ {\rm possible}}
+       \{m_\gamma+\lambda D_\gamma\},\qquad \lambda>0.
+\end{equation}
+The two costs inside the braces always come from the same leaf.
+Finite exact trees have a nonempty possible-leaf set. Hardware and the
+finite tree may grow with $n$; installation is unpriced. For the upper
+below the positive H, PREP$_X$, MX, QRCZ, IN and RETURN durations are
+fixed independently of $n$, with split ACT prices allowed.
+
+\subsection{Complete-path rigidity and actual episode demand}
+\label{as:path-demand}
+
+\begin{lemma}[Complete-path Choi and sector bounds]\label{as:rigidity}
+In the contract above, every nonzero complete refinement satisfies
+$K_{\gamma\alpha t}=c_{\gamma\alpha t}\Pi_{f(\gamma)}$.
+On its fixed native path, if $E_i$ counts actual episodes containing
+a QRCZ incident to datum $i$, then
+\begin{equation}\label{as:singleton-osr}
+ \operatorname{OSR}_{i\mid\bar i}(K_{\gamma\alpha t})
+ \le 2^{E_i}.
+\end{equation}
+For a stabilizer task of ordinary distance at least two and $k\ge1$,
+each non-frozen datum requires $E_i\ge2$ and each frozen datum requires
+$E_i\ge1$ on every nonzero complete path.
+\end{lemma}
+\begin{proof}
+Vectorization of Eq.~\eqref{as:coarse-exact} gives
+\begin{equation}\label{as:choi-refinement}
+ \sum_{\substack{\gamma:f(\gamma)=z\\\alpha,t}}
+ |K_{\gamma\alpha t}\rangle\!\rangle
+ \langle\!\langle K_{\gamma\alpha t}|
+ =|\Pi_z\rangle\!\rangle\langle\!\langle\Pi_z|.
+\end{equation}
+Against a vector orthogonal to $|\Pi_z\rangle\!\rangle$, the left
+quadratic form is a sum of nonnegative squared overlaps. Each overlap
+vanishes. Thus every refinement is $c\Pi_z$; for nonzero $\Pi_z$,
+at least one $c$ is nonzero and $\sum|c|^2=1$. A zero public block
+forces every refinement in it to vanish. This proves operator equality
+on all physical inputs, not just on encoded inputs or normalized
+conditional states.
+
+Fix one refinement and all its causal choices. Expand all owned CZs
+of each episode incident to $i$, using
+\begin{equation}\label{as:sector}
+ \operatorname{CZ}_{od}
+ =P^Z_{0,o}\otimes I_d+P^Z_{1,o}\otimes Z_d.
+\end{equation}
+Between owned contacts the resident owner is untouched. Its unequal
+projector choices vanish and equal choices collapse, leaving at most
+one bit per selected episode. All owned contacts of that episode are
+expanded, including contacts not incident to $i$. For fixed bits,
+each factor separates across the persistent cut $i\mid\bar i$;
+arbitrary ACTs on $i$ remain local factors, without needing to commute
+with $Z_i$. Initial helper injections and terminal bras are on the
+complementary side. The chronological product therefore has at most
+$2^{E_i}$ product terms, proving Eq.~\eqref{as:singleton-osr} without
+moving whole episodes or assuming a product data input.
+
+For a non-frozen coordinate, the stabilizer's local image has dimension
+two; a zero image would give a weight-one logical, and dimension one
+would force a weight-one stabilizer. Restriction to the complement is
+injective, since a collision would give a stabilizer supported only
+on $i$. The four singleton Pauli coefficients of $\Pi_z$ are nonzero
+and have disjoint complementary Pauli supports. They are independent,
+so $\operatorname{OSR}(\Pi_z)=4$, as in Lemma~\ref{gr:singleton}.
+Rigidity and Eq.~\eqref{as:singleton-osr} give $E_i\ge2$.
+At a frozen coordinate the target has a rank-one local projector.
+If $E_i=0$, only unitary data ACTs act there, so every nonzero
+refinement has an invertible local factor. It cannot be proportional
+to that target, proving $E_i\ge1$. This is where forbidding data
+measurements and replacements matters.
+\end{proof}
+
+\begin{proposition}[Pathwise MOVE--endpoint product]\label{as:product}
+Let $u$ and $f$ count non-frozen and frozen data. Every possible leaf
+of an exact tree obeys
+\begin{equation}\label{as:path-product}
+ m_\gamma(D_\gamma-L+b)\ge2b(2u+f).
+\end{equation}
+For the same even-$n$ global task $T_n$, $u=n$, $f=0$, and
+\begin{equation}\label{as:path-cost-lower}
+ m_\gamma+\lambda D_\gamma
+ \ge4\sqrt{\lambda bn}+\lambda(L-b).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Choose a nonzero complete refinement of the leaf. Let $V$ count its
+actual episodes, including charged empty ones, and $q_e$ the contacts
+owned by episode $e$, with $q=\sum_e q_e$. An episode meets at most
+$q_e+1$ distinct data: only a data owner can supply the extra one.
+Hence $2u+f\le\sum_iE_i\le q+V$. Its IN, owned contacts and RETURN
+serialize on its owner and mode, giving protected span at least
+$L+bq_e\le D_\gamma$. Summing gives
+$bq\le V(D_\gamma-L)$; using $m_\gamma=2V$ proves
+Eq.~\eqref{as:path-product}. Empty episodes remain charged and cannot
+increase incidence. On $T_n$, every singleton has rank four and
+$D_\gamma-L+b>0$; AM--GM proves
+Eq.~\eqref{as:path-cost-lower}. Each nonzero refinement makes its leaf
+possible on some physical input. No bound on an identically zero leaf
+or mixing of costs from different leaves is needed.
+\end{proof}
+
+\subsection{The ideal worst-path leading value}
+\label{as:leading-scope}
+
+Let $C^\star_{\lambda,\mathrm{wc},\mathrm{ad}}(T_n)$ be the infimum
+of Eq.~\eqref{as:worst-cost} over exact finite trees in the declared
+contract, including their finite hardware choices.
+\begin{theorem}[Finite-feedback ideal leading law]\label{as:leading}
+For every fixed positive duration profile described above and fixed
+$\lambda>0$, as even $n\to\infty$,
+\begin{equation}\label{as:leading-law}
+ C^\star_{\lambda,\mathrm{wc},\mathrm{ad}}(T_n)
+ =4\sqrt{\lambda bn}+O_{\mathrm{profile},\lambda}(\log n).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Equation~\eqref{as:path-cost-lower} holds on each possible leaf,
+hence on its finite maximum and on the infimum over exact trees.
+It uses no common span across different public outputs.
+
+For the upper, embed the nonadaptive two-root colored history of
+Appendix~\ref{app:fixed-task-sfed}. Regard its four raw outcomes as
+leaves with no subsequent outcome-controlled operation and the trivial
+public mapping. All four have the same records, dates, MOVEs and
+endpoint. Its original literal-raw ideal instrument is a member of
+the enlarged contract, irrespective of the additional permissions.
+Put $A=\max(a_H,p_x,a_r)$ for the fixed positive H, PREP$_X$ and MX
+durations. The original colored-tree calendar with ACT slots of
+length $A$ is legal; executing each ACT for its actual duration and
+leaving identity idle slack preserves its footprints and carrier
+word. Thus odd $p\ge3$, with $n\ge n_{\min}(p)$, satisfies
+\begin{align}\label{as:embedded-upper}
+ m&=4p,\qquad w_{\max}\le n/p+2,\qquad n_{\min}(p)\le3p,
+ \notag\\
+ D&\le bw_{\max}+(8A+4b+2\iota+\varrho)
+             \lfloor\log_2p\rfloor+7A+L+2b.
+\end{align}
+Choosing odd $p=\tfrac12\sqrt{\lambda bn}+O(1)$ is feasible for
+all sufficiently large even $n$ and proves the upper in
+Eq.~\eqref{as:leading-law}. The finite small-$n$ prefix is feasible
+by scaling the reference safe-witness slots to the fixed positive
+prices and shortening ACTs within their slots. This is an existence
+argument, not a new exact endpoint. The lower differs from its
+leading term by a constant and the upper by $O(\log n)$.
+\end{proof}
+
+The theorem concerns the ideal complete instrument and the actual
+worst-path sum. It proves no expected-cost optimum, unchanged finite
+frontier, optimal remainder or bounded optimized safety premium.
+In particular no adaptive/coarse-transcript SFED acceptance rule has
+been supplied; embedding an already safe witness as an ideal upper
+does not define such a rule.
+
+\subsection{A common span needs a common data-side history}
+\label{as:common-span}
+
+For a fixed history, expand all episodes containing a data--helper
+contact. For fixed sector bits $\sigma$, every remaining factor is
+data-only or helper-only. Complete helper contraction gives
+\begin{equation}\label{as:common-expansion}
+ K_{z\alpha t}=\sum_{\sigma\in\{0,1\}^{V_{DH}}}
+           \beta_{z\alpha t\sigma}A_\sigma.
+\end{equation}
+Arbitrary local unitaries change $A_\sigma$, but do not make it depend
+on helper outcomes. All $2^r$ nonzero orthogonal syndrome projectors
+therefore lie in one span of dimension at most $2^{V_{DH}}$, proving
+the original $V_{DH}\ge r$. The same proof works under the explicit
+sufficient hypothesis of a common data-side quantum skeleton:
+identical episodes, contact supports and chronological data operations
+across leaves, with identical $A_\sigma$ and only helper contraction
+coefficients changing. This hypothesis must be checked.
+
+With feedback, the data operators can depend on the leaf \(\gamma\) as well as the
+sector string \(\sigma\). Rigidity at a single leaf constrains the projector for its own
+public output. The following exact example shows that the
+resulting proposed bound $V_{DH}(\gamma)\ge r$ on every nonzero leaf
+is false. It does not refute a bound on total episodes or any of
+Eqs.~\eqref{as:path-product}--\eqref{as:leading-law}.
+
+\begin{example}[One DH episode on an accepting leaf of $T_4$]
+\label{as:selector-example}
+Let $\mathrm{CX}_{a\to b}$ denote a paid data CNOT, implemented
+chronologically by H on its target, IN of its data control to a
+private incident mode, CZ, RETURN, and the target H. Serialize these
+data--data histories. With right-to-left matrix composition define
+\begin{align}\label{as:decoder}
+ F&=\mathrm{CX}_{0\to3}\mathrm{CX}_{0\to2}\mathrm{CX}_{0\to1},
+ &G&=\mathrm{CX}_{3\to1}\mathrm{CX}_{2\to1},\notag\\
+ C&=H_0GF=GH_0F.
+\end{align}
+Conjugation gives $FX^4F^\dagger=X_0$,
+$FZ^4F^\dagger=Z_1Z_2Z_3$, and therefore
+\begin{equation}\label{as:decoded-projectors}
+ CX^4C^\dagger=Z_0,\quad CZ^4C^\dagger=Z_1,\quad
+ C^\dagger Q_{ab}C=\Pi_{ab},\qquad
+ Q_{ab}=|ab\rangle\langle ab|_{01}\otimes I_{23}.
+\end{equation}
+Thus this is the original ordered global task, not a product-code
+substitution or a free decoder.
+
+Set $R_{00}=Z_0Z_1\operatorname{CZ}_{01}=2Q_{00}-I$.
+A helper prepared in $|+\rangle$, controlling $R_{00}$, returning
+and undergoing MX has exact data Kraus operators
+$(I+R_{00})/2=Q_{00}$ and $(I-R_{00})/2=I-Q_{00}$.
+The channel uses a retained pointer and its full terminal trace,
+not postselection. Conjugating the data by $X_0^aX_1^b$ supplies
+the selector $\{Q_{ab},I-Q_{ab}\}$.
+
+The controlled reflection can be realized while the helper $h$
+remains held throughout a single episode. It is
+\begin{equation}\label{as:controlled-reflection}
+ \operatorname{CZ}_{h0}\operatorname{CZ}_{h1}
+                  \operatorname{CCZ}_{h01}.
+\end{equation}
+To make its native synthesis explicit, put
+$\mathsf T=\operatorname{diag}(1,e^{i\pi/4})$. For bits $h,x,y$,
+\begin{equation}\label{as:seven-parities}
+ 4hxy=h+x+y-(h\oplus x)-(h\oplus y)-(x\oplus y)
+                         +(h\oplus x\oplus y).
+\end{equation}
+Apply $\mathsf T_h,\mathsf T_x,\mathsf T_y$. Then compute the parities,
+apply the phases, and uncompute in the order shown below.
+\begin{equation}\label{as:parity-lists}
+\begin{gathered}
+ (\mathrm{CX}_{h\to x},\mathsf T_x^{-1},\mathrm{CX}_{h\to x}),
+ \qquad
+ (\mathrm{CX}_{h\to y},\mathsf T_y^{-1},\mathrm{CX}_{h\to y}),\\
+ (\mathrm{CX}_{x\to y},\mathsf T_y^{-1},\mathrm{CX}_{x\to y}),\\
+ (\mathrm{CX}_{h\to y},\mathrm{CX}_{x\to y},\mathsf T_y,
+             \mathrm{CX}_{x\to y},\mathrm{CX}_{h\to y}).
+\end{gathered}
+\end{equation}
+Every parity accumulator is data; $h$ is never a CNOT target.
+Equation~\eqref{as:seven-parities} gives precisely the CCZ phase
+$e^{i\pi hxy}$ for all basis values, hence for arbitrary inputs.
+The diagonal $\mathsf T_h$ commutes with every displayed h-control
+and data-only map, so execute it after PREP$_X$ and before $h$'s IN.
+Each later $\mathrm{CX}_{h\to d}$ is H$_d$--CZ$_{hd}$--H$_d$
+with $h$ held and $d$ anchor-local. There is no held-helper ACT.
+The six such CNOTs and the two extra CZs in
+Eq.~\eqref{as:controlled-reflection} give eight DH contacts in that
+one episode. The phase gates $\mathsf T^{\pm1}$ are paid gates in
+the enlarged alphabet, not admitted for free in the original one.
+
+Declare a private mode incident to each selector helper and data
+$0,1$, and private data--data modes for the finite DD CNOTs. Serialize
+the operations, letting $h$ wait held while a DD CNOT uses a different
+mode; return its data control before the next h-data contact.
+Every H or phase is at an anchor, every QRCZ has the stated held/local
+roles and incidence, and every IN/RETURN preserves its reservation.
+All records have positive actual durations and full paid footprints.
+Their chronological occurrence order on each carrier gives an
+acyclic DAG; every decision follows its MX completion. This finite
+incidence is unrestricted, with no degree-two assertion.
+
+For a complete protocol declare three product-zero selector helpers.
+Apply $C$, test $Q_{00}$, and on its accepting outcome apply
+$C^\dagger$ and output $00$. Otherwise test $Q_{01}$ and similarly
+output $01$ on acceptance; otherwise test $Q_{10}$ and output $10$
+or $11$. Apply $C^\dagger$ on both last outcomes. All four leaves
+are retained. Orthogonality gives
+\begin{align}\label{as:selector-leaves}
+ Q_{01}(I-Q_{00})&=Q_{01},\notag\\
+ Q_{10}(I-Q_{01})(I-Q_{00})&=Q_{10},\notag\\
+ (I-Q_{10})(I-Q_{01})(I-Q_{00})&=Q_{11}.
+\end{align}
+Consequently the coarse public branches are exactly
+$\rho\mapsto\Pi_{ab}\rho\Pi_{ab}$, including arbitrary reference.
+Every used helper returns before MX; unused helpers remain zero and
+are terminally traced. Initial replacement refinements and retained
+measurement pointers are included, so these normalized selector
+Kraus identities determine the complete instrument.
+
+The first accepting leaf is nonzero and has $V_{DH}=1<r=2$.
+All DD episodes of $C$, the controlled-reflection synthesis and
+$C^\dagger$ remain paid. The example therefore rejects the adaptive
+\emph{per-leaf DH} inference, not a total-$V$ bound or the original
+fixed-history theorem. Its extra raws, feedback and phase gates
+also prevent importing it into the old finite software domain.
+\end{example}
+
+\subsection{An idle-gap equivalence and its exclusions}
+\label{as:idle}
+
+Suppose a preceding actual record touching carrier $c$ finishes at
+$\tau$. Insert a Pauli $P_c$ at a later time in a gap before any
+next record touching $c$ starts, with no active record or autonomous
+evolution on $c$ in that gap. Every intervening map is on other
+factors and commutes with $P_c\otimes I$. Sliding the Pauli to
+immediately after $\tau$ preserves each complete refined map, fine
+and coarse probabilities, conditional data/reference states, schedule
+and charges. The same coupling holds through causal choices until
+the next operation touching $c$: disjoint instruments have identical
+outcome probabilities under a local unitary on $c$, even on an
+entangled state.
+
+After ACT, IN or RETURN this is its post-record one-carrier Pauli;
+after QRCZ it is $P\otimes I$ on the ordered pair. After MX it acts
+on the retained carrier after its raw write and is \emph{not} a raw
+flip. This identifies single-fault locations under the stated
+completion-map assumption. It excludes initial idle without a
+preceding touching record, faults inside a primitive interval, drift,
+multiple faults, arbitrary idle-noise channels and rate equivalence.
+It supplies no new SFED or noisy-next-round theorem.
+
+The idle-gap equivalence preserves the stated record-level fault maps. The adaptive
+theorem concerns the ideal worst-path cost. The finite optima and diagnostic results
+established under the original interface retain that interface as a hypothesis.
+General adaptive rank-aware envelopes, adaptive/coarse SFED and
+optimal subleading terms require their own contracts and proofs.

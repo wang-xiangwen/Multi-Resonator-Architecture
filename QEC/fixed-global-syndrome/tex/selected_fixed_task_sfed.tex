@@ -1,0 +1,391 @@
+\section{Single-round detection for the fixed global task}
+\label{app:fixed-task-sfed}
+
+Retain the literal task $T_n$ and the general finite domain
+$\mathcal H(T_n)$ of Appendix~\ref{app:fixed-task}. Let
+$\mathcal H_{\rm SFED}(T_n)$ be its subset satisfying the original
+FM1/SFED criterion of Section~\ref{sf:definition}, and set
+\[
+ C_{\lambda,\rm SFED}^{\star}(T_n)
+ =\inf_{H\in\mathcal H_{\rm SFED}(T_n)}\{m(H)+\lambda D(H)\}.
+\]
+Fix positive durations $a,b,\iota,\varrho$, with $L=\iota+\varrho$.
+Initially all ACTs, including H, preparation and readout, have the
+common duration $a$; Corollary~\ref{fs:split} treats separate prices
+for the ACT decorations used by the construction. The profile and
+the weight $\lambda>0$ are fixed independently of $n$. Ideal
+instrument equality is still on arbitrary physical data--reference
+inputs; the code-input promise applies only to the additional fault
+diagnostic. There are exactly two actual raws.
+
+\begin{theorem}[Fixed global task with single-round detection]
+\label{fs:leading}
+For every such fixed positive profile, as even $n\to\infty$,
+\begin{equation}\label{fs:leading-law}
+ C_{\lambda,\rm SFED}^{\star}(T_n)
+ =4\sqrt{\lambda bn}+O(\log n).
+\end{equation}
+The hardware and finite helper count may grow with $n$. No extra
+measurement label, classical parity decoder or postselection is used.
+The constant in the remainder may depend on the profile and $\lambda$;
+the remainder is $\Theta(\log n)$ by Theorem~\ref{ft:log-remainder}.
+\end{theorem}
+
+\subsection{Two-component charges and local words}
+
+Use the full binary heap on $p\ge3$ nodes, with $p$ odd, and height
+$H=\lfloor\log_2p\rfloor$. All internal nodes have two children.
+In $\mathbb F_2^2$ put $A=(1,0)$, $B=(0,1)$ and $C=(1,1)$.
+Assign subtree charges $t_0=0$, $t_1=A$, $t_2=B$. Each nonroot
+internal node gives both children the same nonzero charge different
+from its own: $A$ if its own charge is not $A$, and $B$ otherwise.
+Define node charges
+\begin{equation}\label{fs:charges}
+ h_j=t_j+\sum_{c\in\operatorname{ch}(j)}t_c=(d_j,E_j).
+\end{equation}
+Then $h_0=C$ and $h_j=t_j\ne0$ for $j>0$. Summing over a rooted
+subtree gives $t_j$; the whole-tree sum is zero. In particular,
+$\sum_jd_j=\sum_jE_j=0$.
+
+Start node $j$ with width $w_j=2+d_j$. The total initial width $n_{\min}(p)$ is even and
+at most $3p$. For even $n\ge n_{\min}(p)$, add data qubits in pairs to a smallest chunk
+until the total reaches $n$, breaking ties by node index. The initial width spread is one and the procedure
+preserves spread at most two. Thus
+\begin{equation}\label{fs:width}
+ \sum_jw_j=n,\qquad w_j\equiv d_j\pmod2,\qquad
+ w_{\max}\le n/p+2.
+\end{equation}
+Partition the named data into contiguous sets $S_j$ of these sizes.
+They are coherent-control subsets, not separately requested codes.
+
+For a width-$w$ chunk, label its data $0,\ldots,w-1$. The $z$ owner
+uses the ascending order, and the $x$ owner uses
+$0,\ldots,w-3,w-1,w-2$. Set the $z$-first indicator $\epsilon_i$ to
+one at $i=w-2$. If $w$ is odd and $E_j=0$, also set $\epsilon_0=1$;
+all other entries are zero. Even widths have $E_j=1$ by
+\eqref{fs:charges}, so in every case $\sum_i\epsilon_i=E_j$.
+Every positive even suffix of either owner's order has an odd
+number of targets where that owner acts first. For the $z$ order,
+the suffix contains the penultimate one and excludes the optional
+first one. For the $x$ order, the corresponding first-owner flags
+$1-\epsilon_i$ end in $(1,0)$; every preceding included pair is
+$(1,1)$. In an odd chunk the first, possibly changed entry is
+unpaired and excluded. This includes the full suffix of an even
+chunk, which can be a logical operator on the global code.
+
+\subsection{An explicit complete calendar}
+
+Node $j$ has helpers $z_j,x_j$ and private modes $r_j^z,r_j^x$.
+The neighbours of $r_j^g$ are $g_j$, the data $S_j$ and the
+same-axis children $g_c$. All carriers have private anchors.
+Each of the $2p$ helpers has one IN and one RETURN, so the MOVE
+count is $m=4p$.
+
+Both roots perform PREP$_X$ for $a$ and IN for $\iota$. At each
+forward depth use two child slots, first child then second, each
+of duration $2a+b+\iota$. In a slot all parents at that depth and
+both axes run in parallel: H on the anchor-local child for $a$,
+parent-owned CZ for $b$, H on the child for $a$, then its IN for
+$\iota$. Empty slots idle. This realizes coherent CNOT copying;
+no held owner is a local target or performs an ACT.
+The common data phase begins at
+\[
+ T_F=a+\iota+2H(2a+b+\iota).
+\]
+
+All chunks then use a common local phase of duration
+\begin{equation}\label{fs:local-window}
+ W=bw_{\max}+2b+5a.
+\end{equation}
+The following relative dates realize the stated words with all
+owners already held. Initially H every $x$-first datum on $[0,a)$.
+If $w$ is odd and $E_j=0$, process datum zero sequentially as
+$z$-CZ, H, $x$-CZ, H, starting at zero, and put $P=2b+2a$;
+otherwise put $P=a$. This special datum has no initial H.
+The bulk consists of indices before the last two, omitting the
+specially processed zero if present. For its $\ell$th datum
+($\ell=0,\ldots,k-1$), start $x$-CZ at $P+\ell b$, restoration H
+at $P+(\ell+1)b$, and $z$-CZ at $P+(\ell+1)b+a$, with durations
+$b,a,b$, respectively. Put $Q=P$ if $k=0$, and
+$Q=P+(k+1)b+a$ otherwise. Starting at $Q$, run simultaneously
+$z$-CZ on $u=w-2$ and $x$-CZ on $v=w-1$ for $b$; H on both for
+$a$; then $x$-CZ on $u$ and $z$-CZ on $v$ for $b$; finally H on
+$u$ for $a$. Datum $v$ has its initial H at zero.
+
+Every datum has two Hs and two CZs. Bulk contacts on a common
+owner are separated by $b$, and each datum's contacts contain its
+intervening H. The tail starts after the last bulk $z$ contact.
+With nonempty bulk the final completion is $(w+1)b+4a$ without
+the special prefix and $(w+2)b+5a$ with it. The empty-bulk cases
+are $w=2$ without the prefix and $w=3$ with it; their completions
+are $2b+3a$ and $4b+4a$, respectively. All four bounds satisfy
+\eqref{fs:local-window} using only positivity, with no condition
+on $a/b$. Parallel chunks have disjoint
+data, helpers and modes. Each simultaneous pair of contacts uses
+different data. Thus all carrier, anchor, mode and occurrence
+footprints are disjoint whenever records overlap.
+
+After all data Hs have finished, reverse the tree by depths.
+At a depth all children RETURN for $\varrho$, followed by two
+reverse child slots, second then first, each H--CZ--H of duration
+$2a+b$. The parents remain held; each returned child is local.
+Finally the roots RETURN for $\varrho$ and MX for $a$.
+Bind $x$ to the $x_0$ raw and $z$ to the $z_0$ raw, with zero XORs.
+The computational DAG is the union of the chronologically ordered
+ACT/QRCZ occurrence chains on each carrier. Auxiliary IN/RETURN
+records retain the full native guards. Every carrier ends at its
+own anchor, every mode is ready-empty and no reservation remains.
+
+Each reverse depth lasts $\varrho+2(2a+b)$; the final root
+RETURN and readout take $\varrho+a$. Define
+\begin{equation}\label{fs:profile-constants}
+ K(a)=8a+4b+2\iota+\varrho,\qquad C_0(a)=7a+L+2b.
+\end{equation}
+The complete endpoint consequently obeys
+\begin{equation}\label{fs:duration}
+ D\le bw_{\max}+K(a)H+C_0(a).
+\end{equation}
+At the reference profile, each level contributes at most 13 time units to this
+binary-tree schedule, and \(C_0(a)=17/2\). Thus \(D\le(3/2)w_{\max}+13H+17/2\).
+There are $2n+8p-4$ ACTs, $2n+4p-4$ QRCZs and $4p$ MOVEs:
+$4n+16p-8$ records in total. The number of single faults in this calendar is
+\begin{equation}\label{fs:fault-count}
+ 3(N_{\rm ACT}+N_{\rm IN}+N_{\rm RETURN})+15N_Q+2
+ =36n+96p-70.
+\end{equation}
+The ACT count includes both MXs, so all six post-MX physical
+Paulis and the two separate raw flips are retained.
+
+For every positive profile these dates preserve the same record
+identities and order on each carrier. A change of completion order
+between records with disjoint quantum supports only exchanges
+commuting effects. This remains true with a Pauli inserted immediately
+after a specified record: disjoint effects commute with that
+insertion too. Thus the complete-refinement and record-post arguments
+below do not depend on comparisons between unrelated completion
+times. They use the displayed word and its native guards, not an
+assumed timing grid or a relative-duration inequality.
+
+\subsection{Complete ideal instrument}
+
+Forward CNOTs coherently copy each root computational bit to all
+helpers on its axis. For uniform bits $z,x$, chunk $j$ acts as
+\[
+ U_j(z,x)=(-1)^{E_jzx}Z_{S_j}^{z}X_{S_j}^{x}.
+\]
+The whole-tree charge is zero, so $\sum_jE_j=0$ and the product is
+$Z_{\rm all}^{z}X_{\rm all}^{x}$ with no root-root phase. Reverse
+CNOTs return every nonroot to zero. The roots' MX amplitudes give
+\[
+ \frac14\sum_{z,x}(-1)^{r_z z+r_x x}
+ Z_{\rm all}^{z}X_{\rm all}^{x}=\Pi_{r_x,r_z}.
+\]
+For each actual PREP$_X$ replacement channel the hidden branch
+with bra $\langle1|$ vanishes on its initialized zero factor.
+Refining the two measured root pointers by all terminal basis bras
+gives four scalar coefficients of magnitude $1/2$ per public
+branch; their squared magnitudes sum to one. Nonroot terminal
+bras containing a one give zero. The full public CP map is
+therefore exactly $\rho\mapsto\Pi_{x,z}\rho\Pi_{x,z}$, on arbitrary
+physical data and reference inputs, without deleting any refinement.
+
+\subsection{All single-record faults}
+
+First consider faults before data work. Propagate a Pauli through
+the remaining copy circuit. Its bit part occupies one axis only;
+write $\delta_j$ for the resulting X pattern on that axis just
+before the local phase. For the $z$ axis the data residual is
+$Z_{\cup_{\delta_j=1}S_j}$, its X-check syndrome is $d\cdot\delta$,
+and the opposite root raw changes by $E\cdot\delta$. For the $x$
+axis the corresponding data residual is X on that union and the
+opposite raw changes by $(E+d)\cdot\delta$. These formulas follow
+by substituting $z_j=z+\delta_j$ or $x_j=x+\delta_j$ in the local
+controlled word; the latter substitution gains $d\cdot\delta$
+when $X_\delta$ is moved past $Z_{\rm all}$. In either case, when
+the residual syndrome vanishes, the opposite raw change is
+$E\cdot\delta$. Phase parts remain in the same copy tree and can
+change only its own raw. Thus a nonzero total charge
+$\sum_jh_j\delta_j$ is detected by a residual syndrome or the
+opposite raw, independently of own-axis phase cancellation.
+
+For a forward edge $j\to c$, conjugate an actual post-CZ Pauli
+by the child's post-H. Its bit part at the effective CNOT output
+is $rX_j+sX_c$. The child part spreads over $V$, the entire
+$c$ subtree; the parent part spreads over $U$, node $j$ and
+its not-yet-copied child subtrees. They are disjoint. For a nonroot
+first-child edge their charges are $t_j+t_c,t_c$, and for a
+second-child edge they are $t_j,t_c$. The two charges and their
+sum are nonzero since parent and child colors differ. At the
+root's first edge both charges are $A$; selecting both is exactly
+the whole tree, hence a global stabilizer. At its second edge
+the charges are $C,B$, with nonzero sum $A$. This covers all
+fifteen actual two-carrier Pauli alternatives, including phase
+components whose own raw flips cancel.
+
+A post-pre-H fault likewise becomes a parent-child output Pauli
+after the rest of that H--CZ--H; a post-H fault is already one.
+A post-IN nonroot X spreads over its nonzero-charge subtree;
+a root X spreads over the whole tree and is harmless if accepted.
+On a prepared root plus state, X is a stabilizer and Z/Y supplies
+an own-axis phase. These cover all pre-data ACT/MOVE alternatives.
+
+During data work an owner X deposits its same-axis Pauli on the
+remaining local suffix. Odd suffix size has nonzero global
+syndrome; a positive even suffix flips the opposite raw by the
+first-owner parity proved above, including the full even chunk.
+An empty suffix has no data error. An owner Z changes only its
+own raw and cannot cancel the opposite-raw detection.
+For a data QRCZ write its actual post-fault as
+$X_o^uZ_o^vX_t^rZ_t^s$. If $r=1$, a single opposite-axis data
+component survives: an owner X deposits only same-axis data Paulis,
+and a data Pauli can add helper Zs but cannot create a helper X.
+Later tree operations touch no data. Hence the single opposite-axis
+component has nonzero global syndrome regardless of hook or raw cancellation.
+If $r=0,u=0,s=1$, there is a one-site same-axis residual, also
+with nonzero syndrome. If $r=0,u=1$, then $s=0$ gives the
+post-contact suffix and $s=1$ is, up to phase, the owner-X cut
+immediately before the contact, including its current target.
+Both are covered suffixes. The remaining case has only a helper
+phase. For the $x$ owner its final H exchanges physical target
+X/Z with the corresponding opposite/same-axis residuals. This
+exhausts all fifteen QRCZ alternatives. A data-H fault stays on
+one datum, possibly depositing helper Zs, and has nonzero syndrome
+if its data component is nonidentity.
+
+At the end of all data work, on a global code--reference input
+the two root-controlled stabilizers act as identity and the total
+cross phase is zero. Data is factorized from helpers. Every
+remaining record acts only on helpers, so any subsequent helper
+fault induces a scalar CP map on the code data. This covers
+reverse-copy H/CZ faults, RETURN faults and all post-MX Paulis
+after the channel and raw write. Each separate raw flip is detected.
+
+Equivalently, propagating a pre-read Pauli to the terminal
+Clifford suffix gives, in every hidden/terminal refinement, a
+scalar times a fixed data Pauli and a shifted ideal projector.
+If unchanged raw and zero residual syndrome are accepted, the
+classification above leaves only identity or a global stabilizer,
+up to phase. Summing refinements yields $p_f\rho$, with $p_f$
+independent of the logical state, also for arbitrary reference
+entanglement. This is precisely~\eqref{sf:accepted-cp}; it makes
+no claim of recovery through a noisy subsequent round.
+
+\subsection{Cost at a fixed positive profile}
+
+Choose odd $p=\tfrac12\sqrt{\lambda bn}+O(1)$. The width condition
+$n\ge n_{\min}(p)\le3p$ holds for all sufficiently large even $n$.
+Equations~\eqref{fs:width} and~\eqref{fs:duration} give
+\[
+ m+\lambda D\le4p+\lambda bn/p+
+ \lambda\bigl(2b+K(a)\lfloor\log_2p\rfloor+C_0(a)\bigr)
+ =4\sqrt{\lambda bn}+O(\log n).
+\]
+Every SFED history is ideal-correct, so~\eqref{ft:lower} supplies
+the matching leading lower over all native histories. At a common
+ACT price, the refined bound~\eqref{ft:refined-cost} also remains
+available with its stated minimum and short-duration branch.
+
+For the finitely many smaller even widths, use a reference-profile
+safe witness from Theorem~\ref{safe:mm-exact}, including its separate
+six-data witness. Multiply all its start dates by
+\[
+ s=\max\{2a,\,2b/3,\,\iota,\,\varrho\}
+\]
+and execute each record with the new duration, leaving unused time
+in its scaled slot idle. Every actual duration is at most the
+corresponding scaled old duration. Full footprint and predecessor
+separations, residency guards and the per-carrier quantum word
+are preserved. The record-post maps are unchanged by disjoint
+commutations. Hence the new history is ideal-correct and SFED,
+with finite endpoint at most
+$s(3n/2+4+2\mathbf1_{\{n=6\}})$. This proves feasibility; it does
+not transfer the reference profile's optimal endpoint to new prices.
+Together these bounds prove
+Theorem~\ref{fs:leading}. Theorem~\ref{ft:log-remainder} gives the
+matching logarithmic lower order. With a common ACT duration,
+Appendix~\ref{app:fixed-task-second-order} fixes the logarithmic
+coefficient and bounds the additive safety premium.
+
+\subsection{Separate ACT prices}
+
+\begin{corollary}[Padding for the used ACT decorations]
+\label{fs:split}
+Keep the same quantum alphabet, output and fault contracts, but
+give H, PREP$_X$ and MX fixed positive durations $a_H,p_x,a_r$.
+Other permitted ACT decorations may have arbitrary fixed positive
+prices; the witness does not use them. Keep $b,\iota,\varrho>0$
+fixed and put
+\[
+ A_{\rm ACT}=\max\{a_H,p_x,a_r\}.
+\]
+These prices extend the common-ACT domain.
+Let $C_{\lambda,\rm SFED,split}^{\star}(T_n)$ be the infimum over
+complete histories of the same task satisfying the original FM1/SFED
+criterion. The colored tree has
+\begin{equation}\label{fs:split-duration}
+ m=4p,\qquad
+ D\le bw_{\max}+K(A_{\rm ACT})H+C_0(A_{\rm ACT}),
+\end{equation}
+and, for every fixed positive profile and $\lambda>0$,
+\[
+ C_{\lambda,\rm SFED,split}^{\star}(T_n)
+ =4\sqrt{\lambda bn}+O(\log n)
+ \qquad(n\to\infty\text{ even}).
+\]
+\end{corollary}
+\begin{proof}
+Allocate the preceding calendar with common ACT duration
+$A_{\rm ACT}$. Keep every allocated start date, record identity,
+ordered operand, predecessor and raw binding. Execute each ACT
+with its actual duration, at most $A_{\rm ACT}$, and leave the
+rest of its slot idle; do not add a quantum padding operation.
+QRCZ, IN and RETURN keep their entire allocated intervals.
+Every shortened ACT footprint is a subset of its allocated
+footprint. Later same-carrier records still start after the
+allocated completion, so all predecessor and footprint guards
+persist. Residency intervals and entry reservations are unchanged.
+The last actual completion is no later than the allocated
+endpoint, proving~\eqref{fs:split-duration}.
+
+The ordered word on each carrier is unchanged. A post-ACT fault
+occurs earlier within the same allocated slot, but no subsequent
+effect on its carrier occurs in the exposed remainder. Effects
+on disjoint supports commute with its insertion. Thus every
+record-post FM1 map, hidden replacement branch and terminal trace
+refinement is the one already proved above. Raw flips remain
+after the actual MX raw write, separately from pointer Paulis.
+The idle remainder has identity evolution; no idle or intra-record
+fault protection is inferred.
+
+Choosing the same odd $p=\tfrac12\sqrt{\lambda bn}+O(1)$ gives
+the upper. The lower uses only the singleton and span product
+\eqref{gr:product-eq}, which for this task is
+$m(D-L+b)\ge4bn$. Its proof does not charge ACTs and remains
+valid under the price-only extension. AM--GM therefore supplies
+$4\sqrt{\lambda bn}+\lambda(L-b)$ for every competing history.
+No automatic split-price extension of the coherence-priced
+refined bound~\eqref{ft:refined-product} is used. For the finite
+small-width prefix, first use the common-$A_{\rm ACT}$ feasible
+calendar just constructed and then shorten its H, PREP$_X$ and
+MX slots in the same way.
+\end{proof}
+
+\subsection{Fixed verification evidence}
+
+The following finite numerical checks use the reference profile.
+The fixed check uses $(n,p)=(8,3),\allowbreak(12,5),\allowbreak(18,7),\allowbreak(32,7),\allowbreak
+(64,15)$, with respective FM1 denominators $506,842,1250,1754,3674$.
+All $8026$ variants were classified: $5472$ changed current raw,
+$1504$ required the credited residual-syndrome test, $1050$ were
+harmless and none was an unchanged-raw logical error. Each case
+retains all six post-MX Paulis and both raw flips. An exact
+physical-input check at $n=8,p=3$ retains all $256$ input columns
+and all $4\cdot4\cdot64=1024$ hidden/raw/terminal refinements,
+including $1008$ zero maps, for both the witness and an unsafe
+same-task control. Its actual TP Gram and each output branch
+normalization are checked. A second implementation reproduced the
+five fault-classification totals with its own signed-Pauli engine.
+These finite checks support the listed histories; the general
+theorem rests on the preceding argument. The source archive provides
+the fixed-check inputs, complete outputs and reproduction entry point
+in its theorem index.
