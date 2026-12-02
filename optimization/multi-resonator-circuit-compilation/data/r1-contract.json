@@ -1,0 +1,1113 @@
+{
+  "type": "ObjectiveJobExecutionContract",
+  "schema_version": 1,
+  "contract_id": "r1-shared-budget-contract-v1",
+  "status": "FROZEN_FOR_OPT_IN_IMPLEMENTATION",
+  "executable": false,
+  "implementation_authorized_now": false,
+  "scientific_solves_authorized_now": false,
+  "production_execution_authorized": false,
+  "contract_design_authority": "Current R1-P0 user directive to adjudicate and freeze an additive execution/evidence contract; no reinterpretation of legacy scientific authority",
+  "report": {
+    "path": "BENCHMARK_R1_SHARED_BUDGET_CONTRACT.md",
+    "sha256": "306122c18d756609684a35ed5cb12f4150887d4bf69d191ee2f70837e1b50abf"
+  },
+  "baseline": {
+    "entry_head": "885131a174aa3eaea4bb9c87e95171187b0c7ed5",
+    "b4_freeze_commit": "cd149a4740551acd6e731a2ef20ce36acb0e5354",
+    "b4_freeze_message": "benchmark: freeze B4 production-readiness plan",
+    "b4_commit_files": [
+      "BENCHMARK_B4_PRODUCTION_READINESS_PLAN.md",
+      "data/benchmark-production/b4-readiness.json"
+    ],
+    "b3_p2_evidence_state": "e625da860a1b66c290dbf5bd3fa14b576a538337",
+    "b3_p2_report": "885131a174aa3eaea4bb9c87e95171187b0c7ed5",
+    "source_and_evidence_unchanged": true,
+    "pilot_inventory_entries_rehashed": 537,
+    "guarded_source_entries_rehashed": 123,
+    "controlling_file_sha256": {
+      "BENCHMARK_B4_PRODUCTION_READINESS_PLAN.md": "7eb88ac985dfe4434c934a8d33297dff65a8a55edc12e15f5f51e29beeba00ae",
+      "data/benchmark-production/b4-readiness.json": "ae7f6a2df252c4955f8c677313a0e735cb9edc942973dad7b9b3cf6336160eb9",
+      "BENCHMARK_READINESS_AUDIT.md": "d8045ef810909a6fe40be423fbbaf44b9c20a1313480fd37cecd1685bfb30ee0",
+      "BENCHMARK_B1_IMPLEMENTATION_REPORT.md": "9c3f0f2d7012418f6764b57053ea7bf56d6985c39c0a746f0248373f9b1e404b",
+      "BENCHMARK_B2_SMOKE_REPORT.md": "70bd785a0d3f0c92e74f95a3c375fe2628a3b14398dc04b0183a93c2588df794",
+      "BENCHMARK_B3_PILOT_PLAN.md": "fe75c193338858864ded4cfdf39d3b91086116c30861436ffbaad9fb1537a81f",
+      "BENCHMARK_B3_P1_IMPLEMENTATION_REPORT.md": "093cddc4b69da8b028b05fc3f9c87fe97c30dbacc61450dde37af791bf8b79ea",
+      "BENCHMARK_B3_P2_PILOT_REPORT.md": "567c52c67db9ddfaf72c298ff8dd3b0b02b8d698983c00fa6dc36204470e575d",
+      "docs/thesis.tex": "031d001525950c38b84d69932b59d8776aab7e638e9da81c3cb87a15b8826234",
+      "CODING_PLAN.md": "e2e2801dcfccf7b3ac47ec929c481ef242c862b72be710571098e23309e271cc",
+      "docs/M8_decisions.md": "a232eb69221b36843ae45ad20a451ba0f82656e950c421d166c05304c202cff1",
+      "docs/M9_decisions.md": "d3d1f65d69c9dcac72680ef3db919d94622925aaa05b1ec1aa069f5d10cf79f1",
+      "docs/M10_decisions.md": "2db6cb9b30225cb14688b25350b9b543ea25a26e9c4371d3544c84a23bcf9ac3",
+      "docs/STATE.md": "d638b8f867f21a444d417f92dbacb47b7697f1588b8896893b28f7558e3023b7",
+      "docs/M8e_decisions.md": "f91e4bb433b987b3335f2bf9b67c3f32301fb5833f42af23d1a5798153ef8d86"
+    },
+    "evidence_sha256": {
+      "artifact-inventory.json": "95910624faf032132205c582455152103a973edb166a5a9728d927cd5df56530",
+      "accounting.json": "1a6bcfa51a220a91f4102c8f873731c628f260d6f13775f5d6a07494763a078d",
+      "ledger/revision-000037.json": "daee492371ce553b4a19c8431e9283947ccf74153115db55d964d5a85446b95b",
+      "preflight.json": "e23388d1aeed5cba63b0ccd8b4140b1c2acd4b595aa2d69adb2696f5d839dd62"
+    },
+    "pinned_diagnostic_environment": {
+      "packages": {
+        "numpy": "2.4.6",
+        "ortools": "9.15.6755",
+        "qiskit": "2.5.2",
+        "rustworkx": "0.18.1",
+        "scipy": "1.17.1"
+      },
+      "python": "3.11.9"
+    },
+    "environment_is_production_authority": false
+  },
+  "authority_map": [
+    {
+      "source": "Thesis 1778, 1782, 1849; B4 Sections E/K",
+      "binding_rule": "One three-hour total ceiling per requested objective job; all internal exact invocations share it. This is existing methodology, not a new numerical choice."
+    },
+    {
+      "source": "Thesis 1787, 1811–1816",
+      "binding_rule": "Each A1–A3 objective is a job; baseline/A0 are deterministic; auxiliaries, comparator and secondary tiers are separately accounted."
+    },
+    {
+      "source": "Thesis 1722, 1887; secondary/representative.py",
+      "binding_rule": "One-worker, fixed-seed sequential representative extraction under one shared extraction ceiling; no incomplete representative values."
+    },
+    {
+      "source": "M8e-A6 / secondary/ksat.py:401–461",
+      "binding_rule": "Ascending capacity ladder, no skipped unknown rung, existing primary-optimal-set semantics."
+    },
+    {
+      "source": "M8 decisions 1215–1226, 1844–1872; certify.py:1014–1182",
+      "binding_rule": "N1–N4 integer evidence guards; Cases A–G, actual-settings equality and one selected-witness replay on the legacy path. None is globally relaxed."
+    },
+    {
+      "source": "Thesis 1641–1655; B4 Section L",
+      "binding_rule": "Prefix evidence can decide a pair only in the correct lexicographic scope; uncertified suffixes do not become endpoint tuples."
+    },
+    {
+      "source": "M9 decisions O-1–O-6; M10 decisions Section 7",
+      "binding_rule": "Production provenance/population/subsets remain pending. R1 does not choose them or implement conditional campaign populations."
+    },
+    {
+      "source": "optimisation/request.py:80–100",
+      "binding_rule": "OptimisationRequest is deeply immutable but **not itself a canonical/hash-bearing type**. Do not invent an old request hash or add it to the global type registry."
+    },
+    {
+      "source": "B1/B2/B3 reports and existing attempt store",
+      "binding_rule": "Scientific identity differs from execution attempt; append-only retry, immutable reload, truthful missing evidence and orphan refusal are retained."
+    }
+  ],
+  "job_boundaries": [
+    {
+      "job_kind": "central_scalar",
+      "jobs_per_request": 1,
+      "maximum_native_invocations": 1
+    },
+    {
+      "job_kind": "move_endpoint",
+      "jobs_per_request": 1,
+      "ordered_components": [
+        "m",
+        "D_all"
+      ],
+      "maximum_native_invocations": 2
+    },
+    {
+      "job_kind": "pure_depth",
+      "jobs_per_request": 1,
+      "ordered_components": [
+        "D_all",
+        "m"
+      ],
+      "maximum_native_invocations": 2
+    },
+    {
+      "job_kind": "one_epsilon_cap",
+      "jobs_per_request": 1,
+      "ordered_components": [
+        "m",
+        "D_all"
+      ],
+      "maximum_native_invocations": 2,
+      "scope": "D_all<=D; T=max(1,D)"
+    },
+    {
+      "job_kind": "two_endpoints_wrapper",
+      "jobs_per_request": 2,
+      "maximum_native_invocations": 4,
+      "order": [
+        "pure_depth",
+        "move_endpoint"
+      ]
+    },
+    {
+      "job_kind": "A1_A2_A3_child",
+      "jobs_per_child": 1,
+      "maximum_native_invocations": "1 scalar / 2 lex",
+      "a1_unformed": "structurally absent, zero calls"
+    },
+    {
+      "job_kind": "strengthened_or_restricted_lex",
+      "jobs_per_request": 1,
+      "maximum_native_invocations": 2
+    },
+    {
+      "job_kind": "representative_extraction",
+      "jobs_per_request": 1,
+      "maximum_native_invocations": "len(model.gates)+len(model.anchors)*(T+1)+1",
+      "primary_requirement": "fully certified",
+      "includes_final_extraction_call": true
+    },
+    {
+      "job_kind": "k_sat",
+      "jobs_per_request": 1,
+      "maximum_native_invocations": "len(model.resonators)+1",
+      "rung_order": "0..|R|, no skips",
+      "completion": "consecutive infeasible prefix then replay-valid feasible rung"
+    },
+    {
+      "job_kind": "solve_secondary",
+      "jobs_per_request": 1,
+      "maximum_native_invocations": 1,
+      "uncertified_primary_calls": 0
+    },
+    {
+      "job_kind": "independent_retained_alpha_location_mediated",
+      "jobs_per_requested_result": 1,
+      "maximum_native_invocations": "existing scalar call 1; explicit hierarchy if retained shares same job",
+      "campaign_wrapper_currently_implemented": false
+    },
+    {
+      "job_kind": "pareto_parent",
+      "additional_parent_jobs": 0,
+      "maximum_native_invocations": "4+2*N_epsilon after admission",
+      "probe_reused": true
+    },
+    {
+      "job_kind": "branch_parent_baseline_A0",
+      "additional_exact_jobs": 0,
+      "budget": "separate preparation/parent occupancy"
+    },
+    {
+      "job_kind": "cover_locality_MILP_auxiliary",
+      "objective_budget_owner": false,
+      "budget": "separate explicit auxiliary/validation allocation"
+    }
+  ],
+  "clock_contract": {
+    "decision": "R1-D02",
+    "clock": "integer monotonic nanoseconds, one worker epoch",
+    "start": "after input/baseline/cover preparation and before job-specific canonical horizon witness/model work",
+    "production_total_budget_ms": 10800000,
+    "deadline_formula": "t0_ns + budget_ms*1000000",
+    "charged": [
+      "horizon witness and once-only replay/tightening",
+      "all model builds/rebuilds/objective posting/validation",
+      "cuts/hints/preceding-equality fixing",
+      "every native invocation belonging to the requested result",
+      "intermediate reconstruction/replay/crosscheck/serialization/publication before another stage",
+      "all stage transition time"
+    ],
+    "objective_execution_close": "irrevocable native terminal/no-further-call return boundary or deadline/cancellation/failure; never reopens",
+    "finalization_allowed": [
+      "pure reconstruction from returned response and bound mapping",
+      "existing independent replay/crosscheck",
+      "pure composition",
+      "artifact serialization and atomic publication"
+    ],
+    "finalization_forbidden": [
+      "new CP-SAT/MILP/auxiliary solve",
+      "new optimization model to recover missing evidence",
+      "next stage",
+      "search in grace"
+    ],
+    "grace_ms": null,
+    "grace_state": "UNASSIGNED_PRODUCTION_VALUE_REQUIRE_EXPLICIT_CONFIGURATION",
+    "metrics": {
+      "objective_elapsed_ns": "actual, never clipped",
+      "budget_consumed_ns": "min(objective_elapsed_ns,B_ns)",
+      "deadline_overrun_ns": "max(0,objective_elapsed_ns-B_ns)",
+      "finalization_elapsed_ns": "separate measured value",
+      "worker_supervisor_occupancy": "separate clock/domain-specific observations; unavailable worker timing not inferred"
+    },
+    "late_return_policy": "retain diagnostically; resource compliance false; never silently count as in-budget completion"
+  },
+  "settings_contract": {
+    "decision": "R1-D03",
+    "nominal_request_mutable": false,
+    "request_has_released_canonical_hash": false,
+    "nominal_limit_required_finite": true,
+    "effective_limit_ms_formula": "min(nominal_limit_ms, floor((deadline_ns-now_ns)/1000000))",
+    "no_launch_if_effective_nonpositive": true,
+    "positive_submillisecond_reason": "NO_REPRESENTABLE_ALLOWANCE",
+    "start_record_is_grant_upper_bound": true,
+    "recheck_after_start_publication": true,
+    "actual_allowance_constraints": [
+      "positive",
+      "<= nominal limit",
+      "<= published grant",
+      "<= final sampled remaining allowance"
+    ],
+    "actual_workers_seed_other_parameters": "equal nominal invariant policy",
+    "dispatch_gap": "intent receipt is not proof of native entry; uncertain count remains uncertain",
+    "legacy_composer_actual_settings_check": "unchanged strict equality",
+    "r1_composer": "new compose_budgeted_stages validates nominal settings and actual receipt grants separately; reuse existing LEX_CASES/math",
+    "forbidden": [
+      "false nominal settings passed as actually used legacy settings",
+      "global equality relaxation",
+      "elapsed time enters scientific identity"
+    ]
+  },
+  "state_machine": {
+    "schema_version": 1,
+    "axes": [
+      "phase",
+      "termination_reason",
+      "scientific_admission",
+      "resource_compliance"
+    ],
+    "phases": [
+      "NOT_STARTED",
+      "PREPARING",
+      "NOT_STARTED_BUDGET",
+      "STAGE_RUNNING",
+      "STAGE_RETURNED",
+      "STAGE_ADMITTED",
+      "NEXT_STAGE_NOT_STARTED_BUDGET",
+      "COMPLETE_NATIVE_RESULT",
+      "COMPLETE_CERTIFIED_RESULT",
+      "SUPERVISOR_TERMINATED",
+      "FAILED",
+      "INTERRUPTED"
+    ],
+    "evidence_summaries": [
+      "NONE",
+      "RAW_PREFIX_UNVERIFIED",
+      "PARTIAL_CERTIFIED_PREFIX",
+      "FULL_CERTIFIED_RESULT",
+      "NATIVE_RESULT_UNCERTIFIED"
+    ],
+    "native_timeout_flag": "finite configured allowance plus incumbent/unknown; not a backend stop-cause measurement",
+    "transitions": [
+      {
+        "from": "NOT_STARTED",
+        "event": "enter_admitted_executor",
+        "to": "PREPARING",
+        "effect": "start non-resettable clock before horizon/model work"
+      },
+      {
+        "from": "PREPARING",
+        "event": "no_usable_allowance_before_first_call",
+        "to": "NOT_STARTED_BUDGET",
+        "effect": "zero native calls; exact gate closed"
+      },
+      {
+        "from": "PREPARING",
+        "event": "durable_start_and_valid_grant",
+        "to": "STAGE_RUNNING",
+        "effect": "dispatch phase; intent alone does not prove solver entry"
+      },
+      {
+        "from": "STAGE_RUNNING",
+        "event": "atomic_native_return_publication",
+        "to": "STAGE_RETURNED",
+        "effect": "raw evidence only"
+      },
+      {
+        "from": "STAGE_RETURNED",
+        "event": "all_applicable_admission_checks_pass",
+        "to": "STAGE_ADMITTED",
+        "effect": "append admission; replay required for existing witness"
+      },
+      {
+        "from": "STAGE_ADMITTED",
+        "event": "mandatory_next_step_and_remaining_allowance",
+        "to": "PREPARING",
+        "effect": "same clock, exact preceding proofs, fresh native model"
+      },
+      {
+        "from": "STAGE_ADMITTED",
+        "event": "mandatory_next_step_without_allowance",
+        "to": "NEXT_STAGE_NOT_STARTED_BUDGET",
+        "effect": "partial admitted prefix only; no native missing-stage outcome"
+      },
+      {
+        "from": "STAGE_ADMITTED",
+        "event": "existing_full_completion_predicate_passes",
+        "to": "COMPLETE_CERTIFIED_RESULT",
+        "effect": "no additional search; separate resource compliance"
+      },
+      {
+        "from": "STAGE_ADMITTED",
+        "event": "native_workflow_terminal_but_not_fully_certified",
+        "to": "COMPLETE_NATIVE_RESULT",
+        "effect": "preserve A-G or native secondary/ladder meaning"
+      },
+      {
+        "from": "ANY_NONTERMINAL",
+        "event": "supervisor_kill",
+        "to": "SUPERVISOR_TERMINATED",
+        "effect": "only atomically reachable evidence survives"
+      },
+      {
+        "from": "ANY_NONTERMINAL",
+        "event": "explicit_cancel",
+        "to": "INTERRUPTED",
+        "effect": "exact gate closed; no implicit continuation"
+      },
+      {
+        "from": "ANY_NONTERMINAL",
+        "event": "exception_or_admission_contradiction",
+        "to": "FAILED",
+        "effect": "no further launches; retain diagnostic receipts"
+      }
+    ],
+    "closed_gate_may_reopen": false,
+    "missing_stage_has_native_unknown": false,
+    "completion_uses_existing_family_predicate": true,
+    "exact_launch_gate": {
+      "closes_irrevocably_on": [
+        "objective deadline",
+        "native terminal workflow return",
+        "cancellation",
+        "failure",
+        "supervisor termination"
+      ],
+      "inflight_at_deadline": "request stop; remain observably in-flight until actual return/termination; no subsequent search; raw late return is resource-noncompliant",
+      "after_close": "bounded finalization only, never exact continuation",
+      "initial_state": "NOT_OPENED",
+      "opens_once_on": "enter admitted executor at t0; phase and valid grant still required for every call"
+    }
+  },
+  "legacy_compatibility": [
+    {
+      "old_contract": "A: optimal / optimal → proven_optimal, stage-2 witness",
+      "r1_envelope": "Same hierarchy after both admissions",
+      "relation": "Equivalent certificate; actual allowances recorded separately",
+      "byte_semantic_impact": "Old A and bytes unchanged"
+    },
+    {
+      "old_contract": "B: optimal / incumbent → incumbent, stage-2 witness",
+      "r1_envelope": "Same B relation; prefix retained",
+      "relation": "No full certification",
+      "byte_semantic_impact": "Old B unchanged"
+    },
+    {
+      "old_contract": "C: incumbent / no second stage → incumbent, stage-1 witness",
+      "r1_envelope": "Same C relation",
+      "relation": "Non-optimal first stage still prohibits stage 2",
+      "byte_semantic_impact": "Old C unchanged"
+    },
+    {
+      "old_contract": "D: unknown / no second stage → unknown, no witness",
+      "r1_envelope": "Same D; optional separate qualified bound evidence only",
+      "relation": "Legacy N3 remains unavailable",
+      "byte_semantic_impact": "Old D unchanged"
+    },
+    {
+      "old_contract": "E: infeasible / no second stage → infeasible",
+      "r1_envelope": "Same E",
+      "relation": "No finite objective value fabricated",
+      "byte_semantic_impact": "Old E unchanged"
+    },
+    {
+      "old_contract": "F: optimal / infeasible → internal contradiction",
+      "r1_envelope": "FAILED, same contradiction and no composed scientific result",
+      "relation": "Not weakened into ordinary failure/timeout data",
+      "byte_semantic_impact": "Old F raises unchanged"
+    },
+    {
+      "old_contract": "G: optimal / unknown → incumbent, stage-1 witness; secondary values unavailable",
+      "r1_envelope": "Same G; new prefix record and separate bound sidecar if ever qualified",
+      "relation": "No fake secondary incumbent or whole tuple",
+      "byte_semantic_impact": "Old G unchanged"
+    },
+    {
+      "old_contract": "(proven_optimal,None) → unhandled error",
+      "r1_envelope": "Operational budget/kill prefix only, with no legacy composition",
+      "relation": "New envelope case, never added to old LEX_CASES",
+      "byte_semantic_impact": "Legacy rejection unchanged"
+    },
+    {
+      "old_contract": "Zero native calls → not representable by composer",
+      "r1_envelope": "NOT_STARTED_BUDGET / pre-launch refusal",
+      "relation": "No dummy component/report",
+      "byte_semantic_impact": "No old bytes invented"
+    },
+    {
+      "old_contract": "Actual settings must equal nominal settings",
+      "r1_envelope": "R1 checks nominal equality plus separately proved effective grants",
+      "relation": "New validator boundary; never pass false actual settings to old composer",
+      "byte_semantic_impact": "Old equality guard unchanged"
+    },
+    {
+      "old_contract": "One selected-witness replay in legacy composition",
+      "r1_envelope": "R1 separately admits intermediate stage witnesses before using/publishing a certified prefix",
+      "relation": "R1-only extra replay with same M4 semantics; record each replay, no hidden replay-count rewrite",
+      "byte_semantic_impact": "Legacy replay-count tests unchanged"
+    },
+    {
+      "old_contract": "SolverReport/ResultRecord and old attempt types",
+      "r1_envelope": "Optional unchanged payloads plus new operational envelope",
+      "relation": "No new fields in released types; omit unavailable records",
+      "byte_semantic_impact": "B1/B2/B3 persisted bytes remain valid"
+    }
+  ],
+  "receipt_contract": {
+    "common_fields": {
+      "type": "fixed artifact type tag",
+      "schema_version": "integer 1",
+      "scientific_job_id": "existing scientific identity, unchanged",
+      "attempt_id": "UUID, operational only",
+      "contract_sha256": "r1-contract.json exact artifact bytes",
+      "sequence": "strictly increasing integer within attempt",
+      "previous_receipt_sha256": "predecessor digest or null at root",
+      "publication_precommit_utc": "audit timestamp, not ordering authority",
+      "references": "ordered typed artifact/digest references"
+    },
+    "schemas": {
+      "ObjectiveExecutionSpec": {
+        "schema_version": 1,
+        "fields": {
+          "scientific_context": "real architecture/DAG/placement/input references; no fabricated absent metadata",
+          "nominal_request": "unchanged immutable request snapshot; not an old canonical request hash",
+          "job_role": "scalar/lex/cap/level/extraction/ladder/secondary request",
+          "budget_ms": "positive explicit integer; production 10800000",
+          "nominal_settings": "workers, solver seed, finite time_limit_ms",
+          "policy": "actual floor/cuts/hint/base horizon/producing restrictions and equality provenance",
+          "resource_profile": "finite explicit grace/outer controls; missing production values refuse",
+          "provenance": "implementation/environment/worker identity",
+          "clock_domain": "worker monotonic epoch identifier, operational only"
+        }
+      },
+      "InvocationStart": {
+        "schema_version": 1,
+        "fields": {
+          "stage_index": "one-based integer",
+          "stage_role": "component, vector position/final extraction, or capacity rung",
+          "component": "existing exact integer expression identity/label/scale",
+          "producing_level": "actual A1/A2/A3 or explicit direct context",
+          "restrictions": "actual cap, prescription, floor/cuts/horizon and prior equalities",
+          "prefix_receipts": "ordered admitted proof references",
+          "grant_upper_ms": "positive min(nominal limit, floor(remaining_ns/1000000))",
+          "grant_elapsed_ns": "integer monotonic offset in attempt domain",
+          "model_artifacts": "opaque native model snapshot and sufficient frozen variable maps for pure reconstruction",
+          "entry_semantics": "intent only; does not prove native entry"
+        }
+      },
+      "StageReturnReceipt": {
+        "schema_version": 1,
+        "fields": {
+          "start_receipt_sha256": "exact single-use grant binding",
+          "actual_effective_limit_ms": "positive <= published grant and final remaining allowance",
+          "final_allowance_sample_elapsed_ns": "integer",
+          "dispatch_elapsed_ns": "observed call boundary, integer",
+          "return_elapsed_ns": "observed actual native return, integer",
+          "actual_parameters": "exact applied configuration snapshot/digest",
+          "raw_response": "complete opaque native response bytes/digest",
+          "raw_native_status": "actually returned code and unchanged translation if supported",
+          "solution": "availability, vector shape and raw assignment artifact if returned",
+          "integer_objective_value": "guarded expression evaluation or unavailable reason",
+          "integer_bound": "raw candidate plus independent qualified availability state/justification",
+          "native_statistics": "returned values only; no synthesized counters/times",
+          "witness": "raw immutable reconstruction artifact if already produced; otherwise absent with mapping reference",
+          "receipt_state": "RAW_RETURNED"
+        }
+      },
+      "StageAdmissionReceipt": {
+        "schema_version": 1,
+        "fields": {
+          "return_receipt_sha256": "bound immutable return",
+          "guard_checks": "N1/N2, legacy N3/N4 where applicable, full-assignment and structural checks",
+          "witness_and_replay": "existing immutable reconstruction and producing-restriction replay where witness exists",
+          "objective_crosscheck": "exact scale/shift/component value versus replay",
+          "preceding_equalities": "exact ordered proved constraints and proof receipts",
+          "bound_admission": "conditional integer availability proof; no zero inference",
+          "disposition": "ADMITTED or REJECTED with explicit error; no-witness replay is NOT_APPLICABLE_NO_WITNESS",
+          "resource_compliance": "deadline/allowance compliance separate from mathematical validity"
+        }
+      },
+      "ObjectiveExecutionResult": {
+        "schema_version": 1,
+        "fields": {
+          "ordered_receipts": "all reachable start/return/admission entries",
+          "declared_hierarchy": "original requested result including extraction/ladder completion predicate",
+          "phase": "terminal execution phase",
+          "reason": "native return, budget, interrupt, supervisor or failure cause",
+          "scientific_summary": "native result, full certificate, admitted prefix or unavailable",
+          "full_objective_certified": "boolean under existing predicate only",
+          "selected_witness": "native permitted selection with admitted replay, or absent",
+          "optional_legacy_report": "unchanged representable native fields only; never for a missing stage",
+          "budget_and_occupancy": "distinct objective/consumed/overrun/finalization/supervisor fields",
+          "native_call_accounting": "confirmed returned calls and possible in-flight calls; start intent does not establish exact count",
+          "selection": "first PRIMARY binding; retries/control references separate",
+          "unavailable_reasons": "explicit per missing artifact/value/return"
+        }
+      }
+    },
+    "scientific_global_registry_extended": false,
+    "canonical_path": "existing canonical encoder in local execution type registry; type/schema tagged operational preimages",
+    "no_float_preimage": true,
+    "raw_native_bytes": "opaque protobuf artifacts hashed as bytes; do not promote binary float diagnostics to scientific evidence",
+    "raw_returned": "complete atomic raw receipt plus all referenced artifacts",
+    "admitted": "append-only admission record passes guard/scope/reconstruction/replay/crosscheck as applicable",
+    "no_witness_replay": "NOT_APPLICABLE_NO_WITNESS with no replay artifact",
+    "next_stage_requires": [
+      "completed raw receipt durable and reachable",
+      "required prior admission durable and reachable",
+      "single-use grant and final clock recheck"
+    ],
+    "publication": "unique attempt-local staging, flush, same-filesystem atomic no-replace publication, append sequence/head; conflicting or incomplete receipt refuses",
+    "ordering": "explicit integer sequence and predecessor digest, not timestamp/filesystem order",
+    "power_loss_or_hostile_storage_guarantee": false
+  },
+  "partial_prefix": {
+    "full_objective_certified": false,
+    "requires": "contiguous admitted proofs under exact preceding equalities and producing restrictions",
+    "lex_example": "m=m* proved; stage2 absent => no minimum D_all known",
+    "witness_role": "feasible under producing restrictions after replay; suffix metric is not native second-stage value",
+    "aggregate_use": "only existing scoped lex pair rule; full-result-required consumers refuse; no new M9u implementation",
+    "representative_final_call_missing": "representative fields unavailable even if vector components proved",
+    "capacity_ladder": "separate consecutive-infeasibility prefix, not a CP-SAT objective bound",
+    "prefix_resume": false
+  },
+  "bound_evidence": {
+    "availability_vocabulary": [
+      "AVAILABLE_CERTIFIED",
+      "AVAILABLE_DIAGNOSTIC_ONLY",
+      "UNAVAILABLE_AMBIGUOUS",
+      "UNAVAILABLE_NO_RETURN",
+      "UNAVAILABLE_NOT_APPLICABLE"
+    ],
+    "raw_return_matrix": [
+      {
+        "raw_return_class": "OPTIMAL, complete solution, all guards and replay cross-check pass",
+        "classification_rule": "AVAILABLE_CERTIFIED, integer lower bound equals attained component value; full-job certificate still depends on hierarchy",
+        "permitted_classifications": [
+          "AVAILABLE_CERTIFIED"
+        ]
+      },
+      {
+        "raw_return_class": "FEASIBLE, complete solution, guards/replay pass",
+        "classification_rule": "AVAILABLE_CERTIFIED, bound <= incumbent; incumbent is not promoted to optimal merely because numbers coincide",
+        "permitted_classifications": [
+          "AVAILABLE_CERTIFIED"
+        ]
+      },
+      {
+        "raw_return_class": "OPTIMAL/FEASIBLE but incomplete assignment or failed guard",
+        "classification_rule": "AVAILABLE_DIAGNOSTIC_ONLY for retained raw values; execution FAILED; no admitted bound/witness",
+        "permitted_classifications": [
+          "AVAILABLE_DIAGNOSTIC_ONLY"
+        ]
+      },
+      {
+        "raw_return_class": "UNKNOWN with a solution vector",
+        "classification_rule": "Current driver rejects this as M8-INTERNAL-ASSIGNMENT-INCOMPLETE. Preserve raw response diagnostically, fail the compatibility gate; no new feasible/native result interpretation in R1",
+        "permitted_classifications": [
+          "AVAILABLE_DIAGNOSTIC_ONLY"
+        ]
+      },
+      {
+        "raw_return_class": "UNKNOWN without solution; initialized, correctly mapped integer bound established by approved discriminator",
+        "classification_rule": "AVAILABLE_CERTIFIED only in the separate stage-bound evidence of an admitted R1 receipt; no incumbent/gap/witness",
+        "permitted_classifications": [
+          "AVAILABLE_CERTIFIED"
+        ]
+      },
+      {
+        "raw_return_class": "UNKNOWN without that discriminator, including before objective initialization",
+        "classification_rule": "UNAVAILABLE_AMBIGUOUS; raw candidate may be retained diagnostically but cannot populate a scientific lower-bound field",
+        "permitted_classifications": [
+          "UNAVAILABLE_AMBIGUOUS"
+        ]
+      },
+      {
+        "raw_return_class": "Genuine integer zero bound",
+        "classification_rule": "Same evidence requirements as a nonzero bound; AVAILABLE_CERTIFIED only when validity/presence is established, never from the numeric zero itself",
+        "permitted_classifications": [
+          "AVAILABLE_CERTIFIED",
+          "UNAVAILABLE_AMBIGUOUS"
+        ]
+      },
+      {
+        "raw_return_class": "Default/uninitialized zero",
+        "classification_rule": "UNAVAILABLE_AMBIGUOUS; do not replace it with MOVE floor, presolve seed or independent MILP value",
+        "permitted_classifications": [
+          "UNAVAILABLE_AMBIGUOUS"
+        ]
+      },
+      {
+        "raw_return_class": "INFEASIBLE",
+        "classification_rule": "UNAVAILABLE_NOT_APPLICABLE for a finite optimum bound; retain native infeasibility evidence. This extra tag avoids calling a proved empty feasible set an ambiguous measurement.",
+        "permitted_classifications": [
+          "UNAVAILABLE_NOT_APPLICABLE"
+        ]
+      },
+      {
+        "raw_return_class": "MODEL_INVALID",
+        "classification_rule": "No certified objective bound; diagnostic raw fields if actually returned, execution FAILED. Validation before native solve has zero native invocations.",
+        "permitted_classifications": [
+          "AVAILABLE_DIAGNOSTIC_ONLY",
+          "UNAVAILABLE_NO_RETURN"
+        ]
+      },
+      {
+        "raw_return_class": "Exception before a complete return receipt",
+        "classification_rule": "UNAVAILABLE_NO_RETURN; preserve exception/supervisor data only. If a prior receipt exists it remains independently verifiable.",
+        "permitted_classifications": [
+          "UNAVAILABLE_NO_RETURN"
+        ]
+      },
+      {
+        "raw_return_class": "External kill before return/atomic publication",
+        "classification_rule": "UNAVAILABLE_NO_RETURN; an InvocationStart is not an outcome",
+        "permitted_classifications": [
+          "UNAVAILABLE_NO_RETURN"
+        ]
+      }
+    ],
+    "legacy_n3_unchanged": true,
+    "integer_native_scaling_unchanged": true,
+    "unknown_feature_default": "UNAVAILABLE_AMBIGUOUS",
+    "experimental_discriminator_established": false,
+    "forbidden_substitutes": [
+      "floating BestObjectiveBound",
+      "zero by default",
+      "MOVE floor",
+      "external seed",
+      "independent MILP value"
+    ],
+    "no_incumbent_solver_gap": null,
+    "conditioned_scope_required": true,
+    "official_sources": [
+      "https://raw.githubusercontent.com/google/or-tools/v9.15/ortools/sat/cp_model.proto",
+      "https://raw.githubusercontent.com/google/or-tools/v9.15/ortools/sat/cp_model_solver.cc",
+      "https://raw.githubusercontent.com/google/or-tools/v9.15/ortools/sat/synchronization.cc"
+    ]
+  },
+  "future_discriminator_gate": {
+    "executable": false,
+    "authorized_now": false,
+    "ortools_version": "9.15.6755",
+    "families": [
+      {
+        "id": "D1",
+        "required_evidence": "A deterministic stop before manager initialization; default field must not be promoted"
+      },
+      {
+        "id": "D2",
+        "required_evidence": "A deterministic stop after initialization, with independently justified integer bound and original-space mapping"
+      },
+      {
+        "id": "D3",
+        "required_evidence": "Both an ordinary guarded returned zero and, if claimable, an initialized no-incumbent zero; compare against D1's default"
+      },
+      {
+        "id": "D4",
+        "required_evidence": "Positive and transformed-domain examples; discriminator must follow correct integer objective space, not infer initialization from magnitude"
+      },
+      {
+        "id": "D5",
+        "required_evidence": "OPTIMAL/FEASIBLE with full solution; UNKNOWN plus solution injection remains refused unless a separate reviewed backend-contract change is authorized"
+      },
+      {
+        "id": "D6",
+        "required_evidence": "No fake finite bound; exception/publication loss keeps no-return semantics"
+      }
+    ],
+    "maximum_native_calls": 18,
+    "workers": 1,
+    "seed": 0,
+    "maximum_per_call_ms": 1000,
+    "automatic_retries": 0,
+    "scope": "validation-only ceiling, not production values",
+    "requirements": [
+      "freeze exact tiny models/controls before calls",
+      "source-backed observable initialization distinction",
+      "genuine zero versus default zero",
+      "solution/status/domain and original-integer-space mapping",
+      "record native artifacts and target branch reached",
+      "injection for unreachable states, never pretend native branch reached"
+    ],
+    "unreached_target": "NOT_ESTABLISHED",
+    "if_no_reliable_public_discriminator": "bound remains UNAVAILABLE_AMBIGUOUS; separately reviewed hook required to enable richer feature"
+  },
+  "kill_checkpoint": {
+    "rule": "evidence not atomically returned/published is unavailable",
+    "start_only": "native return/solution/bound/final statistics unavailable; possible in-flight count only",
+    "raw_receipt_only": "verify-only reconstruction/admission may append; no optimization",
+    "admitted_prefix": "survives termination with original execution disposition",
+    "inflight_suffix": "unavailable, no fabricated stage result",
+    "supervisor_fields": [
+      "termination reason",
+      "request/observation times",
+      "worker identity/liveness",
+      "exit code",
+      "last reachable sequence"
+    ],
+    "orphan": "fail closed until old worker cannot overlap; no PID/UTC guessing",
+    "monotonic_epoch_resume": false,
+    "in_search_checkpoint": false
+  },
+  "retry_policy": {
+    "choice": "A_WHOLE_JOB_FROM_SCRATCH_ONLY",
+    "automatic_retry": false,
+    "explicit_retry_new_uuid": true,
+    "scientific_job_id_unchanged": true,
+    "retry_budget": "new complete attempt budget fixed by authorized profile",
+    "prior_prefix_equalities_reused": false,
+    "prior_incumbent_used_as_new_hint": false,
+    "prefix_resume": "NOT_SUPPORTED_IN_R1",
+    "verify_only_recovery": true,
+    "selection": "first launched PRIMARY attempt remains selected; no latest/best/certified substitute",
+    "denominator": "one scientific job, all attempts and resources accounted separately",
+    "production_retry_count": null
+  },
+  "call_site_coverage": [
+    {
+      "interface_and_call_lines": "optimisation/driver.py::solve (524)",
+      "current_call_count": "1",
+      "job_boundary_and_budget_owner": "Caller J, including pre-call posting/validation",
+      "receipt_owner": "Driver raw return → caller admission",
+      "required_change_and_legacy_risk": "Effective-limit grant and raw capture before N3 filtering; preserve default solve and all guards"
+    },
+    {
+      "interface_and_call_lines": "optimisation/certify.py::solve_lexicographic (1237,1256), compose_stages",
+      "current_call_count": "Up to 2",
+      "job_boundary_and_budget_owner": "One endpoint J",
+      "receipt_owner": "Driver + lex executor E",
+      "required_change_and_legacy_risk": "Share J across fresh models; new receipt-validated composition door; preserve old settings checks/A–G/replay count"
+    },
+    {
+      "interface_and_call_lines": "strengthening/strengthen.py::solve_strengthened, _solve_lexicographic_strengthened (329,234)",
+      "current_call_count": "1 or 2",
+      "job_boundary_and_budget_owner": "One strengthened objective J starting before witness/horizon work",
+      "receipt_owner": "Driver + strengthened E",
+      "required_change_and_legacy_risk": "Thread same J/E; preserve cuts/hints/once-only horizon and returned effective request"
+    },
+    {
+      "interface_and_call_lines": "restrictions/levels.py::solve_level, _solve_lexicographic_restricted (665,467), _solve_identity_level (528)",
+      "current_call_count": "1 or 2",
+      "job_boundary_and_budget_owner": "One level J; A3 delegation keeps same J",
+      "receipt_owner": "Driver + restricted E",
+      "required_change_and_legacy_risk": "Bind A1 prescription/A2 restrictions in admission; never allocate a second J inside delegated A3"
+    },
+    {
+      "interface_and_call_lines": "pareto/capped.py::solve_capped (429,447)",
+      "current_call_count": "Up to 2",
+      "job_boundary_and_budget_owner": "One cap J",
+      "receipt_owner": "Driver + capped E",
+      "required_change_and_legacy_risk": "Preserve max(1,D), cap, cuts, equality; incomplete R1 envelope is not a fabricated legacy cap point/class"
+    },
+    {
+      "interface_and_call_lines": "pareto/endpoints.py::solve_endpoints (349,353)",
+      "current_call_count": "Two endpoint calls, up to 4 native",
+      "job_boundary_and_budget_owner": "Two J instances, existing depth then MOVE order",
+      "receipt_owner": "Two child E bindings",
+      "required_change_and_legacy_risk": "Preserve endpoint completeness guards; never share one budget across two requests or reset within a leg"
+    },
+    {
+      "interface_and_call_lines": "pareto/enumeration.py::enumerate_envelope, admit_and_enumerate (370,397,446,537)",
+      "current_call_count": "Endpoint wrapper + up to N_epsilon cap calls",
+      "job_boundary_and_budget_owner": "Coordinator creates each distinct cap/endpoint J",
+      "receipt_owner": "Child E, parent accounting only",
+      "required_change_and_legacy_risk": "Keep probe reuse and all r29/r30/r37 gates; no new enumeration or substituted endpoint placeholders"
+    },
+    {
+      "interface_and_call_lines": "secondary/representative.py::extract_representative (443,474)",
+      "current_call_count": "N_component+1",
+      "job_boundary_and_budget_owner": "One extraction J after certified-primary admission",
+      "receipt_owner": "Driver + vector-stage E",
+      "required_change_and_legacy_risk": "Cover model probe/build, all fixed components and final call; preserve code map, one worker and unavailable incomplete representative"
+    },
+    {
+      "interface_and_call_lines": "secondary/ksat.py::_solve_rung, climb_capacity_ladder, k_sat (360,511)",
+      "current_call_count": "Up to len(model.resonators)+1",
+      "job_boundary_and_budget_owner": "One ladder J",
+      "receipt_owner": "Driver + rung E",
+      "required_change_and_legacy_risk": "Preserve consecutive infeasible proof chain, early non-terminal stop and existing exactness predicate"
+    },
+    {
+      "interface_and_call_lines": "secondary/secondary.py::solve_secondary (609)",
+      "current_call_count": "0 or 1",
+      "job_boundary_and_budget_owner": "Separate requested-secondary J",
+      "receipt_owner": "Driver + secondary E",
+      "required_change_and_legacy_risk": "Fix actual certified primary components, same cuts, shifted integer value/replay; no free primary re-solve"
+    },
+    {
+      "interface_and_call_lines": "secondary/alpha.py::interior_solve_required; alpha/exposure builders",
+      "current_call_count": "0",
+      "job_boundary_and_budget_owner": "Predicate/builders consume no extra job; admitted caller owns requested solve J",
+      "receipt_owner": "Caller",
+      "required_change_and_legacy_risk": "No existing production conditional executor to patch; retain exact trigger/weights and classify missing population orchestration separately"
+    },
+    {
+      "interface_and_call_lines": "production/pipeline.py::mechanism_chain (317)",
+      "current_call_count": "3 or 2 solve_level calls; 3/2 scalar or up to 6/4 lex native",
+      "job_boundary_and_budget_owner": "Parent none; new J per real A1/A2/A3 child",
+      "receipt_owner": "Child E under parent attempt",
+      "required_change_and_legacy_risk": "A0/baseline separately timed, A1 absence no call; parent elapsed not duplicated"
+    },
+    {
+      "interface_and_call_lines": "scripts/benchmark.py::_worker (681), run_job, _supervise, verify_attempt",
+      "current_call_count": "One level call",
+      "job_boundary_and_budget_owner": "Existing attempt store can host R1 J/E only through explicit new admission",
+      "receipt_owner": "Worker/supervisor distinct",
+      "required_change_and_legacy_risk": "Add new opt-in execution adapter, not reinterpret BenchmarkJob@1 or old request bytes; exact-attempt verification required"
+    },
+    {
+      "interface_and_call_lines": "scripts/benchmark_smoke.py (403,408,435); scripts/benchmark_pilot.py (327,336,340,343), pilot ledger",
+      "current_call_count": "Existing closed diagnostic counts",
+      "job_boundary_and_budget_owner": "Legacy B1/B2/B3 profiles remain unchanged",
+      "receipt_owner": "Existing evidence",
+      "required_change_and_legacy_risk": "No R1 activation on frozen pilot; use them as backward-compatibility fixtures only"
+    },
+    {
+      "interface_and_call_lines": "reproduction/reproduce.py::solve_production (228)",
+      "current_call_count": "One strengthened endpoint, up to 2 native + separate cover preparation",
+      "job_boundary_and_budget_owner": "Existing reproduction entry retains legacy scope; future production consumer must explicitly opt in or refuse",
+      "receipt_owner": "Caller",
+      "required_change_and_legacy_risk": "Its name alone does not establish R1 compliance; do not rewrite its accepted reproduction profile"
+    },
+    {
+      "interface_and_call_lines": "bounds/cover.py (525), bounds/locality.py (679)",
+      "current_call_count": "Auxiliary calls",
+      "job_boundary_and_budget_owner": "Separate auxiliary owner, not objective J",
+      "receipt_owner": "Auxiliary evidence",
+      "required_change_and_legacy_risk": "No automatic charge/reset substitution; production auxiliary numerical policy remains pending"
+    },
+    {
+      "interface_and_call_lines": "exact/backend.py (295), exact/feasibility.py (205)",
+      "current_call_count": "Feasibility/backend calls",
+      "job_boundary_and_budget_owner": "Existing non-objective validation scope",
+      "receipt_owner": "Existing validator/reproduction evidence",
+      "required_change_and_legacy_risk": "Not an alternate R1 optimization route; no M7 rewrite or changes merely for coverage"
+    }
+  ],
+  "identity_conservation": {
+    "scientific_projection": "erase attempt/grant/clock/receipt metadata; same input, policy, builders and component hierarchy remain",
+    "unchanged": [
+      "feasible set",
+      "variables",
+      "constraints",
+      "objectives and ordering",
+      "lambda rationalization",
+      "cap",
+      "A1/A2/A3 restrictions",
+      "strengthening and horizon semantics",
+      "replay rules",
+      "certification mathematics",
+      "canonical scientific input/job identity"
+    ],
+    "no_claim_of_identical_finite_run_outcomes": true,
+    "new_identity_scope": "operational artifacts only; no released scientific registry or byte reinterpretation"
+  },
+  "implementation_validation": [
+    {
+      "gate_id": "T01",
+      "cases_and_assertions": "Exhausted before work/first call; positive remainder below 1 ms; no zero-limit call; nearly exhausted grant rounds down; explicit missing configuration refuses",
+      "executed_in_p0": false,
+      "title": "clock admission"
+    },
+    {
+      "gate_id": "T02",
+      "cases_and_assertions": "Exhaustion exactly after stage 1 and during admission/model rebuild; stage 2 gets only final remaining allowance; start receipt delay triggers recheck; no late launch after closure",
+      "executed_in_p0": false,
+      "title": "clock transitions"
+    },
+    {
+      "gate_id": "T03",
+      "cases_and_assertions": "Model/horizon/equality/intermediate receipt work charged; finalization cannot call solver; objective/overrun/finalization/supervisor fields distinct; non-resettable J and no cross-clock subtraction",
+      "executed_in_p0": false,
+      "title": "accounting"
+    },
+    {
+      "gate_id": "T04",
+      "cases_and_assertions": "Scalar, MOVE, depth, cap 5/cap 6 identity distinction, A1/A2 restricted, strengthened A3 and A3 delegation; same request/model/restrictions under generous budget",
+      "executed_in_p0": false,
+      "title": "objective paths"
+    },
+    {
+      "gate_id": "T05",
+      "cases_and_assertions": "Formed/unformed A1, no manufactured prescription; parent no extra job; representative every component plus final call; all k_sat rungs and first-unknown stop; retained secondary shifted value and conditional-alpha predicate",
+      "executed_in_p0": false,
+      "title": "branch/secondary"
+    },
+    {
+      "gate_id": "T06",
+      "cases_and_assertions": "Optimal, incumbent, finite-limit flag, no-incumbent UNKNOWN, UNKNOWN-with-solution refusal, infeasible, invalid before call, native invalid, exception; do not race tiny timeouts",
+      "executed_in_p0": false,
+      "title": "native matrix"
+    },
+    {
+      "gate_id": "T07",
+      "cases_and_assertions": "D1–D6, genuine/default zero, integer scaling/mapping, no float substitute, no gap without incumbent, stage-conditioned scope; fail closed if discriminator NOT_ESTABLISHED",
+      "executed_in_p0": false,
+      "title": "bound gate"
+    },
+    {
+      "gate_id": "T08",
+      "cases_and_assertions": "All unchanged A–G cases/rejections; new no-first/no-second states stay outside old table; nominal/effective drift checks cannot be bypassed by forged stage settings",
+      "executed_in_p0": false,
+      "title": "composition"
+    },
+    {
+      "gate_id": "T09",
+      "cases_and_assertions": "Prefix admission requires replay; full certificate false; second metric not native suffix; representative incomplete fields absent; k_sat lower prefix not relabelled CP bound",
+      "executed_in_p0": false,
+      "title": "partial prefix"
+    },
+    {
+      "gate_id": "T10",
+      "cases_and_assertions": "Atomic start/raw/admission publication; kill before/after each commit; raw remains unadmitted until checks; corrupt/missing/reordered/duplicate receipt refusal; no overwrite; exact ledger binding",
+      "executed_in_p0": false,
+      "title": "durability"
+    },
+    {
+      "gate_id": "T11",
+      "cases_and_assertions": "Kill in flight versus after admitted prefix, uncertain orphan, PID reuse, interrupted head update; verify-only recovery; explicit whole-job retry appends and rebuilds; no prefix continuation or best-attempt selection",
+      "executed_in_p0": false,
+      "title": "interruption/retry"
+    },
+    {
+      "gate_id": "T12",
+      "cases_and_assertions": "Existing B1/B2/B3 artifacts verify in fresh process without solves; old M8 tests and canonical bytes unchanged; existing known-answer scalar/lex/cap/secondary suites bounded to relevant fixtures",
+      "executed_in_p0": false,
+      "title": "compatibility"
+    },
+    {
+      "gate_id": "T13",
+      "cases_and_assertions": "Read-only call graph finds no production bypass; same canonical scientific hashes; only allowed opt-in delta; all raw result fields trace to actual native return; no new core constraints/metrics",
+      "executed_in_p0": false,
+      "title": "identity/coverage"
+    }
+  ],
+  "candidate_delta": {
+    "required_new_files": [
+      "src/mrdc/optimisation/execution.py",
+      "src/mrdc/optimisation/execution_evidence.py",
+      "scripts/benchmark_execution.py",
+      "tests/test_objective_execution.py",
+      "tests/test_stage_evidence.py"
+    ],
+    "required_opt_in_interfaces": "call_site_coverage native objective and production composing boundaries; closed B1/B2/B3 remain legacy",
+    "recommended": [
+      "verify-only receipt inspector",
+      "production call-coverage audit"
+    ],
+    "not_required": [
+      "prefix resume",
+      "backend hook or release change",
+      "in-search checkpoint",
+      "singleton shortcut",
+      "new scientific producers",
+      "production campaign",
+      "worker tuning"
+    ],
+    "files_created_now": []
+  },
+  "authority_amendment": {
+    "record_location": "BENCHMARK_R1_SHARED_BUDGET_CONTRACT.md Section R and this JSON",
+    "scope": "R1-local opt-in execution/evidence; no historical M8 or B3 reinterpretation",
+    "decisions": [
+      {
+        "decision_id": "R1-D01",
+        "disposition": "Job boundaries/counts in C; parent/baseline/A0/auxiliary separation",
+        "authority_kind": "Restatement of thesis job accounting plus explicit call-site mapping",
+        "status": "RECORDED_R1_LOCAL_OPT_IN_CONTRACT"
+      },
+      {
+        "decision_id": "R1-D02",
+        "disposition": "Start before job-specific horizon/model work; continuous intermediate work; irrevocable close and bounded non-search finalization; observable overrun",
+        "authority_kind": "New operational clock-scope selection",
+        "status": "RECORDED_R1_LOCAL_OPT_IN_CONTRACT"
+      },
+      {
+        "decision_id": "R1-D03",
+        "disposition": "Nominal request immutable; downward whole-ms remaining grant; separate actual allowance evidence; strict legacy settings guard preserved",
+        "authority_kind": "New opt-in settings/evidence boundary",
+        "status": "RECORDED_R1_LOCAL_OPT_IN_CONTRACT"
+      },
+      {
+        "decision_id": "R1-D04",
+        "disposition": "No-call and missing-next-stage operational states; no fake UNKNOWN, report or full certificate",
+        "authority_kind": "Additive state contract",
+        "status": "RECORDED_R1_LOCAL_OPT_IN_CONTRACT"
+      },
+      {
+        "decision_id": "R1-D05",
+        "disposition": "Admitted contiguous prefix only; existing scoped pair rules may consume it; full-result consumers refuse it",
+        "authority_kind": "Scientific rule conservation plus explicit evidence scope",
+        "status": "RECORDED_R1_LOCAL_OPT_IN_CONTRACT"
+      },
+      {
+        "decision_id": "R1-D06",
+        "disposition": "Raw return/admission separate immutable receipts; producing replay for every admitted witness; intermediate R1 admission may add replay without changing legacy counts",
+        "authority_kind": "Additive evidence/admission contract",
+        "status": "RECORDED_R1_LOCAL_OPT_IN_CONTRACT"
+      },
+      {
+        "decision_id": "R1-D07",
+        "disposition": "Integer-native bound gate; UNKNOWN bound unavailable until executable validity established; old N3 unchanged",
+        "authority_kind": "Conservative evidence rule; richer feature is evidence-gated",
+        "status": "RECORDED_R1_LOCAL_OPT_IN_CONTRACT"
+      },
+      {
+        "decision_id": "R1-D08",
+        "disposition": "New composer validates receipts; old A–G and settings checks remain strict; no legacy-object forgery",
+        "authority_kind": "Explicit compatibility boundary",
+        "status": "RECORDED_R1_LOCAL_OPT_IN_CONTRACT"
+      },
+      {
+        "decision_id": "R1-D09",
+        "disposition": "Only complete atomically published evidence survives; no in-search recovery or native inference after kill",
+        "authority_kind": "Durability/evidence conservation",
+        "status": "RECORDED_R1_LOCAL_OPT_IN_CONTRACT"
+      },
+      {
+        "decision_id": "R1-D10",
+        "disposition": "Whole-job explicit retry only; verify-only recovery; no prefix continuation; first PRIMARY remains selected",
+        "authority_kind": "Minimum retry/selection contract",
+        "status": "RECORDED_R1_LOCAL_OPT_IN_CONTRACT"
+      }
+    ],
+    "future_implementation_must_bind_exact_contract_hashes": true,
+    "changed_contract_requires_new_version": true
+  },
+  "holds": [
+    {
+      "id": "H1",
+      "scope": "Not experimentally established; conservative R1 implementation is allowed with UNAVAILABLE_AMBIGUOUS. No richer bound claim until T07 passes; backend hook needs separate review."
+    },
+    {
+      "id": "H2",
+      "scope": "Unassigned; actual production admission refuses missing values. Does not block implementing/testing explicit parameters with labelled test values."
+    },
+    {
+      "id": "H3",
+      "scope": "Unchanged and outside R1; no production execution authorized."
+    },
+    {
+      "id": "H4",
+      "scope": "Not performed in P0. T01–T13 must pass before implementation readiness; observed deadline overrun/resource mismatch must be reported, not hidden."
+    }
+  ],
+  "next_task": {
+    "id": "R1_IMPLEMENTATION",
+    "authorized_now": false,
+    "instruction": "Implement only R1-D01..D10 and T01..T13 after explicit user authorization, preserving conservative UNKNOWN bound unavailability unless the discriminator gate passes. No R2, B3 retry or production execution."
+  },
+  "p0_checks": {
+    "checks": "read-only ancestry/hash checks; source/AST mapping; contract/schema/coverage/arithmetic validation only",
+    "new_scientific_solves": 0,
+    "new_replay_runs": 0,
+    "new_implementation_files": 0
+  },
+  "intended_delta": [
+    "BENCHMARK_R1_SHARED_BUDGET_CONTRACT.md",
+    "data/benchmark-production/r1-contract.json"
+  ],
+  "verdict": "R1_P0_READY — SHARED-BUDGET CONTRACT MAY BE IMPLEMENTED"
+}

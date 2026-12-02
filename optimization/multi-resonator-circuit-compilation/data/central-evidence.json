@@ -1,0 +1,3083 @@
+{
+  "source_sha256": {
+    "common/evidence/adopted-numerical.json": "f1f7350372c5302c30e35c9afd6b244be7935264098dea10aeca3178b43a3005",
+    "common/current-data.json": "a2f3dc36b0d2240d00337b87db33e76c98ae45eb3cec29f0bd69ea7608d163b4",
+    "evidence/baseline-and-resolver-source-crosswalk.json": "23fc533a52dd0d9768955467359a2707e3ac361cc6d4ca70ea0a8efaee6f56fc",
+    "qualification_snapshot.json": "154cf62f645836b8d0ee0e432a00b89687055979c6b5c8ac44905ec8d9b2db30"
+  },
+  "proved_optimum_counts": {
+    "A1": 48,
+    "A2": 48,
+    "A3": 49
+  },
+  "input_rows": [
+    {
+      "circuit": "SOURCE10/ghz_3",
+      "short": "GHZ3",
+      "topology": "HC",
+      "horizon": 11,
+      "weight": "583657/421243",
+      "A1_A2_singleton": true,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_relative_gain": [
+        "0",
+        "0"
+      ],
+      "heuristic_tie": false,
+      "endpoints": {
+        "A1": {
+          "job": 1,
+          "request_hash": "bb03035564335bfe61c69fc98779cbf5920dd622cc9e9332599fa3d9e86905da",
+          "domain_ref": "DOMAIN085",
+          "cost_lower": "5770571/421243",
+          "cost_upper": "5770571/421243",
+          "proved_optimum": true,
+          "upper_witness_job": 1,
+          "upper_witness_request_hash": "bb03035564335bfe61c69fc98779cbf5920dd622cc9e9332599fa3d9e86905da",
+          "moves": 4,
+          "depth": 7
+        },
+        "A2": {
+          "job": 4,
+          "request_hash": "48b304f470439ed5d85f843b965bdf0ffd92081dd7054600ce5f365a19702a83",
+          "domain_ref": "DOMAIN086",
+          "cost_lower": "5770571/421243",
+          "cost_upper": "5770571/421243",
+          "proved_optimum": true,
+          "upper_witness_job": 4,
+          "upper_witness_request_hash": "48b304f470439ed5d85f843b965bdf0ffd92081dd7054600ce5f365a19702a83",
+          "moves": 4,
+          "depth": 7
+        },
+        "A3": {
+          "job": 7,
+          "request_hash": "c21ad63d4818139ef829ec0bd25c44df8a09bbe3d219b838122ead77e5c15188",
+          "domain_ref": "DOMAIN087",
+          "cost_lower": "5770571/421243",
+          "cost_upper": "5770571/421243",
+          "proved_optimum": true,
+          "upper_witness_job": 7,
+          "upper_witness_request_hash": "c21ad63d4818139ef829ec0bd25c44df8a09bbe3d219b838122ead77e5c15188",
+          "moves": 4,
+          "depth": 7
+        }
+      }
+    },
+    {
+      "circuit": "SOURCE10/ghz_3",
+      "short": "GHZ3",
+      "topology": "RI",
+      "horizon": 11,
+      "weight": "583657/421243",
+      "A1_A2_singleton": true,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_relative_gain": [
+        "0",
+        "0"
+      ],
+      "heuristic_tie": false,
+      "endpoints": {
+        "A1": {
+          "job": 10,
+          "request_hash": "17b1f5b57c43bb2a195ef43ffbd45120f86be70e225c6b790bc2797c51ba1123",
+          "domain_ref": "DOMAIN088",
+          "cost_lower": "5770571/421243",
+          "cost_upper": "5770571/421243",
+          "proved_optimum": true,
+          "upper_witness_job": 10,
+          "upper_witness_request_hash": "17b1f5b57c43bb2a195ef43ffbd45120f86be70e225c6b790bc2797c51ba1123",
+          "moves": 4,
+          "depth": 7
+        },
+        "A2": {
+          "job": 13,
+          "request_hash": "527ece36f239aa7baf5ae97fb2f303e337543fa2b4cf171c2590e07214ce6ec5",
+          "domain_ref": "DOMAIN089",
+          "cost_lower": "5770571/421243",
+          "cost_upper": "5770571/421243",
+          "proved_optimum": true,
+          "upper_witness_job": 13,
+          "upper_witness_request_hash": "527ece36f239aa7baf5ae97fb2f303e337543fa2b4cf171c2590e07214ce6ec5",
+          "moves": 4,
+          "depth": 7
+        },
+        "A3": {
+          "job": 16,
+          "request_hash": "77122c75f46d7198951cd87a0d5825e4958c714525fbdb2572e10e424237d327",
+          "domain_ref": "DOMAIN090",
+          "cost_lower": "5770571/421243",
+          "cost_upper": "5770571/421243",
+          "proved_optimum": true,
+          "upper_witness_job": 16,
+          "upper_witness_request_hash": "77122c75f46d7198951cd87a0d5825e4958c714525fbdb2572e10e424237d327",
+          "moves": 4,
+          "depth": 7
+        }
+      }
+    },
+    {
+      "circuit": "SOURCE10/ghz_3",
+      "short": "GHZ3",
+      "topology": "TR",
+      "horizon": 11,
+      "weight": "583657/421243",
+      "A1_A2_singleton": true,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_relative_gain": [
+        "0",
+        "0"
+      ],
+      "heuristic_tie": false,
+      "endpoints": {
+        "A1": {
+          "job": 19,
+          "request_hash": "47fb23c0a13cfa7214740cd60184691ac6b4ed939ff07d373f94cf57c39f8446",
+          "domain_ref": "DOMAIN091",
+          "cost_lower": "5770571/421243",
+          "cost_upper": "5770571/421243",
+          "proved_optimum": true,
+          "upper_witness_job": 19,
+          "upper_witness_request_hash": "47fb23c0a13cfa7214740cd60184691ac6b4ed939ff07d373f94cf57c39f8446",
+          "moves": 4,
+          "depth": 7
+        },
+        "A2": {
+          "job": 22,
+          "request_hash": "6ddc5cb4747243302c9d35a14e59b6fe2a179223d6f3edf439cbda59ee7df23d",
+          "domain_ref": "DOMAIN092",
+          "cost_lower": "5770571/421243",
+          "cost_upper": "5770571/421243",
+          "proved_optimum": true,
+          "upper_witness_job": 22,
+          "upper_witness_request_hash": "6ddc5cb4747243302c9d35a14e59b6fe2a179223d6f3edf439cbda59ee7df23d",
+          "moves": 4,
+          "depth": 7
+        },
+        "A3": {
+          "job": 25,
+          "request_hash": "3c2426c2ce89f4ff087b762b0f603c45436951cab3c713583fa0411f4be691f7",
+          "domain_ref": "DOMAIN093",
+          "cost_lower": "5770571/421243",
+          "cost_upper": "5770571/421243",
+          "proved_optimum": true,
+          "upper_witness_job": 25,
+          "upper_witness_request_hash": "3c2426c2ce89f4ff087b762b0f603c45436951cab3c713583fa0411f4be691f7",
+          "moves": 4,
+          "depth": 7
+        }
+      }
+    },
+    {
+      "circuit": "SOURCE10/ghz_3",
+      "short": "GHZ3",
+      "topology": "CT",
+      "horizon": 11,
+      "weight": "583657/421243",
+      "A1_A2_singleton": true,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_relative_gain": [
+        "0",
+        "0"
+      ],
+      "heuristic_tie": false,
+      "endpoints": {
+        "A1": {
+          "job": 28,
+          "request_hash": "1cf11728f31d3669aa88b19efa1beaeb1160cc1df68bd47ceb235484db1599ea",
+          "domain_ref": "DOMAIN094",
+          "cost_lower": "5770571/421243",
+          "cost_upper": "5770571/421243",
+          "proved_optimum": true,
+          "upper_witness_job": 28,
+          "upper_witness_request_hash": "1cf11728f31d3669aa88b19efa1beaeb1160cc1df68bd47ceb235484db1599ea",
+          "moves": 4,
+          "depth": 7
+        },
+        "A2": {
+          "job": 31,
+          "request_hash": "4b1787b1f530183fcc03811ba0d0b67c0214229e52377b1e22ec827b605fc86b",
+          "domain_ref": "DOMAIN095",
+          "cost_lower": "5770571/421243",
+          "cost_upper": "5770571/421243",
+          "proved_optimum": true,
+          "upper_witness_job": 31,
+          "upper_witness_request_hash": "4b1787b1f530183fcc03811ba0d0b67c0214229e52377b1e22ec827b605fc86b",
+          "moves": 4,
+          "depth": 7
+        },
+        "A3": {
+          "job": 34,
+          "request_hash": "3406d58caa66f018f471e36c86188914a16df19ff44a6cd8ada6800c9f5e05da",
+          "domain_ref": "DOMAIN096",
+          "cost_lower": "5770571/421243",
+          "cost_upper": "5770571/421243",
+          "proved_optimum": true,
+          "upper_witness_job": 34,
+          "upper_witness_request_hash": "3406d58caa66f018f471e36c86188914a16df19ff44a6cd8ada6800c9f5e05da",
+          "moves": 4,
+          "depth": 7
+        }
+      }
+    },
+    {
+      "circuit": "SOURCE10/ghz_4",
+      "short": "GHZ4",
+      "topology": "HC",
+      "horizon": 16,
+      "weight": "621837/336599",
+      "A1_A2_singleton": true,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_relative_gain": [
+        "0",
+        "0"
+      ],
+      "heuristic_tie": false,
+      "endpoints": {
+        "A1": {
+          "job": 37,
+          "request_hash": "2f3927c02a37e97f4384e7cea95130e210e3fa57c47da8a4166c1576a609afe3",
+          "domain_ref": "DOMAIN097",
+          "cost_lower": "8237964/336599",
+          "cost_upper": "8237964/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 37,
+          "upper_witness_request_hash": "2f3927c02a37e97f4384e7cea95130e210e3fa57c47da8a4166c1576a609afe3",
+          "moves": 6,
+          "depth": 10
+        },
+        "A2": {
+          "job": 40,
+          "request_hash": "7ab8f9c2dbf0f2840a6e97e6ade00780083d7a4613db7c95537e1f240f5c3389",
+          "domain_ref": "DOMAIN098",
+          "cost_lower": "8237964/336599",
+          "cost_upper": "8237964/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 40,
+          "upper_witness_request_hash": "7ab8f9c2dbf0f2840a6e97e6ade00780083d7a4613db7c95537e1f240f5c3389",
+          "moves": 6,
+          "depth": 10
+        },
+        "A3": {
+          "job": 43,
+          "request_hash": "b6ed7d2533a152eae716482074579ed8dc2e6cca0aa772853e6eb11a0acddb0d",
+          "domain_ref": "DOMAIN099",
+          "cost_lower": "8237964/336599",
+          "cost_upper": "8237964/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 43,
+          "upper_witness_request_hash": "b6ed7d2533a152eae716482074579ed8dc2e6cca0aa772853e6eb11a0acddb0d",
+          "moves": 6,
+          "depth": 10
+        }
+      }
+    },
+    {
+      "circuit": "SOURCE10/ghz_4",
+      "short": "GHZ4",
+      "topology": "RI",
+      "horizon": 31,
+      "weight": "621837/336599",
+      "A1_A2_singleton": true,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_relative_gain": [
+        "0",
+        "0"
+      ],
+      "heuristic_tie": false,
+      "endpoints": {
+        "A1": {
+          "job": 46,
+          "request_hash": "bb6561215c3eee0c4e63cc42dea9de42483fcb819ea58ea0cdbcd92ec664c6dd",
+          "domain_ref": "DOMAIN100",
+          "cost_lower": "15854091/336599",
+          "cost_upper": "15854091/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 46,
+          "upper_witness_request_hash": "bb6561215c3eee0c4e63cc42dea9de42483fcb819ea58ea0cdbcd92ec664c6dd",
+          "moves": 12,
+          "depth": 19
+        },
+        "A2": {
+          "job": 49,
+          "request_hash": "56471a0cd32c704aaf59f92c5c587783781eae7abef4566aa0960f3a32c56869",
+          "domain_ref": "DOMAIN101",
+          "cost_lower": "15854091/336599",
+          "cost_upper": "15854091/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 49,
+          "upper_witness_request_hash": "56471a0cd32c704aaf59f92c5c587783781eae7abef4566aa0960f3a32c56869",
+          "moves": 12,
+          "depth": 19
+        },
+        "A3": {
+          "job": 52,
+          "request_hash": "6872654e9d6f4ea36724856300655d8de8b0e573445e6b4d1b7465acf8c50db5",
+          "domain_ref": "DOMAIN102",
+          "cost_lower": "15854091/336599",
+          "cost_upper": "15854091/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 52,
+          "upper_witness_request_hash": "6872654e9d6f4ea36724856300655d8de8b0e573445e6b4d1b7465acf8c50db5",
+          "moves": 12,
+          "depth": 19
+        }
+      }
+    },
+    {
+      "circuit": "SOURCE10/ghz_4",
+      "short": "GHZ4",
+      "topology": "TR",
+      "horizon": 16,
+      "weight": "621837/336599",
+      "A1_A2_singleton": true,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_relative_gain": [
+        "0",
+        "0"
+      ],
+      "heuristic_tie": false,
+      "endpoints": {
+        "A1": {
+          "job": 55,
+          "request_hash": "8931f8539d48347d08e216a2c3e5e9c01d75aa8a745fa4df897e78c46e10aeed",
+          "domain_ref": "DOMAIN103",
+          "cost_lower": "8237964/336599",
+          "cost_upper": "8237964/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 55,
+          "upper_witness_request_hash": "8931f8539d48347d08e216a2c3e5e9c01d75aa8a745fa4df897e78c46e10aeed",
+          "moves": 6,
+          "depth": 10
+        },
+        "A2": {
+          "job": 58,
+          "request_hash": "9d1cc272ba5e74e784c0f3254a89d851a396dfc180df380389527e5eff87025c",
+          "domain_ref": "DOMAIN104",
+          "cost_lower": "8237964/336599",
+          "cost_upper": "8237964/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 58,
+          "upper_witness_request_hash": "9d1cc272ba5e74e784c0f3254a89d851a396dfc180df380389527e5eff87025c",
+          "moves": 6,
+          "depth": 10
+        },
+        "A3": {
+          "job": 61,
+          "request_hash": "a9833be2d623609dc409d13d90d191cd7325f143a370215266bc46cc81675cf6",
+          "domain_ref": "DOMAIN105",
+          "cost_lower": "8237964/336599",
+          "cost_upper": "8237964/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 61,
+          "upper_witness_request_hash": "a9833be2d623609dc409d13d90d191cd7325f143a370215266bc46cc81675cf6",
+          "moves": 6,
+          "depth": 10
+        }
+      }
+    },
+    {
+      "circuit": "SOURCE10/ghz_4",
+      "short": "GHZ4",
+      "topology": "CT",
+      "horizon": 16,
+      "weight": "621837/336599",
+      "A1_A2_singleton": true,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_relative_gain": [
+        "0",
+        "0"
+      ],
+      "heuristic_tie": false,
+      "endpoints": {
+        "A1": {
+          "job": 64,
+          "request_hash": "ea736cb8b43ad7378115823e427e2ad39f55dc3da06efa096263391ac29146b7",
+          "domain_ref": "DOMAIN106",
+          "cost_lower": "8237964/336599",
+          "cost_upper": "8237964/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 64,
+          "upper_witness_request_hash": "ea736cb8b43ad7378115823e427e2ad39f55dc3da06efa096263391ac29146b7",
+          "moves": 6,
+          "depth": 10
+        },
+        "A2": {
+          "job": 67,
+          "request_hash": "fa9f1820e7d79fcd9da29e1b50af772029b70f3e40b9e30a5b62df7658aded86",
+          "domain_ref": "DOMAIN107",
+          "cost_lower": "8237964/336599",
+          "cost_upper": "8237964/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 67,
+          "upper_witness_request_hash": "fa9f1820e7d79fcd9da29e1b50af772029b70f3e40b9e30a5b62df7658aded86",
+          "moves": 6,
+          "depth": 10
+        },
+        "A3": {
+          "job": 70,
+          "request_hash": "61f4215d60f2ea4072f61645d178571772a5ebfc97987f4b0db15da2fe6e8773",
+          "domain_ref": "DOMAIN108",
+          "cost_lower": "8237964/336599",
+          "cost_upper": "8237964/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 70,
+          "upper_witness_request_hash": "61f4215d60f2ea4072f61645d178571772a5ebfc97987f4b0db15da2fe6e8773",
+          "moves": 6,
+          "depth": 10
+        }
+      }
+    },
+    {
+      "circuit": "GRID27/6/C/HIGH/0",
+      "short": "C6-HIGH",
+      "topology": "HC",
+      "horizon": 36,
+      "weight": "1865511/673198",
+      "A1_A2_singleton": true,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "11193066/336599",
+        "11193066/336599"
+      ],
+      "A2_A3_relative_gain": [
+        "3731022/6269731",
+        "3731022/6269731"
+      ],
+      "heuristic_tie": true,
+      "endpoints": {
+        "A1": {
+          "job": 73,
+          "request_hash": "1d875123bfa8341885d2f81ac351be7f51ad049c7cd8caad2a03f315174dc565",
+          "domain_ref": "DOMAIN025",
+          "cost_lower": "18809193/336599",
+          "cost_upper": "18809193/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 73,
+          "upper_witness_request_hash": "1d875123bfa8341885d2f81ac351be7f51ad049c7cd8caad2a03f315174dc565",
+          "moves": 6,
+          "depth": 18
+        },
+        "A2": {
+          "job": 76,
+          "request_hash": "954cccda1c440154b70b22ba11d9e8fb40ab296e93f209eff57ad951e321e85a",
+          "domain_ref": "DOMAIN026",
+          "cost_lower": "18809193/336599",
+          "cost_upper": "18809193/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 76,
+          "upper_witness_request_hash": "954cccda1c440154b70b22ba11d9e8fb40ab296e93f209eff57ad951e321e85a",
+          "moves": 6,
+          "depth": 18
+        },
+        "A3": {
+          "job": 79,
+          "request_hash": "4168d3c6ea1af720e6712ccfef53fcea1f8119321383fde139a44415b166ef47",
+          "domain_ref": "DOMAIN027",
+          "cost_lower": "7616127/336599",
+          "cost_upper": "7616127/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 79,
+          "upper_witness_request_hash": "4168d3c6ea1af720e6712ccfef53fcea1f8119321383fde139a44415b166ef47",
+          "moves": 6,
+          "depth": 6
+        }
+      }
+    },
+    {
+      "circuit": "GRID27/6/C/HIGH/0",
+      "short": "C6-HIGH",
+      "topology": "RI",
+      "horizon": 36,
+      "weight": "1865511/673198",
+      "A1_A2_singleton": true,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "11193066/336599",
+        "11193066/336599"
+      ],
+      "A2_A3_relative_gain": [
+        "3731022/6269731",
+        "3731022/6269731"
+      ],
+      "heuristic_tie": true,
+      "endpoints": {
+        "A1": {
+          "job": 82,
+          "request_hash": "76861adb09bae56651e65cf924bef01d60db82a8710336402d41a2f918c93386",
+          "domain_ref": "DOMAIN028",
+          "cost_lower": "18809193/336599",
+          "cost_upper": "18809193/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 82,
+          "upper_witness_request_hash": "76861adb09bae56651e65cf924bef01d60db82a8710336402d41a2f918c93386",
+          "moves": 6,
+          "depth": 18
+        },
+        "A2": {
+          "job": 85,
+          "request_hash": "e9154838164c784a5ea65f97897eb038d30d838096657558a582d0d6696dae10",
+          "domain_ref": "DOMAIN029",
+          "cost_lower": "18809193/336599",
+          "cost_upper": "18809193/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 85,
+          "upper_witness_request_hash": "e9154838164c784a5ea65f97897eb038d30d838096657558a582d0d6696dae10",
+          "moves": 6,
+          "depth": 18
+        },
+        "A3": {
+          "job": 88,
+          "request_hash": "b43c724bd583928cc9b14db2a36e969aba1198976499728feb9dae11f751941e",
+          "domain_ref": "DOMAIN030",
+          "cost_lower": "7616127/336599",
+          "cost_upper": "7616127/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 88,
+          "upper_witness_request_hash": "b43c724bd583928cc9b14db2a36e969aba1198976499728feb9dae11f751941e",
+          "moves": 6,
+          "depth": 6
+        }
+      }
+    },
+    {
+      "circuit": "GRID27/6/C/HIGH/0",
+      "short": "C6-HIGH",
+      "topology": "TR",
+      "horizon": 36,
+      "weight": "1865511/673198",
+      "A1_A2_singleton": true,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "11193066/336599",
+        "11193066/336599"
+      ],
+      "A2_A3_relative_gain": [
+        "3731022/6269731",
+        "3731022/6269731"
+      ],
+      "heuristic_tie": true,
+      "endpoints": {
+        "A1": {
+          "job": 91,
+          "request_hash": "4c07ca8bd2683e9c805a6e5e5f698f4bded659d4544eef37fbf9f162719ec597",
+          "domain_ref": "DOMAIN031",
+          "cost_lower": "18809193/336599",
+          "cost_upper": "18809193/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 91,
+          "upper_witness_request_hash": "4c07ca8bd2683e9c805a6e5e5f698f4bded659d4544eef37fbf9f162719ec597",
+          "moves": 6,
+          "depth": 18
+        },
+        "A2": {
+          "job": 94,
+          "request_hash": "9a121fe19abcd257c596d57e3bed0f04d1687bd0b6eb8aeafe2b8902c0cfe3ed",
+          "domain_ref": "DOMAIN032",
+          "cost_lower": "18809193/336599",
+          "cost_upper": "18809193/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 94,
+          "upper_witness_request_hash": "9a121fe19abcd257c596d57e3bed0f04d1687bd0b6eb8aeafe2b8902c0cfe3ed",
+          "moves": 6,
+          "depth": 18
+        },
+        "A3": {
+          "job": 97,
+          "request_hash": "fefd01cb9b1d2ce4ea72b1a76ab06ffb4e3b1f962db5f0b77e942d72450adce3",
+          "domain_ref": "DOMAIN033",
+          "cost_lower": "7616127/336599",
+          "cost_upper": "7616127/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 97,
+          "upper_witness_request_hash": "fefd01cb9b1d2ce4ea72b1a76ab06ffb4e3b1f962db5f0b77e942d72450adce3",
+          "moves": 6,
+          "depth": 6
+        }
+      }
+    },
+    {
+      "circuit": "GRID27/6/C/HIGH/0",
+      "short": "C6-HIGH",
+      "topology": "CT",
+      "horizon": 36,
+      "weight": "1865511/673198",
+      "A1_A2_singleton": true,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "11193066/336599",
+        "11193066/336599"
+      ],
+      "A2_A3_relative_gain": [
+        "3731022/6269731",
+        "3731022/6269731"
+      ],
+      "heuristic_tie": true,
+      "endpoints": {
+        "A1": {
+          "job": 100,
+          "request_hash": "91e552bf3b8c4360295579d0082caa21462574768569fa901209caed1e9e43d9",
+          "domain_ref": "DOMAIN034",
+          "cost_lower": "18809193/336599",
+          "cost_upper": "18809193/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 100,
+          "upper_witness_request_hash": "91e552bf3b8c4360295579d0082caa21462574768569fa901209caed1e9e43d9",
+          "moves": 6,
+          "depth": 18
+        },
+        "A2": {
+          "job": 103,
+          "request_hash": "e02b5c6060c401f7a16a7f635553688a30ef14ac312f56aef3c6c7ec7f194521",
+          "domain_ref": "DOMAIN035",
+          "cost_lower": "18809193/336599",
+          "cost_upper": "18809193/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 103,
+          "upper_witness_request_hash": "e02b5c6060c401f7a16a7f635553688a30ef14ac312f56aef3c6c7ec7f194521",
+          "moves": 6,
+          "depth": 18
+        },
+        "A3": {
+          "job": 106,
+          "request_hash": "49b7d5cd0f1d0969a4c0f34cfae01ecc58463b71c7b39455fd9ba19cd8afc101",
+          "domain_ref": "DOMAIN036",
+          "cost_lower": "7616127/336599",
+          "cost_upper": "7616127/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 106,
+          "upper_witness_request_hash": "49b7d5cd0f1d0969a4c0f34cfae01ecc58463b71c7b39455fd9ba19cd8afc101",
+          "moves": 6,
+          "depth": 6
+        }
+      }
+    },
+    {
+      "circuit": "GRID27/6/C/MID/0",
+      "short": "C6-MID",
+      "topology": "HC",
+      "horizon": 36,
+      "weight": "1865511/673198",
+      "A1_A2_singleton": true,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "11193066/336599",
+        "11193066/336599"
+      ],
+      "A2_A3_relative_gain": [
+        "5596533/10673951",
+        "5596533/10673951"
+      ],
+      "heuristic_tie": true,
+      "endpoints": {
+        "A1": {
+          "job": 109,
+          "request_hash": "35176e0529502726f8a7e7ab1f4681377f9debfafc45342d78d577446f974adc",
+          "domain_ref": "DOMAIN037",
+          "cost_lower": "21347902/336599",
+          "cost_upper": "21347902/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 109,
+          "upper_witness_request_hash": "35176e0529502726f8a7e7ab1f4681377f9debfafc45342d78d577446f974adc",
+          "moves": 8,
+          "depth": 20
+        },
+        "A2": {
+          "job": 112,
+          "request_hash": "babe9cbf002826ce4c198acc860a3aba6a8a92f6369342cb03e865f125c40e97",
+          "domain_ref": "DOMAIN038",
+          "cost_lower": "21347902/336599",
+          "cost_upper": "21347902/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 112,
+          "upper_witness_request_hash": "babe9cbf002826ce4c198acc860a3aba6a8a92f6369342cb03e865f125c40e97",
+          "moves": 8,
+          "depth": 20
+        },
+        "A3": {
+          "job": 115,
+          "request_hash": "b64a58eb885eccce9b12bb5a0d4a6e62df72da3dee5b1d1304f0797222cdcf27",
+          "domain_ref": "DOMAIN039",
+          "cost_lower": "10154836/336599",
+          "cost_upper": "10154836/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 115,
+          "upper_witness_request_hash": "b64a58eb885eccce9b12bb5a0d4a6e62df72da3dee5b1d1304f0797222cdcf27",
+          "moves": 8,
+          "depth": 8
+        }
+      }
+    },
+    {
+      "circuit": "GRID27/6/C/MID/0",
+      "short": "C6-MID",
+      "topology": "RI",
+      "horizon": 36,
+      "weight": "1865511/673198",
+      "A1_A2_singleton": true,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "11193066/336599",
+        "11193066/336599"
+      ],
+      "A2_A3_relative_gain": [
+        "5596533/10673951",
+        "5596533/10673951"
+      ],
+      "heuristic_tie": true,
+      "endpoints": {
+        "A1": {
+          "job": 118,
+          "request_hash": "be4e49b70edcee8102604cf1402f6cd5a09b78a00f3e2c5ac9c3d259b5da5de7",
+          "domain_ref": "DOMAIN040",
+          "cost_lower": "21347902/336599",
+          "cost_upper": "21347902/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 118,
+          "upper_witness_request_hash": "be4e49b70edcee8102604cf1402f6cd5a09b78a00f3e2c5ac9c3d259b5da5de7",
+          "moves": 8,
+          "depth": 20
+        },
+        "A2": {
+          "job": 121,
+          "request_hash": "0b3bcb93b2bcd98585b5500a612979001b95ad42105ca3cdb2fb46add81b79db",
+          "domain_ref": "DOMAIN041",
+          "cost_lower": "21347902/336599",
+          "cost_upper": "21347902/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 121,
+          "upper_witness_request_hash": "0b3bcb93b2bcd98585b5500a612979001b95ad42105ca3cdb2fb46add81b79db",
+          "moves": 8,
+          "depth": 20
+        },
+        "A3": {
+          "job": 124,
+          "request_hash": "511920cd943bc68a3d6f584d118cf707fa00544fe15db78e513f51ec10b94081",
+          "domain_ref": "DOMAIN042",
+          "cost_lower": "10154836/336599",
+          "cost_upper": "10154836/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 124,
+          "upper_witness_request_hash": "511920cd943bc68a3d6f584d118cf707fa00544fe15db78e513f51ec10b94081",
+          "moves": 8,
+          "depth": 8
+        }
+      }
+    },
+    {
+      "circuit": "GRID27/6/C/MID/0",
+      "short": "C6-MID",
+      "topology": "TR",
+      "horizon": 36,
+      "weight": "1865511/673198",
+      "A1_A2_singleton": true,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "11193066/336599",
+        "11193066/336599"
+      ],
+      "A2_A3_relative_gain": [
+        "5596533/10673951",
+        "5596533/10673951"
+      ],
+      "heuristic_tie": true,
+      "endpoints": {
+        "A1": {
+          "job": 127,
+          "request_hash": "c7a52630a888f161d27169b946d9961ddd95be6263751951f51792a37c7a67ba",
+          "domain_ref": "DOMAIN043",
+          "cost_lower": "21347902/336599",
+          "cost_upper": "21347902/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 127,
+          "upper_witness_request_hash": "c7a52630a888f161d27169b946d9961ddd95be6263751951f51792a37c7a67ba",
+          "moves": 8,
+          "depth": 20
+        },
+        "A2": {
+          "job": 130,
+          "request_hash": "49e966f8d50534d59705c2b6970ed190eb8476811f97bfc591959ecbe40acc08",
+          "domain_ref": "DOMAIN044",
+          "cost_lower": "21347902/336599",
+          "cost_upper": "21347902/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 130,
+          "upper_witness_request_hash": "49e966f8d50534d59705c2b6970ed190eb8476811f97bfc591959ecbe40acc08",
+          "moves": 8,
+          "depth": 20
+        },
+        "A3": {
+          "job": 133,
+          "request_hash": "7a988c575aa7e0440a893fae0e9afd06a62608fa78d59744c16b22fd1e064d44",
+          "domain_ref": "DOMAIN045",
+          "cost_lower": "10154836/336599",
+          "cost_upper": "10154836/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 133,
+          "upper_witness_request_hash": "7a988c575aa7e0440a893fae0e9afd06a62608fa78d59744c16b22fd1e064d44",
+          "moves": 8,
+          "depth": 8
+        }
+      }
+    },
+    {
+      "circuit": "GRID27/6/C/MID/0",
+      "short": "C6-MID",
+      "topology": "CT",
+      "horizon": 36,
+      "weight": "1865511/673198",
+      "A1_A2_singleton": true,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "11193066/336599",
+        "11193066/336599"
+      ],
+      "A2_A3_relative_gain": [
+        "5596533/10673951",
+        "5596533/10673951"
+      ],
+      "heuristic_tie": true,
+      "endpoints": {
+        "A1": {
+          "job": 136,
+          "request_hash": "bf60e1b26c0dbd8cb9535da20708b9c62016dc6f96d35408becf52ca9f6f2de1",
+          "domain_ref": "DOMAIN046",
+          "cost_lower": "21347902/336599",
+          "cost_upper": "21347902/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 136,
+          "upper_witness_request_hash": "bf60e1b26c0dbd8cb9535da20708b9c62016dc6f96d35408becf52ca9f6f2de1",
+          "moves": 8,
+          "depth": 20
+        },
+        "A2": {
+          "job": 139,
+          "request_hash": "d7266d6621779fb2a3d470cb9a609bdcb0bcc09b771a19b6fd2d85cbfabc72de",
+          "domain_ref": "DOMAIN047",
+          "cost_lower": "21347902/336599",
+          "cost_upper": "21347902/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 139,
+          "upper_witness_request_hash": "d7266d6621779fb2a3d470cb9a609bdcb0bcc09b771a19b6fd2d85cbfabc72de",
+          "moves": 8,
+          "depth": 20
+        },
+        "A3": {
+          "job": 142,
+          "request_hash": "bf443436a72e05826ef33006e9c9b6a09410e7a8dc649c148ee6509081b914a9",
+          "domain_ref": "DOMAIN048",
+          "cost_lower": "10154836/336599",
+          "cost_upper": "10154836/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 142,
+          "upper_witness_request_hash": "bf443436a72e05826ef33006e9c9b6a09410e7a8dc649c148ee6509081b914a9",
+          "moves": 8,
+          "depth": 8
+        }
+      }
+    },
+    {
+      "circuit": "SOURCE10/graphstate_3",
+      "short": "Graph3",
+      "topology": "HC",
+      "horizon": 42,
+      "weight": "583657/421243",
+      "A1_A2_singleton": true,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "3435943/421243",
+        "3435943/421243"
+      ],
+      "A2_A3_relative_gain": [
+        "3435943/22498627",
+        "3435943/22498627"
+      ],
+      "heuristic_tie": false,
+      "endpoints": {
+        "A1": {
+          "job": 145,
+          "request_hash": "a43c87660103d923b90395c9a038f7526ccf700b07f974655fd82697f91840e6",
+          "domain_ref": "DOMAIN121",
+          "cost_lower": "22498627/421243",
+          "cost_upper": "22498627/421243",
+          "proved_optimum": true,
+          "upper_witness_job": 145,
+          "upper_witness_request_hash": "a43c87660103d923b90395c9a038f7526ccf700b07f974655fd82697f91840e6",
+          "moves": 16,
+          "depth": 27
+        },
+        "A2": {
+          "job": 148,
+          "request_hash": "f19867419834176d2bb3e2e9f23acf8af9a43548016e5cc6816a51f2177e2d54",
+          "domain_ref": "DOMAIN122",
+          "cost_lower": "22498627/421243",
+          "cost_upper": "22498627/421243",
+          "proved_optimum": true,
+          "upper_witness_job": 148,
+          "upper_witness_request_hash": "f19867419834176d2bb3e2e9f23acf8af9a43548016e5cc6816a51f2177e2d54",
+          "moves": 16,
+          "depth": 27
+        },
+        "A3": {
+          "job": 151,
+          "request_hash": "1a1d5fef098b9b19fc2cff3f2b08bdd11f36e6923d5104c318f10b9ac4601b57",
+          "domain_ref": "DOMAIN123",
+          "cost_lower": "19062684/421243",
+          "cost_upper": "19062684/421243",
+          "proved_optimum": true,
+          "upper_witness_job": 151,
+          "upper_witness_request_hash": "1a1d5fef098b9b19fc2cff3f2b08bdd11f36e6923d5104c318f10b9ac4601b57",
+          "moves": 12,
+          "depth": 24
+        }
+      }
+    },
+    {
+      "circuit": "SOURCE10/graphstate_3",
+      "short": "Graph3",
+      "topology": "RI",
+      "horizon": 12,
+      "weight": "583657/421243",
+      "A1_A2_singleton": false,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "1167314/421243",
+        "1167314/421243"
+      ],
+      "A2_A3_relative_gain": [
+        "583657/3177114",
+        "583657/3177114"
+      ],
+      "heuristic_tie": false,
+      "endpoints": {
+        "A1": {
+          "job": 154,
+          "request_hash": "7d82e0db42f1dec3a01ce6d6ac37ae80ed7c4d5c05ba346ae7064bcb67907dd5",
+          "domain_ref": "DOMAIN124",
+          "cost_lower": "6354228/421243",
+          "cost_upper": "6354228/421243",
+          "proved_optimum": true,
+          "upper_witness_job": 154,
+          "upper_witness_request_hash": "7d82e0db42f1dec3a01ce6d6ac37ae80ed7c4d5c05ba346ae7064bcb67907dd5",
+          "moves": 4,
+          "depth": 8
+        },
+        "A2": {
+          "job": 157,
+          "request_hash": "d150de60eb5056841bde51a52b02db02f95fc11e5e4dfad28511367f7a3e917e",
+          "domain_ref": "DOMAIN125",
+          "cost_lower": "6354228/421243",
+          "cost_upper": "6354228/421243",
+          "proved_optimum": true,
+          "upper_witness_job": 157,
+          "upper_witness_request_hash": "d150de60eb5056841bde51a52b02db02f95fc11e5e4dfad28511367f7a3e917e",
+          "moves": 4,
+          "depth": 8
+        },
+        "A3": {
+          "job": 160,
+          "request_hash": "adbabc26017dfabd86a161e3e6a78ce9b994555111332ff76c3ba1c7951f9c3e",
+          "domain_ref": "DOMAIN126",
+          "cost_lower": "5186914/421243",
+          "cost_upper": "5186914/421243",
+          "proved_optimum": true,
+          "upper_witness_job": 160,
+          "upper_witness_request_hash": "adbabc26017dfabd86a161e3e6a78ce9b994555111332ff76c3ba1c7951f9c3e",
+          "moves": 4,
+          "depth": 6
+        }
+      }
+    },
+    {
+      "circuit": "SOURCE10/graphstate_3",
+      "short": "Graph3",
+      "topology": "TR",
+      "horizon": 12,
+      "weight": "583657/421243",
+      "A1_A2_singleton": false,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "1167314/421243",
+        "1167314/421243"
+      ],
+      "A2_A3_relative_gain": [
+        "583657/3177114",
+        "583657/3177114"
+      ],
+      "heuristic_tie": false,
+      "endpoints": {
+        "A1": {
+          "job": 163,
+          "request_hash": "03b20b40fffe918b4d1ac12fc92971d8906b3e4d63725b9136e9fb4a0c881283",
+          "domain_ref": "DOMAIN127",
+          "cost_lower": "6354228/421243",
+          "cost_upper": "6354228/421243",
+          "proved_optimum": true,
+          "upper_witness_job": 163,
+          "upper_witness_request_hash": "03b20b40fffe918b4d1ac12fc92971d8906b3e4d63725b9136e9fb4a0c881283",
+          "moves": 4,
+          "depth": 8
+        },
+        "A2": {
+          "job": 166,
+          "request_hash": "187be27cf16f4fcb1251c8d7681e4a689c44444353e5f8400424c7b5d4e78eda",
+          "domain_ref": "DOMAIN128",
+          "cost_lower": "6354228/421243",
+          "cost_upper": "6354228/421243",
+          "proved_optimum": true,
+          "upper_witness_job": 166,
+          "upper_witness_request_hash": "187be27cf16f4fcb1251c8d7681e4a689c44444353e5f8400424c7b5d4e78eda",
+          "moves": 4,
+          "depth": 8
+        },
+        "A3": {
+          "job": 169,
+          "request_hash": "7acb538bfb26758d876f843d97da52e83c0dfd47c709cb3be281bed9affc72e2",
+          "domain_ref": "DOMAIN129",
+          "cost_lower": "5186914/421243",
+          "cost_upper": "5186914/421243",
+          "proved_optimum": true,
+          "upper_witness_job": 169,
+          "upper_witness_request_hash": "7acb538bfb26758d876f843d97da52e83c0dfd47c709cb3be281bed9affc72e2",
+          "moves": 4,
+          "depth": 6
+        }
+      }
+    },
+    {
+      "circuit": "SOURCE10/graphstate_3",
+      "short": "Graph3",
+      "topology": "CT",
+      "horizon": 42,
+      "weight": "583657/421243",
+      "A1_A2_singleton": true,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "3435943/421243",
+        "3435943/421243"
+      ],
+      "A2_A3_relative_gain": [
+        "3435943/22498627",
+        "3435943/22498627"
+      ],
+      "heuristic_tie": false,
+      "endpoints": {
+        "A1": {
+          "job": 172,
+          "request_hash": "d12e7b89b63f6a74f01649e5eeca5b9fe7efc9a401f43e489596d14d9468e295",
+          "domain_ref": "DOMAIN130",
+          "cost_lower": "22498627/421243",
+          "cost_upper": "22498627/421243",
+          "proved_optimum": true,
+          "upper_witness_job": 172,
+          "upper_witness_request_hash": "d12e7b89b63f6a74f01649e5eeca5b9fe7efc9a401f43e489596d14d9468e295",
+          "moves": 16,
+          "depth": 27
+        },
+        "A2": {
+          "job": 175,
+          "request_hash": "75bb2ade7daf6c208be0d8c64e878a53289dff84599cc47e998a7ca1b4463ad3",
+          "domain_ref": "DOMAIN131",
+          "cost_lower": "22498627/421243",
+          "cost_upper": "22498627/421243",
+          "proved_optimum": true,
+          "upper_witness_job": 175,
+          "upper_witness_request_hash": "75bb2ade7daf6c208be0d8c64e878a53289dff84599cc47e998a7ca1b4463ad3",
+          "moves": 16,
+          "depth": 27
+        },
+        "A3": {
+          "job": 178,
+          "request_hash": "5f354243c55db8cc5e2d2a5580b9d874b849f29e051b088376814d93fb25cdda",
+          "domain_ref": "DOMAIN132",
+          "cost_lower": "19062684/421243",
+          "cost_upper": "19062684/421243",
+          "proved_optimum": true,
+          "upper_witness_job": 178,
+          "upper_witness_request_hash": "5f354243c55db8cc5e2d2a5580b9d874b849f29e051b088376814d93fb25cdda",
+          "moves": 12,
+          "depth": 24
+        }
+      }
+    },
+    {
+      "circuit": "GRID27/8/C/HIGH/0",
+      "short": "C8-HIGH",
+      "topology": "HC",
+      "horizon": 48,
+      "weight": "2956465/800164",
+      "A1_A2_singleton": true,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "26608185/400082",
+        "26608185/400082"
+      ],
+      "A2_A3_relative_gain": [
+        "26608185/38678236",
+        "26608185/38678236"
+      ],
+      "heuristic_tie": true,
+      "endpoints": {
+        "A1": {
+          "job": 181,
+          "request_hash": "602efa4efc9d52e666cb4bb658a65bd611e1030d8b21caa33e1103999ff11edd",
+          "domain_ref": "DOMAIN049",
+          "cost_lower": "19339118/200041",
+          "cost_upper": "19339118/200041",
+          "proved_optimum": true,
+          "upper_witness_job": 181,
+          "upper_witness_request_hash": "602efa4efc9d52e666cb4bb658a65bd611e1030d8b21caa33e1103999ff11edd",
+          "moves": 8,
+          "depth": 24
+        },
+        "A2": {
+          "job": 184,
+          "request_hash": "21aa7c3e2f03778593a659261d8fabb02c82e82f47334f47d453d9d5bcb70761",
+          "domain_ref": "DOMAIN050",
+          "cost_lower": "19339118/200041",
+          "cost_upper": "19339118/200041",
+          "proved_optimum": true,
+          "upper_witness_job": 184,
+          "upper_witness_request_hash": "21aa7c3e2f03778593a659261d8fabb02c82e82f47334f47d453d9d5bcb70761",
+          "moves": 8,
+          "depth": 24
+        },
+        "A3": {
+          "job": 187,
+          "request_hash": "4533fbe36faf7d152796cf9535f179ee8d84f010a780735362a1b62f25a46a42",
+          "domain_ref": "DOMAIN051",
+          "cost_lower": "12070051/400082",
+          "cost_upper": "12070051/400082",
+          "proved_optimum": true,
+          "upper_witness_job": 187,
+          "upper_witness_request_hash": "4533fbe36faf7d152796cf9535f179ee8d84f010a780735362a1b62f25a46a42",
+          "moves": 8,
+          "depth": 6
+        }
+      }
+    },
+    {
+      "circuit": "GRID27/8/C/HIGH/0",
+      "short": "C8-HIGH",
+      "topology": "RI",
+      "horizon": 48,
+      "weight": "2956465/800164",
+      "A1_A2_singleton": true,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "8869395/200041",
+        "8869395/200041"
+      ],
+      "A2_A3_relative_gain": [
+        "8869395/19339118",
+        "8869395/19339118"
+      ],
+      "heuristic_tie": true,
+      "endpoints": {
+        "A1": {
+          "job": 190,
+          "request_hash": "30160c6ed807c16ed44857f390e8d9bcd06595d6a11db341eb0f60096eb93b4c",
+          "domain_ref": "DOMAIN052",
+          "cost_lower": "19339118/200041",
+          "cost_upper": "19339118/200041",
+          "proved_optimum": true,
+          "upper_witness_job": 190,
+          "upper_witness_request_hash": "30160c6ed807c16ed44857f390e8d9bcd06595d6a11db341eb0f60096eb93b4c",
+          "moves": 8,
+          "depth": 24
+        },
+        "A2": {
+          "job": 193,
+          "request_hash": "d6fc9b8ab6ae4d4dd9658323cda0f3f81f73d7a9e476c854acbf2d624493dbe3",
+          "domain_ref": "DOMAIN053",
+          "cost_lower": "19339118/200041",
+          "cost_upper": "19339118/200041",
+          "proved_optimum": true,
+          "upper_witness_job": 193,
+          "upper_witness_request_hash": "d6fc9b8ab6ae4d4dd9658323cda0f3f81f73d7a9e476c854acbf2d624493dbe3",
+          "moves": 8,
+          "depth": 24
+        },
+        "A3": {
+          "job": 196,
+          "request_hash": "5be8b7a04873a2520cb8983edfa9d81787c1a62109e08c9fa3ac81e472f9b0b4",
+          "domain_ref": "DOMAIN054",
+          "cost_lower": "10469723/200041",
+          "cost_upper": "10469723/200041",
+          "proved_optimum": true,
+          "upper_witness_job": 196,
+          "upper_witness_request_hash": "5be8b7a04873a2520cb8983edfa9d81787c1a62109e08c9fa3ac81e472f9b0b4",
+          "moves": 8,
+          "depth": 12
+        }
+      }
+    },
+    {
+      "circuit": "GRID27/8/C/HIGH/0",
+      "short": "C8-HIGH",
+      "topology": "TR",
+      "horizon": 48,
+      "weight": "2956465/800164",
+      "A1_A2_singleton": false,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "26608185/400082",
+        "26608185/400082"
+      ],
+      "A2_A3_relative_gain": [
+        "26608185/38678236",
+        "26608185/38678236"
+      ],
+      "heuristic_tie": true,
+      "endpoints": {
+        "A1": {
+          "job": 199,
+          "request_hash": "fa44fb3703cc8dec4f0eaf0b96da89609802f1e9e868b1ecded05e4849bb668f",
+          "domain_ref": "DOMAIN055",
+          "cost_lower": "19339118/200041",
+          "cost_upper": "19339118/200041",
+          "proved_optimum": true,
+          "upper_witness_job": 199,
+          "upper_witness_request_hash": "fa44fb3703cc8dec4f0eaf0b96da89609802f1e9e868b1ecded05e4849bb668f",
+          "moves": 8,
+          "depth": 24
+        },
+        "A2": {
+          "job": 202,
+          "request_hash": "40f4be62a3fd9f19acf415ea556cf1ca59e0ac6163bad10e68203bbaccadfd21",
+          "domain_ref": "DOMAIN056",
+          "cost_lower": "19339118/200041",
+          "cost_upper": "19339118/200041",
+          "proved_optimum": true,
+          "upper_witness_job": 202,
+          "upper_witness_request_hash": "40f4be62a3fd9f19acf415ea556cf1ca59e0ac6163bad10e68203bbaccadfd21",
+          "moves": 8,
+          "depth": 24
+        },
+        "A3": {
+          "job": 205,
+          "request_hash": "f557a1838ad94498ba300a86b5de3d0002b8c6e13c202b7cfc5e986dd4821f29",
+          "domain_ref": "DOMAIN057",
+          "cost_lower": "12070051/400082",
+          "cost_upper": "12070051/400082",
+          "proved_optimum": true,
+          "upper_witness_job": 205,
+          "upper_witness_request_hash": "f557a1838ad94498ba300a86b5de3d0002b8c6e13c202b7cfc5e986dd4821f29",
+          "moves": 8,
+          "depth": 6
+        }
+      }
+    },
+    {
+      "circuit": "GRID27/8/C/HIGH/0",
+      "short": "C8-HIGH",
+      "topology": "CT",
+      "horizon": 48,
+      "weight": "2956465/800164",
+      "A1_A2_singleton": true,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "26608185/400082",
+        "26608185/400082"
+      ],
+      "A2_A3_relative_gain": [
+        "26608185/38678236",
+        "26608185/38678236"
+      ],
+      "heuristic_tie": true,
+      "endpoints": {
+        "A1": {
+          "job": 208,
+          "request_hash": "d51c0a7fd8d51df70faf5aea7b922cabbb121e5af1824695731a2eb57f5d6cd0",
+          "domain_ref": "DOMAIN058",
+          "cost_lower": "19339118/200041",
+          "cost_upper": "19339118/200041",
+          "proved_optimum": true,
+          "upper_witness_job": 208,
+          "upper_witness_request_hash": "d51c0a7fd8d51df70faf5aea7b922cabbb121e5af1824695731a2eb57f5d6cd0",
+          "moves": 8,
+          "depth": 24
+        },
+        "A2": {
+          "job": 211,
+          "request_hash": "8f4cea63104d79c6fde8f372cb308b89369d4ae1dff8e75e9c52c82bbb25a15c",
+          "domain_ref": "DOMAIN059",
+          "cost_lower": "19339118/200041",
+          "cost_upper": "19339118/200041",
+          "proved_optimum": true,
+          "upper_witness_job": 211,
+          "upper_witness_request_hash": "8f4cea63104d79c6fde8f372cb308b89369d4ae1dff8e75e9c52c82bbb25a15c",
+          "moves": 8,
+          "depth": 24
+        },
+        "A3": {
+          "job": 214,
+          "request_hash": "d07aed570ba9e3d7814178abab1a5bf29c5a5d837cbde6f723e794a86d072f8e",
+          "domain_ref": "DOMAIN060",
+          "cost_lower": "12070051/400082",
+          "cost_upper": "12070051/400082",
+          "proved_optimum": true,
+          "upper_witness_job": 214,
+          "upper_witness_request_hash": "d07aed570ba9e3d7814178abab1a5bf29c5a5d837cbde6f723e794a86d072f8e",
+          "moves": 8,
+          "depth": 6
+        }
+      }
+    },
+    {
+      "circuit": "GRID27/8/C/MID/0",
+      "short": "C8-MID",
+      "topology": "HC",
+      "horizon": 48,
+      "weight": "2956465/800164",
+      "A1_A2_singleton": true,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "38434045/800164",
+        "38434045/800164"
+      ],
+      "A2_A3_relative_gain": [
+        "38434045/77356472",
+        "38434045/77356472"
+      ],
+      "heuristic_tie": false,
+      "endpoints": {
+        "A1": {
+          "job": 217,
+          "request_hash": "439d4c472d6200d091e3bfe2b9efab508eba1b1e2da5abfa1c48d31e981b37e1",
+          "domain_ref": "DOMAIN061",
+          "cost_lower": "19339118/200041",
+          "cost_upper": "19339118/200041",
+          "proved_optimum": true,
+          "upper_witness_job": 217,
+          "upper_witness_request_hash": "439d4c472d6200d091e3bfe2b9efab508eba1b1e2da5abfa1c48d31e981b37e1",
+          "moves": 8,
+          "depth": 24
+        },
+        "A2": {
+          "job": 220,
+          "request_hash": "6234f44cd11097f6be03b0b0964b97cdd3c1761ba1769b770da8b5b88d365ab9",
+          "domain_ref": "DOMAIN062",
+          "cost_lower": "19339118/200041",
+          "cost_upper": "19339118/200041",
+          "proved_optimum": true,
+          "upper_witness_job": 220,
+          "upper_witness_request_hash": "6234f44cd11097f6be03b0b0964b97cdd3c1761ba1769b770da8b5b88d365ab9",
+          "moves": 8,
+          "depth": 24
+        },
+        "A3": {
+          "job": 223,
+          "request_hash": "0419827fca197e52eb2b4c2e2738cd2bb57433ad6d2c0164c67a053e319135d5",
+          "domain_ref": "DOMAIN063",
+          "cost_lower": "38922427/800164",
+          "cost_upper": "38922427/800164",
+          "proved_optimum": true,
+          "upper_witness_job": 223,
+          "upper_witness_request_hash": "0419827fca197e52eb2b4c2e2738cd2bb57433ad6d2c0164c67a053e319135d5",
+          "moves": 8,
+          "depth": 11
+        }
+      }
+    },
+    {
+      "circuit": "GRID27/8/C/MID/0",
+      "short": "C8-MID",
+      "topology": "RI",
+      "horizon": 48,
+      "weight": "2956465/800164",
+      "A1_A2_singleton": false,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "8469313/200041",
+        "8469313/200041"
+      ],
+      "A2_A3_relative_gain": [
+        "16938626/34921607",
+        "16938626/34921607"
+      ],
+      "heuristic_tie": false,
+      "endpoints": {
+        "A1": {
+          "job": 226,
+          "request_hash": "e3a762929bb68b7e4cb4dd71eadb094c8b3e4a9d4744f1bd7585ebb876def3ed",
+          "domain_ref": "DOMAIN064",
+          "cost_lower": "34921607/400082",
+          "cost_upper": "34921607/400082",
+          "proved_optimum": true,
+          "upper_witness_job": 226,
+          "upper_witness_request_hash": "e3a762929bb68b7e4cb4dd71eadb094c8b3e4a9d4744f1bd7585ebb876def3ed",
+          "moves": 6,
+          "depth": 22
+        },
+        "A2": {
+          "job": 229,
+          "request_hash": "ac24ea72ce64fe6313dced14b582c9d4807526a193d5a61dce56356c55e46775",
+          "domain_ref": "DOMAIN065",
+          "cost_lower": "34921607/400082",
+          "cost_upper": "34921607/400082",
+          "proved_optimum": true,
+          "upper_witness_job": 229,
+          "upper_witness_request_hash": "ac24ea72ce64fe6313dced14b582c9d4807526a193d5a61dce56356c55e46775",
+          "moves": 6,
+          "depth": 22
+        },
+        "A3": {
+          "job": 232,
+          "request_hash": "ba1ec81aa34c915f8d00b5c45388b7fdc51a112d5ca4e4683bfc3f6f40ca3126",
+          "domain_ref": "DOMAIN066",
+          "cost_lower": "17982981/400082",
+          "cost_upper": "17982981/400082",
+          "proved_optimum": true,
+          "upper_witness_job": 232,
+          "upper_witness_request_hash": "ba1ec81aa34c915f8d00b5c45388b7fdc51a112d5ca4e4683bfc3f6f40ca3126",
+          "moves": 8,
+          "depth": 10
+        }
+      }
+    },
+    {
+      "circuit": "GRID27/8/C/MID/0",
+      "short": "C8-MID",
+      "topology": "TR",
+      "horizon": 48,
+      "weight": "2956465/800164",
+      "A1_A2_singleton": true,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "38434045/800164",
+        "38434045/800164"
+      ],
+      "A2_A3_relative_gain": [
+        "38434045/77356472",
+        "38434045/77356472"
+      ],
+      "heuristic_tie": false,
+      "endpoints": {
+        "A1": {
+          "job": 235,
+          "request_hash": "d6c67cc2c2632b6cb9d0073e51850e6d34e3bac67ae1be1bb3404209f10d2bc3",
+          "domain_ref": "DOMAIN067",
+          "cost_lower": "19339118/200041",
+          "cost_upper": "19339118/200041",
+          "proved_optimum": true,
+          "upper_witness_job": 235,
+          "upper_witness_request_hash": "d6c67cc2c2632b6cb9d0073e51850e6d34e3bac67ae1be1bb3404209f10d2bc3",
+          "moves": 8,
+          "depth": 24
+        },
+        "A2": {
+          "job": 238,
+          "request_hash": "a3781c1291f483cc0f5e33de93f764abd2b7c91881b452ad5b78223ba6ea1367",
+          "domain_ref": "DOMAIN068",
+          "cost_lower": "19339118/200041",
+          "cost_upper": "19339118/200041",
+          "proved_optimum": true,
+          "upper_witness_job": 238,
+          "upper_witness_request_hash": "a3781c1291f483cc0f5e33de93f764abd2b7c91881b452ad5b78223ba6ea1367",
+          "moves": 8,
+          "depth": 24
+        },
+        "A3": {
+          "job": 241,
+          "request_hash": "f5a2ed64b2de9c38122df5d0e19b70b5c2eb5858922cf9f273d3b40178088738",
+          "domain_ref": "DOMAIN069",
+          "cost_lower": "38922427/800164",
+          "cost_upper": "38922427/800164",
+          "proved_optimum": true,
+          "upper_witness_job": 241,
+          "upper_witness_request_hash": "f5a2ed64b2de9c38122df5d0e19b70b5c2eb5858922cf9f273d3b40178088738",
+          "moves": 8,
+          "depth": 11
+        }
+      }
+    },
+    {
+      "circuit": "GRID27/8/C/MID/0",
+      "short": "C8-MID",
+      "topology": "CT",
+      "horizon": 48,
+      "weight": "2956465/800164",
+      "A1_A2_singleton": true,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "38434045/800164",
+        "38434045/800164"
+      ],
+      "A2_A3_relative_gain": [
+        "38434045/77356472",
+        "38434045/77356472"
+      ],
+      "heuristic_tie": false,
+      "endpoints": {
+        "A1": {
+          "job": 244,
+          "request_hash": "08241459379d98bcbe7d64cc328992718909557191d1987ace2ba5a0298ee5e1",
+          "domain_ref": "DOMAIN070",
+          "cost_lower": "19339118/200041",
+          "cost_upper": "19339118/200041",
+          "proved_optimum": true,
+          "upper_witness_job": 244,
+          "upper_witness_request_hash": "08241459379d98bcbe7d64cc328992718909557191d1987ace2ba5a0298ee5e1",
+          "moves": 8,
+          "depth": 24
+        },
+        "A2": {
+          "job": 247,
+          "request_hash": "03012ec1f7be74af81b93d2f15bc26bf566a3bd4b78688d7c24a016e2eb9c317",
+          "domain_ref": "DOMAIN071",
+          "cost_lower": "19339118/200041",
+          "cost_upper": "19339118/200041",
+          "proved_optimum": true,
+          "upper_witness_job": 247,
+          "upper_witness_request_hash": "03012ec1f7be74af81b93d2f15bc26bf566a3bd4b78688d7c24a016e2eb9c317",
+          "moves": 8,
+          "depth": 24
+        },
+        "A3": {
+          "job": 250,
+          "request_hash": "68b41be600333e9c0a44c62411bea4103dff96be1f48e0257d7eea8f88a7ac27",
+          "domain_ref": "DOMAIN072",
+          "cost_lower": "38922427/800164",
+          "cost_upper": "38922427/800164",
+          "proved_optimum": true,
+          "upper_witness_job": 250,
+          "upper_witness_request_hash": "68b41be600333e9c0a44c62411bea4103dff96be1f48e0257d7eea8f88a7ac27",
+          "moves": 8,
+          "depth": 11
+        }
+      }
+    },
+    {
+      "circuit": "GRID27/6/B/MID/0",
+      "short": "B6-MID",
+      "topology": "HC",
+      "horizon": 51,
+      "weight": "1865511/673198",
+      "A1_A2_singleton": true,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "20520621/673198",
+        "20520621/673198"
+      ],
+      "A2_A3_relative_gain": [
+        "20520621/63524591",
+        "20520621/63524591"
+      ],
+      "heuristic_tie": false,
+      "endpoints": {
+        "A1": {
+          "job": 253,
+          "request_hash": "4d5b744f577e3c2bf0075903f79e3c84583b9b099335ec5bafd54a00f6fcd41c",
+          "domain_ref": "DOMAIN013",
+          "cost_lower": "63524591/673198",
+          "cost_upper": "63524591/673198",
+          "proved_optimum": true,
+          "upper_witness_job": 253,
+          "upper_witness_request_hash": "4d5b744f577e3c2bf0075903f79e3c84583b9b099335ec5bafd54a00f6fcd41c",
+          "moves": 14,
+          "depth": 29
+        },
+        "A2": {
+          "job": 256,
+          "request_hash": "fe6665b36ce4b204ab5615a78471ce456c928cb2d9b615f9e220d9244b4f755b",
+          "domain_ref": "DOMAIN014",
+          "cost_lower": "63524591/673198",
+          "cost_upper": "63524591/673198",
+          "proved_optimum": true,
+          "upper_witness_job": 256,
+          "upper_witness_request_hash": "fe6665b36ce4b204ab5615a78471ce456c928cb2d9b615f9e220d9244b4f755b",
+          "moves": 14,
+          "depth": 29
+        },
+        "A3": {
+          "job": 259,
+          "request_hash": "fe90b6478d6ec103984707d2cdad9785d8cf4433e9f3cd6839519b73c264ad93",
+          "domain_ref": "DOMAIN015",
+          "cost_lower": "21501985/336599",
+          "cost_upper": "21501985/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 259,
+          "upper_witness_request_hash": "fe90b6478d6ec103984707d2cdad9785d8cf4433e9f3cd6839519b73c264ad93",
+          "moves": 14,
+          "depth": 18
+        }
+      }
+    },
+    {
+      "circuit": "GRID27/6/B/MID/0",
+      "short": "B6-MID",
+      "topology": "RI",
+      "horizon": 36,
+      "weight": "1865511/673198",
+      "A1_A2_singleton": true,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "10519868/336599",
+        "10519868/336599"
+      ],
+      "A2_A3_relative_gain": [
+        "5259934/10673951",
+        "5259934/10673951"
+      ],
+      "heuristic_tie": false,
+      "endpoints": {
+        "A1": {
+          "job": 262,
+          "request_hash": "dd3e27dde8bc1bd4dca701f06e96136dcf42c0631550ca0c361f6150fb6c7a5b",
+          "domain_ref": "DOMAIN016",
+          "cost_lower": "21347902/336599",
+          "cost_upper": "21347902/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 262,
+          "upper_witness_request_hash": "dd3e27dde8bc1bd4dca701f06e96136dcf42c0631550ca0c361f6150fb6c7a5b",
+          "moves": 8,
+          "depth": 20
+        },
+        "A2": {
+          "job": 265,
+          "request_hash": "c3439c929b3d23290ec9d234fd485dedbfb663b2dd2843d226f8eee3900443ee",
+          "domain_ref": "DOMAIN017",
+          "cost_lower": "21347902/336599",
+          "cost_upper": "21347902/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 265,
+          "upper_witness_request_hash": "c3439c929b3d23290ec9d234fd485dedbfb663b2dd2843d226f8eee3900443ee",
+          "moves": 8,
+          "depth": 20
+        },
+        "A3": {
+          "job": 268,
+          "request_hash": "bb1844ce12649cc4905f51f7fe0f952d43609d9fbb2639f75e9f3e1d9adb176d",
+          "domain_ref": "DOMAIN018",
+          "cost_lower": "10828034/336599",
+          "cost_upper": "10828034/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 268,
+          "upper_witness_request_hash": "bb1844ce12649cc4905f51f7fe0f952d43609d9fbb2639f75e9f3e1d9adb176d",
+          "moves": 10,
+          "depth": 8
+        }
+      }
+    },
+    {
+      "circuit": "GRID27/6/B/MID/0",
+      "short": "B6-MID",
+      "topology": "TR",
+      "horizon": 36,
+      "weight": "1865511/673198",
+      "A1_A2_singleton": false,
+      "A1_A2_gain": [
+        "2538709/336599",
+        "2538709/336599"
+      ],
+      "A2_A3_gain": [
+        "19174225/673198",
+        "19174225/673198"
+      ],
+      "A2_A3_relative_gain": [
+        "19174225/42695804",
+        "19174225/42695804"
+      ],
+      "heuristic_tie": false,
+      "endpoints": {
+        "A1": {
+          "job": 271,
+          "request_hash": "1a4b094e95ddaf5646d3d16441609f6bb9e14316b74ddd545e5f48e1454d2f95",
+          "domain_ref": "DOMAIN019",
+          "cost_lower": "23886611/336599",
+          "cost_upper": "23886611/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 271,
+          "upper_witness_request_hash": "1a4b094e95ddaf5646d3d16441609f6bb9e14316b74ddd545e5f48e1454d2f95",
+          "moves": 10,
+          "depth": 22
+        },
+        "A2": {
+          "job": 274,
+          "request_hash": "d822a98edcbf44cf92d58a1ba63f77a9b4ad4d8e090f6d789f3f0c87f692457f",
+          "domain_ref": "DOMAIN020",
+          "cost_lower": "21347902/336599",
+          "cost_upper": "21347902/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 274,
+          "upper_witness_request_hash": "d822a98edcbf44cf92d58a1ba63f77a9b4ad4d8e090f6d789f3f0c87f692457f",
+          "moves": 8,
+          "depth": 20
+        },
+        "A3": {
+          "job": 277,
+          "request_hash": "eb42e9e9a50f7edd10c28893e5cb8d638d71d96743eca1396e1cb6973d6e981e",
+          "domain_ref": "DOMAIN021",
+          "cost_lower": "23521579/673198",
+          "cost_upper": "23521579/673198",
+          "proved_optimum": true,
+          "upper_witness_job": 277,
+          "upper_witness_request_hash": "eb42e9e9a50f7edd10c28893e5cb8d638d71d96743eca1396e1cb6973d6e981e",
+          "moves": 10,
+          "depth": 9
+        }
+      }
+    },
+    {
+      "circuit": "GRID27/6/B/MID/0",
+      "short": "B6-MID",
+      "topology": "CT",
+      "horizon": 36,
+      "weight": "1865511/673198",
+      "A1_A2_singleton": true,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "10519868/336599",
+        "10519868/336599"
+      ],
+      "A2_A3_relative_gain": [
+        "5259934/10673951",
+        "5259934/10673951"
+      ],
+      "heuristic_tie": false,
+      "endpoints": {
+        "A1": {
+          "job": 280,
+          "request_hash": "834e7be2680fb347c7d57d88a0fc3344835444a2f1249b874600f4f1d4d9f21c",
+          "domain_ref": "DOMAIN022",
+          "cost_lower": "21347902/336599",
+          "cost_upper": "21347902/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 280,
+          "upper_witness_request_hash": "834e7be2680fb347c7d57d88a0fc3344835444a2f1249b874600f4f1d4d9f21c",
+          "moves": 8,
+          "depth": 20
+        },
+        "A2": {
+          "job": 283,
+          "request_hash": "d3e9522612bd0ab3a88df7f86e447e1ca0970d1f7acaf39dd1c43bd92b4fc303",
+          "domain_ref": "DOMAIN023",
+          "cost_lower": "21347902/336599",
+          "cost_upper": "21347902/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 283,
+          "upper_witness_request_hash": "d3e9522612bd0ab3a88df7f86e447e1ca0970d1f7acaf39dd1c43bd92b4fc303",
+          "moves": 8,
+          "depth": 20
+        },
+        "A3": {
+          "job": 286,
+          "request_hash": "c789a9cae4c0ee044e64b977950bfefca2a31bed9d2bd5caa399d3db0309f558",
+          "domain_ref": "DOMAIN024",
+          "cost_lower": "10828034/336599",
+          "cost_upper": "10828034/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 286,
+          "upper_witness_request_hash": "c789a9cae4c0ee044e64b977950bfefca2a31bed9d2bd5caa399d3db0309f558",
+          "moves": 10,
+          "depth": 8
+        }
+      }
+    },
+    {
+      "circuit": "SOURCE10/ghz_6",
+      "short": "GHZ6",
+      "topology": "HC",
+      "horizon": 41,
+      "weight": "1865511/673198",
+      "A1_A2_singleton": true,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_relative_gain": [
+        "0",
+        "0"
+      ],
+      "heuristic_tie": false,
+      "endpoints": {
+        "A1": {
+          "job": 289,
+          "request_hash": "5355cce6cd29492aba9cc23d7da9df5c49d09a3761c3c6570bc7d96ddd2e7b2e",
+          "domain_ref": "DOMAIN109",
+          "cost_lower": "57408943/673198",
+          "cost_upper": "57408943/673198",
+          "proved_optimum": true,
+          "upper_witness_job": 289,
+          "upper_witness_request_hash": "5355cce6cd29492aba9cc23d7da9df5c49d09a3761c3c6570bc7d96ddd2e7b2e",
+          "moves": 16,
+          "depth": 25
+        },
+        "A2": {
+          "job": 292,
+          "request_hash": "656b3008f695242c829261e2ad3042839b756e2682be519b18ae65192e63cf41",
+          "domain_ref": "DOMAIN110",
+          "cost_lower": "57408943/673198",
+          "cost_upper": "57408943/673198",
+          "proved_optimum": true,
+          "upper_witness_job": 292,
+          "upper_witness_request_hash": "656b3008f695242c829261e2ad3042839b756e2682be519b18ae65192e63cf41",
+          "moves": 16,
+          "depth": 25
+        },
+        "A3": {
+          "job": 295,
+          "request_hash": "39fc33c3857dbcf762a3cb42b95db44660647623dcac5fb6b7d52d3fa3ca42c9",
+          "domain_ref": "DOMAIN111",
+          "cost_lower": "57408943/673198",
+          "cost_upper": "57408943/673198",
+          "proved_optimum": true,
+          "upper_witness_job": 295,
+          "upper_witness_request_hash": "39fc33c3857dbcf762a3cb42b95db44660647623dcac5fb6b7d52d3fa3ca42c9",
+          "moves": 16,
+          "depth": 25
+        }
+      }
+    },
+    {
+      "circuit": "SOURCE10/ghz_6",
+      "short": "GHZ6",
+      "topology": "RI",
+      "horizon": 56,
+      "weight": "1865511/673198",
+      "A1_A2_singleton": true,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_relative_gain": [
+        "0",
+        "0"
+      ],
+      "heuristic_tie": false,
+      "endpoints": {
+        "A1": {
+          "job": 298,
+          "request_hash": "99bad06f65829e0b7db6d1d0a6a305220ce6b6584c5bf857ae36a3aca705c6e3",
+          "domain_ref": "DOMAIN112",
+          "cost_lower": "39118865/336599",
+          "cost_upper": "39118865/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 298,
+          "upper_witness_request_hash": "99bad06f65829e0b7db6d1d0a6a305220ce6b6584c5bf857ae36a3aca705c6e3",
+          "moves": 22,
+          "depth": 34
+        },
+        "A2": {
+          "job": 301,
+          "request_hash": "fb1c552af4f6a2fed0d42789abf2ed0dd26cf2ba42a21241f706e3f593794381",
+          "domain_ref": "DOMAIN113",
+          "cost_lower": "39118865/336599",
+          "cost_upper": "39118865/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 301,
+          "upper_witness_request_hash": "fb1c552af4f6a2fed0d42789abf2ed0dd26cf2ba42a21241f706e3f593794381",
+          "moves": 22,
+          "depth": 34
+        },
+        "A3": {
+          "job": 304,
+          "request_hash": "f37fab0482ecad14c4d1ba162014aee3f8495df6a5b5df83bc0dcd1d14c372ee",
+          "domain_ref": "DOMAIN114",
+          "cost_lower": "39118865/336599",
+          "cost_upper": "39118865/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 304,
+          "upper_witness_request_hash": "f37fab0482ecad14c4d1ba162014aee3f8495df6a5b5df83bc0dcd1d14c372ee",
+          "moves": 22,
+          "depth": 34
+        }
+      }
+    },
+    {
+      "circuit": "SOURCE10/ghz_6",
+      "short": "GHZ6",
+      "topology": "TR",
+      "horizon": 56,
+      "weight": "1865511/673198",
+      "A1_A2_singleton": false,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_relative_gain": [
+        "0",
+        "0"
+      ],
+      "heuristic_tie": false,
+      "endpoints": {
+        "A1": {
+          "job": 307,
+          "request_hash": "acb3b9280a597685afd1081c12385b435b89e745e2d9b6ff00e8616bdefeabe1",
+          "domain_ref": "DOMAIN115",
+          "cost_lower": "39118865/336599",
+          "cost_upper": "39118865/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 307,
+          "upper_witness_request_hash": "acb3b9280a597685afd1081c12385b435b89e745e2d9b6ff00e8616bdefeabe1",
+          "moves": 22,
+          "depth": 34
+        },
+        "A2": {
+          "job": 310,
+          "request_hash": "a02a9cf6db92550acff794a5f12d71cba212079dd832c42fe3d0f9004bd6af70",
+          "domain_ref": "DOMAIN116",
+          "cost_lower": "39118865/336599",
+          "cost_upper": "39118865/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 310,
+          "upper_witness_request_hash": "a02a9cf6db92550acff794a5f12d71cba212079dd832c42fe3d0f9004bd6af70",
+          "moves": 22,
+          "depth": 34
+        },
+        "A3": {
+          "job": 313,
+          "request_hash": "84d8c8888bee56e46c700692684597b4e472da30136907f41dcd9bb284dd01af",
+          "domain_ref": "DOMAIN117",
+          "cost_lower": "39118865/336599",
+          "cost_upper": "39118865/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 313,
+          "upper_witness_request_hash": "84d8c8888bee56e46c700692684597b4e472da30136907f41dcd9bb284dd01af",
+          "moves": 22,
+          "depth": 34
+        }
+      }
+    },
+    {
+      "circuit": "SOURCE10/ghz_6",
+      "short": "GHZ6",
+      "topology": "CT",
+      "horizon": 56,
+      "weight": "1865511/673198",
+      "A1_A2_singleton": true,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_relative_gain": [
+        "0",
+        "0"
+      ],
+      "heuristic_tie": false,
+      "endpoints": {
+        "A1": {
+          "job": 316,
+          "request_hash": "81cc2be2d069924f30b2acbc1c349b1455f27d5d087887853cd467dd6f1fb1ce",
+          "domain_ref": "DOMAIN118",
+          "cost_lower": "39118865/336599",
+          "cost_upper": "39118865/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 316,
+          "upper_witness_request_hash": "81cc2be2d069924f30b2acbc1c349b1455f27d5d087887853cd467dd6f1fb1ce",
+          "moves": 22,
+          "depth": 34
+        },
+        "A2": {
+          "job": 319,
+          "request_hash": "b4b3693f8df4d07625c001a836399a92215bc13a33f47ec85c1dfd9aa445deab",
+          "domain_ref": "DOMAIN119",
+          "cost_lower": "39118865/336599",
+          "cost_upper": "39118865/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 319,
+          "upper_witness_request_hash": "b4b3693f8df4d07625c001a836399a92215bc13a33f47ec85c1dfd9aa445deab",
+          "moves": 22,
+          "depth": 34
+        },
+        "A3": {
+          "job": 322,
+          "request_hash": "d87ac3afef7cdc95e41096b9bb6a5c808a351d45702abca9a6e8490727ead75f",
+          "domain_ref": "DOMAIN120",
+          "cost_lower": "39118865/336599",
+          "cost_upper": "39118865/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 322,
+          "upper_witness_request_hash": "d87ac3afef7cdc95e41096b9bb6a5c808a351d45702abca9a6e8490727ead75f",
+          "moves": 22,
+          "depth": 34
+        }
+      }
+    },
+    {
+      "circuit": "SOURCE10/graphstate_4",
+      "short": "Graph4",
+      "topology": "HC",
+      "horizon": 61,
+      "weight": "621837/336599",
+      "A1_A2_singleton": true,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "4974696/336599",
+        "5026057/336599"
+      ],
+      "A2_A3_relative_gain": [
+        "2487348/16139329",
+        "5026057/32330019"
+      ],
+      "heuristic_tie": false,
+      "endpoints": {
+        "A1": {
+          "job": 325,
+          "request_hash": "8465f41deadea3a4b915fcfffbf594e245568d9e96cc1bd67742df8e78415568",
+          "domain_ref": "DOMAIN133",
+          "cost_lower": "32278658/336599",
+          "cost_upper": "32330019/336599",
+          "proved_optimum": false,
+          "upper_witness_job": 325,
+          "upper_witness_request_hash": "8465f41deadea3a4b915fcfffbf594e245568d9e96cc1bd67742df8e78415568",
+          "moves": 24,
+          "depth": 39
+        },
+        "A2": {
+          "job": 328,
+          "request_hash": "66982a941210bab27f7f2faf18558b14e9d292029baa0eb1e489c90372fe4c03",
+          "domain_ref": "DOMAIN134",
+          "cost_lower": "32278658/336599",
+          "cost_upper": "32330019/336599",
+          "proved_optimum": false,
+          "upper_witness_job": 328,
+          "upper_witness_request_hash": "66982a941210bab27f7f2faf18558b14e9d292029baa0eb1e489c90372fe4c03",
+          "moves": 24,
+          "depth": 39
+        },
+        "A3": {
+          "job": 331,
+          "request_hash": "84c1da2c65c63bcd283f46d52466517f704e62824c954c621ec27550fc24c6fc",
+          "domain_ref": "DOMAIN135",
+          "cost_lower": "27303962/336599",
+          "cost_upper": "27303962/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 331,
+          "upper_witness_request_hash": "84c1da2c65c63bcd283f46d52466517f704e62824c954c621ec27550fc24c6fc",
+          "moves": 22,
+          "depth": 32
+        }
+      }
+    },
+    {
+      "circuit": "SOURCE10/graphstate_4",
+      "short": "Graph4",
+      "topology": "RI",
+      "horizon": 31,
+      "weight": "621837/336599",
+      "A1_A2_singleton": false,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "3109185/336599",
+        "3109185/336599"
+      ],
+      "A2_A3_relative_gain": [
+        "3109185/14559056",
+        "3109185/14559056"
+      ],
+      "heuristic_tie": false,
+      "endpoints": {
+        "A1": {
+          "job": 334,
+          "request_hash": "5b3c98991f507c94f5db50bd7b3daeeada2da7c7a23442c764da00eb064d438d",
+          "domain_ref": "DOMAIN136",
+          "cost_lower": "14559056/336599",
+          "cost_upper": "14559056/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 334,
+          "upper_witness_request_hash": "5b3c98991f507c94f5db50bd7b3daeeada2da7c7a23442c764da00eb064d438d",
+          "moves": 10,
+          "depth": 18
+        },
+        "A2": {
+          "job": 337,
+          "request_hash": "d38698712c017caf0d5d27c844b51c7327305acd6c9d36baca1283df40fcad60",
+          "domain_ref": "DOMAIN137",
+          "cost_lower": "14559056/336599",
+          "cost_upper": "14559056/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 337,
+          "upper_witness_request_hash": "d38698712c017caf0d5d27c844b51c7327305acd6c9d36baca1283df40fcad60",
+          "moves": 10,
+          "depth": 18
+        },
+        "A3": {
+          "job": 340,
+          "request_hash": "a5032f9e1fa073d3d5870c582d2336fd49f9dcfd10bc21f9fb3b0e0f6127b3f7",
+          "domain_ref": "DOMAIN138",
+          "cost_lower": "11449871/336599",
+          "cost_upper": "11449871/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 340,
+          "upper_witness_request_hash": "a5032f9e1fa073d3d5870c582d2336fd49f9dcfd10bc21f9fb3b0e0f6127b3f7",
+          "moves": 10,
+          "depth": 13
+        }
+      }
+    },
+    {
+      "circuit": "SOURCE10/graphstate_4",
+      "short": "Graph4",
+      "topology": "TR",
+      "horizon": 61,
+      "weight": "621837/336599",
+      "A1_A2_singleton": true,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "4974696/336599",
+        "5026057/336599"
+      ],
+      "A2_A3_relative_gain": [
+        "4974696/31656821",
+        "5026057/31708182"
+      ],
+      "heuristic_tie": false,
+      "endpoints": {
+        "A1": {
+          "job": 343,
+          "request_hash": "7b48e163400afb32267b70fe955d16cb0fcff274527405fdf8ec3793936630f9",
+          "domain_ref": "DOMAIN139",
+          "cost_lower": "31656821/336599",
+          "cost_upper": "31708182/336599",
+          "proved_optimum": false,
+          "upper_witness_job": 343,
+          "upper_witness_request_hash": "7b48e163400afb32267b70fe955d16cb0fcff274527405fdf8ec3793936630f9",
+          "moves": 24,
+          "depth": 38
+        },
+        "A2": {
+          "job": 346,
+          "request_hash": "4749c5a6f993d10607c51caf3505a907e280e3d399c26fbff1d19ec6d1568f51",
+          "domain_ref": "DOMAIN140",
+          "cost_lower": "31656821/336599",
+          "cost_upper": "31708182/336599",
+          "proved_optimum": false,
+          "upper_witness_job": 346,
+          "upper_witness_request_hash": "4749c5a6f993d10607c51caf3505a907e280e3d399c26fbff1d19ec6d1568f51",
+          "moves": 24,
+          "depth": 38
+        },
+        "A3": {
+          "job": 349,
+          "request_hash": "3a62a14c8ea63cf15a7db061f8e7a4f91082c2a6dd8a6abc5a3a9ea05affdde6",
+          "domain_ref": "DOMAIN141",
+          "cost_lower": "26682125/336599",
+          "cost_upper": "26682125/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 349,
+          "upper_witness_request_hash": "3a62a14c8ea63cf15a7db061f8e7a4f91082c2a6dd8a6abc5a3a9ea05affdde6",
+          "moves": 22,
+          "depth": 31
+        }
+      }
+    },
+    {
+      "circuit": "SOURCE10/graphstate_4",
+      "short": "Graph4",
+      "topology": "CT",
+      "horizon": 31,
+      "weight": "621837/336599",
+      "A1_A2_singleton": true,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "2487348/336599",
+        "2487348/336599"
+      ],
+      "A2_A3_relative_gain": [
+        "2487348/15180893",
+        "2487348/15180893"
+      ],
+      "heuristic_tie": false,
+      "endpoints": {
+        "A1": {
+          "job": 352,
+          "request_hash": "b6f249a5ba9c16302565732fa2ca3697ac8d2717f41cbbd768e00733ef925ab9",
+          "domain_ref": "DOMAIN142",
+          "cost_lower": "15180893/336599",
+          "cost_upper": "15180893/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 352,
+          "upper_witness_request_hash": "b6f249a5ba9c16302565732fa2ca3697ac8d2717f41cbbd768e00733ef925ab9",
+          "moves": 10,
+          "depth": 19
+        },
+        "A2": {
+          "job": 355,
+          "request_hash": "897b6eb76c31a23c8b1afaab6a3c66adcb40b953f1d1a443ba0604dfc9f5be52",
+          "domain_ref": "DOMAIN143",
+          "cost_lower": "15180893/336599",
+          "cost_upper": "15180893/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 355,
+          "upper_witness_request_hash": "897b6eb76c31a23c8b1afaab6a3c66adcb40b953f1d1a443ba0604dfc9f5be52",
+          "moves": 10,
+          "depth": 19
+        },
+        "A3": {
+          "job": 358,
+          "request_hash": "7b7c6e17969832f4f10282ab92ad949456519269cdad7c2c00fd2e063156fe9a",
+          "domain_ref": "DOMAIN144",
+          "cost_lower": "12693545/336599",
+          "cost_upper": "12693545/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 358,
+          "upper_witness_request_hash": "7b7c6e17969832f4f10282ab92ad949456519269cdad7c2c00fd2e063156fe9a",
+          "moves": 10,
+          "depth": 15
+        }
+      }
+    },
+    {
+      "circuit": "SOURCE10/graphstate_6",
+      "short": "Graph6",
+      "topology": "HC",
+      "horizon": 69,
+      "weight": "1865511/673198",
+      "A1_A2_singleton": true,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "19174225/336599",
+        "21867017/336599"
+      ],
+      "A2_A3_relative_gain": [
+        "19174225/49119618",
+        "21867017/50466014"
+      ],
+      "heuristic_tie": false,
+      "endpoints": {
+        "A1": {
+          "job": 361,
+          "request_hash": "e7fac02a9e7ae9ce9220e530adb6be2465ce0cb6ac0a03df868e5e7e7436b828",
+          "domain_ref": "DOMAIN145",
+          "cost_lower": "49119618/336599",
+          "cost_upper": "50466014/336599",
+          "proved_optimum": false,
+          "upper_witness_job": 361,
+          "upper_witness_request_hash": "e7fac02a9e7ae9ce9220e530adb6be2465ce0cb6ac0a03df868e5e7e7436b828",
+          "moves": 28,
+          "depth": 44
+        },
+        "A2": {
+          "job": 364,
+          "request_hash": "fc840ceb43910db6e16b0b9d55c305bf5ff5d029d3dca09de2acf4c026a3bcf3",
+          "domain_ref": "DOMAIN146",
+          "cost_lower": "49119618/336599",
+          "cost_upper": "50466014/336599",
+          "proved_optimum": false,
+          "upper_witness_job": 364,
+          "upper_witness_request_hash": "fc840ceb43910db6e16b0b9d55c305bf5ff5d029d3dca09de2acf4c026a3bcf3",
+          "moves": 28,
+          "depth": 44
+        },
+        "A3": {
+          "job": 367,
+          "request_hash": "660f424b24175cabf3ce7ea7137436b9ddfaff6cdc3aa3b620b855f0f4f01831",
+          "domain_ref": "DOMAIN147",
+          "cost_lower": "28598997/336599",
+          "cost_upper": "29945393/336599",
+          "proved_optimum": false,
+          "upper_witness_job": 367,
+          "upper_witness_request_hash": "660f424b24175cabf3ce7ea7137436b9ddfaff6cdc3aa3b620b855f0f4f01831",
+          "moves": 28,
+          "depth": 22
+        }
+      }
+    },
+    {
+      "circuit": "SOURCE10/graphstate_6",
+      "short": "Graph6",
+      "topology": "RI",
+      "horizon": 24,
+      "weight": "1865511/673198",
+      "A1_A2_singleton": true,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "7462044/336599",
+        "7462044/336599"
+      ],
+      "A2_A3_relative_gain": [
+        "14924088/33368249",
+        "14924088/33368249"
+      ],
+      "heuristic_tie": false,
+      "endpoints": {
+        "A1": {
+          "job": 370,
+          "request_hash": "78297ae483fba544a65a5880e0c9b02cb28ea63697408998a6a55a5456e82cc1",
+          "domain_ref": "DOMAIN148",
+          "cost_lower": "33368249/673198",
+          "cost_upper": "33368249/673198",
+          "proved_optimum": true,
+          "upper_witness_job": 370,
+          "upper_witness_request_hash": "78297ae483fba544a65a5880e0c9b02cb28ea63697408998a6a55a5456e82cc1",
+          "moves": 8,
+          "depth": 15
+        },
+        "A2": {
+          "job": 373,
+          "request_hash": "e2b58b970b3a9ad4208f9710dbf674d9d1b2053cbba16a334bc615f1462e3140",
+          "domain_ref": "DOMAIN149",
+          "cost_lower": "33368249/673198",
+          "cost_upper": "33368249/673198",
+          "proved_optimum": true,
+          "upper_witness_job": 373,
+          "upper_witness_request_hash": "e2b58b970b3a9ad4208f9710dbf674d9d1b2053cbba16a334bc615f1462e3140",
+          "moves": 8,
+          "depth": 15
+        },
+        "A3": {
+          "job": 376,
+          "request_hash": "906ee67c23296db7a192a882f63ade0fa908d6ca32a1d21532a54eae735be53a",
+          "domain_ref": "DOMAIN150",
+          "cost_lower": "18444161/673198",
+          "cost_upper": "18444161/673198",
+          "proved_optimum": true,
+          "upper_witness_job": 376,
+          "upper_witness_request_hash": "906ee67c23296db7a192a882f63ade0fa908d6ca32a1d21532a54eae735be53a",
+          "moves": 8,
+          "depth": 7
+        }
+      }
+    },
+    {
+      "circuit": "SOURCE10/graphstate_6",
+      "short": "Graph6",
+      "topology": "TR",
+      "horizon": 54,
+      "weight": "1865511/673198",
+      "A1_A2_singleton": false,
+      "A1_A2_gain": [
+        "0",
+        "827281/673198"
+      ],
+      "A2_A3_gain": [
+        "32751917/673198",
+        "18135995/336599"
+      ],
+      "A2_A3_relative_gain": [
+        "2977447/6745322",
+        "36271990/75025823"
+      ],
+      "heuristic_tie": false,
+      "endpoints": {
+        "A1": {
+          "job": 379,
+          "request_hash": "057ed7dc9feb0a53d5b79a28a8ddf5b8c0d6af30a8cdf2cb7d85c4cdf2da1d09",
+          "domain_ref": "DOMAIN151",
+          "cost_lower": "37099271/336599",
+          "cost_upper": "75025823/673198",
+          "proved_optimum": false,
+          "upper_witness_job": 379,
+          "upper_witness_request_hash": "057ed7dc9feb0a53d5b79a28a8ddf5b8c0d6af30a8cdf2cb7d85c4cdf2da1d09",
+          "moves": 20,
+          "depth": 33
+        },
+        "A2": {
+          "job": 382,
+          "request_hash": "f9abf1adfe39c07ce195130a75ae5ff309ef6893582a7d1e28475565ba0cf223",
+          "domain_ref": "DOMAIN152",
+          "cost_lower": "37099271/336599",
+          "cost_upper": "75025823/673198",
+          "proved_optimum": false,
+          "upper_witness_job": 382,
+          "upper_witness_request_hash": "f9abf1adfe39c07ce195130a75ae5ff309ef6893582a7d1e28475565ba0cf223",
+          "moves": 20,
+          "depth": 33
+        },
+        "A3": {
+          "job": 385,
+          "request_hash": "cc05ea8467649aa247260e4c48419f8c5361e1f93bae9eace7b989621e9cf916",
+          "domain_ref": "DOMAIN153",
+          "cost_lower": "38753833/673198",
+          "cost_upper": "41446625/673198",
+          "proved_optimum": false,
+          "upper_witness_job": 385,
+          "upper_witness_request_hash": "cc05ea8467649aa247260e4c48419f8c5361e1f93bae9eace7b989621e9cf916",
+          "moves": 20,
+          "depth": 15
+        }
+      }
+    },
+    {
+      "circuit": "SOURCE10/graphstate_6",
+      "short": "Graph6",
+      "topology": "CT",
+      "horizon": 39,
+      "weight": "1865511/673198",
+      "A1_A2_singleton": true,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "24251643/673198",
+        "12539462/336599"
+      ],
+      "A2_A3_relative_gain": [
+        "24251643/59274454",
+        "12539462/29637227"
+      ],
+      "heuristic_tie": false,
+      "endpoints": {
+        "A1": {
+          "job": 388,
+          "request_hash": "60973bf8b8604476243882392442f2c68452d5fb9f7f1fd354ae2def469b913b",
+          "domain_ref": "DOMAIN154",
+          "cost_lower": "29637227/336599",
+          "cost_upper": "29637227/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 388,
+          "upper_witness_request_hash": "60973bf8b8604476243882392442f2c68452d5fb9f7f1fd354ae2def469b913b",
+          "moves": 16,
+          "depth": 26
+        },
+        "A2": {
+          "job": 391,
+          "request_hash": "7f8018121c2d7da66bd8cb4a8da5f9072ad99ed31fe3da9992d2a6d54da64144",
+          "domain_ref": "DOMAIN155",
+          "cost_lower": "29637227/336599",
+          "cost_upper": "29637227/336599",
+          "proved_optimum": true,
+          "upper_witness_job": 391,
+          "upper_witness_request_hash": "7f8018121c2d7da66bd8cb4a8da5f9072ad99ed31fe3da9992d2a6d54da64144",
+          "moves": 16,
+          "depth": 26
+        },
+        "A3": {
+          "job": 394,
+          "request_hash": "05ed54b5cd3d8618945f76cf5a11ced02f9d45135b80ef5aae994324def1b9ef",
+          "domain_ref": "DOMAIN156",
+          "cost_lower": "17097765/336599",
+          "cost_upper": "35022811/673198",
+          "proved_optimum": false,
+          "upper_witness_job": 394,
+          "upper_witness_request_hash": "05ed54b5cd3d8618945f76cf5a11ced02f9d45135b80ef5aae994324def1b9ef",
+          "moves": 16,
+          "depth": 13
+        }
+      }
+    },
+    {
+      "circuit": "GRID27/12/C/HIGH/0",
+      "short": "C12-HIGH",
+      "topology": "HC",
+      "horizon": 72,
+      "weight": "4200139/757842",
+      "A1_A2_singleton": true,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "21000695/126307",
+        "21000695/126307"
+      ],
+      "A2_A3_relative_gain": [
+        "21000695/26716518",
+        "21000695/26716518"
+      ],
+      "heuristic_tie": true,
+      "endpoints": {
+        "A1": {
+          "job": 397,
+          "request_hash": "86b780c8356f942e0671dfffdfd78b39d4e8fb2f35c56433a3870d9dc731fbe0",
+          "domain_ref": "DOMAIN001",
+          "cost_lower": "26716518/126307",
+          "cost_upper": "26716518/126307",
+          "proved_optimum": true,
+          "upper_witness_job": 397,
+          "upper_witness_request_hash": "86b780c8356f942e0671dfffdfd78b39d4e8fb2f35c56433a3870d9dc731fbe0",
+          "moves": 12,
+          "depth": 36
+        },
+        "A2": {
+          "job": 400,
+          "request_hash": "ab5e23c41f02b628938634fe89980c392be8cfc6bbfb31e0725363afabe240f6",
+          "domain_ref": "DOMAIN002",
+          "cost_lower": "26716518/126307",
+          "cost_upper": "26716518/126307",
+          "proved_optimum": true,
+          "upper_witness_job": 400,
+          "upper_witness_request_hash": "ab5e23c41f02b628938634fe89980c392be8cfc6bbfb31e0725363afabe240f6",
+          "moves": 12,
+          "depth": 36
+        },
+        "A3": {
+          "job": 403,
+          "request_hash": "daef2969197f1b9ace91479c2bf5338d2acd7c120b64766f8ce09a77dd2e672c",
+          "domain_ref": "DOMAIN003",
+          "cost_lower": "5715823/126307",
+          "cost_upper": "5715823/126307",
+          "proved_optimum": true,
+          "upper_witness_job": 403,
+          "upper_witness_request_hash": "daef2969197f1b9ace91479c2bf5338d2acd7c120b64766f8ce09a77dd2e672c",
+          "moves": 12,
+          "depth": 6
+        }
+      }
+    },
+    {
+      "circuit": "GRID27/12/C/HIGH/0",
+      "short": "C12-HIGH",
+      "topology": "RI",
+      "horizon": 72,
+      "weight": "4200139/757842",
+      "A1_A2_singleton": true,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "21000695/126307",
+        "21000695/126307"
+      ],
+      "A2_A3_relative_gain": [
+        "21000695/26716518",
+        "21000695/26716518"
+      ],
+      "heuristic_tie": true,
+      "endpoints": {
+        "A1": {
+          "job": 406,
+          "request_hash": "200eeb3b6784d0374baeb06d1c56853c082627d523b7bfb9b5a6b8cadb08fa1e",
+          "domain_ref": "DOMAIN004",
+          "cost_lower": "26716518/126307",
+          "cost_upper": "26716518/126307",
+          "proved_optimum": true,
+          "upper_witness_job": 406,
+          "upper_witness_request_hash": "200eeb3b6784d0374baeb06d1c56853c082627d523b7bfb9b5a6b8cadb08fa1e",
+          "moves": 12,
+          "depth": 36
+        },
+        "A2": {
+          "job": 409,
+          "request_hash": "07e5f1654a9dae3eb509dcc010b9de22dc332fcc2e69d182047bde9f7d235e7e",
+          "domain_ref": "DOMAIN005",
+          "cost_lower": "26716518/126307",
+          "cost_upper": "26716518/126307",
+          "proved_optimum": true,
+          "upper_witness_job": 409,
+          "upper_witness_request_hash": "07e5f1654a9dae3eb509dcc010b9de22dc332fcc2e69d182047bde9f7d235e7e",
+          "moves": 12,
+          "depth": 36
+        },
+        "A3": {
+          "job": 412,
+          "request_hash": "5f260b3bcb6d06610b3efecc5d2b0ee7215e9a6dceeb460cd702e6f9a86c67d7",
+          "domain_ref": "DOMAIN006",
+          "cost_lower": "5715823/126307",
+          "cost_upper": "5715823/126307",
+          "proved_optimum": true,
+          "upper_witness_job": 412,
+          "upper_witness_request_hash": "5f260b3bcb6d06610b3efecc5d2b0ee7215e9a6dceeb460cd702e6f9a86c67d7",
+          "moves": 12,
+          "depth": 6
+        }
+      }
+    },
+    {
+      "circuit": "GRID27/12/C/HIGH/0",
+      "short": "C12-HIGH",
+      "topology": "TR",
+      "horizon": 72,
+      "weight": "4200139/757842",
+      "A1_A2_singleton": false,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "21000695/126307",
+        "21000695/126307"
+      ],
+      "A2_A3_relative_gain": [
+        "21000695/26716518",
+        "21000695/26716518"
+      ],
+      "heuristic_tie": true,
+      "endpoints": {
+        "A1": {
+          "job": 415,
+          "request_hash": "fe215262be8d717de6d7b4975e9b9210afad1da76c81c6c7f3049b914946d7c7",
+          "domain_ref": "DOMAIN007",
+          "cost_lower": "26716518/126307",
+          "cost_upper": "26716518/126307",
+          "proved_optimum": true,
+          "upper_witness_job": 416,
+          "upper_witness_request_hash": "13628728f2ab3b086807c98ed98cb503e6511db677f946f8988d80c37651325c",
+          "moves": 12,
+          "depth": 36
+        },
+        "A2": {
+          "job": 418,
+          "request_hash": "f7fa2f28e72ae04f8c6f59bd4a35d27f0f9563b2b5ca059ec4da4e34d233ee88",
+          "domain_ref": "DOMAIN008",
+          "cost_lower": "26716518/126307",
+          "cost_upper": "26716518/126307",
+          "proved_optimum": true,
+          "upper_witness_job": 418,
+          "upper_witness_request_hash": "f7fa2f28e72ae04f8c6f59bd4a35d27f0f9563b2b5ca059ec4da4e34d233ee88",
+          "moves": 12,
+          "depth": 36
+        },
+        "A3": {
+          "job": 421,
+          "request_hash": "3b575745f5b503e454e30c6e08915e2c319a55bfbfebaaee3b7de66a1c775c02",
+          "domain_ref": "DOMAIN009",
+          "cost_lower": "5715823/126307",
+          "cost_upper": "5715823/126307",
+          "proved_optimum": true,
+          "upper_witness_job": 421,
+          "upper_witness_request_hash": "3b575745f5b503e454e30c6e08915e2c319a55bfbfebaaee3b7de66a1c775c02",
+          "moves": 12,
+          "depth": 6
+        }
+      }
+    },
+    {
+      "circuit": "GRID27/12/C/HIGH/0",
+      "short": "C12-HIGH",
+      "topology": "CT",
+      "horizon": 72,
+      "weight": "4200139/757842",
+      "A1_A2_singleton": true,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "21000695/126307",
+        "21000695/126307"
+      ],
+      "A2_A3_relative_gain": [
+        "21000695/26716518",
+        "21000695/26716518"
+      ],
+      "heuristic_tie": true,
+      "endpoints": {
+        "A1": {
+          "job": 424,
+          "request_hash": "3bb07a9b2c93fc5335febfbed3e28075684b025d8b6e111d40cfa871b7f85381",
+          "domain_ref": "DOMAIN010",
+          "cost_lower": "26716518/126307",
+          "cost_upper": "26716518/126307",
+          "proved_optimum": true,
+          "upper_witness_job": 424,
+          "upper_witness_request_hash": "3bb07a9b2c93fc5335febfbed3e28075684b025d8b6e111d40cfa871b7f85381",
+          "moves": 12,
+          "depth": 36
+        },
+        "A2": {
+          "job": 427,
+          "request_hash": "a982811e1eb4e01c63f7879c98c1fb53aaea719af521d17de4e7c9e5374d1fb8",
+          "domain_ref": "DOMAIN011",
+          "cost_lower": "26716518/126307",
+          "cost_upper": "26716518/126307",
+          "proved_optimum": true,
+          "upper_witness_job": 427,
+          "upper_witness_request_hash": "a982811e1eb4e01c63f7879c98c1fb53aaea719af521d17de4e7c9e5374d1fb8",
+          "moves": 12,
+          "depth": 36
+        },
+        "A3": {
+          "job": 430,
+          "request_hash": "eb3d90bdb3ebbe1d8519026a4021aedd2642cc1f14af676ce18d2cfab7279e22",
+          "domain_ref": "DOMAIN012",
+          "cost_lower": "5715823/126307",
+          "cost_upper": "5715823/126307",
+          "proved_optimum": true,
+          "upper_witness_job": 430,
+          "upper_witness_request_hash": "eb3d90bdb3ebbe1d8519026a4021aedd2642cc1f14af676ce18d2cfab7279e22",
+          "moves": 12,
+          "depth": 6
+        }
+      }
+    },
+    {
+      "circuit": "SOURCE10/ghz_12",
+      "short": "GHZ12",
+      "topology": "HC",
+      "horizon": 101,
+      "weight": "4200139/757842",
+      "A1_A2_singleton": true,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_relative_gain": [
+        "0",
+        "0"
+      ],
+      "heuristic_tie": false,
+      "endpoints": {
+        "A1": {
+          "job": 433,
+          "request_hash": "dea5f9203d66754d20b0b6828c18038bc3e539904acbd55eb6d0e9282d0d2cb1",
+          "domain_ref": "DOMAIN073",
+          "cost_lower": "286522159/757842",
+          "cost_upper": "286522159/757842",
+          "proved_optimum": true,
+          "upper_witness_job": 433,
+          "upper_witness_request_hash": "dea5f9203d66754d20b0b6828c18038bc3e539904acbd55eb6d0e9282d0d2cb1",
+          "moves": 40,
+          "depth": 61
+        },
+        "A2": {
+          "job": 436,
+          "request_hash": "27be787c92ec4217ff0b521b44750ba32dab3b43ae212f6061c09753e476b0e4",
+          "domain_ref": "DOMAIN074",
+          "cost_lower": "286522159/757842",
+          "cost_upper": "286522159/757842",
+          "proved_optimum": true,
+          "upper_witness_job": 436,
+          "upper_witness_request_hash": "27be787c92ec4217ff0b521b44750ba32dab3b43ae212f6061c09753e476b0e4",
+          "moves": 40,
+          "depth": 61
+        },
+        "A3": {
+          "job": 439,
+          "request_hash": "744b1f911e0d1540e4d5f97acbe2372e2797d8f75d2cac3ce42a85f593009e37",
+          "domain_ref": "DOMAIN075",
+          "cost_lower": "286522159/757842",
+          "cost_upper": "286522159/757842",
+          "proved_optimum": true,
+          "upper_witness_job": 439,
+          "upper_witness_request_hash": "744b1f911e0d1540e4d5f97acbe2372e2797d8f75d2cac3ce42a85f593009e37",
+          "moves": 40,
+          "depth": 61
+        }
+      }
+    },
+    {
+      "circuit": "SOURCE10/ghz_12",
+      "short": "GHZ12",
+      "topology": "RI",
+      "horizon": 101,
+      "weight": "4200139/757842",
+      "A1_A2_singleton": true,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "2",
+        "2"
+      ],
+      "A2_A3_relative_gain": [
+        "1515684/286522159",
+        "1515684/286522159"
+      ],
+      "heuristic_tie": false,
+      "endpoints": {
+        "A1": {
+          "job": 442,
+          "request_hash": "e8e95c4a7f6b68eb36a1c48e94911d1e3616053514af5e88b77b91da6a679fc2",
+          "domain_ref": "DOMAIN076",
+          "cost_lower": "286522159/757842",
+          "cost_upper": "286522159/757842",
+          "proved_optimum": true,
+          "upper_witness_job": 442,
+          "upper_witness_request_hash": "e8e95c4a7f6b68eb36a1c48e94911d1e3616053514af5e88b77b91da6a679fc2",
+          "moves": 40,
+          "depth": 61
+        },
+        "A2": {
+          "job": 445,
+          "request_hash": "20442735de3ae643867422f5c24ea1011572d86f47fc26468072610d55a9aef4",
+          "domain_ref": "DOMAIN077",
+          "cost_lower": "286522159/757842",
+          "cost_upper": "286522159/757842",
+          "proved_optimum": true,
+          "upper_witness_job": 445,
+          "upper_witness_request_hash": "20442735de3ae643867422f5c24ea1011572d86f47fc26468072610d55a9aef4",
+          "moves": 40,
+          "depth": 61
+        },
+        "A3": {
+          "job": 448,
+          "request_hash": "85568867df22f0d4b32f8de738636a9abcc0180aa29e6bb32737aca5442f0cf3",
+          "domain_ref": "DOMAIN078",
+          "cost_lower": "285006475/757842",
+          "cost_upper": "285006475/757842",
+          "proved_optimum": true,
+          "upper_witness_job": 448,
+          "upper_witness_request_hash": "85568867df22f0d4b32f8de738636a9abcc0180aa29e6bb32737aca5442f0cf3",
+          "moves": 38,
+          "depth": 61
+        }
+      }
+    },
+    {
+      "circuit": "SOURCE10/ghz_12",
+      "short": "GHZ12",
+      "topology": "TR",
+      "horizon": 56,
+      "weight": "4200139/757842",
+      "A1_A2_singleton": false,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_relative_gain": [
+        "0",
+        "0"
+      ],
+      "heuristic_tie": false,
+      "endpoints": {
+        "A1": {
+          "job": 451,
+          "request_hash": "c54fc52cdffcb74642679153b3e0bc2a706f346368b1bf7db3c348213cc341f5",
+          "domain_ref": "DOMAIN079",
+          "cost_lower": "79738625/378921",
+          "cost_upper": "79738625/378921",
+          "proved_optimum": true,
+          "upper_witness_job": 451,
+          "upper_witness_request_hash": "c54fc52cdffcb74642679153b3e0bc2a706f346368b1bf7db3c348213cc341f5",
+          "moves": 22,
+          "depth": 34
+        },
+        "A2": {
+          "job": 454,
+          "request_hash": "a7d0be0211e52e18efc6cf8ef8fc79a0fc24648a9967e6afd6aa9bf9c93af43e",
+          "domain_ref": "DOMAIN080",
+          "cost_lower": "79738625/378921",
+          "cost_upper": "79738625/378921",
+          "proved_optimum": true,
+          "upper_witness_job": 454,
+          "upper_witness_request_hash": "a7d0be0211e52e18efc6cf8ef8fc79a0fc24648a9967e6afd6aa9bf9c93af43e",
+          "moves": 22,
+          "depth": 34
+        },
+        "A3": {
+          "job": 457,
+          "request_hash": "e2bbe154949b96e8a4a9e2581020af6e340bac288e0a50ecd6cd0dfaa51330e8",
+          "domain_ref": "DOMAIN081",
+          "cost_lower": "79738625/378921",
+          "cost_upper": "79738625/378921",
+          "proved_optimum": true,
+          "upper_witness_job": 457,
+          "upper_witness_request_hash": "e2bbe154949b96e8a4a9e2581020af6e340bac288e0a50ecd6cd0dfaa51330e8",
+          "moves": 22,
+          "depth": 34
+        }
+      }
+    },
+    {
+      "circuit": "SOURCE10/ghz_12",
+      "short": "GHZ12",
+      "topology": "CT",
+      "horizon": 86,
+      "weight": "4200139/757842",
+      "A1_A2_singleton": true,
+      "A1_A2_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_gain": [
+        "0",
+        "0"
+      ],
+      "A2_A3_relative_gain": [
+        "0",
+        "0"
+      ],
+      "heuristic_tie": false,
+      "endpoints": {
+        "A1": {
+          "job": 460,
+          "request_hash": "4f723cccade6cd53a3038095bb8ff1a23146973254990fa95b06717b16b0809a",
+          "domain_ref": "DOMAIN082",
+          "cost_lower": "122086928/378921",
+          "cost_upper": "122086928/378921",
+          "proved_optimum": true,
+          "upper_witness_job": 460,
+          "upper_witness_request_hash": "4f723cccade6cd53a3038095bb8ff1a23146973254990fa95b06717b16b0809a",
+          "moves": 34,
+          "depth": 52
+        },
+        "A2": {
+          "job": 463,
+          "request_hash": "111fbe701be841775041ff76d7f86ff7db5c1f50990e7d46146b62d24e118748",
+          "domain_ref": "DOMAIN083",
+          "cost_lower": "122086928/378921",
+          "cost_upper": "122086928/378921",
+          "proved_optimum": true,
+          "upper_witness_job": 463,
+          "upper_witness_request_hash": "111fbe701be841775041ff76d7f86ff7db5c1f50990e7d46146b62d24e118748",
+          "moves": 34,
+          "depth": 52
+        },
+        "A3": {
+          "job": 466,
+          "request_hash": "fdd072cc740c5d77d08323944c94584a45c1e7433fda8f0b16fca625e86e0373",
+          "domain_ref": "DOMAIN084",
+          "cost_lower": "122086928/378921",
+          "cost_upper": "122086928/378921",
+          "proved_optimum": true,
+          "upper_witness_job": 466,
+          "upper_witness_request_hash": "fdd072cc740c5d77d08323944c94584a45c1e7433fda8f0b16fca625e86e0373",
+          "moves": 34,
+          "depth": 52
+        }
+      }
+    }
+  ]
+}

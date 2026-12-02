@@ -1,0 +1,367 @@
+{
+  "circuits": [
+    {
+      "case": "GHZ3",
+      "candidate_ref": "SOURCE10/ghz_3",
+      "circuit_id": "5c6ab048ed5c05627def4e036b533a9ae27b48ae878cf6717c4aa55f3eda01e9",
+      "width": 3,
+      "source": {
+        "kind": "qasm3",
+        "member": "qasm_benchmarks/ghz_3.qasm",
+        "sha256": "e62c697e1f3911b445955bf4d1e662ccdf19412a9229a0407d68673449ef6739",
+        "text": "OPENQASM 3.0;\ninclude \"stdgates.inc\";\nbit[3] meas;\nqubit[3] q;\nh q[2];\ncx q[2], q[1];\ncx q[1], q[0];\nbarrier q[0], q[1], q[2];\nmeas[0] = measure q[0];\nmeas[1] = measure q[1];\nmeas[2] = measure q[2];\n"
+      }
+    },
+    {
+      "case": "GHZ4",
+      "candidate_ref": "SOURCE10/ghz_4",
+      "circuit_id": "ccfd60d1320bfc75162707f81ea79ea9c8d642596d9c8d477166da64f136fed1",
+      "width": 4,
+      "source": {
+        "kind": "qasm3",
+        "member": "qasm_benchmarks/ghz_4.qasm",
+        "sha256": "7526a48da1a9b022ef55e4d810483d6c93d0ce5c88774b80d931fd2dfc0824e4",
+        "text": "OPENQASM 3.0;\ninclude \"stdgates.inc\";\nbit[4] meas;\nqubit[4] q;\nh q[3];\ncx q[3], q[2];\ncx q[2], q[1];\ncx q[1], q[0];\nbarrier q[0], q[1], q[2], q[3];\nmeas[0] = measure q[0];\nmeas[1] = measure q[1];\nmeas[2] = measure q[2];\nmeas[3] = measure q[3];\n"
+      }
+    },
+    {
+      "case": "C6-HIGH",
+      "candidate_ref": "GRID27/6/C/HIGH/0",
+      "circuit_id": "14f57bfb656b22ebe187664efbe99369ee5cb758e69dbd808eed79c93b254138",
+      "width": 6,
+      "source": {
+        "kind": "synthetic",
+        "spec": {
+          "axis": "C",
+          "level": "HIGH",
+          "master_seed": 0,
+          "replicate": 0,
+          "width": 6
+        },
+        "checksum": "2342e4c4cc07ba2d914ba906ad0c6e6bd98964a40a944d17253306defb34b6e3"
+      }
+    },
+    {
+      "case": "C6-MID",
+      "candidate_ref": "GRID27/6/C/MID/0",
+      "circuit_id": "2ebfeb768b2677e01e4a9fd885e2a03dd35adc09d80bd36e4032511953a03a48",
+      "width": 6,
+      "source": {
+        "kind": "synthetic",
+        "spec": {
+          "axis": "C",
+          "level": "MID",
+          "master_seed": 0,
+          "replicate": 0,
+          "width": 6
+        },
+        "checksum": "03b93ff37129910811da6d426574d2eacdbae83423c413d0bf6db0e55dd4fd49"
+      }
+    },
+    {
+      "case": "Graph3",
+      "candidate_ref": "SOURCE10/graphstate_3",
+      "circuit_id": "b145570a29c699eaadd623f2fea94dc485aca53e010c2279a121754bd858a225",
+      "width": 3,
+      "source": {
+        "kind": "qasm3",
+        "member": "qasm_benchmarks/graphstate_3.qasm",
+        "sha256": "50e34babaf306fddca8bfc5d88dc8b992bc5f85939dfdf617c814a1e53bca21b",
+        "text": "OPENQASM 3.0;\ninclude \"stdgates.inc\";\ngate _graph____0__1__1_____1__0__1_____1__1__0___ _gate_q_0, _gate_q_1, _gate_q_2 {\n  h _gate_q_0;\n  h _gate_q_1;\n  h _gate_q_2;\n  cz _gate_q_0, _gate_q_1;\n  cz _gate_q_0, _gate_q_2;\n  cz _gate_q_1, _gate_q_2;\n}\nbit[3] meas;\nqubit[3] q;\n_graph____0__1__1_____1__0__1_____1__1__0___ q[0], q[1], q[2];\nbarrier q[0], q[1], q[2];\nmeas[0] = measure q[0];\nmeas[1] = measure q[1];\nmeas[2] = measure q[2];\n"
+      }
+    },
+    {
+      "case": "C8-HIGH",
+      "candidate_ref": "GRID27/8/C/HIGH/0",
+      "circuit_id": "ab8b75344753bd6aa07d6d055f7d2a60e83f7b6b055710b5ed884233cd14f3be",
+      "width": 8,
+      "source": {
+        "kind": "synthetic",
+        "spec": {
+          "axis": "C",
+          "level": "HIGH",
+          "master_seed": 0,
+          "replicate": 0,
+          "width": 8
+        },
+        "checksum": "5b2f758e8580bf09790efcbe8f0357764126caec3685abd2ab3db61d6d1fd14d"
+      }
+    },
+    {
+      "case": "C8-MID",
+      "candidate_ref": "GRID27/8/C/MID/0",
+      "circuit_id": "8d4bcb12d3823b3e186d44b20829a3aa73594afc9bb8783d2e50645c76ff11e9",
+      "width": 8,
+      "source": {
+        "kind": "synthetic",
+        "spec": {
+          "axis": "C",
+          "level": "MID",
+          "master_seed": 0,
+          "replicate": 0,
+          "width": 8
+        },
+        "checksum": "9b663b255f8e919423725c49dba2e72b5edf6fa7aa2724c5fc8cfe7e231ce8a4"
+      }
+    },
+    {
+      "case": "B6-MID",
+      "candidate_ref": "GRID27/6/B/MID/0",
+      "circuit_id": "36f2a5c97c5cd7bef1fc4f87ede0d4b61911e876b7a5f627ff790841b8efc866",
+      "width": 6,
+      "source": {
+        "kind": "synthetic",
+        "spec": {
+          "axis": "B",
+          "level": "MID",
+          "master_seed": 0,
+          "replicate": 0,
+          "width": 6
+        },
+        "checksum": "c73dc65eaf8dfe58bfec6d5253e90e22af4be49f0972802f0377f0e1ba8bbbd2"
+      }
+    },
+    {
+      "case": "GHZ6",
+      "candidate_ref": "SOURCE10/ghz_6",
+      "circuit_id": "fe7640537f796ea8ceddb6c69de7b66cad4c59bbd345bc7d282476e45bf740de",
+      "width": 6,
+      "source": {
+        "kind": "qasm3",
+        "member": "qasm_benchmarks/ghz_6.qasm",
+        "sha256": "cd025d508071fef9c062dda03ec985c198b56f0b090bd4fbbecd1900fb9954ff",
+        "text": "OPENQASM 3.0;\ninclude \"stdgates.inc\";\nbit[6] meas;\nqubit[6] q;\nh q[5];\ncx q[5], q[4];\ncx q[4], q[3];\ncx q[3], q[2];\ncx q[2], q[1];\ncx q[1], q[0];\nbarrier q[0], q[1], q[2], q[3], q[4], q[5];\nmeas[0] = measure q[0];\nmeas[1] = measure q[1];\nmeas[2] = measure q[2];\nmeas[3] = measure q[3];\nmeas[4] = measure q[4];\nmeas[5] = measure q[5];\n"
+      }
+    },
+    {
+      "case": "Graph4",
+      "candidate_ref": "SOURCE10/graphstate_4",
+      "circuit_id": "954db4283686085a937f45df3fe9d4f60f64ab47ca717d6f86e0c37dad91ef61",
+      "width": 4,
+      "source": {
+        "kind": "qasm3",
+        "member": "qasm_benchmarks/graphstate_4.qasm",
+        "sha256": "79701d71b4ca6a0d15a38beeb519d1fcc869c3f3cd671f5b805c1b7a88d73011",
+        "text": "OPENQASM 3.0;\ninclude \"stdgates.inc\";\ngate _graph____0__0__1__1_____0__0__1__1_____1__1__0__0_____1__1__0__0___ _gate_q_0, _gate_q_1, _gate_q_2, _gate_q_3 {\n  h _gate_q_0;\n  h _gate_q_1;\n  h _gate_q_2;\n  h _gate_q_3;\n  cz _gate_q_0, _gate_q_2;\n  cz _gate_q_0, _gate_q_3;\n  cz _gate_q_1, _gate_q_2;\n  cz _gate_q_1, _gate_q_3;\n}\nbit[4] meas;\nqubit[4] q;\n_graph____0__0__1__1_____0__0__1__1_____1__1__0__0_____1__1__0__0___ q[0], q[1], q[2], q[3];\nbarrier q[0], q[1], q[2], q[3];\nmeas[0] = measure q[0];\nmeas[1] = measure q[1];\nmeas[2] = measure q[2];\nmeas[3] = measure q[3];\n"
+      }
+    },
+    {
+      "case": "Graph6",
+      "candidate_ref": "SOURCE10/graphstate_6",
+      "circuit_id": "89099fb5c85b8dd36203d1a7e53cb084cf93258b8e0ed25a83f264675c80b525",
+      "width": 6,
+      "source": {
+        "kind": "qasm3",
+        "member": "qasm_benchmarks/graphstate_6.qasm",
+        "sha256": "81d56614d5459439b07e2d8bf14833a53f3ea337820f74b2744edc7f59817132",
+        "text": "OPENQASM 3.0;\ninclude \"stdgates.inc\";\ngate _graph____0__1__1__0__0__0_____1__0__0__1__0__0_____1__0__0__0__1__0_____0__1__0__0__0__1_____0__0__1__0__0__1_____0__0__0__1__1__0___ _gate_q_0, _gate_q_1, _gate_q_2, _gate_q_3, _gate_q_4, _gate_q_5 {\n  h _gate_q_0;\n  h _gate_q_1;\n  h _gate_q_2;\n  h _gate_q_3;\n  h _gate_q_4;\n  h _gate_q_5;\n  cz _gate_q_0, _gate_q_1;\n  cz _gate_q_0, _gate_q_2;\n  cz _gate_q_1, _gate_q_3;\n  cz _gate_q_2, _gate_q_4;\n  cz _gate_q_3, _gate_q_5;\n  cz _gate_q_4, _gate_q_5;\n}\nbit[6] meas;\nqubit[6] q;\n_graph____0__1__1__0__0__0_____1__0__0__1__0__0_____1__0__0__0__1__0_____0__1__0__0__0__1_____0__0__1__0__0__1_____0__0__0__1__1__0___ q[0], q[1], q[2], q[3], q[4], q[5];\nbarrier q[0], q[1], q[2], q[3], q[4], q[5];\nmeas[0] = measure q[0];\nmeas[1] = measure q[1];\nmeas[2] = measure q[2];\nmeas[3] = measure q[3];\nmeas[4] = measure q[4];\nmeas[5] = measure q[5];\n"
+      }
+    },
+    {
+      "case": "C12-HIGH",
+      "candidate_ref": "GRID27/12/C/HIGH/0",
+      "circuit_id": "ca56332dc0be01f8323f0e273e8883920dd6b1a45def65510413ac7d628a4394",
+      "width": 12,
+      "source": {
+        "kind": "synthetic",
+        "spec": {
+          "axis": "C",
+          "level": "HIGH",
+          "master_seed": 0,
+          "replicate": 0,
+          "width": 12
+        },
+        "checksum": "4fc25cd2bbe31df5f49f5ada373a1237a8bddfe49c5fe4b79b979ead89b2bcaa"
+      }
+    },
+    {
+      "case": "GHZ12",
+      "candidate_ref": "SOURCE10/ghz_12",
+      "circuit_id": "0ece7a478c24261bea1e5578d3c4b130d792e0a0a528485f6e410dae05ae676e",
+      "width": 12,
+      "source": {
+        "kind": "qasm3",
+        "member": "qasm_benchmarks/ghz_12.qasm",
+        "sha256": "5aafa21cb53ea5e9342b45757786d8fc1f1338aad4541e642dd561dd6d2d703e",
+        "text": "OPENQASM 3.0;\ninclude \"stdgates.inc\";\nbit[12] meas;\nqubit[12] q;\nh q[11];\ncx q[11], q[10];\ncx q[10], q[9];\ncx q[9], q[8];\ncx q[8], q[7];\ncx q[7], q[6];\ncx q[6], q[5];\ncx q[5], q[4];\ncx q[4], q[3];\ncx q[3], q[2];\ncx q[2], q[1];\ncx q[1], q[0];\nbarrier q[0], q[1], q[2], q[3], q[4], q[5], q[6], q[7], q[8], q[9], q[10], q[11];\nmeas[0] = measure q[0];\nmeas[1] = measure q[1];\nmeas[2] = measure q[2];\nmeas[3] = measure q[3];\nmeas[4] = measure q[4];\nmeas[5] = measure q[5];\nmeas[6] = measure q[6];\nmeas[7] = measure q[7];\nmeas[8] = measure q[8];\nmeas[9] = measure q[9];\nmeas[10] = measure q[10];\nmeas[11] = measure q[11];\n"
+      }
+    }
+  ],
+  "generator_provenance": {
+    "base_commit": "ec59332c121a6c0fc2d167443ed93a2f102a69fb",
+    "committed_source": true,
+    "configuration": {
+      "axes": [
+        "A",
+        "B",
+        "C"
+      ],
+      "byte_contract": "R3-P2A-B01",
+      "generator_id": "M9S-CONTROLLED-SYNTHETIC-V1",
+      "levels": [
+        "LOW",
+        "MID",
+        "HIGH"
+      ],
+      "master_seed": 0,
+      "operation_order": "occurrence rounds; eligible canonical pairs in ascending integer lexicographic order",
+      "replicates": [
+        0
+      ],
+      "schema_version": 1,
+      "type": "R4SyntheticConfiguration",
+      "widths": [
+        6,
+        8,
+        12
+      ]
+    },
+    "decision_record_sha256": "5921bd459c669766398f887ce271eb5d96173a5d755bc59638d4f6e9d965d33c",
+    "decision_ref": "BENCHMARK_R4_AUTHOR_DECISIONS_FINAL.md#AD09",
+    "entrypoint": "src/mrdc/production/synthetic.py::generate_development (frozen algorithm; production admission wrapper still required)",
+    "packages": {
+      "numpy": "2.4.6",
+      "ortools": "9.15.6755",
+      "python": "3.11.9",
+      "qiskit": "2.5.2",
+      "rustworkx": "0.18.1",
+      "scipy": "1.17.1"
+    },
+    "producer_role": "synthetic generator",
+    "schema_version": 1,
+    "scope": "PRODUCTION",
+    "source_hashes": {
+      "src/mrdc/__init__.py": "3cf6cf3dc5fc6092d5f4dca3061d19f65336fff19b3a43b0bd8e6032ab3e81c3",
+      "src/mrdc/a0/__init__.py": "d5fe3fa6d24075c89eef6787e151c92ca1be4428bd6f93087831f2d93bf5c423",
+      "src/mrdc/a0/blocks.py": "835136e3c8f564f5f8354ac5abda156dc7bc01b96176c9872d922cea136be787",
+      "src/mrdc/a0/evaluate.py": "b4975ddf496d13ed642a9a98714afc47e8f6c810797cd2b8d400770c4af6e169",
+      "src/mrdc/a0/pipeline.py": "1d0a47bb8677d693777ab47424f48e57c5a46479927257176b09fe9a8fc295bb",
+      "src/mrdc/a0/repair.py": "81ce0d471a49d44781861d602d66f83f08b864b1e22b8be715a8c7eb2a201c20",
+      "src/mrdc/a0/vocabulary.py": "4033f1f0049ce360380d0cb33eb94d6e610b5fa8802f838d2db4f055e55b9fae",
+      "src/mrdc/agreement/__init__.py": "fc826356d9ade1bbd5947653ffe443a6c6ee767d44e02a51933da90a3b808ae2",
+      "src/mrdc/agreement/agree.py": "fc424a5897a30f587334e12b1368064914457c59fe01eb4121f4ff4fdbd964f5",
+      "src/mrdc/agreement/backend.py": "a1e0edcfa32c02ed9282215f7340d09de40d46dda53fa5de6ac70f75ffca7613",
+      "src/mrdc/agreement/cases.py": "155983d0dd12f8a49a5acbbee354604095c1058287b3ef3eb5874dad83565dcc",
+      "src/mrdc/agreement/formulation.py": "e76c1d86eea4c9aa0211f249c006c6c6d67f5d013df0334a27e74f29b9f9b151",
+      "src/mrdc/agreement/vocabulary.py": "6a08848b5dc3575fba5692fb6f13a1446b92c1a82bff50f16a0b4bc07b57b88a",
+      "src/mrdc/bounds/__init__.py": "9b1ed346c8cb8e45924d90b0b7bf51217a2126a483f2ce6875ac5d10f19421d0",
+      "src/mrdc/bounds/cover.py": "b24352daa50f63fa768581cacc9367d40222d0e365bd4cc4d3122f77172fcee5",
+      "src/mrdc/bounds/interaction.py": "a53e3d6bc07b03db93093ddc2fa5516ee1496a0371644eeaf09eb59824e4847f",
+      "src/mrdc/bounds/locality.py": "1b3879febf6a580e119bc5468abd88d47d651c3f64976edfce404bb34daafb0f",
+      "src/mrdc/bounds/movefloor.py": "42104afc87bd6dad2e6530680b1106d2d519425f89b91b73d37e36342e86c2b4",
+      "src/mrdc/bounds/support.py": "64e00624306948d5104b717bd196218133afd5cf2aa5874bab3a2a545735474e",
+      "src/mrdc/bounds/vocabulary.py": "13abdcdfaa83b879c6ab2a9adcdd1c8cf9b83e7f6aee8729f4b560d768147354",
+      "src/mrdc/canonical.py": "a6dc1fbfbc70b73dd9bb535dd3bf3c0445dab2d16c4f2a12a89f899b780906c9",
+      "src/mrdc/errors.py": "445519706622f130005370fa45756282c24445e6ac894a121861bb93d76b5539",
+      "src/mrdc/exact/__init__.py": "a88e4d80a014709a851e480727348678e360d1b4d30cb6dc4ababdb104e70e30",
+      "src/mrdc/exact/backend.py": "b0c22ea0f4a29267c8d1fed536dd8b97e65d8d1b68d66c26bfcc8befe6372f37",
+      "src/mrdc/exact/feasibility.py": "ca67f5079c6298bc76471eb5c8cf4bb2cf45e414986a245238aefea265bbd655",
+      "src/mrdc/exact/model.py": "ef4b47c3d0a2a213ed63200a021dec181c637d887225bc48ad089b3ac6042343",
+      "src/mrdc/exact/policy.py": "d1f450fb3ccaf3271526905bfcf05fd4d482199eb1f9d0d86346d7eff5f65c6a",
+      "src/mrdc/exact/vocabulary.py": "14c68545774abb1d3eada637c295e4645b30a64c1c21842409edf7d03eaf3753",
+      "src/mrdc/exact/witness.py": "826c08c41dc6e4000c435e24e1a5e09501723cb3d1b5b41ec4b97405135f1303",
+      "src/mrdc/ingress/__init__.py": "12074beed2316bf42f57d33ab8893a13a7bd1ec043851020c0f7d825646fb685",
+      "src/mrdc/ingress/qasm.py": "7c9aedc7f314f416cfd1c215beae7a2c6bc4240472d0d35a46741aff7879a68d",
+      "src/mrdc/ingress/router.py": "1af09321159dfd07e70d391adcdc5e3b577297c64c4f4e275596fca49ac71606",
+      "src/mrdc/ingress/vocabulary.py": "3f823091fb89270d47a2b07802f273d61524db43c0f5699137593f608c4d0291",
+      "src/mrdc/manifest.py": "f0ece029218be08018c31a4f355144da29533278aadae7b31bdca89168a2e83c",
+      "src/mrdc/model_instance.py": "70f18908ca1a3373081370fb57bba18f259af98f584ddb7a83f855605c972a67",
+      "src/mrdc/model_reports.py": "1e4dee944186810a4352204a9b68b6c91434d748d629e2c2afbb3855fdf0cd2f",
+      "src/mrdc/model_schedule.py": "4ef49cb3f771ff3d34a65b8317099d0b5a9d29b983d6715e3fdda85e156a7aa1",
+      "src/mrdc/optimisation/__init__.py": "181af1da063ecd4879b97192c5edeced98adf1319e9e09509377c384528c1d84",
+      "src/mrdc/optimisation/_execution.py": "47a2a434406bec50364819f74b244c3906e40e8e820e7f8219e255921f28d45a",
+      "src/mrdc/optimisation/_execution_codec.py": "5c8be8eb3083cf440d0c9f229f9f4ecd9492ab2397890ce49d0b1cc76146302f",
+      "src/mrdc/optimisation/_execution_evidence.py": "c2fde81556f63289b1bc7fbb1109a489368cc2393f5b476bc73540fa67fc38d4",
+      "src/mrdc/optimisation/_execution_group.py": "5890d9d2d20d093f994dc0d35b8bf6f2384e483012b67a2dcb54414c57924d65",
+      "src/mrdc/optimisation/_execution_verification.py": "c5647322c327696a0650a2e0f1d59323ee6ee8eda052ea595ba344a854c28bc5",
+      "src/mrdc/optimisation/certify.py": "f23d5324f85927ddd22086494eb0a27c96ae1a498ecc4f9c82eb46c68d86351a",
+      "src/mrdc/optimisation/driver.py": "61a161bd96baa2bece340d7a7deed69f1efdf7b8aba8b929c29a55e3eb4f0a28",
+      "src/mrdc/optimisation/objective.py": "c8878ceb9e7bc709c5388eee591160c42b0b59c447c7dbe59fba52de0c048721",
+      "src/mrdc/optimisation/request.py": "a158d01982ba03121e4d692dcef8dcf6418255d9da937140d102bc916c103aa0",
+      "src/mrdc/optimisation/vocabulary.py": "66bc148619af4554d2f081a92fcb20247e7296fec3921fd10faaeee99bedebfd",
+      "src/mrdc/pareto/__init__.py": "bef98eb292b7845cab8b3d85ec1971b3b8fa3a72556a439e54400121f215ecad",
+      "src/mrdc/pareto/bands.py": "beb492ceea0d1009406f7879bdadf8f90218cf0b335d87cdb567d2a86fb91070",
+      "src/mrdc/pareto/capped.py": "06a1cdfe7cb3ca2f9483b5d63aa5ce0e863a3ba8d5cad3658031e788be8af76d",
+      "src/mrdc/pareto/endpoints.py": "89d9803b47e0a7c0e01e1d7c2ce14a0862b86db39e6cf86a5fd8a0e224c56b55",
+      "src/mrdc/pareto/enumeration.py": "d8e3a8d399733752b1541fc9016ec0552366899bb98467c41c1dd42485d4cf8c",
+      "src/mrdc/pareto/hull.py": "cce6db9f94b6b7595c112dfaab288bf01b7daf26ed25b8193715113a6475d92a",
+      "src/mrdc/pareto/manifest.py": "e74ebda7672a10c3dabd592ce607a62c75da9236c93911331fd48e2fba2fd90d",
+      "src/mrdc/pareto/vocabulary.py": "fa94ed1c2f3e3af903b84545843b5c0beb5c700e3f9750c8fce316aa3814bf19",
+      "src/mrdc/plan/__init__.py": "c9a8f623ac712304be358984e9bd0e478a6b2b8312cd77db03dc22768858e9be",
+      "src/mrdc/plan/blocker.py": "6ec7961ce907f9b0049a329e51db359c8bdab81451eb07206a086ff4ba078ec3",
+      "src/mrdc/plan/fallback.py": "7debf8c66d76e441025adaa43c83be95f23c5dd6c53263f2c2c52f09a78e2c75",
+      "src/mrdc/plan/layerise.py": "3ccdcc91e05d45c59578737b6010d849ce6e655dd7a9755ba311201c7f457fad",
+      "src/mrdc/plan/priority.py": "af61880d8a41c59659712f2df4ad04e0fc6baaf9136dabcc2d5e6cfcc310b92b",
+      "src/mrdc/plan/vocabulary.py": "608c0dd89b73ad265775b24040266d8c005b267f1931e215e2ca65f657af5f44",
+      "src/mrdc/production/__init__.py": "87acad013f6c5b1bbe63b863079cfc4a7aea4fe5dd67300d176fd3badac33a18",
+      "src/mrdc/production/aggregate.py": "f94b888743a00724ac1b55ccf26f3eeb9da064586de98e9b4f1878bb181b9b29",
+      "src/mrdc/production/alignment_auxiliary.py": "da7e52872671c844064a61c123f459072acd971eada561f16413638224efbcba",
+      "src/mrdc/production/alignment_execution.py": "eaf5917a839ef19277040c6c3b356442cee0de5a2790d37f5b1e4eb9d9281214",
+      "src/mrdc/production/authority.py": "e17c49276fb9d9668dca5937a9c469618e51d28ebff61255a28a403ef37edc4a",
+      "src/mrdc/production/authority_closure.py": "d7ee7ae78055ae4cf36c1bcf2744caf2df3722b648c295a1752273ef857e61f6",
+      "src/mrdc/production/campaign_renderers.py": "85d8335da158b6107c245ef54526f2086528c4c1f7d810596f66de80380a363f",
+      "src/mrdc/production/descriptors.py": "17b63b2a76f7c55bebd055d49bb00203f1bd8b30b1131ec170b5ba27d753ed2f",
+      "src/mrdc/production/layout_descriptors.py": "e102ebb7fcec627143b2d6db3c6f5b2f8694a78be2ea1b3dcaf4d17a5b9f667c",
+      "src/mrdc/production/manifest.py": "364a3b080d469ab19673eb66fa07b76b6ae74697550828e3db2ae5dde3a6ff3d",
+      "src/mrdc/production/matched_controls.py": "9c80d21109a0f3ccaf324fff0419003eed6429b28d83e392cc9fa02da91bf2cc",
+      "src/mrdc/production/pair_aggregate.py": "a9c73d91ad49254645bb9f36135ff88f945e46f768d07e3464e3f577b3029f2b",
+      "src/mrdc/production/pairs.py": "7869ea120fc44689ae61d569efe17f4f5217fe6b0f4c20e2b7bd2e4e46ca11ec",
+      "src/mrdc/production/pipeline.py": "daae36a46dfdb4fe1acc6077dd455cccfcaa14472542dc19c057e5d16166d314",
+      "src/mrdc/production/placement.py": "b1ffff299301a16ee649d16791330e8b9c805fcdb39a37f178d8bb7bf5a6ef3c",
+      "src/mrdc/production/placement_admission.py": "c42c8220252afab683b80fef844d01f711b62573a282cc76a2c012d111d42b61",
+      "src/mrdc/production/placement_auxiliary.py": "f1224815f61bcaed01475c9483b29409909a3358b14eb77849f497883a04a50a",
+      "src/mrdc/production/record.py": "65e98872e9861bd498530126165111c0bb1b934d58ea5f29c6a2f1da8798b40a",
+      "src/mrdc/production/synthetic.py": "0f1e2d0cfe0111939476301547b9e30fa52fc855a55c0ec708933df6a9c5f5a4",
+      "src/mrdc/production/vocabulary.py": "0291284961da6558df980668965948c11d5eb0f8d15ae4ec12127e1bc2dfd484",
+      "src/mrdc/rational.py": "92cda22e6654d229264da75f70a8d47e606ba2626e2cc58c848d3516c95ea86c",
+      "src/mrdc/replay/__init__.py": "5d8710f34819d765190e6b199d12cc05f070155b031b5940112a342f68f04e2d",
+      "src/mrdc/replay/context.py": "7e2cd169512b39411bcbf7fc01eb3ded77b0337b9696e56c3a1c6feab9679543",
+      "src/mrdc/replay/derive.py": "5ea5d1891d8ddd51acb394367f785efba53112bd8c5c44772ba5a36ecbb112a5",
+      "src/mrdc/replay/legality.py": "5254de46755c39771904ea2e63a621cc9b4693eab0b02760b524f832cd71ac5a",
+      "src/mrdc/replay/restrictions.py": "3bbc24caa137ba7ffe720dd589e5308cdd9db09fd9702d3473a4100c7ec9b7cb",
+      "src/mrdc/replay/state.py": "06657dcc890289a5fa6b9900755f0d72b6106fe883742e6a6fa4046453a29e56",
+      "src/mrdc/replay/validator.py": "9fd5f091186257773b45aaeb8d70b94a777c7503ef29a69679d096ea28d3f71e",
+      "src/mrdc/replay/vocabulary.py": "e9b09b89eb1e94320d392e8e6b95e29c19fa58f5ec318d17279d13fade1f0105",
+      "src/mrdc/reproduction/__init__.py": "43c51814533587d75e6deb3637b6755de315b6ba10fba37a06018ba5b85b6fb6",
+      "src/mrdc/reproduction/pairing.py": "79ca831169644de3b02136b959e507fbd16f8c15f3df083c0cdf88c26d0b10d2",
+      "src/mrdc/reproduction/reference.py": "f6482835fed856b5f2afac0a3cd249bd0e960d493e455f40b6904e2fc1c04ff8",
+      "src/mrdc/reproduction/report.py": "c3084042cf4473715936da8247c9c894b0b3001561e7748d17b0765cceb24d88",
+      "src/mrdc/reproduction/reproduce.py": "7ee78f76d250822884dc66a26592eecb463ba3e58b81c39cf0591ae3dcdba901",
+      "src/mrdc/reproduction/vocabulary.py": "b081f614142157b9da769e64f95e2a1e2dd41e55c688e9d24ba5a64877b56bd8",
+      "src/mrdc/restrictions/__init__.py": "dedb131b1e4c995964fe2dccdef0c612020b32460490e9991c184894fe442c1a",
+      "src/mrdc/restrictions/levels.py": "528038a3b6a8135d7a451d777773c8b80f5254c9ef2c55459531d697d46fb594",
+      "src/mrdc/restrictions/post.py": "1aea91f4d8c8463a6d54dd349e8f9767b3d18a611bd21d81af138767320a8896",
+      "src/mrdc/restrictions/seed.py": "108f4eec641d0c8bd586881181d32fe43e94dfdabb1b579c26f961449a283779",
+      "src/mrdc/restrictions/spec.py": "90df34ff3e68bf2ed07db39cd7190bd3b6e0d55a20498eccd5f7243cd8144ee0",
+      "src/mrdc/restrictions/vocabulary.py": "eba76d1d2d742c9d139b1af65e9593f674684bc99ed507eabfe4857d9289d630",
+      "src/mrdc/secondary/__init__.py": "c2c79bb3183de7c74fcf8bb7609450d16745bf7ef24f2764fc48ed1dec5933a5",
+      "src/mrdc/secondary/alpha.py": "d01c2b74b4cd9c05647cd01d7ae311b3914ebf35c1b573c5c0a52bff4600181d",
+      "src/mrdc/secondary/exposure.py": "84a57dcab94fd712ddf9a1c7aac5ada43e4cea5afd1d12c603fa72f14820b282",
+      "src/mrdc/secondary/ksat.py": "caa083a9976d817f781f1c83e9c703313b07cabd0efd4bda33a5edf185c2d748",
+      "src/mrdc/secondary/representative.py": "f7207283342a56d210a476e721f23985ba597b992c74d625942c3d3696e1b27f",
+      "src/mrdc/secondary/secondary.py": "a4fd06af69f316aded19cdf34ff01b77f3677e15dea79d8c57e9a62673ad7d7d",
+      "src/mrdc/secondary/vocabulary.py": "62e8a0eb4d9650ac5fc1f550e38b6db6dbaa91dce01aa45f1994d6954db776de",
+      "src/mrdc/stage1/__init__.py": "da9fad00bc10037bc1f91ca7dd718c490c21b2adc4106c0029cc03f3e59cfbba",
+      "src/mrdc/stage1/instance.py": "60a53aecf9a301221c33950d3679ef6b6b54a1f35fdea5b875c22bda8fbeaaba",
+      "src/mrdc/stage1/logical.py": "1f5755fd965c5aa030a161d2381c1cf32c81e4566f46c10f16e61bc48294c50e",
+      "src/mrdc/stage1/precedence.py": "ebcb46b53ec9670cdaced298dcdc93949eb7cde99657dd5825a3053b24f70e79",
+      "src/mrdc/stage1/preprocess.py": "7e2efc00371b1cb90c40003ae492085c7395067cec4079090e1c9e42f2424d30",
+      "src/mrdc/stage1/routed.py": "7a2436d74a0487faa82b61e67e1cf7371847c6bf1e53b0b24a29b9f52b15060f",
+      "src/mrdc/stage1/vocabulary.py": "d779220ccff8a26e2afb7166f760534dd03b87c4841e688c05f431db81c6851d",
+      "src/mrdc/strengthening/__init__.py": "a15f611326eb080f1b4f581f1e8a8c6cc50a8fef76866e10fdf3e562991f0bb6",
+      "src/mrdc/strengthening/cuts.py": "425f408ef5289f6ac246c7ebe590a56fcee92e7050e2ed6990ce4cb1e509a5ab",
+      "src/mrdc/strengthening/horizon.py": "dc25fa9bf59dfaf068e03b14565788bc146a75c2afc9cdab50e5ef63fb7be75f",
+      "src/mrdc/strengthening/seed.py": "32b5d80e436414bad1ab53713e6f7b2d445755fe91a3362e9a1f4b15a107620c",
+      "src/mrdc/strengthening/strengthen.py": "b4e46e59827db8f5927dcf4468f32f6c2f94b04f472dd286b2a102a25ba7b8b7",
+      "src/mrdc/strengthening/vocabulary.py": "823af2ca3aa3705d93a94f807ec541c2850b80ef14da92a50f753aaae9abce85",
+      "src/mrdc/topology/__init__.py": "947e35660ca1fd6c0792898f43e835845cd28b93eb4cdebd953e7630933a970e",
+      "src/mrdc/topology/constructions.py": "cbcf8bed0c6b4c52095d700b3b3a9cf3bc7a84a7abe3128f90940d74afafdfe5",
+      "src/mrdc/topology/derive.py": "6f38a8cbeb61f18d0172d679038db26767d814a182e5a849a9473d340484f11d",
+      "src/mrdc/topology/indexing.py": "c9f8e38e247cf8663d6910c4aafd367082b5ee3c90c90869b999c47e4bb2eb8c",
+      "src/mrdc/topology/interop.py": "993a737cbc0e5b0756f7cf9b007ead92f2cb52d1f6773e07c4e8bf376a2cb71f",
+      "src/mrdc/topology/registry.py": "096e73d2ec7eebe99853031e0ac1f91f4200163e3ca3af71495c8c60a4acec06",
+      "src/mrdc/topology/validate.py": "7044c70509f7b0f3f2195a2306b29e4e13d4bdd08223c77a97f105e4abc2a4f7"
+    },
+    "type": "R4ProducerProductionProjection"
+  }
+}

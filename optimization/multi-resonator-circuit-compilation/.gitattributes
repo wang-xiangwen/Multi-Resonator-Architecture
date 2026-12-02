@@ -1,0 +1,9 @@
+*.py text eol=lf
+*.md text eol=lf
+requirements.lock text eol=lf
+
+# Preserve the archived evidence bytes on every checkout.
+data/** -text
+benchmarks/**/*.csv -text
+benchmarks/**/*.json -text
+*.zip -text

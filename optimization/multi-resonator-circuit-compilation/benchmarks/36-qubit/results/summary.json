@@ -1,0 +1,53 @@
+{
+  "circuits": [
+    "GHZ3",
+    "GHZ4",
+    "C6-HIGH",
+    "C6-MID",
+    "Graph3",
+    "C8-HIGH",
+    "C8-MID",
+    "B6-MID"
+  ],
+  "topologies": [
+    "HC",
+    "RI",
+    "TR",
+    "CT"
+  ],
+  "paired_inputs": 32,
+  "corner_optima": 128,
+  "C01_proofs": {
+    "singleton_equals_C11": 27,
+    "fixed_concurrent_CP_SAT": 5
+  },
+  "C00_C10": {
+    "lower_cost": 1,
+    "ties": 31,
+    "min_positive_ratio": "2538709/23886611",
+    "max_ratio": "2538709/23886611"
+  },
+  "C10_C11": {
+    "lower_cost": 24,
+    "ties": 8,
+    "min_positive_ratio": "3435943/22498627",
+    "max_ratio": "26608185/38678236"
+  },
+  "C00_C01": {
+    "lower_cost": 22,
+    "ties": 10,
+    "min_positive_ratio": "3435943/22498627",
+    "max_ratio": "26608185/38678236"
+  },
+  "C01_C11": {
+    "lower_cost": 3,
+    "ties": 29,
+    "min_positive_ratio": "1865511/25387090",
+    "max_ratio": "583657/3177114"
+  },
+  "interactions": {
+    "Graph3/RI": "1167314/421243",
+    "Graph3/TR": "1167314/421243",
+    "B6-MID/TR": "-3211907/673198"
+  }
+}

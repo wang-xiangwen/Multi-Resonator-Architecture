@@ -1,0 +1,37 @@
+{
+  "type": "R3PlacementProducerProjection",
+  "schema_version": 1,
+  "scope": "VALIDATION",
+  "configuration": {
+    "type": "R3StandardConfiguration",
+    "schema_version": 1,
+    "qiskit": "2.5.2",
+    "layout": "SabreLayout",
+    "seed": 0,
+    "max_iterations": 3,
+    "routing_pass": "SabreSwap",
+    "heuristic": "decay",
+    "swap_seed": 0,
+    "fake_run": true,
+    "trials": 5,
+    "coupling_order": "TopologyView.coupling_edges"
+  },
+  "packages": {
+    "python": "3.11.9",
+    "qiskit": "2.5.2",
+    "rustworkx": "0.18.1",
+    "ortools": "9.15.6755",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1"
+  },
+  "source_hashes": {
+    "src/mrdc/canonical.py": "d73e0ebb84cd764e86af15f080f68fa4c29aece2f2bc6f63ad6b688427423c76",
+    "src/mrdc/compile.py": "69e27c3030af6d79241609d3abbe9ee4d23efe74dca5063c26829257c515f16b",
+    "src/mrdc/errors.py": "036380021cf8705c4032bd75291c7971baff42d7bfeb96f46d15a6d1c484f660",
+    "src/mrdc/model_instance.py": "009bd7533fad6bef37a42db7873095666ad2b9314d1bea49a3010b997c2c23cd",
+    "src/mrdc/production_contracts.py": "53c9e25e77fd7d7930af387f5d487bc42d54c952df556c053ae584df29fa14c4",
+    "src/mrdc/production_layouts.py": "c3ef236e1f46b64a36cab08ed6b0b86a4c7befd0fcc6b723a4e7f298a6b42dfb",
+    "src/mrdc/topology.py": "2ad4d08b34e0106b954dceefe45ffc7f1ddc80d5d622b6478314e9b10bf34eff"
+  },
+  "base_commit": "1f0d53c6345f8f819cef829fee994b2523eb8314"
+}
