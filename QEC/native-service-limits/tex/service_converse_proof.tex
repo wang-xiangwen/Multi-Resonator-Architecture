@@ -1,0 +1,336 @@
+\subsection{The all-carrier whole-residency converse}
+\label{ct:a1-proof}
+
+\begin{proof}[Proof of Theorem~\ref{ct:renewal}]
+Fix a good-seed member, an injection \(\iota\), a horizon \(H\),
+and one admitted finite-calendar policy. All rates and native durations are
+finite and positive. Write \(A=C\setminus D\) and
+\(\gamma(c)=\gamma_D\) on \(D\), \(\gamma(c)=\gamma_A\) on \(A\).
+These are assignments to persistent physical factors, unaffected by
+their locations or quantum contents. We retain the full genuinely
+flagged carrier potential \(\mathfrak E\), including arbitrary initial
+helper correlations and residence:
+\[
+ 0\le\mathfrak E(0)\le N.
+\]
+No product-helper input or clean terminal state is required. Every
+positive-duration primitive starts and completes in \([0,H]\); only
+a physical residency may meet an outer boundary.
+
+\emph{An exact cut process with the actual record law.}
+Fix a part cut \(\Gamma_i:\bar\Gamma_i\). At the first crossing INT
+start in a physical residency episode, use Lemma~\ref{wn:supply} to
+open a coherent copy of its resident \(x\), whether \(x\in D\) or
+\(x\in A\):
+\[
+ V_x|j\rangle_x=|j\rangle_x|j\rangle_{b_x},
+\]
+with a distinct proof factor \(b_x\) on the opposite cut side. The
+protocol consumes one independent ebit; its uniform outcome is corrected
+and forgotten. It applies to arbitrary correlated mixed inputs and
+untouched references. Keep the copy until physical OUT completes, close
+it before a new local use of \(x\), and close every remaining copy at
+the final observation. Closing is LOCC and restores the complete
+physical state, including its correlations. An episode without a crossing
+INT needs no copy. These are resource-simulation factors, not additional
+physical carriers, noiseless NONDATA storage, or readable records.
+
+Let \(Q_i(t,h)\) be the currently encoded physical residents on genuine
+history \(h\), and let \(V_Q\) be their product copy isometry. With
+\(\tau^h=\Pr(h)\rho^h\), maintain the unnormalized correspondence
+\begin{equation}\label{ct:proxy-invariant}
+ \widehat\tau_i^h(t)=V_{Q_i(t,h)}\tau^h(t)V_{Q_i(t,h)}^\dagger.
+\end{equation}
+Thus the genuine probabilities are preserved, as are the normalized
+conditional images on positive-probability branches; no division on a
+zero-probability branch is needed. The cuts have separate proof states
+but share one physical law for \(h\).
+
+For encoded \(x\), put \(f(I)=f(Z)=0\), \(f(X)=f(Y)=1\), and
+\(U_{x,P}=P_xX_{b_x}^{f(P)}\). The exact identity
+\[
+ U_{x,P}V_x=V_xP_x\qquad(P=I,X,Y,Z)
+\]
+includes the phase of \(Y\). Consequently
+\[
+ (\operatorname{Ad}_{U_{x,P}}-\mathrm{id})(V_x\rho V_x^\dagger)
+ =V_x(\operatorname{Ad}_{P_x}-\mathrm{id})(\rho)V_x^\dagger,
+\]
+including the negative identity term. Use the lifted dissipator
+\begin{equation}\label{ct:proxy-generator}
+ \widehat{\mathcal L}_x
+ =\gamma(x)\sum_{P=X,Y,Z}
+       (\operatorname{Ad}_{U_{x,P}}-\mathrm{id}).
+\end{equation}
+Its coefficient is \(\gamma_D\) for encoded DATA and \(\gamma_A\)
+for encoded NONDATA. Each jump is a product of cut-local unitaries;
+its unobserved Poisson mixture is cut-LOCC, even on correlated junk.
+An unencoded carrier \(c\) retains its physical one-carrier generator
+\(\gamma(c)\sum_P(\operatorname{Ad}_{P_c}-\mathrm{id})\).
+It acts on no proxy and intertwines \(V_Q\). This covers encoded and
+unencoded carriers of both types; no physical factor is left noiseless.
+The proof proxy has precisely the lifted evolution, rather than an
+additional independent physical bath.
+
+For a running crossing INT with resident \(x\) and local target \(y\),
+replace \(K_{\rm INT}=(\pi/z)|11\rangle\langle11|_{x,y}\) by
+the cut-local Hamiltonian
+\(\widehat K_{\rm INT}=(\pi/z)|11\rangle\langle11|_{b_x,y}\).
+For a target on \(x\)'s own cut side, use the original diagonal
+Hamiltonian on \(x,y\). In either case
+\(\widehat K_{\rm INT}V_Q=V_QK_{\rm INT}\).
+A local target cannot be an unclosed encoded resident, and an unencoded
+resident has not yet had a crossing INT in its episode. Simultaneous
+legal INTs have disjoint carrier operands and protected footprints, so
+these identities hold termwise for their Hamiltonian sum. On an
+event-free interval with fixed \(h,Q\),
+\begin{equation}\label{ct:joint-intertwiner}
+ \bigl(-i[\widehat K,\cdot]+\widehat{\mathcal L}_{DA}\bigr)
+       (V_Q\rho V_Q^\dagger)
+ =V_Q\bigl(-i[K,\cdot]+\mathcal L_{DA}\bigr)(\rho)V_Q^\dagger.
+\end{equation}
+Bounded-generator uniqueness establishes~\eqref{ct:proxy-invariant}
+for the exact simultaneous evolution. The correspondence holds on a running INT with simultaneous noise.
+The resource account below uses finite products of lifted noise
+and cut-local Hamiltonian factors.
+
+MOVE changes only location while the same noise continues. At OUT the
+proxy closes before any new local use. An ACT operand is local and
+unencoded throughout its latency. For each genuine completion result
+\(r\), its physical CP map \(\mathcal J_r\) therefore obeys
+\[
+ \widehat{\mathcal J}_r(V_Q\tau^hV_Q^\dagger)
+   =V_Q\mathcal J_r(\tau^h)V_Q^\dagger.
+\]
+This equality includes the trace and the actual outcome probability,
+also for resets, preparations and arbitrary admitted one-carrier
+channels on correlated inputs. A recorded Pauli on an encoded resident
+is lifted to \(U_{x,P}\); on an unencoded carrier it is unchanged.
+
+Private controller coins and classical updates keep their genuine
+finite alphabets and probabilities. Corrected, forgotten opening and
+closing outcomes, physical noise jumps, orbit coins, and the packing
+orders below never extend the controller record. Induction through the
+calendar proves the correspondence under the all-carrier-noisy policy's
+actual feedback law. Helper noise may change its readouts and later
+choices; the simulator reproduces those changes rather than reusing a
+DATA-only record law.
+
+\emph{Weighted witnesses and current residence.}
+Use Lemma~\ref{ct:witness} with the one partition \(\mathcal P_n\).
+The candidate count \(L_\iota\) and the sets \(\mathcal C_i\) on
+the cuts are fixed at this injection. A candidate has a full support
+union \(U_e\) and a chosen complete restriction of weight one or two,
+possibly on either side and from either member. Define
+\[
+ \mathcal B_\iota(V)=\frac{L_\iota}{432}\psi(9V/L_\iota)
+ \quad\text{for }9V\le L_\iota .
+\]
+On each cut choose the greedy packing \(F_i(\pi_i)\) of the lemma
+before deleting any blocks. The proof orders are independent of the
+genuine records. Equation~\eqref{ct:weighted-packing} bounds the mean
+selected weight below by \(\mathcal B_\iota(V)\) at the actual
+pre-noise mean energy \(V\).
+
+For a fixed genuine history \(h\), discard a selected pair if its
+full DATA union meets \(Q_i(h)\cap D\). Because full support unions
+are disjoint on cut \(i\), this removes at most \(|Q_i(h)\cap D|\)
+pairs. The first crossing use of a resident in mediator \(b\) on cut
+\(i\) has one operand in \(\Gamma_i\), so \(i\) is one of the \(m_b\)
+represented parts. Each mediator has a unique resident, and crossing
+use requires \(b\in Q\). Consequently
+\begin{equation}\label{ct:current-defect}
+ \sum_i|Q_i(h)\cap D|\le \sum_{b\in Q}m_b=M .
+\end{equation}
+The loss of weight is at most \(M\) since \(\psi\le1/2\).
+Encoded NONDATA do not intersect DATA supports. By nonnegativity,
+\begin{equation}\label{ct:retained-certificate}
+ \mathbb E_{\pi,h}\sum_{i,e\ {\rm retained}}\psi(s_e(h))
+ \ge [\mathcal B_\iota(V)-M]_+ .
+\end{equation}
+The debit depends on the residents of the same current prefix.
+Retained complete supports avoid every encoded DATA factor on
+their cut.
+
+\emph{The certified DATA loss precedes the complementary noise.}
+Fix \(i,h,\pi\) at a consistent mathematical pre-noise state, and
+let \(R_i\) be the union of its retained complete DATA blocks.
+The encoding acts on no factor of \(R_i\). Its marginal and every
+retained original-check expectation are therefore the actual physical
+pre-noise ones, even when correlated with arbitrary quantum junk.
+The lifted dissipators on \(R_i\) are exactly its ordinary independent
+DATA dissipators at rate \(\gamma_D\). All other terms act outside
+\(R_i\): unencoded NONDATA, encoded NONDATA with its distinct proxy,
+excluded encoded DATA, and the remaining unselected factors. Each is
+cut-LOCC. The two sums have disjoint supports and commute, giving the
+exact noise-step factorization
+\begin{equation}\label{ct:retained-noise-factor}
+ \begin{aligned}
+ \widehat{\mathcal N}_\varepsilon
+ &=\mathcal R_{i,\varepsilon}\circ
+       (\mathcal N^{\rm P}_{p_D(\varepsilon)})^{\otimes R_i},\\
+ p_D(\varepsilon)&=\frac{1-e^{-4\gamma_D\varepsilon}}4,
+ \end{aligned}
+\end{equation}
+with identities on omitted factors understood. The complementary
+\(\mathcal R_{i,\varepsilon}\) is cut-LOCC, or a limit of products
+of its cut-LOCC factors. It may depend on the encoded set and on the
+chosen retained union; this is separation of channel supports, not
+a factorization of the correlated input state or a native action made
+available to the controller.
+
+Apply the pre-threshold loss argument of
+Lemma~\ref{ld:short-restriction} first to the DATA channel in
+\eqref{ct:retained-noise-factor}. Its orbit components use only the
+short-restriction supports inside \(R_i\); successive selected
+dephasings preserve every later pair's checks by full-union disjointness.
+The remaining ordinary DATA noise inside \(R_i\) is cut-local.
+For each retained pair,
+\(r_e\in\{1,2\}\), so
+\(\chi_{r_e}(p_D)\ge\chi_2(p_D)=2p_D(1+4p_D)\ge2p_D\).
+Its pre-threshold dephasing coefficient is at least \(\psi(s_e(h))\).
+The subsequent complementary noise cannot increase \(E_{\rm sq}\),
+and hence
+\[
+ E_{\rm sq}(\widehat\rho_i^h)
+ -E_{\rm sq}(\widehat{\mathcal N}_\varepsilon\widehat\rho_i^h)
+ \ge2p_D(\varepsilon)\sum_{e\text{ retained}}\psi(s_e(h)).
+\]
+In particular the helper noise is placed after, rather than before,
+evaluation of the certified DATA loss. The full lifted noise channel
+and this left side are independent of \(\pi\). Averaging the
+deterministic inequalities over \(\pi\) and the same genuine law,
+and summing the cut potentials, gives
+\begin{equation}\label{ct:retained-loss}
+ \begin{aligned}
+ &\sum_i\bigl[\widehat{\mathcal E}_i(\mathrm{before})
+             -\widehat{\mathcal E}_i(\mathrm{after})\bigr]\\
+ &\qquad\ge2p_D(\varepsilon)
+       \left[\mathcal B_\iota(V)-M\right]_+.
+ \end{aligned}
+\end{equation}
+Here \(\widehat{\mathcal E}_i\) is the genuinely averaged potential
+of that cut's enlarged state; no packing or noise flag has been added.
+
+\emph{A common continuous limit with explicit energy slack.}
+For this fixed instance, policy and \(H\), use a common Lie product
+approximation between genuine calendar events. Its exact quiet noise is
+\[
+ \mathcal N_\varepsilon=
+   \bigotimes_{c\in D}\mathcal N^{\rm P}_{p_D(\varepsilon)}
+   \otimes\bigotimes_{c\in A}\mathcal N^{\rm P}_{p_A(\varepsilon)},
+ \qquad p_A(\varepsilon)=\frac{1-e^{-4\gamma_A\varepsilon}}4.
+\]
+Alternate it with the exact Hamiltonian factor, with maximum mesh
+tending to zero. The factors approximate one physical interval, not
+a native schedule of twice its duration. Every labelled start,
+completion, footprint and genuine instrument stays at its original
+event. A legal idle continuation on zero-probability histories can
+complete the policy without changing its actual execution.
+
+Apply the preceding simulator to this one approximate physical cq
+process for every cut. The identities hold for each factor; copies open
+only at first-crossing starts and close only at physical OUT or final
+observation. Noise subdivisions, bath jumps and proof choices create
+neither openings nor readable records. For fixed finite \(n,H\) and
+both rates, bounded generators and the finite genuine-instrument tree
+give uniform convergence of unnormalized cq states, pulse limits and
+record probabilities. Contractive CP instruments require no positive
+lower bound on branch probabilities.
+
+Fix \(\varepsilon_V>0\) with \(9(C_*+\varepsilon_V)\le L_\iota\).
+Such a slack exists since \(9C_*/L_\iota\le1/50\).
+Keep the same candidate sets and \(L_\iota\) during subdivision.
+The bounded check Hamiltonian and the actual all-time cap imply that
+every approximate pre-noise mean energy is at most \(C_*+\varepsilon_V\)
+once the common mesh is sufficiently fine. Thus~\eqref{ct:retained-loss}
+holds at every step with the common constant
+\begin{equation}\label{ct:slack-demand}
+ D_{\varepsilon_V}
+   =[\mathcal B_\iota(C_*+\varepsilon_V)-M]_+ .
+\end{equation}
+All simulated Hamiltonian factors are cut-local. Genuine local
+instruments, boundary Paulis and closings are strongly LOCC-monotone,
+and an opening adds at most one ebit. Starting from the physical
+initial state and closing all proxies at \(H\) gives the telescope
+\[
+ 2D_{\varepsilon_V}\sum_jp_D(\varepsilon_j)
+ \le\mathfrak E(0)-\mathfrak E_{\rm mesh}(H)
+       +\sum_i\mathbb E P_{i,\rm mesh}(H).
+\]
+The artificial intervals sum to \(H\), so
+\(\sum_jp_D(\varepsilon_j)\to\gamma_DH\). After proof closure
+the endpoint is a physical full-carrier state. Continuity on its finite
+flagged space is used at this endpoint, giving
+\(\mathfrak E_{\rm mesh}(H)\to\mathfrak E(H)\).
+On a history of positive limiting probability use convergence of the
+normalized states. On a history of zero limiting probability the
+contribution is bounded by \(|\Gamma_i|\operatorname{Tr}\tau^h\)
+and tends to zero.
+The episode counts are bounded functions of the original finite
+labelled histories, whose genuine probabilities converge, so their
+expectations converge too. First taking the mesh to zero yields
+\[
+ 2\gamma_DHD_{\varepsilon_V}
+ \le\mathfrak E(0)-\mathfrak E(H)+\sum_i\mathbb E P_i(H).
+\]
+The right side is now the same actual all-carrier process, independent
+of \(\varepsilon_V\). Only then take \(\varepsilon_V\downarrow0\).
+Continuity of \(\psi\) and the positive part, at fixed \(L_\iota\),
+gives \(D_{\varepsilon_V}\to D_*(\iota)\). Consequently
+\begin{equation}\label{ct:whole-process-balance}
+ 2\gamma_DHD_*(\iota)
+ \le\mathfrak E(0)-\mathfrak E(H)+\sum_i\mathbb E P_i(H).
+\end{equation}
+No per-step continuity penalty, differentiated-potential assumption,
+or convergence rate uniform in \(n\) or the noise-rate ratio is used.
+
+\emph{Whole-window service and its finite consequences.}
+On each genuine history an active episode at \(b\) contributes to at
+most its \(m_b\) represented cuts, so
+\[
+ \sum_iP_i(H)\le\sum_{b\in Q}m_bP_b(H).
+\]
+Every interior counted episode pays a complete IN, at least one
+complete INT, and a complete OUT, taking at least \(\delta=z+2\mu\).
+Their protected mediator footprints do not overlap. At most two episodes
+meet the outer boundaries, one initially and one terminally, possibly
+the same episode. Therefore
+\begin{equation}\label{ct:episode-capacity}
+ \delta[P_b(H)-2]_+\le H,\qquad P_b(H)\le H/\delta+2.
+\end{equation}
+An initially resident episode is charged when its first crossing INT
+starts, without charging an IN before zero. Every counted INT is still
+complete in the window. Noise does not release occupancy, and the
+boundary allowance is taken once for the whole window, not at every
+cut, period, or mathematical subdivision. Weighting and averaging give
+\[
+ \sum_i\mathbb E P_i(H)
+ \le\sum_{b\in Q}m_b\mathbb E P_b(H)
+ \le M(H/\delta+2).
+\]
+Together with \(\mathfrak E(H)\ge0\) and
+\(\mathfrak E(0)\le N\), this proves~\eqref{ct:balance}.
+Rearranging the sharper numerator \(\mathfrak E(0)+2M\) proves
+\eqref{ct:horizon} whenever
+\(2\gamma_DD_*-M/\delta>0\).
+
+For \(M>0\), the horizon bound and the uniform stock bound \(N\)
+give \(2\gamma_D\delta D_*(\iota)\le M\) when arbitrarily long
+windows are feasible at fixed injection. For \(M=0\), all episode
+counts vanish and~\eqref{ct:whole-process-balance} gives the
+direct stock loss \(2\gamma_DHB_*(\iota)\le
+\mathfrak E(0)-\mathfrak E(H)\).
+
+In the capacity tail~\eqref{ct:capacity-gate},
+\(M\le m_0\sqrt n\le b_0n/2\) and
+\(D_*(\iota)\ge[b_0n-M]_+\ge b_0n/2\) for each injection.
+Hence the gap is at least
+\(\gamma_D b_0n-m_0\sqrt n/\delta\), giving
+\eqref{ct:uniform-horizon} when that quantity is positive.
+For the supplied encoded input, all AUX factors are local
+products on each cut, so discarding or adding them preserves
+the cut entanglement. The dimension bound on its DATA side
+gives \(\mathfrak E(0)\le\sum_i|\Gamma_i\cap D|=n\).
+This proves the numerator for the common input contract.
+\end{proof}

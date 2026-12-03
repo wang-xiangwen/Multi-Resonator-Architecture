@@ -1,0 +1,86 @@
+\section{Finite hardware and carrier geometry}\label{geo:appendix}
+
+\subsection{One finite hardware family}\label{mod:hardware}
+For integers $L,M,h\ge1$, use a finite cubic planar family with two centers $u_{ij},v_{ij}$ at
+each site of an $L\times M$ coarse grid and a counted exterior collar.
+The explicit coordinates, adjacency and home allocation are given in
+the construction below. Each graph edge carries $2h$ distinct carriers,
+with $h$ assigned to each endpoint as home, separately from their current
+locations. Its finite geometry is summarized below.
+
+\begin{proposition}[Finite installation]\label{mod:installation}
+The cell graph is simple, planar and cubic, including $L=M=1$. With
+$B=|R|$, $N=|C|$ and $s$ the number of carriers incident to a cell,
+\begin{equation}\label{mod:counts}
+ s=6h,\qquad B=2LM+2L+2M,\qquad N=Bs/2.
+\end{equation}
+Each carrier is incident to exactly two cells; adjacent cells share $2h$
+carriers and triple intersections are empty. Each cell is home to exactly
+$s/2$ carriers. Cell-adjacency edges have length at most $4$, and each
+translated half-open unit square contains at most one cell center.
+Deleting the collar and contracting each $u_{ij}v_{ij}$ produces the
+$L\times M$ coarse square grid. Each coarse site has $s$ home carriers and
+each coarse grid edge lifts to a path of at most three cell edges.
+\end{proposition}
+The proofs of the service lower bound use the home coordinates and the
+displayed local density. The compiler chooses a square, $L=M=K$, and
+counts its collar. The family is an abstraction, not an identification with
+a specific experimental device. In particular, we assert no minimum
+separation between individual carrier anchors.
+
+\subsection{Finite hardware construction}
+Here is the explicit construction used in Section~\ref{mod:hardware}.
+For $L,M,h\ge1$, place the interior cell
+centers at
+\[
+ \begin{gathered}
+ u_{ij}=(4i+\tfrac12,4j+\tfrac12),\\
+ v_{ij}=(4i-\tfrac12,4j-\tfrac12),\\
+ 1\le i\le L,\ 1\le j\le M.
+ \end{gathered}
+\]
+Join $u_{ij}$ to $v_{ij}$, to $v_{i+1,j}$ if $i<L$, and to
+$v_{i,j+1}$ if $j<M$. Add collar centers
+\[
+ \begin{gathered}
+ S_i=(4i,2),\quad E_j=(4L+2,4j),\\
+ N_i=(4i,4M+2),\quad W_j=(2,4j).
+ \end{gathered}
+\]
+Join $S_i$ to $v_{i1}$, $W_j$ to $v_{1j}$, $N_i$ to $u_{iM}$, and
+$E_j$ to $u_{Lj}$, and close the exterior cycle
+\[
+ S_1,\ldots,S_L,E_1,\ldots,E_M,N_L,\ldots,N_1,
+ W_M,\ldots,W_1,S_1.
+\]
+Every graph edge carries $2h$ distinct carriers incident to its two
+endpoints. Fix $h$ of them with each endpoint as home. A home is a fixed
+allocation, separate from the instantaneous location $\lambda$.
+
+\begin{proof}[Proof of Proposition~\ref{mod:installation}]
+Splitting each grid vertex into its northeast and southwest incidences
+preserves the cyclic order of the four original grid edges. The collar
+closes missing incidences without crossing edges. Each interior $u_{ij}$
+has its internal neighbor and two northeast neighbors, using $E_j,N_i$ at
+the boundary. Each $v_{ij}$ has the analogous southwest neighbors, using
+$W_j,S_i$. Every collar vertex has one spoke and two cycle neighbors. At
+corners the missing incidences use distinct collar vertices. For $L=M=1$
+the cycle is $S_1E_1N_1W_1S_1$, so simplicity and cubicity still hold.
+
+The three edge bundles at a cell are disjoint and each has $2h$ carriers.
+Each carrier belongs to precisely its two edge endpoints. Cubicity gives
+$3B/2$ graph edges and hence $N=3Bh=Bs/2$. Counting interior and collar
+cells yields $B=2LM+2L+2M$. Half of each bundle is homed at each endpoint,
+giving $3h=s/2$ homes per cell.
+
+The edge lengths are among $\sqrt2,\sqrt{10},\sqrt{5/2},4,\sqrt8$,
+all at most $4$. Distinct centers have $\ell_\infty$ separation at least
+one: same-type interior coordinates differ by a nonzero multiple of four,
+opposite types differ by $4a+1$ in each coordinate, and collar centers have
+the indicated coordinate separation from the interior and from each other.
+Thus a translated half-open unit square contains at most one center.
+Finally delete the collar and contract each internal $u_{ij}v_{ij}$ edge.
+The resulting edges are exactly the coarse nearest-neighbor grid edges.
+Lifting one step uses at most the internal edge at either endpoint and the
+connecting edge, so at most three cell edges. The two cells own $s$ homes.
+\end{proof}

@@ -1,0 +1,407 @@
+{
+ "T": "180549422/1",
+ "carriers": 98298,
+ "code_sha256": {
+  "README.md": "9483b63634d3e4f20404e04a425a62df424213ba568af65e7a5e6e89aba02a6c",
+  "configs/first_round.json": "968e7a34b75a2d196d64430fe89e07905634fb573702e2eb68fdfb95b414c210",
+  "configs/gsf_upgrade.json": "e5ea7f9198cd0c8c80b3f3050c204ec0cf362baa3e08570af78065e10af793d0",
+  "i1v890/__init__.py": "a0e5fa5db827612e5c7b9d397c3c63f1bb8819f013910c67ae394c193e348b39",
+  "i1v890/__main__.py": "c496435896140f91a3c10e06a036b121086145d55b3a59ea31c5ab9c244b9b86",
+  "i1v890/admission.py": "4bbf532d005e9ff7432811f6a7d176989a5facab13b1cad143a9b0220ad6a89c",
+  "i1v890/canon.py": "6b868c3186a61d32a308b16d4c40cb7f52018d8c0c430dd23ec4d0a08a1ad728",
+  "i1v890/certificate.py": "8c96311a52cf6efddc10a07c966fbcf9d686f7e16ca312dd5e334aa57ffd6cb0",
+  "i1v890/checkpoint.py": "afe7b6263e0ef6f9686858888beea59ed14029a1347358dfdecf386a084b6729",
+  "i1v890/compiler.py": "f727b5c8fb6207290d91f598e259697b7eda3e409aea1bff3c853ec13ac4d333",
+  "i1v890/constants.py": "823645a8ead68aaad641d76319aef6e773aa25560855b825f882f1f6b413cba3",
+  "i1v890/crossval.py": "446086a42f6e0c7498bc08f8e390341472180a5527a2b28ad603f52618d796bd",
+  "i1v890/dense.py": "34f1d0d3b7013d3b68466a8518f7323425daf57825f86379781687334b6ba260",
+  "i1v890/experiments.py": "78e6a8cf372ee969d81bda36ce699909ce8c3065c09b6f2cf6db678c617f3231",
+  "i1v890/first_vertical.py": "8ed50fd541bfbe9985f6a45de5614c3680f8f4519f422171b40dc5908297c6d3",
+  "i1v890/fullcycle.py": "e8e9903b24c94ba97addcff1d169e2879303561ee20dbb493b93613b0d821cd4",
+  "i1v890/gf2.py": "34ccc877781c0a75f088f0d061421ea3ed87a992ee9a7aa8698acdbf6dd9d49e",
+  "i1v890/gsf.py": "caacb4e594e53046eb774ed3375daf6c665ca727650b5e8c2dbc01b713ca6f77",
+  "i1v890/ideal.py": "a5fc84e292f8f7379a8048dff742edc30af8e0de0ba3ac8222ccb2019b0ab057",
+  "i1v890/idle_energy.py": "e19f6a1abe00ff7a9fb0d849123629f32d2b1da646387f6f6e64f590fb020620",
+  "i1v890/injection.py": "b3d5350713cdec7d8a5066812a60ccd0c9e2e48d97d2ab55207b1d0c86440e83",
+  "i1v890/installation.py": "80a5bd5cd6f6801699e25250e6382f5df7a1af15c75a72cb9d8601bbe716fc62",
+  "i1v890/member.py": "e18b89804092d479f8946cd4baf9500566e91195de9fcc84742736ae2ea38a2b",
+  "i1v890/member_energy.py": "1cbd30850189c31f0d27befe022a1c27a9f2298375578a141310bc2a54887cde",
+  "i1v890/member_support.py": "2d73ba4ebaeb4baa954a5e8e7bc8a2db13c371c1b3ca9ecc737da668504899ab",
+  "i1v890/native.py": "67dae7a2fb6d57585512fabb2afaf3e2195e4e170258e1df65e3303aeca86be2",
+  "i1v890/native_support.py": "cbcabeb01afabe3632bafe98c56a3ba23999dca41842d3c9a3eaeb23d6ccf802",
+  "i1v890/noise.py": "bcd18ec660f76d250513e0ee0dfcd5dc9366b43486bd25e3822c9bba56486e11",
+  "i1v890/partition.py": "f93c8eb4f15298c9ba7813f18416b9edf2366a61169a50341a18d9ba178203a7",
+  "i1v890/pauli.py": "45893a44c34f7e5a4371d06151be5b00a72dd206e10131e4104ffe4998c5019d",
+  "i1v890/pilot.py": "115b51167d673795d207586531f7f9a6eec5d12d3c7c67fea1d8493d284448c2",
+  "i1v890/pipeline.py": "432f9944fd4c67047c97ae2154b6da414592c2f9307573d96b5c941a240c5705",
+  "i1v890/residency.py": "01a9003fada229364d9e08eb6504da12c5b0f6cd3030ce86a54e915f461fd16a",
+  "i1v890/routing.py": "ea2f0eb1ed54af3b5414165cf9d227d7d133af050cd478f07eafd7ed0ff7fe7f",
+  "i1v890/rules.py": "19e919bb03f1e8e08b9cc9c2d1999c1b018b48eeddb6ff1513df0c3cad8499d2",
+  "i1v890/service.py": "eb7bc1377f1394ad4c3a1aa4d6cadef174d86cc86b0b443b3fb1219679e1e26b",
+  "i1v890/stabilizer.py": "9b4cfdec9e2e0be3e56dbf72d4a1b5e386141b54dbe6c696ab868348f3dc7f63",
+  "i1v890/stock.py": "eb42738e253eca9a04738feb650278f04a49bea1b157af48c35e0a7703cd8cd0",
+  "i1v890/support.py": "b430f99606f5dec131c502edc9cb356b93829410904459aedcb448b5b2133ccd",
+  "inputs/m16_seed.json": "cab36c0f130653784e0533ff4ef7c210bd7710f5425adf639791f3e0f686ce54",
+  "inputs/m24_seed.json": "a235557acb5e75e56e559ec8e2dc51e19fd78f2ed28817533328088148e8dafa",
+  "inputs/t34_hs.json": "80b84043b98c8f544d3461c09205c9e46afcc1f012e2e43dcd99537512c54921",
+  "requirements.txt": "1f8218eb95a7a7a889e92ca2a305bca2105b3617f4ae5f9b286432e2041168cf",
+  "spec/PROTECTED_BASELINE.sha256": "8970d3f4e50e49d478d937eecf1fdf4f3a59882404e074367905277e05162b3f",
+  "spec/SOURCE_BINDINGS.json": "7cfb4c456c61a31a76e99619fb11d3f1f7cc66c6ce785a0a66497912bc4f72ec",
+  "tests/test_admission.py": "5838ac7bc3a59e941e02af70d185cd9103eed46309dd87a74e851a22f33086b6",
+  "tests/test_continuation.py": "370bc43bc6fcdef37bb57136dd74a1e6905f7eae8e5259530ff8aea50cec649d",
+  "tests/test_core.py": "58377e414c931e381cf0396c3206b3e13987f5f41cf06fcd22096a5e4836a2a1",
+  "tests/test_first_vertical.py": "82d9373d7763049448488e41d28598e98008d8deee32f0a41859b864d676478a",
+  "tests/test_gsf.py": "13c9f33ba50e84841671825f1df9c00443a408b89322c803e3406a7b1c7df3c5",
+  "tests/test_member_energy.py": "21b91fad7d91425fcf96014e9e250a774df8cc69cffd010197886067eaa0a856",
+  "tests/test_member_support.py": "05837585905cdd9701f2fa1c682b49153e39b211d7ade1c36ff3dfc183b68e36",
+  "tests/test_service.py": "59e2dfc584c3a7dc424898feadad34f133c684ce4c910581add0426ac3c99bd4",
+  "tests/test_stock.py": "4708e0d9f697fa2317e1fc6f2edb77675625d658e9f73ddb64632ee97be33446"
+ },
+ "complete_batch_support": {
+  "boundary_pairs": 6192,
+  "checks_per_pair": 15792,
+  "max_quantum_support": 9,
+  "scope": "All original checks and ordered pairs of distinct complete batch boundaries within each group."
+ },
+ "conditional_entanglement_packing": {
+  "max_original_row_multiplicity": 9,
+  "partition_sha256": "fbd946bd4a7fae287bb0d4787f4dc868739463c73821207fc45721fe3349571c",
+  "scope": "Bounds on the sum across installation cuts, averaged over genuine controller records.",
+  "selected_pairs": 8250,
+  "verified_candidates": 41616
+ },
+ "data_qubits": 15892,
+ "energy_cap": "31784/1636125",
+ "group_size": 40,
+ "groups": 396,
+ "local_support_envelope": {
+  "cases": {
+   "terminal_check_cases": 15792,
+   "terminal_partial_check_batch_cases": 275752
+  },
+  "integrated_after_correction_budget": {
+   "aux_ticks": 227710914738,
+   "data_ticks": 6641209180875
+  },
+  "integrated_stable_budget_at_T_left": {
+   "aux_ticks": 365688416160,
+   "data_ticks": 13112334281934
+  },
+  "max_support_by_category": {
+   "complete_boundary": 30,
+   "earlier_route": 66,
+   "earlier_vertical": 90,
+   "same_vertical": 12
+  },
+  "maximum_quantum_support_bound": 90,
+  "method": "Count finite incidence and disjoint macro footprints using the proven full-macro identities.",
+  "nondominated_support_bounds": {
+   "complete_boundary": [
+    {
+     "aux": 12,
+     "data": 18,
+     "example": {
+      "batch": 3,
+      "check": [
+       "X",
+       765
+      ],
+      "group": 20,
+      "terminal": "partial_vertical",
+      "touched_macros": 3
+     }
+    }
+   ],
+   "earlier_route": [
+    {
+     "aux": 48,
+     "data": 18,
+     "example": {
+      "batch": 3,
+      "check": [
+       "X",
+       765
+      ],
+      "group": 20,
+      "terminal": "partial_vertical",
+      "touched_macros": 3
+     }
+    }
+   ],
+   "earlier_vertical": [
+    {
+     "aux": 60,
+     "data": 30,
+     "example": {
+      "batch": 3,
+      "check": [
+       "X",
+       765
+      ],
+      "group": 20,
+      "terminal": "partial_vertical",
+      "touched_macros": 3
+     }
+    }
+   ],
+   "same_vertical": [
+    {
+     "aux": 6,
+     "data": 6,
+     "example": {
+      "batch": 0,
+      "check": [
+       "Z",
+       8
+      ],
+      "group": 0,
+      "terminal": "partial_vertical",
+      "touched_macros": 3
+     }
+    }
+   ]
+  },
+  "scope": "All original checks and 0 <= u <= t <= T, including partial parent layers, cross-group propagation and both sides of the final correction."
+ },
+ "member": "M16",
+ "native_stream_sha256": "45fb5c28e3dc1985469f841f762551d3d9a0e395e26599b26af6071e22b2c3e6",
+ "peak_ideal_boundary": {
+  "affected_checks": 153,
+  "backward_boundary_pairs": 3,
+  "backward_support_max": 8,
+  "batch": 2,
+  "end_tick": 10130138,
+  "group": 23,
+  "ideal_end": "96/1",
+  "ideal_start": "141/2",
+  "ideal_throughout": [
+   "119/2",
+   "425/2"
+  ],
+  "phase": "vertical",
+  "start_tick": 10130027
+ },
+ "profiles": [
+  {
+   "conditional_entanglement_after_correction": [
+    "1133871365974875/274877906944",
+    98298
+   ],
+   "conditional_entanglement_at_zero": [
+    "4125/1",
+    98298
+   ],
+   "duhamel_loss_per_tick": "8883/12500000000000000000",
+   "end_after_correction": [
+    "0/1",
+    "21289893031053/10000000000000000000000"
+   ],
+   "end_after_correction_no_jump_bound": [
+    "0/1",
+    "1509462408623337/9765625000000000000"
+   ],
+   "end_after_correction_uniform_support_upper": "801910257813/6250000000000000000",
+   "end_before_correction": [
+    "472812500000000000003902500000000000000007896/16276041666666666666861979166666666666667437500000000000000001",
+    "20765566671381/5000000000000000000000"
+   ],
+   "first_certified_over_cap_interval": {
+    "affected_checks": 0,
+    "backward_boundary_pairs": 0,
+    "backward_support_max": null,
+    "batch": 1,
+    "end_tick": 179183,
+    "energy_lower_bound": "9531249999998715482083/312500000000000000000",
+    "group": 0,
+    "ideal_end": "61/2",
+    "ideal_start": "61/2",
+    "ideal_throughout": [
+     "61/2",
+     "61/2"
+    ],
+    "phase": "data_quiet",
+    "start_tick": 89648
+   },
+   "gamma_aux": "1/5000000000000000000000",
+   "gamma_data": "1/10000000000000000000000",
+   "intervals_entirely_over_cap": 2840,
+   "largest_quiet_endpoint_interval_width": "4153110655071/500000000000000000000",
+   "max_endpoint_lower_bound": "191999999999534796820467/2000000000000000000000",
+   "pure_css_conditional_entanglement_after_correction": [
+    "158919992065837530262943649/10000000000000000000000",
+    "15892/1"
+   ]
+  },
+  {
+   "conditional_entanglement_after_correction": [
+    "34602979125/8388608",
+    98298
+   ],
+   "conditional_entanglement_at_zero": [
+    "4125/1",
+    98298
+   ],
+   "duhamel_loss_per_tick": "8883/1250000000000000",
+   "end_after_correction": [
+    "0/1",
+    "21289893031053/1000000000000000000"
+   ],
+   "end_after_correction_no_jump_bound": [
+    "0/1",
+    "1509462408623337/976562500000000"
+   ],
+   "end_after_correction_uniform_support_upper": "801910257813/625000000000000",
+   "end_before_correction": [
+    "4728125000000000390250000000000007896/16276041666666668619791666666666743750000000000001",
+    "20765566671381/500000000000000000"
+   ],
+   "first_certified_over_cap_interval": {
+    "affected_checks": 0,
+    "backward_boundary_pairs": 0,
+    "backward_support_max": null,
+    "batch": 1,
+    "end_tick": 179183,
+    "energy_lower_bound": "953124998715482083/31250000000000000",
+    "group": 0,
+    "ideal_end": "61/2",
+    "ideal_start": "61/2",
+    "ideal_throughout": [
+     "61/2",
+     "61/2"
+    ],
+    "phase": "data_quiet",
+    "start_tick": 89648
+   },
+   "gamma_aux": "1/500000000000000000",
+   "gamma_data": "1/1000000000000000000",
+   "intervals_entirely_over_cap": 2840,
+   "largest_quiet_endpoint_interval_width": "4153110655071/50000000000000000",
+   "max_endpoint_lower_bound": "19199999534796820467/200000000000000000",
+   "pure_css_conditional_entanglement_after_correction": [
+    "124115408954427637133/7812500000000000",
+    "15892/1"
+   ]
+  },
+  {
+   "conditional_entanglement_after_correction": [
+    "1081257375/262144",
+    98298
+   ],
+   "conditional_entanglement_at_zero": [
+    "4125/1",
+    98298
+   ],
+   "duhamel_loss_per_tick": "8883/12500000000000",
+   "end_after_correction": [
+    "0/1",
+    "21289893031053/10000000000000000"
+   ],
+   "end_after_correction_no_jump_bound": [
+    "0/1",
+    "1509462408623337/9765625000000"
+   ],
+   "end_after_correction_uniform_support_upper": "801910257813/6250000000000",
+   "end_before_correction": [
+    "472812500000003902500000000007896/16276041666666861979166666667437500000000001",
+    "20765566671381/5000000000000000"
+   ],
+   "first_certified_over_cap_interval": {
+    "affected_checks": 0,
+    "backward_boundary_pairs": 0,
+    "backward_support_max": null,
+    "batch": 1,
+    "end_tick": 179183,
+    "energy_lower_bound": "9531248715482083/312500000000000",
+    "group": 0,
+    "ideal_end": "61/2",
+    "ideal_start": "61/2",
+    "ideal_throughout": [
+     "61/2",
+     "61/2"
+    ],
+    "phase": "data_quiet",
+    "start_tick": 89648
+   },
+   "gamma_aux": "1/5000000000000000",
+   "gamma_data": "1/10000000000000000",
+   "intervals_entirely_over_cap": 2840,
+   "largest_quiet_endpoint_interval_width": "4153110655071/500000000000000",
+   "max_endpoint_lower_bound": "191999534796820467/2000000000000000",
+   "pure_css_conditional_entanglement_after_correction": [
+    "301492276143530377/19531250000000",
+    "15892/1"
+   ]
+  },
+  {
+   "conditional_entanglement_after_correction": [
+    "16834125/4096",
+    98298
+   ],
+   "conditional_entanglement_at_zero": [
+    "4125/1",
+    98298
+   ],
+   "duhamel_loss_per_tick": "8883/125000000000",
+   "end_after_correction": [
+    "0/1",
+    "21289893031053/100000000000000"
+   ],
+   "end_after_correction_no_jump_bound": [
+    "0/1",
+    "1509462408623337/97656250000"
+   ],
+   "end_after_correction_uniform_support_upper": "801910257813/62500000000",
+   "end_before_correction": [
+    "47281250000039025000000007896/16276041666686197916666674375000000001",
+    "20765566671381/50000000000000"
+   ],
+   "first_certified_over_cap_interval": {
+    "affected_checks": 0,
+    "backward_boundary_pairs": 0,
+    "backward_support_max": null,
+    "batch": 1,
+    "end_tick": 179183,
+    "energy_lower_bound": "95311215482083/3125000000000",
+    "group": 0,
+    "ideal_end": "61/2",
+    "ideal_start": "61/2",
+    "ideal_throughout": [
+     "61/2",
+     "61/2"
+    ],
+    "phase": "data_quiet",
+    "start_tick": 89648
+   },
+   "gamma_aux": "1/50000000000000",
+   "gamma_data": "1/100000000000000",
+   "intervals_entirely_over_cap": 2840,
+   "largest_quiet_endpoint_interval_width": "4153110655071/5000000000000",
+   "max_endpoint_lower_bound": "1919534796820467/20000000000000",
+   "pure_css_conditional_entanglement_after_correction": [
+    "16834125/4096",
+    "15892/1"
+   ]
+  }
+ ],
+ "pure_css_stock": {
+  "exact_initial_entanglement": 15892,
+  "input": "Pure uniform superposition over row(H_X), with independent zero AUX.",
+  "nontrivial_cuts": 1156,
+  "sum_cut_data_dimension_caps": 15892
+ },
+ "schema": "i1-v8.9.0-member-energy-v1",
+ "scope": "One verified M16 or M24 cycle, encoded DATA and independent zero AUX. Unconditional energy enclosures, including both sides of the final pulse.",
+ "segment_counts": {
+  "correction_completion": 1,
+  "data_quiet": 2411,
+  "vertical": 2014
+ },
+ "source_sha256": {
+  "groups.json.gz": "71918d1a4070bc9616b0641cb072b3fe413a390aee7893f5da801df750173e0b",
+  "receipt.json": "8937402ba6bef49949b56bff71ca42e4cb32b7e516fb451693c506488575ac53",
+  "records.json.gz": "8b7c9d76173d45dfee7688f0f34f07faa39265451ebac1f7efd9b68f154cc253"
+ },
+ "status": "PASS",
+ "status_meaning": "Evidence and timeline verified. Energy cap violations are reported per profile.",
+ "time_scale": 1
+}

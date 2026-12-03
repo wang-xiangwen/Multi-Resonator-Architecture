@@ -1,0 +1,21 @@
+\section{Code algebra and check supports}\label{hgp:main}
+Let \(H_i\) be binary matrices with \(m_i\) rows and \(n_i\) columns.
+Write \(C_i=\ker H_i\), \(k_i=\dim C_i>0\), and let \(d_i\) be the
+minimum nonzero-word weight.  Use the ordinary HGP checks \cite{TZ}
+\begin{equation}
+ \begin{aligned}
+ H_X&=[H_1\otimes I_{n_2}\mid I_{m_1}\otimes H_2^{\mathsf T}],\\
+ H_Z&=[I_{n_1}\otimes H_2\mid H_1^{\mathsf T}\otimes I_{m_2}].
+ \end{aligned}
+ \label{hgp:checks}
+\end{equation}
+The VV coordinates come first, followed by the check--check coordinates;
+the total quantum length is \(n=n_1n_2+m_1m_2\).  All displayed rows and
+coordinates are retained.
+
+The two matrices commute in the CSS sense: the two blocks in
+$H_XH_Z^{\mathsf T}$ each contribute $H_1\otimes H_2^{\mathsf T}$
+over $\mathbb F_2$, and their sum is zero. In the self product,
+the two common sites of an overlapping original X/Z pair are
+one VV and one CC coordinate, as used in
+Appendix~\ref{place:certificate}.

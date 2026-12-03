@@ -1,0 +1,85 @@
+\section{A charged syndrome compiler}\label{up:section}
+
+\subsection{A charged compiler at one chosen placement}
+\label{up:main}
+
+This appendix concerns the noiseless reference compiler. Exact port
+restoration and instrument identities below are reference-word identities;
+the actual noisy cycle is controlled in Appendix~\ref{ct:a2-proof}.
+The upper bound uses the same persistent carriers and capacity-one
+mediators as Section~\ref{mod:native}.  It chooses a placement on a complete
+named square installation.  Routing acts on check ancillas; the data have
+fixed home slots and return to those same factors at every completed routing
+macro.  The construction implements the specified CSS checks, rather than
+an independently chosen basis of their row spaces.
+
+Write
+\[
+ \begin{gathered}
+ z=\delta_{\rm CZ}>0,\qquad \mu=\delta_{\rm MOVE}>0,\\
+ a=\delta_{\rm ACT}>0,\qquad \delta=z+2\mu,
+ \end{gathered}
+\]
+and set
+\begin{equation}
+ \delta_{\rm sw}=3z+6\mu+4a=3\delta+4a.
+ \label{up:swap-duration}
+\end{equation}
+This is the duration of the particular closed native SWAP used below.
+
+\begin{theorem}[Chosen-placement CSS upper bound]
+\label{up:compiler}
+Let a binary CSS instrument on \(n\ge1\) data qubits be specified by ordered
+commuting lists of \(m_X\) signed \(X\)-checks and \(m_Z\) signed
+\(Z\)-checks.  Retain every listed check, including dependencies and identity
+checks.  Let \(w\) be the maximum listed check weight and \(q_{\max}\) the
+maximum number of listed checks incident on one data qubit; an empty maximum
+is zero.  Put
+\[
+ M_0=\max\{n,m_X,m_Z\},\qquad
+ \nu_c=\max\{1,w,q_{\max}\}.
+\]
+For \(s\in6\mathbb N\), choose the complete named square installation with
+\begin{equation}
+ \begin{aligned}
+ r_{\rm f}&=\left\lfloor\sqrt{(s-4)/2}\right\rfloor,
+ &K&=\left\lceil\frac{\sqrt{M_0}}{r_{\rm f}}\right\rceil,\\
+ B&=2K^2+4K,
+ &N&=s(K^2+2K).
+ \end{aligned}
+ \label{up:installation}
+\end{equation}
+There is one fixed data injection and an all-local native implementation of
+the complete specified instrument, valid on every data input and arbitrary
+reference, with
+\begin{equation}
+ \begin{aligned}
+ 2M_0&\le N\le\max\{(144/5)M_0,3s\},\\
+ T_P&\le15\nu_c\sqrt{Ns}\,\delta_{\rm sw}+4a.
+ \end{aligned}
+ \label{up:bound}
+\end{equation}
+The placement and schedule are independent of the input and measured
+syndrome.  Every preparation, ACT, INT and MOVE is charged.  All helpers,
+ports, unused slots and collar carriers are included in \(N\).  The data
+are returned to the original chosen factors, every carrier ends local, and
+every mediator ends empty.  Each routing port is restored to its input
+state.  Conditional on the complete measurement record, the measured check
+ancillas are product pointer states independent of the remaining data and
+reference; other padding is in product states.  A later use may reset the
+check ancillas in its own charged preparation layer.
+\end{theorem}
+
+The mechanism has three steps.  The two cells at a coarse site supply
+\(r_{\rm f}^2\) top ancilla slots and \(r_{\rm f}^2\) bottom data slots, together with
+reserved internal and edge ports.  The two CSS Tanner graphs split into at
+most \(2\nu_c\) matching batches by bipartite edge colouring
+\cite{Konig36}.  For a batch, a permutation of the top slots places each
+participating check ancilla above its fixed data partner.  Closed native
+exchanges implement that permutation, then closed vertical CNOT macros
+apply the batch.  Product-graph routing and odd--even transposition on the
+coarse paths give the bound without a logarithmic routing loss
+\cite{PKP,ACG}.  Standard CSS ancilla gadgets supply the exact check
+projectors \cite{CS96,Steane96}; tracking their complete labels preserves
+dependencies, signs and references.  Appendix~\ref{up:proofs} gives the
+native words, port restoration, exact instrument and finite loading proof.

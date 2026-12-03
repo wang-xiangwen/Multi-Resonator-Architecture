@@ -1,0 +1,366 @@
+\subsection{A repeatable all-carrier-noisy energy service}
+\label{ct:a2-proof}
+
+\begin{proof}[Proof of Theorem~\ref{ct:achievable}]
+Use the fixed bottom injection \(\iota_\star(n)\) with the counted
+\(s=6\), \(r_{\rm f}=1\) installation. We use the group counts
+in~\eqref{ct:batches} and the bounds \(w=v=6\), \(m\le n\).
+The size condition \(n\ge72/\eta\) gives \(g\ge1\) and
+\(B_{\rm batch}=vwg=36g\le C_*/2\).
+The supplied code-sector input has \(V(0)=0\).
+
+\emph{The fixed native word and its actual boundary.}
+Partition the original X rows and then the original Z rows into consecutive
+single-type groups of at most \(g\) rows. For each group use the
+chosen-placement compiler of Theorem~\ref{up:compiler} on the same bottom
+DATA and counted top/port register. The group Tanner graph has maximum
+degree at most six and thus at most six edge-color matchings. At a group
+start, assign its ordered ancillas to the first top slots. In each
+matching extend the prescribed top-to-top partial injection to a
+permutation of all top slots. Fix the edge colors, permutation
+extensions, and routing choices deterministically for this member.
+Only the final DATA correction uses the current cycle's readouts.
+
+Use global barriers between matching layers of complete coarse exchanges
+and between matching layers of complete vertical macros. Within a layer
+the full footprints are disjoint and all active macros have identical
+native timing; omitted edges may idle for that layer. Since \(r_{\rm f}=1\),
+the routing uses only the three coarse-path blocks of
+Appendix~\ref{up:routing}. To obtain those blocks, view the source
+and target columns of the \(K^2\) top tokens as the endpoints of
+a \(K\)-regular bipartite multigraph. Its \(K\) perfect matchings
+assign intermediate rows. Permute within source columns to the
+assigned rows, within rows to target columns, and within target
+columns to target rows. Each path permutation uses \(K\) synchronized
+odd--even matching rounds, with idle rounds allowed. This fixes
+the full calendar of each group independently of outcomes.
+
+For clarity, the parent macros used in this argument are the literal
+closed words of Appendix~\ref{up:proofs}. A native CNOT is a target
+Hadamard ACT, control IN, finite-time INT, OUT, and target Hadamard ACT,
+of duration \(\tau_{\rm CNOT}=\delta+2a\le\delta_{\rm sw}/2\).
+The seven-row native SWAP uses three INTs, six MOVEs and six ACT
+occurrences in four ACT layers, with
+\(\delta_{\rm sw}=3\delta+4a\). A restored bridge consists of three such
+SWAPs. A coarse exchange has five SWAPs on
+\(\{x,y,p_B,c_e\}\); its completed unitary swaps the top factors \(x,y\)
+and is identity on both ports, on arbitrary correlated inputs.
+A vertical macro on \(\{d,p,x\}\) swaps bottom \(d\) with \(p\), applies
+the prescribed directed top/port CNOT, and undoes the SWAP. Its completed
+map is the directed top/bottom CNOT tensored with identity on \(p\).
+These are full-register identities, not identities restricted to zero
+ports. Every running native piece stays within its parent footprint.
+A coarse footprint contains only NONDATA and has four carriers; a
+vertical footprint has three carriers and exactly one original DATA.
+
+With \(\nu_k\le6\) matching batches in group \(k\), its route
+and vertical time is \(\nu_k[(15K+2)\delta_{\rm sw}+\tau_{\rm CNOT}]\).
+The preparation and readout each take \(a\).
+Using \(\tau_{\rm CNOT}\le\delta_{\rm sw}/2\) and
+\(90K+15\le120\sqrt{6N}\) bounds the time before the group
+reset by
+\[
+ U=120\sqrt{6N}\,\delta_{\rm sw}+4a.
+\]
+After \emph{every} group, including the last, reset all \(A=C\setminus D\)
+by parallel local ACTs of duration \(a\). The group ends all-local with
+empty mediators, so these disjoint guards hold. Both noise generators run
+throughout the latency; zero helpers are obtained only at its completion.
+Keep the current original readout labels in the genuine classical register.
+
+For the correction, take a binary right inverse \(R\) of the full-row-rank
+seed \(H_s\), so \(H_sR=I_h\). Write the current X and Z outcome arrays
+as \(s_X\in\mathbb F_2^{h\times\ell}\) and
+\(s_Z\in\mathbb F_2^{\ell\times h}\). On VV use the Z and X exponent
+arrays \(V_Z=Rs_X\) and \(V_X=s_ZR^{\mathsf T}\), respectively, and
+use the identity on CC. By \eqref{seed:hgp-syndromes}, this gives a
+Pauli product \(A_s\) with
+\begin{equation}\label{ct:syndrome-character}
+ A_s^\dagger g_jA_s=(-1)^{s_j}g_j
+\end{equation}
+for every original check and every actual readout string.
+After the last group reset, start one final paid layer of duration \(a\):
+each DATA carrier performs its factor of \(A_s\), including identity
+factors, and every NONDATA carrier performs reset. All carriers are
+local, all one-carrier footprints are disjoint, and the pulses complete
+simultaneously. Both the last group-reset latency and this final latency
+are charged. For every genuine \(s\), the completion channel satisfies
+\begin{equation}\label{ct:actual-reset-boundary}
+ (\operatorname{Ad}_{A_s}\otimes\mathcal R_A)(\rho_{DAR})
+ =A_s\rho_{DR}A_s^\dagger\otimes|0\rangle\langle0|_A .
+\end{equation}
+Thus the actual boundary has zero \(A\), independent of DATA, references
+and all records, with empty mediators and all carriers local.
+The next cycle can start at that same event, after its completions.
+The duration is
+\begin{equation}\label{ct:cycle-cost}
+ \begin{aligned}
+ T&=3aG+a+\sum_k\nu_k[(15K+2)\delta_{\rm sw}+\tau_{\rm CNOT}]\\
+  &\le G(U+a)+a=\overline T.
+ \end{aligned}
+\end{equation}
+Noisy macros need not restore their quantum ports: their errors enter the
+full-carrier generator. Actual replacement is supplied by the paid
+reset pulses in \eqref{ct:actual-reset-boundary}.
+
+\emph{Ideal energy on every cycle prefix.}
+Compare to the noiseless reference of this same word. At a partial group,
+all original DATA touched by its quantum map lie in the union of that
+group's check supports, of size at most \(wg\). This includes temporary
+DATA--port exchanges and partial INT intervals. At most \(vwg\) original
+checks meet that set. Every other unconditional check expectation is
+unchanged by the trace-preserving partial map on its complement.
+Completed group instruments measure commuting original checks and preserve
+every original unconditional check expectation; helper replacement
+preserves reduced DATA as well. Hence the disturbance does not accumulate
+over groups. The ideal final latency is identity, and the simultaneous
+correction pulse prepares the common \(+1\) sector on every incoming DATA
+density operator, including reference correlations. In the ideal
+record block \(s\), the DATA state is supported on the product
+of the original check eigenspace projectors with signs \((-1)^{s_j}\).
+Equation~\eqref{ct:syndrome-character} maps each such block to
+the common \(+1\) sector. Consequently
+\begin{equation}\label{ct:ideal-cycle-energy}
+ V_0(t)\le V_{\rm in}+B_{\rm batch},\qquad V_0(T^+)=0.
+\end{equation}
+Both pulse limits are included. These are sector-preparation and energy
+statements, not a logical identity on arbitrary noisy inputs.
+
+\emph{Full-carrier backward support.}
+For a cycle prefix ending at \(t\) and an original check \(g_j\), put
+\[
+ O_j(t,u)=\Phi_0(t,u)^*(g_j),\qquad 0\le u\le t\le T,
+\]
+on the full quantum/genuine-classical algebra, including physical readouts
+and the prescribed correction. At each fixed pair \((t,u)\), we bound the
+quantum support union over all Pauli terms and genuine cq blocks.
+This is a uniform cardinality bound at each pair, not a bound on the
+union of all physical slots visited during routing.
+
+Before correction completion the terminal observable is \(g_j\), of DATA
+weight at most \(w\). Pulling the entire final correction/reset pulse
+backward instead gives
+\begin{equation}\label{ct:one-bit-observable}
+ (\operatorname{Ad}_{A_s}\otimes\mathcal R_A)^*(g_j\otimes I_A)
+       =(-1)^{s_j}g_j\otimes I_A .
+\end{equation}
+Only the one genuine original readout bit \(s_j\) enters, regardless of
+how many bits are used to compute \(A_s\). Pulling it through its own
+physical readout inserts the measured Pauli on that row's tracked
+ancilla; other readouts have their unread trace-preserving adjoint.
+No noise flag or full syndrome character is inserted.
+
+If terminal \(t\) is inside a vertical matching layer, at most \(w\)
+disjoint three-carrier footprints meet \(g_j\). Pulling this partial
+prefix to the layer's beginning can introduce at most \(w\) tracked top
+ancillas and \(w\) internal ports, while the original DATA remain among
+the original \(w\) sites. Partial CZs can create linear combinations,
+but all their terms stay in these same footprints. A terminal
+helper-only routing layer commutes with the DATA observable. Helper-only
+preparation/readout/reset layers add no support by themselves, and DATA
+rotations inside a vertical macro remain in its footprint. The final
+DATA layer is ideal identity during latency and is handled at its pulse
+by \eqref{ct:one-bit-observable}. Conservatively allow at most \(w+1\)
+initial potentially propagating tracked ancillas and \(w\) historical
+ports. The terminal-partial and after-correction cases need not occur
+together. A tracked padding label has no check interactions.
+
+At an earlier complete coarse-exchange/vertical layer boundary, compress
+every intervening \emph{complete} parent macro using its arbitrary-input
+unitary identity. Complete coarse exchanges only permute top labels and
+fix both ports; complete vertical macros fix their ports. Thus a
+historical port factor remains on its original port and leaves no
+growing port trail through the routing rounds.
+
+The remaining propagation is the ordinary single-CSS CNOT propagation.
+For an X-check CNOT \(a\to d\), a DATA \(Z\) or \(Y\) adds \(Z_a\),
+which does not propagate to another target. For a Z-check CNOT
+\(d\to a\), a DATA \(X\) or \(Y\) adds \(X_a\), which does not propagate
+to another control. Multiplication by an initially propagating ancilla
+factor creates no additional propagating label. Each such initial
+ancilla meets at most \(w\) original DATA sites in its check, and routing
+only relocates the tracked label.
+
+At a group boundary the adjoint of the all-\(A\) replacement is
+\[
+ \mathcal R_A^*(O)=\langle0_A|O|0_A\rangle\otimes I_A.
+\]
+It deletes helper factors or turns their terms to zero, leaving DATA and
+classical factors in place. Preparation adjoints likewise scalarize or
+kill the associated ancilla factor. A preparation/readout basis rotation
+cannot propagate it into DATA: no syndrome CNOT lies between that
+preparation and the preceding reset. The sole explicitly inserted
+propagating readout ancilla was already counted above. Reusing a
+physical top carrier in another group therefore does not preserve an
+earlier quantum ancilla across the reset.
+
+A common original-DATA set of size at most
+\[
+ d_{\rm B}=w+w(w+1)=w^2+2w=48
+\]
+contains the DATA support at every compressed boundary. Include the
+original support and the full supports of the initially propagating
+checks. Outside the group intersecting the terminal partial layer
+the DATA support can be taken from this same set. Pulling through a
+complete group without an inserted record character dephases by its
+commuting checks and either keeps a DATA Pauli or annihilates it.
+The one group carrying \(s_j\) after final correction inserts only
+the corresponding check ancilla and, after compression, cancels
+\(g_j\) to the identity on its input. This set works simultaneously for all
+terms. All other induced ancillas belong to original checks incident to
+it, at most \(vd_{\rm B}\) occurrences over the entire original list; only
+surviving current-group labels are physically present at a fixed
+boundary. Including the \(w+1\) initial top allowance and \(w\) historical
+ports, the full-carrier boundary support is at most
+\[
+ S_B=(v+1)d_{\rm B}+2w+1=349.
+\]
+The deterministic permutations change the locations within this count.
+The same quantum support set covers every genuine classical block.
+
+Now let \(u\) be internal to an earlier parent layer. Its footprints are
+disjoint and have size at most four. Pulling a suffix backward can affect
+only footprints meeting the complete-boundary support \(S\), and remains
+inside their full union together with unaffected sites. Its size is at
+most \(4|S|\). After compression there is at most one such earlier
+partial layer, giving \(4S_B\le1396\); this factor is not multiplied once
+per SWAP or routing round, even when a historical port meets that layer.
+If \(u,t\) lie within the same terminal vertical layer, direct locality
+bounds their interval by at most \(w\) three-carrier footprints, hence
+\(3w\). In the same terminal helper-only routing layer \(g_j\) is
+untouched. Pure local layers cannot spread support, and their possible
+single-bit insertion is already counted. At pulse boundaries use the
+specified left/right map; the final simultaneous correction is never
+split into artificial serial partial corrections. Therefore
+\begin{equation}\label{ct:backward-support}
+ \begin{aligned}
+ |\operatorname{supp}_{\rm union}O_j(t,u)|
+       &\le\max\{4S_B,3w\}\\
+       &\le1396<4096=S_F
+ \end{aligned}
+\end{equation}
+for every fixed \(0\le u\le t\le T\), over all terms and cq blocks.
+The ideal backward maps are unital completely positive on the finite cq
+algebra, so
+\begin{equation}\label{ct:backward-norm}
+ \|O_j(t,u)\|\le1.
+\end{equation}
+No sum of Pauli coefficients is used.
+
+\emph{The actual simultaneous-noise estimate.}
+Let \(\mathcal L_{DA}\) be the stipulated full-carrier generator.
+Terms outside the full support in \eqref{ct:backward-support} vanish
+exactly on each cq block. Thus, writing \(S\) for that support,
+\begin{equation}\label{ct:local-noise-action}
+ \begin{aligned}
+ \|\mathcal L_{DA}^*O_j(t,u)\|
+ &\le6\{\gamma_D|S\cap D|+\gamma_A|S\cap A|\}\\
+ &\le6\gamma_\Sigma S_F.
+ \end{aligned}
+\end{equation}
+A temporarily stored DATA state on a port is charged at that port's
+fixed \(A\) rate. All unused, padding and collar factors are counted,
+but factors outside this support contribute zero.
+
+Let \(\Phi(u,0)\) be the actual propagation on the quantum and classical
+state. Between events the derivative of \(\Phi_0(t,u)\Phi(u,0)\)
+is \(\Phi_0(t,u)\mathcal L_{DA}\Phi(u,0)\). At an event,
+the same instrument composes on the input side of the ideal suffix
+and on the output side of the actual prefix. Thus the product
+has equal left and right limits as a map from the cycle input to the
+fixed terminal side. Integrating gives
+\[
+ \Phi(t,0)-\Phi_0(t,0)=
+   \int_0^t \Phi_0(t,u)\mathcal L_{DA}\Phi(u,0)\,du .
+\]
+Each actual prefix contains its own genuine, unnormalized record blocks.
+For an incoming DATA--reference state with zero \(A\) this gives
+\begin{equation}\label{ct:observable-duhamel}
+ \begin{aligned}
+ |\langle g_j\rangle_{DA}(t)-\langle g_j\rangle_0(t)|
+ &\le\int_0^t\|\mathcal L_{DA}^*O_j(t,u)\|\,du\\
+ &\le6\gamma_\Sigma S_Ft.
+ \end{aligned}
+\end{equation}
+There is no commutation assumption between noise and a running INT.
+Summing the original check occurrences gives
+\begin{equation}\label{ct:cycle-perturbation}
+ \begin{aligned}
+ |V_{DA}(t)-V_0(t)|&\le3\gamma_\Sigma S_Fmt\\
+ &\le r_{\rm cyc}:=3\gamma_\Sigma S_Fm\overline T.
+ \end{aligned}
+\end{equation}
+This is a local-observable bound on the actual finite-time process,
+rather than a whole-circuit no-fault event. By
+\eqref{ct:ideal-cycle-energy},
+\begin{equation}\label{ct:energy-reset}
+ V_{\rm out}\le r_{\rm cyc},\qquad
+ V_{DA}(t)\le V_{\rm in}+B_{\rm batch}+r_{\rm cyc}.
+\end{equation}
+The bounds are uniform over old genuine classical correlations: apply
+them on each old block and average. Old records may be retained but do
+not control subsequent cycles. Equation~\eqref{ct:actual-reset-boundary}
+supplies the actual zero-helper/local-empty boundary needed to repeat.
+
+\emph{Repetition and a complete finite horizon.}
+Initially \(V_{\rm in}=0\). At every complete cycle boundary the actual
+\(A\) is independent zero; apply \eqref{ct:energy-reset} to the next
+actual DATA/reference marginal on each old classical block. Its mean
+input energy is at most \(r_{\rm cyc}\). If \(r_{\rm cyc}\le C_*/4\), every cycle satisfies
+\begin{equation}\label{ct:repeated-cap}
+ V_{DA}(t)\le B_{\rm batch}+2r_{\rm cyc}\le C_*.
+\end{equation}
+This includes the final correction/reset layer before and after its
+synchronous completion. The input-uniform endpoint bound prevents
+accumulation over earlier cycles; it is not a logical-error budget.
+
+For any finite \(H\), run \(\lfloor H/T\rfloor\) complete cycles and idle
+for the remaining \(u<T\). In this terminal quiet interval,
+\[
+ g_j\longmapsto e^{-4\gamma_D\operatorname{wt}(g_j)u}g_j
+\]
+in the adjoint; the independent \(A\) generator acts trivially on this
+observable. Hence
+\begin{equation}\label{ct:quiet-tail}
+ \begin{aligned}
+ V(t+u)&\le V(t)+2\gamma_Du\sum_j\operatorname{wt}(g_j)\\
+ &\le V(t)+2\gamma_Dwm\overline T\\
+ &\le V(t)+r_{\rm cyc},
+ \end{aligned}
+\end{equation}
+since \(2w\le3S_F\) and \(\gamma_D\le\gamma_\Sigma\).
+Its energy is at most \(2r_{\rm cyc}\le C_*\). If \(H<T\), the same quiet bound
+starts from zero. The tail may dirty \(A\); it is terminal and is not
+reused as a zero-helper cycle input. No cleanup beyond \(H\) is required.
+All positive primitives complete within the window, and every finite
+\(H\) has a finite calendar and finite genuine alphabets.
+
+\emph{The explicit sufficient constant.}
+Writing \(x=\eta n/72\ge1\), we have \(\lfloor x\rfloor\ge x/2\).
+Thus \(g\ge\eta n/144\) and \(G\le m/g+2\le144/\eta+2=G_{\max}\).
+By \(N\le(144/5)n\) from Theorem~\ref{up:compiler} and
+\(3\delta+4a\le4(\delta+a)\), the charged duration obeys
+\(\overline T\le K_{\rm cyc}(\delta+a)\sqrt n\) with
+\(K_{\rm cyc}\) of~\eqref{ct:sufficient-constant}.
+Since \(m\le n\), the condition
+\(\gamma_\Sigma(\delta+a)\sqrt n\le c_{\rm suff}\) gives
+\[
+ r_{\rm cyc}\le 3\gamma_\Sigma S_F n K_{\rm cyc}
+                    (\delta+a)\sqrt n \le \eta n/4.
+\]
+This proves the all-time energy cap for each finite \(H\).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{ct:scale}]
+On the stated comparison domain,
+\[
+ (\gamma_D+\gamma_A)(\delta+a)
+ \le(1+R_A)(1+R_a)\gamma_D\delta .
+\]
+The sufficient statement follows from Theorem~\ref{ct:achievable}.
+The capacity tail contains its size condition \(n\ge72/\eta\).
+Specialize Theorem~\ref{ct:renewal} to the same supplied input
+and use the uniform positive gap in~\eqref{ct:uniform-horizon}.
+The two bounds concern the same code, energy cap, native model,
+and input contract.
+\end{proof}

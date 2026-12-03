@@ -1,0 +1,32 @@
+\section{Finite-instance verification details}
+\label{app:finite-verification}
+
+Table~\ref{tab:finite-verification} summarizes the checks recorded in
+the accompanying reproduction package. M16 and M24 are below the
+sufficient theorem's size condition. The scaling result is proved in
+Corollary~\ref{ct:scale}.
+
+\begin{table}[!htbp]
+\caption{\label{tab:finite-verification}Finite verification results.
+  Here $n$ counts DATA qubits.}
+\begin{ruledtabular}
+\begin{tabular}{@{}L{0.22\linewidth} L{0.74\linewidth}@{}}
+Instance & Verified result \\
+\hline
+T34\newline $n=34$ &
+Complete native cycle with readout-driven corrections. Replays covered
+three noise profiles in two propagation modes, with independent
+dense-state checks on small windows. \\[3pt]
+M16 and M24\newline $n=15{,}892$,\newline $35{,}757$ &
+Complete cycles of 396 and 890 groups, with 15,792 and 35,532 final
+readouts, respectively. We checked durations, residence counts, and
+Pauli feedback, and bounded the noisy energy over each cycle. \\[3pt]
+Admitted seed\newline $\ell_0=976$\newline $n=59{,}134{,}132$ &
+Verified seed rank, spectrum, and distance conditions. With
+$(\mu,z,a)=(5,3,2)$, $\gamma_D=10^{-28}$, and
+$\gamma_A=2\gamma_D$, the sufficient theorem gives an all-time energy
+bound of at most $42.626$, below $C_*\simeq72.286$. The calculation uses
+symbolic cycle counts. \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}

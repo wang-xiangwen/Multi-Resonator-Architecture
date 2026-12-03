@@ -1,0 +1,306 @@
+\section{A charged CSS compiler}
+\label{up:proofs}
+
+We prove Theorem~\ref{up:compiler} on the complete named installation of
+Section~\ref{mod:native}.  A coarse site consists of cells
+\(u_{ij},v_{ij}\).  A positive horizontal or vertical coarse edge from
+site \(A\) to site \(B\) has a cell edge \(u_Av_B\), after orienting the
+coarse coordinates consistently.  Every cell edge has \(2h\) carriers,
+with \(h\) homed at either endpoint, and \(s=6h\).  Each cell is home to
+\(s/2\) carriers.  Carriers have unique homes even when incident on two
+cells.  All physical operations below use the original native start guards
+and protected footprints.
+
+\subsection{Closed native primitives}
+\label{up:primitives}
+
+For distinct local carriers \(x,y\) incident on one empty mediator \(r\),
+the word
+\[
+ H_y,\quad\operatorname{IN}(x,r),\quad
+ \operatorname{INT}(x,y,r),\quad\operatorname{OUT}(x,r),\quad H_y
+\]
+implements \(\operatorname{CNOT}_{x\to y}\).  It begins and ends with
+\(x,y\) local and \(r\) empty.  Its duration is
+\begin{equation}
+ \tau_{\rm CNOT}=z+2\mu+2a\le\tfrac12\delta_{\rm sw}.
+ \label{up:cnot-duration}
+\end{equation}
+Every Hadamard occurs while its carrier is local.
+
+\begin{lemma}[Closed in-star exchange]
+\label{up:swap}
+Two local carriers incident on one empty mediator admit a closed SWAP of
+duration \(\delta_{\rm sw}\).  A permutation of \(m\) local carriers
+incident on that mediator uses at most \(m-1\) such SWAPs.
+\end{lemma}
+
+\begin{proof}
+Put \(Y_\pm=R_y(\pm\pi/2)\).  Reserve the mediator and both carriers for
+the following word; entries in the same row are simultaneous.
+\[
+\begin{array}{c|l|c}
+ &\text{native operations}&\text{duration}\\ \hline
+1&Y_-\text{ on }y&a\\
+2&\operatorname{IN}(x,r);\ \operatorname{INT}(x,y,r);\
+   \operatorname{OUT}(x,r)&\mu+z+\mu\\
+3&Y_+\text{ on }y,\quad Y_-\text{ on }x&a\\
+4&\operatorname{IN}(y,r);\ \operatorname{INT}(y,x,r);\
+   \operatorname{OUT}(y,r)&\mu+z+\mu\\
+5&Y_+\text{ on }x,\quad Y_-\text{ on }y&a\\
+6&\operatorname{IN}(x,r);\ \operatorname{INT}(x,y,r);\
+   \operatorname{OUT}(x,r)&\mu+z+\mu\\
+7&Y_+\text{ on }y&a
+\end{array}
+\]
+Semicolons indicate serial operations.  The conjugation
+\(Y_+ZY_-=X\) turns each CZ into the directed CNOT required for
+\(\operatorname{CNOT}_{x\to y}
+\operatorname{CNOT}_{y\to x}
+\operatorname{CNOT}_{x\to y}=\operatorname{SWAP}_{xy}\).
+All rotations obey the local ACT guard.  Each IN starts with an empty
+mediator, and each OUT restores that condition before the next operation.
+The word has three INTs, six MOVEs and six ACT occurrences in four ACT
+layers, hence duration \(3z+6\mu+4a\).  A permutation decomposes into at
+most \(m-1\) transpositions by applying the cycle decomposition, and the
+closed words concatenate legally.
+\end{proof}
+
+\begin{lemma}[Restored bridge]
+\label{up:bridge}
+Suppose adjacent mediators \(r,r'\) share a carrier \(c\), and distinct
+carriers \(x,c,y\) are local, with \(x\) incident on \(r\) and \(y\)
+incident on \(r'\).  If both mediators are empty, the word
+\[
+ \operatorname{SWAP}_{r}(x,c),\quad
+ \operatorname{SWAP}_{r'}(c,y),\quad
+ \operatorname{SWAP}_{r}(x,c)
+\]
+exchanges \(x,y\), restores the arbitrary input state of \(c\), and ends
+all-local with both mediators empty.  Its duration is
+\(3\delta_{\rm sw}\).
+\end{lemma}
+
+\begin{proof}
+Conjugating the transposition \((c\ y)\) by \((x\ c)\) yields
+\((x\ y)\), fixing \(c\).  This equality is an equality of unitaries on
+the full three-carrier register, so restoration holds also when \(c\) is
+entangled with a reference.  Lemma~\ref{up:swap} makes each component word
+closed.  Reserve all three carriers and both mediators throughout, and
+execute the words serially.  Every start guard and the stated duration then
+follow.
+\end{proof}
+
+\subsection{Slots, ports and coarse exchanges}
+\label{up:slots}
+
+The choice of \(r_{\rm f}\) ensures \(r_{\rm f}\ge1\) and
+\begin{equation}
+ 2r_{\rm f}^2\le s-4.
+ \label{up:slot-capacity}
+\end{equation}
+At site \(i,j\), reserve one internal-bundle carrier \(p_{ij}\), homed at
+\(u_{ij}\).  On each positive coarse edge \(u_Av_B\), reserve one
+carrier \(c_e\), homed at \(v_B\).  These choices exist because every
+bundle has at least one carrier homed at either endpoint.  At most one home
+of a \(u\) cell and at most two homes of a \(v\) cell are reserved.
+Equation~\eqref{up:slot-capacity} therefore leaves \(r_{\rm f}^2\) unreserved top
+homes at each \(u\) cell and \(r_{\rm f}^2\) unreserved bottom homes at each
+\(v\) cell.  The two registers contain \(2r_{\rm f}^2K^2\) carriers.  The
+\(K^2+2K(K-1)\) reserved ports, unused homes and collar carriers are
+already included in \(N\); none is an additional storage resource.
+For the \(s=6\) main-text installation, order the centers by
+coordinates, with type and indices breaking ties. Order carriers
+by their home center and then their other center. After reserving
+the ports, take the first remaining \(u\)-home and \(v\)-home at
+each coarse site as its top and bottom slots. This fixes the slots
+in \(\iota_\star(n)\) before routing or check outcomes.
+
+A fine permutation of the \(r_{\rm f}^2\) top slots at one site costs at most
+\((r_{\rm f}^2-1)\delta_{\rm sw}\), in parallel over sites.  To exchange
+corresponding top slots \(x\in u_A\), \(y\in u_B\) across the positive
+coarse edge \(u_Av_B\), first exchange \(y,p_B\) inside \(u_B\).
+Use Lemma~\ref{up:bridge} to exchange \(x,p_B\) through \(c_e\), using
+mediators \(u_A,v_B\), then undo the first exchange inside \(u_B\).
+The composite exchanges precisely \(x,y\) and restores both \(p_B,c_e\),
+with duration
+\begin{equation}
+ 5\delta_{\rm sw}.
+ \label{up:coarse-exchange}
+\end{equation}
+Within one paired region the corresponding-position exchanges are serial.
+For a matching of coarse edges, the paired sites have disjoint mediator and
+carrier footprints, so their macros run in parallel.  Unique home assignment
+ensures that a slot selected at one site is never also selected at its
+neighbour, despite its two-cell incidence.
+
+For a vertical CNOT between top \(x\in u_{ij}\) and bottom
+\(y\in v_{ij}\), exchange \(y,p_{ij}\) in \(v_{ij}\), apply the
+desired directed CNOT between \(x,p_{ij}\) in \(u_{ij}\), and undo the
+exchange.  This restores \(p_{ij}\), preserves all other slots and costs
+at most
+\begin{equation}
+ 2\delta_{\rm sw}+\tau_{\rm CNOT}.
+ \label{up:vertical}
+\end{equation}
+Either CNOT direction is admitted by the closed native word.  At most
+\(r_{\rm f}^2\) vertical CNOTs are required per site in a matching batch; execute
+them serially within a site and in parallel over sites.
+
+\subsection{Routing the matching batches}
+\label{up:routing}
+
+The top register is a square of side \(r_{\rm f}K\), with each coordinate written
+as a fine/coarse pair in \([r_{\rm f}]\times[K]\).  The product-routing bound
+\[
+ \operatorname{rt}(G\mathbin\square G')
+ \le2\operatorname{rt}(G)+\operatorname{rt}(G')
+\]
+factors a permutation into two blocks preserving one coordinate and a third
+preserving the other \cite[Lemma~3.1]{PKP}\cite[Theorem~4]{ACG}.
+Apply this first to the two coordinates of the \(r_{\rm f}K\)-square, and then to
+the fine/coarse pair within each coordinate.  The resulting word contains
+six fine-coordinate permutation blocks, each contained within one coarse
+site, and three coarse-path blocks.
+
+For each coarse-path block, sort the destination addresses along every
+\(K\)-vertex path by odd--even transposition.  At most \(K\) matching
+rounds suffice; use the same edge parity on all parallel fine paths.  A
+coarse matching round exchanges at most \(r_{\rm f}^2\) corresponding positions
+per paired region.  Lemma~\ref{up:swap} and
+\eqref{up:coarse-exchange} thus give
+\begin{equation}
+ T_{\rm perm}\le
+ \bigl[15Kr_{\rm f}^2+6(r_{\rm f}^2-1)\bigr]\delta_{\rm sw}.
+ \label{up:permutation}
+\end{equation}
+The \(K\)-round bound also covers \(K=1,2\); unused rounds may be
+omitted.  Each macro is a genuine permutation of the top factors and the
+identity on bottom data and restored ports.
+
+The two CSS Tanner graphs have maximum degree at most \(\nu_c\).
+Bipartite edge colouring partitions each into at most \(\nu_c\)
+matchings \cite{Konig36}.  Allocate each check ancilla a tracked top label
+and each data qubit a fixed bottom slot.  For a matching, the assignment of
+participating ancillas to the top slots immediately above their data
+partners is injective, so it extends to a permutation of all top slots.
+Route that permutation and apply the vertical CNOTs.  Keep the resulting
+ancilla locations as the starting locations for the next batch.  No inverse
+global permutation is required.
+
+There are at most \(2\nu_c\) batches.  Combining
+\eqref{up:cnot-duration}, \eqref{up:vertical} and
+\eqref{up:permutation}, with four additional ACT layers for preparations
+and readouts, yields
+\begin{align}
+ T_P
+ &\le2\nu_c\left\{
+   [15Kr_{\rm f}^2+8r_{\rm f}^2-6]\delta_{\rm sw}
+       +r_{\rm f}^2\tau_{\rm CNOT}\right\}+4a \notag\\
+ &\le \nu_cs(15K+17/2)\delta_{\rm sw}+4a.
+ \label{up:route-time}
+\end{align}
+For every \(K\ge1\),
+\[
+ (15K+17/2)^2\le(225/2)(2K^2+4K).
+\]
+Since \(B=2K^2+4K\) and \(N=Bs/2\), equation~\eqref{up:route-time}
+gives the time bound in \eqref{up:bound}.  This charge includes the
+internal ports, both cells at every site, coarse crossings, vertical-gate
+transport, and all IN/OUT operations.
+
+\subsection{The complete labelled instrument and its endpoints}
+\label{up:instrument}
+
+Consider first an unsigned \(X\)-check \(S_j=\prod_{i\in Q_j}X_i\).
+Prepare its tracked ancilla in \(\lvert+\rangle\), apply CNOTs from that
+ancilla to the data in \(Q_j\), and measure the ancilla in \(X\).  The
+outcome-\(b\) data Kraus operator is
+\[
+ \langle b_X|\left(
+ |0\rangle\langle0|\otimes I+
+ |1\rangle\langle1|\otimes S_j\right)|+\rangle
+ =\frac{I+(-1)^bS_j}{2}.
+\]
+For an unsigned \(Z\)-check, prepare \(\lvert0\rangle\), apply CNOTs
+from its data support into the ancilla, and measure \(Z\).  Its Kraus
+operator is the same projector expression.  For a signed check
+\((-1)^{e_j}S_j\), report \(b\mathbin\oplus e_j\); this is a free
+classical relabelling of the recorded physical outcome.  Identity checks
+are retained and yield their deterministic signed labels.
+
+All CNOTs within one CSS type commute, including those sharing data or
+check ancillas.  Hence their matching order realizes the joint check gadget.
+The routed permutations only move ancilla labels and padding; completed
+macros fix the data factors.  Each ancilla is read at its actual final
+carrier, and its outcome is attached to the original check label and list
+position.  After the \(X\) readouts, the local preparation layer resets
+the top register for the \(Z\) phase.  Conditional on the readout record,
+the measured ancillas are product pointer states, so this preparation
+preserves the projected data-reference state.
+
+Because the specified checks commute, the outcome string \(\sigma\) has
+data Kraus operator
+\begin{equation}
+ K_\sigma=\prod_j\frac{I+(-1)^{\sigma_j}S_j^{\rm signed}}{2}
+ =\Pi_\sigma.
+ \label{up:projector}
+\end{equation}
+Dependencies only make inconsistent projectors zero.  Thus the implemented
+data/label channel is exactly
+\[
+ \rho\longmapsto\sum_\sigma
+ \Pi_\sigma\rho\Pi_\sigma\otimes
+ |\sigma\rangle\langle\sigma|,
+\]
+on arbitrary mixed inputs and after adjoining an untouched reference.
+Unreported local padding outcomes, if read, are internal records and carry
+no further data observable.
+
+The four ACT layers prepare \(X\) ancillas, read \(X\), prepare \(Z\)
+ancillas and read \(Z\).  The first may also initialize padding and ports
+on their disjoint carriers.  All nondata carriers begin in product states.
+Each macro begins and ends all-local, restores its ports as a unitary
+identity on those factors, and reserves its full footprint.  The whole
+word therefore ends all-local with every mediator empty.  The data occupy
+their original chosen bottom factors.  Conditional on the complete
+record, final measured ancillas are independent product pointer states;
+padding is product and the reserved ports have their original product
+states.  Resetting measured ancillas for a subsequent use belongs to that
+use's charged preparation layer.  These statements establish the claimed
+endpoint and helper semantics without an additional uncounted cleanup
+layer.
+
+\subsection{Finite loading}
+\label{up:loading}
+
+It remains to bound the entire installed count.  Divisibility of \(s\) by
+six and the definition of \(r_{\rm f}\) imply
+\[
+ s\le6r_{\rm f}^2.
+\]
+For \(r_{\rm f}=1\), necessarily \(s=6\).  For \(r_{\rm f}\ge2\), use
+\(s<2(r_{\rm f}+1)^2+4\le6r_{\rm f}^2\).  The choice of \(K\) gives
+\((r_{\rm f}K)^2\ge M_0\), so both the top and bottom registers have sufficient
+slots, including every check ancilla and padding.  Also
+\[
+ N=s(K^2+2K)>2r_{\rm f}^2K^2\ge2M_0.
+\]
+
+If \(K\ge3\), then \(M_0>r_{\rm f}^2(K-1)^2\), whence
+\[
+ \frac{N}{M_0}
+ <6\frac{K(K+2)}{(K-1)^2}\le\frac{45}{2}<\frac{144}{5}.
+\]
+The displayed rational function decreases for \(K\ge3\).
+If \(K=2\), then \(M_0\ge r_{\rm f}^2+1\) and \(N=8s\).
+For \(r_{\rm f}=1\), \(s=6\) gives \(N/M_0\le24\).
+For \(r_{\rm f}=2\), \(s\le18\) gives \(N/M_0\le144/5\).
+For \(r_{\rm f}\ge3\),
+\[
+ s<2r_{\rm f}^2+4r_{\rm f}+6\le\frac{18}{5}(r_{\rm f}^2+1),
+\]
+and again \(N/M_0\le144/5\).  Finally, \(K=1\) gives \(N=3s\).
+These cases prove the finite count in \eqref{up:bound}.  Together with the
+legal routing word, exact labelled instrument and endpoint analysis, they
+complete the proof of Theorem~\ref{up:compiler}.

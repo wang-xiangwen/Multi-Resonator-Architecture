@@ -1,0 +1,200 @@
+{
+ "high": {
+  "V_out_exact": [
+   {
+    "R2_truncation": 0.0,
+    "V_hi": 5.258094832452296,
+    "V_lo": 5.258094832452296,
+    "mc_se": 0.03914902305206108,
+    "propagation_width": 0.0
+   },
+   {
+    "R2_truncation": 0.0,
+    "V_hi": 5.268844434464417,
+    "V_lo": 5.268844434464417,
+    "mc_se": 0.039191949977932086,
+    "propagation_width": 0.0
+   }
+  ],
+  "V_out_interval": [
+   {
+    "hi": 6.928749999999997,
+    "lo": 4.886000000000002,
+    "mc_se": 0.04903700831402593
+   },
+   {
+    "hi": 9.5925,
+    "lo": 4.303999999999998,
+    "mc_se": 0.064339114190193
+   }
+  ],
+  "all_time_envelope_exact": {
+   "V_envelope_hi": 22.349928558414106,
+   "slope_bound": 6.2832665771584555,
+   "t1": 290940,
+   "t2": 290943
+  },
+  "bound_V_in_plus_vwg_plus_r_cyc": 1097593.4086689064,
+  "bound_discriminating": false,
+  "deescalations": 1173,
+  "escalated_at_end": 61,
+  "escalations": 1234,
+  "exact_inside_interval": [
+   true,
+   true
+  ],
+  "exact_inside_interval_same_jumps_no_slack": [
+   true,
+   true
+  ],
+  "interval_trajectory_mass_unresolved": 0.225,
+  "max_propagation_width_exact": 0.0,
+  "max_propagation_width_interval": 5.288500000000002,
+  "max_sampled_V_exact": 12.829202068771263,
+  "max_sampled_V_ideal": 8.0,
+  "max_terms": 8,
+  "n_traj": 4000,
+  "profile": {
+   "gamma_A": 8.465622798938072e-07,
+   "gamma_D": 4.232811399469036e-07,
+   "mode": "poisson",
+   "name": "high"
+  },
+  "seconds_exact": 392.2878171000011,
+  "seconds_interval": 25.27121629999965,
+  "status": "PASS",
+  "unresolved_trajectories_exact": 0
+ },
+ "stress": {
+  "V_out_exact": [
+   {
+    "R2_truncation": 0.0,
+    "V_hi": 0.6782244326075624,
+    "V_lo": 0.6782244326075624,
+    "mc_se": 0.0168819335276641,
+    "propagation_width": 0.0
+   },
+   {
+    "R2_truncation": 0.0,
+    "V_hi": 0.6954877839424005,
+    "V_lo": 0.6954877839424005,
+    "mc_se": 0.017121602888954732,
+    "propagation_width": 0.0
+   }
+  ],
+  "V_out_interval": [
+   {
+    "hi": 0.8762500000000001,
+    "lo": 0.67125,
+    "mc_se": 0.02223696483394837
+   },
+   {
+    "hi": 1.2742499999999999,
+    "lo": 0.68225,
+    "mc_se": 0.03319545855975254
+   }
+  ],
+  "all_time_envelope_exact": {
+   "V_envelope_hi": 18.28896100595953,
+   "slope_bound": 6.2831934341774724,
+   "t1": 290925,
+   "t2": 290928
+  },
+  "bound_V_in_plus_vwg_plus_r_cyc": 109802.54086689065,
+  "bound_discriminating": false,
+  "deescalations": 119,
+  "escalated_at_end": 6,
+  "escalations": 125,
+  "exact_inside_interval": [
+   true,
+   true
+  ],
+  "exact_inside_interval_same_jumps_no_slack": [
+   true,
+   true
+  ],
+  "interval_trajectory_mass_unresolved": 0.02725,
+  "max_propagation_width_exact": 0.0,
+  "max_propagation_width_interval": 0.5920000000000005,
+  "max_sampled_V_exact": 8.80787584784573,
+  "max_sampled_V_ideal": 8.0,
+  "max_terms": 4,
+  "n_traj": 4000,
+  "profile": {
+   "gamma_A": 8.465622798938073e-08,
+   "gamma_D": 4.2328113994690364e-08,
+   "mode": "poisson",
+   "name": "stress"
+  },
+  "seconds_exact": 64.8183523000007,
+  "seconds_interval": 15.830729999997857,
+  "status": "PASS",
+  "unresolved_trajectories_exact": 0
+ },
+ "weak": {
+  "V_out_exact": [
+   {
+    "R2_truncation": 2.8932748530330343e-07,
+    "V_hi": 8.610551768241947e-06,
+    "V_lo": 8.321224282938644e-06,
+    "mc_se": 1.1185268107593327e-06,
+    "propagation_width": 0.0
+   },
+   {
+    "R2_truncation": 1.1572027736050927e-06,
+    "V_hi": 1.0799022798799384e-05,
+    "V_lo": 9.641820025194291e-06,
+    "mc_se": 1.2802063174742404e-06,
+    "propagation_width": 0.0
+   }
+  ],
+  "V_out_interval": [
+   {
+    "hi": 1.3799123989949321e-05,
+    "lo": 8.070787522256062e-06,
+    "mc_se": 1.7658839579705575e-06
+   },
+   {
+    "hi": 2.2786150397689584e-05,
+    "lo": 9.641820025194291e-06,
+    "mc_se": 2.859509048196932e-06
+   }
+  ],
+  "all_time_envelope_exact": {
+   "V_envelope_hi": 17.424794014200064,
+   "slope_bound": 6.2831853072906565,
+   "t1": 290940,
+   "t2": 290943
+  },
+  "bound_V_in_plus_vwg_plus_r_cyc": 49.5,
+  "bound_discriminating": false,
+  "deescalations": 7,
+  "escalated_at_end": 0,
+  "escalations": 7,
+  "exact_inside_interval": [
+   true,
+   true
+  ],
+  "exact_inside_interval_same_jumps_no_slack": [
+   true,
+   true
+  ],
+  "interval_trajectory_mass_unresolved": 0.0015,
+  "max_propagation_width_exact": 0.0,
+  "max_propagation_width_interval": 0.0521622826571556,
+  "max_sampled_V_exact": 8.000012021303219,
+  "max_sampled_V_ideal": 8.0,
+  "max_terms": 4,
+  "n_traj": 4000,
+  "profile": {
+   "gamma_A": 1.1569848589506342e-12,
+   "gamma_D": 5.784924294753171e-13,
+   "mode": "single",
+   "name": "weak"
+  },
+  "seconds_exact": 24.74429600000076,
+  "seconds_interval": 16.976631700003054,
+  "status": "PASS",
+  "unresolved_trajectories_exact": 0
+ }
+}

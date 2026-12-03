@@ -1,0 +1,28 @@
+\begin{figure}[tbp]
+\centering
+\setlength{\unitlength}{1mm}
+\resizebox{\linewidth}{!}{%
+\begin{picture}(156,47)
+\small
+\put(1,40){\makebox(154,5)[l]{Physical carrier $x$: continuous noise at its fixed label rate}}
+\put(1,27){\framebox(24,8){IN: $\mu$}}
+\put(25,27){\framebox(26,8){INT: $z$}}
+\put(51,27){\framebox(39,8){further CZs / idle}}
+\put(90,27){\framebox(26,8){INT: $z$}}
+\put(116,27){\framebox(24,8){OUT: $\mu$}}
+\put(1,22){\vector(1,0){151}}
+\put(143,24){\makebox(10,4){time}}
+\put(25,17){\line(1,0){115}}
+\put(25,15){\line(0,1){4}}
+\put(140,15){\line(0,1){4}}
+\put(27,10){\makebox(110,5){one physical residency; many interactions}}
+\put(1,1){\makebox(154,6)[l]{Proof proxy: opened once, at first crossing use; retained until OUT}}
+\end{picture}%
+}
+\caption{Residency is the service unit. IN and OUT consume real time;
+additional CZs during one occupancy reuse the same resident index.
+The proof proxy is a resource simulation, not an additional physical
+memory. A counted initial resident or a terminal resident is covered by
+the whole-window endpoint allowance. All physical auxiliaries are noisy.}
+\label{fig:residency}
+\end{figure}

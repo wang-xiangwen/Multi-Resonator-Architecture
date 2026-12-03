@@ -1,0 +1,56 @@
+\section{Native event semantics}\label{mod:proofs}
+
+\subsection{Legal histories and the persistent-factor image}
+\begin{lemma}[Noiseless persistent-factor image]\label{mod:image}
+In the absence of noise, a complete legal native history induces a circuit on
+$\mathcal H_C=\bigotimes_{c\in C}\mathbb C_c^2$ and a classical record.
+Each actual INT contributes one CZ, each MOVE the identity, and each ACT
+its specified local channel. The chronological circuit equals the native
+channel, also on inputs entangled with an untouched reference. Independent
+simultaneous operations may be ordered arbitrarily.
+\end{lemma}
+
+An operation that changes $\lambda(c)$ protects both $c$ and its mediator.
+Changing a mediator occupancy protects that mediator. No concurrent
+operation can therefore change an active operation's location or occupancy
+reads. Two positive operations ending at one date have disjoint footprints,
+since otherwise their positive extents would intersect immediately before
+that date. Their writes commute. Induction over completion batches proves
+that IN moves a local carrier into an empty incident mediator, OUT restores
+its resident to its private anchor, and every legal map remains legal.
+New starts read the committed map. In particular, successive transfers of
+one carrier alternate between IN and OUT. Boundary Paulis change no
+locations and occur outside protected interiors, so do not affect these
+claims.
+
+For each legal map $\lambda$, let $\mathcal H_\lambda$ be the carrier
+factors tagged by their current locations. The identification
+$J_\lambda:\mathcal H_C\to\mathcal H_\lambda$ preserves all carrier labels.
+For a relocation from $\lambda$ to $\lambda'$,
+\[
+ J_{\lambda'}^\dagger
+ (J_{\lambda'}J_\lambda^\dagger)J_\lambda=I_C.
+\]
+In the noiseless reference process, INT pulls back to its decorated CZ, ACT to its one-carrier channel, and a
+boundary Pauli to the indicated one-carrier Pauli. This bookkeeping supplies
+no additional quantum factors.
+
+Retain the full classical record $X$. A controlled local instrument can be
+written, suppressing identities on other carriers, as
+\[
+ \begin{gathered}
+ K_{u,a,\alpha}=M_{a,\alpha}^{(c,u)}\otimes
+ |f(u,a)\rangle\langle u|_X,\\
+ \sum_{a,\alpha}(M_{a,\alpha}^{(c,u)})^\dagger
+ M_{a,\alpha}^{(c,u)}=I_c.
+ \end{gathered}
+\]
+The input control $u$ may be copied at the start; the outcome is available
+only at completion. Independent overlapping operations have disjoint
+carrier factors and commute. On one carrier the completion order agrees
+with its nonoverlapping execution order. At ties, the endpoint and classical
+causality rules fix every noncommuting dependency. Induction over these
+events proves equality between the pulled-back native channel and the
+chronological circuit. Tensoring the induction with an arbitrary untouched
+reference proves Lemma~\ref{mod:image}. A computational SWAP still requires
+its actual gate decomposition; location relabelling is not a SWAP.

@@ -1,0 +1,191 @@
+\section{A bounded-degree seed for the self product}
+\label{seed:family}
+
+\subsection{Existence of the starting graph}
+For $\ell_0\in 8\mathbb N$ put $h_0=3\ell_0/8$. Use a simple
+bipartite graph $T_0$ with $\ell_0$ variable vertices of degree
+three and $h_0$ check vertices of degree eight. Let $H_0$ be
+its check-by-variable binary adjacency matrix. We call the
+graph good when $H_0$ has full row rank over $\mathbb F_2$,
+$\sigma_2(H_0)\le(1-g_0)\sqrt{24}$ over the reals, and
+$d(\ker H_0)>\alpha\ell_0$, where
+\begin{equation}\label{seed:constants}
+ g_0=4/25,\qquad A_0=8e^{5/2},\qquad
+ \alpha=1/(4A_0^2).
+\end{equation}
+For each admissible length we choose a good graph, for example
+the first in a fixed lexicographic order. This is a finite
+existence prescription. All bounds below hold for any good
+choice at that length.
+
+\begin{proposition}\label{seed:existence}
+Every sufficiently large $\ell_0\in8\mathbb N$ admits a good graph.
+\end{proposition}
+\begin{proof}
+Use the uniform distribution on labelled simple $(3,8)$-biregular
+graphs. It is the common specialization of the degree models in
+Refs.~\cite{Coja24,BDH22}. In Ref.~\cite{Coja24}, the constant column
+and row degrees are $3$ and $8$, the balance event fixes $h_0$
+rows, and the entries on edges are $1$ in $\mathbb F_2$. The gcd
+of the column-degree support is $3$, coprime to $2$.
+The full-row-rank criterion of their Theorem~1.1 uses generating
+functions $D(z)=z^3$ and $K(z)=z^8$. The difference entering its
+strict inequality is
+\[
+ \Phi(z)-\Phi(0)=z^8(3z^6-z^{13}-21/8).
+\]
+The parenthesis increases to $-5/8$ on $(0,1]$, so the rank
+condition holds with probability tending to one. For the real
+spectrum, Ref.~\cite[Theorem~3.2(i)]{BDH22} gives
+$\sigma_2(H_0)\le\sqrt7+\sqrt2+o(1)$ with high probability.
+The limiting value is strictly below $(1-g_0)\sqrt{24}$.
+
+For the distance, use the uniform matching of the $3\ell_0$
+variable sockets to the $3\ell_0$ check sockets. Conditional on
+simplicity this gives the uniform simple graph, since each simple
+graph has $(3!)^{\ell_0}(8!)^{h_0}$ matching preimages. The simple
+event has probability bounded away from zero. Indeed the two
+second factorial sums are $2S$ and $7S$ for $S=3\ell_0$, and the
+maximum row sum is $8=o(S)$, so the bounded-degree specialization
+of Ref.~\cite[Proposition~4.2]{BS13} applies.
+
+For a nonzero codeword of weight $u$ in a simple graph, every
+check receives an even number of sockets from its support. Thus
+$u$ is even and at most $3u/2$ checks receive any of its sockets.
+For $u\le\ell_0/4$ the configuration-model probability of such an
+even-incidence support of size $u$ is bounded above by
+\begin{equation}\label{seed:union}
+ \binom{\ell_0}{u}\binom{3\ell_0/8}{3u/2}
+ \left(\frac{4u}{\ell_0}\right)^{3u}
+ \le \bigl[A_0\sqrt{u/\ell_0}\bigr]^u .
+\end{equation}
+For a fixed choice of the support and check set, the factor raised
+to $3u$ bounds sampling $3u$ sockets without replacement from
+a set of $12u$ among $3\ell_0$. The last inequality uses
+$\binom{n}{j}\le(en/j)^j$. Sum \eqref{seed:union} for $u=2j$
+and $u\le\alpha\ell_0$. Each term is at most
+$(2A_0^2j/\ell_0)4^{-(j-1)}$. The sum is bounded by
+$32A_0^2/(9\ell_0)$. After conditioning on simplicity the
+probability still tends to zero. The rank, spectral, and distance
+events therefore hold jointly for some graph at every sufficiently
+large multiple of eight.
+\end{proof}
+
+\subsection{Replacement of the checks}
+For an original check $c$, order its neighbors as $x_{c,p}$,
+$1\le p\le8$. Introduce eight copy variables $y_{c,p}$, five
+variables $t_{c,j}$, eight equality checks $e_{c,p}$, and six
+weight-three checks $c_1,\ldots,c_6$. They impose, over $\mathbb F_2$,
+\begin{equation}\label{seed:gadget}
+ \begin{aligned}
+ e_{c,p}:&\quad x_{c,p}+y_{c,p}=0,\\
+ c_1:&\quad y_{c,1}+y_{c,2}+t_{c,1}=0,\\
+ c_j:&\quad t_{c,j-1}+y_{c,j+1}+t_{c,j}=0
+                         &&(2\le j\le5),\\
+ c_6:&\quad t_{c,5}+y_{c,7}+y_{c,8}=0 .
+ \end{aligned}
+\end{equation}
+The replacement graph $T$ has incidence matrix $H_s$. It retains the
+original variable vertices and all newly listed variables and rows.
+Its degrees are two and three. Every edge has a degree-two
+endpoint. The addition of $13h_0$ rows and the same number of
+columns gives
+\[
+ \ell=47\ell_0/8,\quad h=42\ell_0/8,\quad
+ |E(T)|=51\ell_0/4 .
+\]
+Restriction to the old variables bijects $\ker H_s$ with
+$\ker H_0$. The equalities fix the copies, the first five ternary
+checks fix the intermediate variables, and the sixth enforces the
+old parity. Full row rank follows from the equal row and column
+increments. Every nonzero original variable produces three
+nonzero copies, so $d(\ker H_s)\ge4d(\ker H_0)$.
+
+For the spectral comparison on a graph $G$, use
+\[
+ \begin{aligned}
+ \mathcal E_G(f)&=\sum_{\{i,j\}\in E(G)}(f(i)-f(j))^2,\\
+ \operatorname{Var}_G(f)&=\min_a\sum_i d_i(f(i)-a)^2,\\
+ \operatorname{gap}(G)&=\inf_{f\ {\rm nonconstant}}
+                \mathcal E_G(f)/\operatorname{Var}_G(f).
+ \end{aligned}
+\]
+The last expression is the second eigenvalue of the normalized
+Laplacian. For a bipartite graph with normalized biadjacency
+$\widehat H$ it equals $1-\sigma_2(\widehat H)$. This follows from
+the paired eigenvalues $\pm\sigma_j(\widehat H)$ of the normalized
+adjacency and from the constant singular mode of value one.
+
+\begin{lemma}\label{seed:spectral}
+For the replacement graph of a good seed,
+$\operatorname{gap}(T)\ge1/4363$.
+\end{lemma}
+\begin{proof}
+Each original check becomes a tree of 27 vertices and degree mass
+60 in $T$. Root the tree at $t_{c,3}$. Map $f$ on $T$ to $f_0$
+on $T_0$ by evaluating at root vertices and at the unchanged
+variables. For one check tree, Cauchy--Schwarz along root paths
+bounds the sum of squared deviations from the root, weighted by
+vertex degrees, by $119$ times the internal edge energy. For the
+sum of the eight unweighted deviations at the equality checks,
+the corresponding factor is $22$. To see the two factors, an
+edge contributes the sum of degree times path length over its
+descendants, or the sum of path lengths over descendant equality
+checks. Both maxima occur at one of the two edges incident on the
+root. On one such branch the degree--distance pairs are
+\[
+ \begin{gathered}
+ (3,1),(2,2),(2,2),(2,3),(3,3),(2,4),(2,4),\\
+ (2,5),(3,5),(2,6),(2,6),(2,7),(2,7).
+ \end{gathered}
+\]
+The sum of the products is $119$. The equality-check distances
+are $3,5,7,7$, with sum $22$.
+
+Write $\mathcal E_{\times}$ for the energy of the old-variable
+to equality-check edges, and $\mathcal E_{\rm int}$ for the
+energy inside the replacement trees. Comparing the endpoints of
+an old edge through its equality check gives
+\[
+ \mathcal E_{T_0}(f_0)
+ \le2\mathcal E_{\times}+44\mathcal E_{\rm int}.
+\]
+Use the degree-weighted mean of $f_0$ as the center for the new
+variance. The factor $2\cdot60/8=15$ accounts for the check tree's
+mass relative to the old check, and unchanged variables have
+factor one. Hence
+\[
+ \operatorname{Var}_T(f)
+ \le15\operatorname{Var}_{T_0}(f_0)+238\mathcal E_{\rm int}.
+\]
+With $g=\operatorname{gap}(T_0)\ge4/25$, this gives
+$\operatorname{Var}_T(f)\le(660/g+238)\mathcal E_T(f)$.
+Taking the infimum proves the claim.
+\end{proof}
+
+\subsection{The ordinary self hypergraph product}
+Take $H_1=H_2=H_s$ in \eqref{hgp:checks}. On an array pair
+$(V,W)$ on the VV and CC coordinates respectively, the binary
+syndromes are
+\begin{equation}\label{seed:hgp-syndromes}
+ \begin{aligned}
+ H_X(V,W)&=H_sV+WH_s,\\
+ H_Z(V,W)&=VH_s^{\mathsf T}+H_s^{\mathsf T}W .
+ \end{aligned}
+\end{equation}
+The VV blocks and full row rank of $H_s$ give ranks $h\ell$
+for both original check matrices, hence $k=(\ell-h)^2$. The
+distance is $d_{\rm c}=d(\ker H_s)$, as in the ordinary full-rank
+HGP construction~\cite{TZ}. For a direct check, a vector
+$(V,W)\in\ker H_X$ of weight less than $d_{\rm c}$ has fewer
+than $d_{\rm c}$ nonzero rows in $V$. The corresponding columns
+of $H_s$ are independent. Dual vectors for these columns apply
+row by row to $H_sV=WH_s$, showing that every row of $V$ lies in
+the row space of $H_s$. Write $V=UH_s$. Subtract the Z stabilizer
+$(UH_s,H_sU)$ and use full row rank on $(W-H_sU)H_s=0$.
+The transposed argument covers the other type. Conversely, if
+$x$ is a minimum word in $\ker H_s$ and $e_j$ is outside the row
+space, then $(xe_j^{\mathsf T},0)$ is a nontrivial Z logical of
+weight $d_{\rm c}$. This proves $4\alpha\ell_0<d_Q\le\ell$.
+Each check weight and each qubit's total incidence sum two
+degrees of $T$, giving the bounds $w=v=6$ used in the main text.

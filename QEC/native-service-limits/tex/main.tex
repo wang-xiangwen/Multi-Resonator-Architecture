@@ -1,0 +1,93 @@
+\documentclass[aps,prx,reprint,onecolumn,11pt,a4paper,longbibliography,nofootinbib]{revtex4-2}
+\usepackage[a4paper,hmargin=30mm,vmargin=27mm]{geometry}
+\linespread{1.065}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[american]{babel}
+\usepackage{microtype}
+\usepackage{mathrsfs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{array,booktabs,graphicx}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage[hidelinks,hypertexnames=false,bookmarksdepth=2]{hyperref}
+\hypersetup{
+  pdftitle={Native service limits for continuous stabilizer maintenance},
+  pdfauthor={Xiangwen Wang}
+}
+\emergencystretch=2em
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Id}{\mathbb I}
+
+\begin{document}
+\raggedbottom
+\title{Native service limits for continuous stabilizer maintenance}
+\author{Xiangwen Wang}
+\affiliation{Technical University of Munich (TUM), Germany\\
+\mbox{TUM School of Computation, Information and Technology}\\
+Department of Electrical Engineering}
+\date{15 November 2026}
+\begin{abstract}
+In a shared-mediator architecture, a resident carrier can interact with
+several partners before it returns for general local control. We show
+that this reuse still imposes a transport cost on continuous
+stabilizer-energy maintenance, even when the data placement can be
+chosen. We construct a positive-rate hypergraph-product family with a
+linear weighted cut certificate for every placement on a counted
+planar installation. Under independent Markov Pauli noise on every
+carrier, a whole-residency resource simulation bounds the duration of
+any legal strategy that keeps the actual mean original-check energy
+below a fixed linear cap. The bound includes prepared correlations and
+residence at the window endpoints. On the same installation and with
+the same cap, a charged cycle at one fixed placement maintains the
+energy at every physical time for arbitrarily long finite windows.
+For bounded auxiliary-to-data noise and control-to-service time ratios,
+the bounds match in the scaling
+$\gamma_D(z+2\mu)=\Theta(n^{-1/2})$, where $z$ is the interaction time
+and $\mu$ the time for one MOVE. This scale concerns mean check energy
+from a supplied encoded input. Its constants leave an intermediate
+regime open.
+\end{abstract}
+\maketitle
+
+\input{introduction}
+\input{model}
+\input{figure_residency}
+\input{continuous_service}
+\input{figure_regimes}
+\input{continuous_mechanisms}
+\input{figure_support}
+\input{discussion}
+\section*{Use of AI tools}
+Claude Fable and Claude Opus produced intermediate proof drafts for the
+placement certificate and continuous service results. AI-assisted
+reviews and editorial integration are documented in the project review
+records. The author verification and exact tool/version record are
+pending for the submission version.
+\makeatletter
+\let\auto@bib@innerbib\@empty
+\let\write@bibliographystyle\relax
+\makeatother
+\input{references}
+\clearpage
+\appendix
+\input{model_proofs}
+\input{hardware_geometry}
+\input{hgp}
+\input{seed_family}
+\input{placement_certificate}
+\input{compiler}
+\input{compiler_proofs}
+\input{energy_witnesses}
+\input{renewal_bridges_proofs}
+\input{continuous_service_proofs}
+\input{finite_instance_verification}
+\end{document}

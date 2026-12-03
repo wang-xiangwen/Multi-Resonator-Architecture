@@ -1,0 +1,16 @@
+{
+ "dense_max_abs_difference": 1.1668443988810395e-13,
+ "dense_status": "PASS",
+ "engine_max_interval_width": 0.0,
+ "engine_n_traj": 4000,
+ "engine_status": "PASS",
+ "engine_unresolved_trajectories": 0,
+ "engine_worst_excess": 0.0,
+ "escalations": 5748,
+ "exact": true,
+ "max_terms": 64,
+ "rare_event_allowance": 0.0015,
+ "samples_compared": 1360,
+ "seconds": 195.77779199999713,
+ "source": "code/continuous_replay_v1.12/results_full_cycle (v8.8.1 evidence; semantics kept)"
+}

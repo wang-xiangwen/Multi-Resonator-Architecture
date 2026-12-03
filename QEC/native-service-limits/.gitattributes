@@ -1,0 +1,4 @@
+# Preserve the bytes recorded in the release manifests.
+* -text
+*.pdf binary
+*.gz binary

@@ -1,0 +1,90 @@
+\section{Introduction}
+
+Quantum error correction is often described in terms of a recovery rate
+or a syndrome circuit. In a shared-mediator architecture, implementing
+that service also takes time. A carrier enters a mediator, interacts with
+local carriers, and returns before it can receive general local control.
+Noise continues throughout this process. Can the native operations renew
+the required correlations fast enough, even when a strategy chooses the
+data placement and retains quantum resources between recovery calls?
+
+We study continuous maintenance of low excitation density in a specified
+stabilizer-check Hamiltonian. The observable is the mean number of
+violated original checks, evaluated at every physical time. The initial
+encoded state is supplied, and the bound accounts for its correlations.
+The hardware is a finite planar installation of persistent qubit carriers
+and capacity-one mediators. MOVE, controlled-Z interactions, and local
+control (ACT) have positive durations $\mu,z,a$. Every carrier experiences
+noise. The rates $\gamma_D$ on the original DATA labels and $\gamma_A$
+on all other labels are fixed independently of location and quantum
+contents. Shared-mediator experiments motivate the setting
+\cite{Naik17,Vigneau25}, while the permissions and the noise generator
+define the model used in the proofs.
+
+The main result combines three statements on one family. We construct
+a bounded-degree hypergraph-product (HGP) code for which one spatial
+partition gives a linear cut certificate for every injection of the
+DATA labels. We then turn that certificate into a finite-horizon
+necessary balance for all allowed strategies. Its resource costs are
+charged by entire residencies and its losses are evaluated along the
+actual continuously noisy process. Finally, on the same installation,
+one fixed bottom-slot placement admits a charged cycle that maintains
+the same energy cap throughout routing, measurement, and correction.
+In the common large-size regime, bounded auxiliary-to-DATA noise and
+ACT-to-service time ratios give matching $n^{-1/2}$ bounds on the
+dimensionless quantity $\gamma_D(z+2\mu)$.
+
+A resident can execute several controlled-Z interactions during one
+occupancy. These interactions use the same computational-basis control.
+The coherent-control protocol for a remote controlled operation is
+established~\cite{EJPP00}. Here its proof control must survive an entire
+physical residency under noise and prescribed boundary operations. A
+second ingredient is the supply of short original-check restrictions.
+An expansion estimate forces linearly many checks with split overlap at
+every placement. A weighted packing converts low mean energy into
+entanglement loss without conditioning on low-energy histories. The
+converse compares that loss with the initial stock and the capacity of
+the mediators.
+
+\subsection{Relation to syndrome extraction and recovery}
+
+Delfosse, Beverland, and Tremblay give a two-dimensional local
+syndrome-extraction construction of $O(\sqrt n)$ depth and linear
+space for HGP codes~\cite[Sec.~6]{DBT21}. This is a routing precedent
+for the order of our charged cycle. Chu derives intrinsic cut costs
+for syndrome instruments, extends the bounds to approximate
+instruments, and proves placement-uniform bounds and a space--depth
+tradeoff for a fixed quantum Tanner family
+\cite[Cor.~3.9, Thm.~6.1, and Sec.~7.3]{Chu}. Those bounds use
+instrument correctness on a test input. In our task the constraint
+is on the evolving state at each physical time, and the competing
+policy may use any allowed operation to maintain the energy.
+The argument uses loss under DATA noise, explicit initial
+entanglement, and service per resident. Each of these quantities is
+needed to pass from a static spatial certificate to a bound on the
+length of a maintenance window.
+
+Connectivity and separators constrain quantum code parameters
+\cite{BK21}, while thin planar connectivity and reconfigurable
+arrays implement syndrome extraction under other connectivity
+and transport rules~\cite{TDB21,Xu24}. Local noisy quantum memories,
+hierarchical implementations, and autonomous recovery address
+logical performance under their respective noise and control
+contracts~\cite{BFS23,PKP,BER25,SHT25}. Stabilizer cooling and
+dissipative encoding treat other initial-resource conditions
+\cite{VWC09,KRAUS08,KP14}. Thermal HGP memory work discusses
+motion costs in a dissipative model~\cite{HGL25}. Our observable is
+the continuously maintained energy of the specified original
+checks, with a supplied encoded input and with all native time and
+auxiliary carriers counted.
+
+Companion work studies exact single-round syndrome extraction and its
+MOVE--time tradeoffs~\cite{S4RSingle,S4RGlobal}, and steady extraction
+with a deadline on the next round's actual readouts~\cite{S4RSteady}.
+Here the service requirement is a cap on the evolving mean original-check
+energy under continuous noise.
+
+Section~\ref{ct:contract} states the bounds and their common domain.
+Section~\ref{ct:mechanisms} describes the two continuous-time
+arguments. The appendices give the installation, the code family
+and cut certificate, the compiler, and the proofs.

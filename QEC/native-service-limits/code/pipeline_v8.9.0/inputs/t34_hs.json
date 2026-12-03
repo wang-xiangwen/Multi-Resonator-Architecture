@@ -1,0 +1,10 @@
+{
+ "schema": "i1-v8.9.0-frozen-hs-v1",
+ "name": "T34",
+ "Hs_rows": [[1, 4], [0, 3], [2, 4]],
+ "ell": 5,
+ "provenance": "OPUS_WORK_ORDER_v8.9.0.md appendix (decision D4); equals R3 toy_matrix(3, 5) from random.Random(20261115).",
+ "r3_archive": {"file": "code/placement_checks/R3/check_r3_schedule.out.json", "entry": "toy_3x5",
+                "n": 34, "K": 6, "N": 288, "m": 30, "w": 4, "v": 4, "g": 3, "groups": 10,
+                "durations_mu_z_a": [5, 3, 2], "T": 147656, "native_ops": 80648}
+}

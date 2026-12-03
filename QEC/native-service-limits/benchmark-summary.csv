@@ -1,0 +1,5 @@
+instance,data_qubits,groups,recorded_readouts,scope
+T34,34,10,30,"Full native cycle, readout-driven corrections and continuous-noise comparisons"
+M16,15892,396,15792,"Full native cycle, residence and feedback checks, and energy bounds"
+M24,35757,890,35532,Full native cycle and certified energy bounds for Figure 4
+Admitted seed,59134132,58762032,,Seed certificate and symbolic sufficient-theorem evaluation

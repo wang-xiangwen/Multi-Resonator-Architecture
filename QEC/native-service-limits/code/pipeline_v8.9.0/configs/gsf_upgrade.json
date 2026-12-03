@@ -1,0 +1,27 @@
+{
+ "schema": "i1-v8.9.0-config-v1",
+ "name": "gsf_upgrade",
+ "t34": {"hs_file": "inputs/t34_hs.json", "g_run": 3, "durations_mu_z_a": ["5", "3", "2"]},
+ "exact_noise": {
+  "window_profiles": [{"name": "ideal", "gamma_D": 0.0, "gamma_A": 0.0},
+                      {"name": "low", "gamma_D": 0.0004, "gamma_A": 0.0009},
+                      {"name": "high", "gamma_D": 0.004, "gamma_A": 0.009}],
+  "window_trajectories": 20000,
+  "window_seed": 7,
+  "v112_trajectories": 4000,
+  "v112_seed": 31,
+  "profiles": [
+   {"name": "stress", "two_gamma_D_w_T": 0.05, "gamma_A_over_gamma_D": 2.0, "trajectories": 4000, "cycles": 2,
+    "tail_fraction": 0.5, "seed": 11, "mode": "poisson", "compare_interval_mode": true},
+   {"name": "high", "two_gamma_D_w_T": 0.5, "gamma_A_over_gamma_D": 2.0, "trajectories": 4000, "cycles": 2,
+    "tail_fraction": 0.5, "seed": 13, "mode": "poisson", "compare_interval_mode": true},
+   {"name": "weak", "r_cyc_over_m": 0.05, "gamma_A_over_gamma_D": 2.0, "trajectories": 4000, "cycles": 2,
+    "tail_fraction": 0.5, "seed": 12, "mode": "single", "compare_interval_mode": true}
+  ]
+ },
+ "legacy_reference_files": {
+  "r1_check4": "code/placement_checks/R1/check4_placements.out.json",
+  "r3_schedule": "code/placement_checks/R3/check_r3_schedule.out.json",
+  "r1_dir": "code/placement_checks/R1"
+ }
+}

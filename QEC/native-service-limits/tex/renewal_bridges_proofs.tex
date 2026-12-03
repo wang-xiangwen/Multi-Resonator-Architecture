@@ -1,0 +1,29 @@
+\section{The coherent-control resource protocol}\label{rb:proofs}
+\begin{lemma}[Coherent opening and closing]\label{wn:supply}
+For an arbitrary correlated resident state, one independent ebit and
+cut-local operations can implement the coherent copy
+\(V_x|j\rangle_x=|j\rangle_x|j\rangle_b\) on an opposite-side proxy.
+An X measurement of the proxy and a corrected Z on the resident close it
+and restore the full input, including untouched references. Their outcomes
+are uniform and may be forgotten. This is a resource simulation, not a
+native operation.
+\end{lemma}
+\begin{proof}
+Supply \(|\Phi^+\rangle_{ab}\), apply \(\operatorname{CNOT}_{x,a}\),
+measure \(a\) in Z, communicate the outcome and correct X on \(b\).
+For any correlated vector the result is
+\[
+ \sum_j|j\rangle_x|\psi_j\rangle
+ \longmapsto\sum_j|j\rangle_x|j\rangle_b|\psi_j\rangle.
+\]
+The opposite-side proxy can supply a local controlled gate on the other
+side. Closing by an X measurement and corrected Z restores the vector.
+Linearity gives the mixed-state/reference statement. This is the known
+coherent-control protocol~\cite{EJPP00}; additivity with an independent ebit
+and strong LOCC monotonicity give a supply of at most one bit of squashed
+entanglement per opening~\cite{CW03,TGW14,KW18}.
+\end{proof}
+This elementary protocol alone does not justify carrying a proxy through
+physical noise. Appendix~\ref{ct:proofs} establishes the simultaneous
+generator correspondence and retained loss, with no artificial reopening
+at mathematical time subdivisions.

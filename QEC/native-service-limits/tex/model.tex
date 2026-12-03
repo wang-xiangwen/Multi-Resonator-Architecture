@@ -1,0 +1,102 @@
+\section{Persistent carriers and native control}\label{mod:native}
+
+\subsection{Persistent carriers and charged operations}
+Let $C$ be a finite set of qubit carriers and $R$ a disjoint set of mediators,
+with incidence relation $I\subseteq C\times R$. Every carrier $c$ has a
+private anchor, also called $c$. A legal location map satisfies
+\[
+ \lambda(c)\in\{c\}\cup I(c),\qquad
+ |\lambda^{-1}(b)|\le1\quad(b\in R).
+\]
+A carrier retains the same quantum factor when its location changes. The
+mediators provide access and exclusive service; the model supplies no
+additional mediator quantum memory. Capacity one is an ownership rule, not
+a bound on a resonator Hilbert space.
+
+The positive primitive durations are $a=\delta_{\rm ACT}$,
+$\mu=\delta_{\rm MOVE}$ and $z=\delta_{\rm CZ}$. We write
+\begin{equation}\label{mod:delta}
+ \delta=z+2\mu.
+\end{equation}
+The following operations are nonpreemptive. Their footprints remain protected
+throughout their half-open execution intervals (Table~\ref{tab:native-operations}).
+\begin{table}[tbp]
+\caption{Native operations, their start guards and protected footprints.}
+\label{tab:native-operations}
+\centering
+\begin{tabular}{@{}p{.17\linewidth}p{.37\linewidth}p{.23\linewidth}p{.10\linewidth}@{}}
+\toprule
+Operation & Start guard & Footprint & Duration\\
+\midrule
+$\operatorname{ACT}(c)$ & $\lambda(c)=c$ & $\{c\}$ & $\delta_{\rm ACT}$\\
+$\operatorname{IN}(c,b)$ & $\lambda(c)=c$, $b$ empty, $(c,b)\in I$ & $\{c,b\}$ & $\mu$\\
+$\operatorname{OUT}(c,b)$ & $\lambda(c)=b$ & $\{c,b\}$ & $\mu$\\
+$\operatorname{INT}(x,y,b)$ & $x\ne y$, $x,y\in I^{-1}(b)$, $\lambda(x)=b$, $\lambda(y)=y$ & $\{x,y,b\}$ & $z$\\
+\bottomrule
+\end{tabular}
+\end{table}
+IN and OUT change only the indicated location. INT implements
+$\operatorname{CZ}_{xy}$ on the persistent carrier factors and changes no
+location. ACT is an admitted one-carrier channel or instrument, including
+the local Clifford gates, preparation, measurement and reset used by our
+compiler. Its local guard is essential: no ACT is available on a resident.
+The resident/local orientation remains part of INT legality although CZ is
+symmetric.
+
+Operations with intersecting footprints cannot overlap. At a tied endpoint,
+all positive-operation completions are committed before new starts are
+tested. An operation cannot use another simultaneous start to repair its
+guard. Each required computational occurrence of a compiled word is bound
+once to an ACT or INT with its specified meaning; identical gate descriptors
+do not identify distinct occurrences. The compiler counts all helper
+occurrences as well as all moves. These scheduling conventions specialize
+the witnessed-history framework of \cite{Wan}; the facts needed here are
+proved in Appendix~\ref{mod:proofs}.
+
+Classical computation and fanout are free. We also permit finitely many
+recorded, classically controlled one-carrier Paulis, of zero duration,
+between positive operations on that carrier. They can act at a local or
+resident carrier, but never in the interior of its protected interval. At a
+tied endpoint they follow completions and precede starts; their control
+uses only the record already available. They change no locations. On a
+refined branch a resident Pauli is diagonal or flips the computational-basis
+index. This convention supplies neither a resident Hadamard, a resident
+measurement nor a resident reset. These are explicit channel permissions;
+they do not follow from capacity one alone.
+
+We retain these base permissions throughout. No resident Hadamard,
+measurement or reset is added to the continuous-time task.
+
+In the noiseless reference process, the persistent-factor channel is
+the chronological circuit of CZs and local ACTs, with MOVE acting as
+identity (Lemma~\ref{mod:image}).
+Thus movement is charged physical service even though it creates no
+entanglement on the persistent factors. A measured, reset or logically zero
+resident continues to occupy its mediator until OUT completes.
+
+
+With continuous noise the same factors and footprints remain; the actual
+quantum evolution is the simultaneous generator specified below, rather
+than this noiseless circuit. The lemma is used only for the ideal
+reference compiler.
+
+A residency episode starts at an IN completion, or at the initial
+boundary for a resident input, and ends at an OUT completion, or at the
+terminal boundary for a remaining resident. It retains ownership during
+OUT. The creating IN is charged to that episode. Re-entry starts another
+episode. All positive-duration primitives themselves lie wholly within
+the observed horizon.
+
+Fix a partition of persistent carrier labels, not instantaneous locations,
+
+\begin{equation}\label{svc:partition-definitions}
+ \begin{aligned}
+ \mathcal P&=\{\Gamma_i\},\\
+ m_b&=\bigl|\{i:I^{-1}(b)\cap\Gamma_i\ne\varnothing\}\bigr|,\\
+ Q&=\{b:m_b\ge2\},\quad M=\sum_{b\in Q}m_b.
+ \end{aligned}
+\end{equation}
+The partition includes every helper, port, padding, and collar
+carrier. Appendix~\ref{geo:appendix} specifies the finite planar
+hardware. Appendix~\ref{place:certificate} chooses the partition
+of that hardware before any DATA injection is specified.

@@ -1,0 +1,278 @@
+\section{Continuous check-energy service}\label{ct:contract}
+
+\subsection{Code family, installation, and metric}
+We use an ordinary self hypergraph product with all original unsigned
+X and Z checks retained. Appendix~\ref{seed:family} constructs the
+full-row-rank seed $H_s$ by replacing checks in a simple $(3,8)$-biregular
+Tanner graph. A good graph exists at every sufficiently large
+$\ell_0\in8\mathbb N$. The graph is fixed before choosing any data
+placement. The resulting seed has $h=42\ell_0/8$ rows and
+$\ell=47\ell_0/8$ columns. The code parameters are
+\begin{equation}\label{ct:code-summary}
+ \begin{aligned}
+ n&=\ell^2+h^2=\frac{3973}{64}\ell_0^2,&
+ k&=\frac{25}{64}\ell_0^2,\\
+ m_X&=m_Z=h\ell,& m&=\frac{3948}{3973}n.
+ \end{aligned}
+\end{equation}
+The distance is $\Theta(\sqrt n)$. Both original check matrices
+have full row rank, the maximum check weight is at most $w=6$,
+and the total check incidence at a DATA label is at most $v=6$.
+We use these upper bounds in the constants.
+
+Choose the square installation of
+Proposition~\ref{mod:installation} with $s=6$,
+$K=\lceil\sqrt n\rceil$, $B_{\rm hw}=2K^2+4K$ mediators,
+and $N=6(K^2+2K)$ carriers. The $K^2$ bottom slots are named
+by the home and port rule in Appendix~\ref{up:slots}. A legal
+bottom placement injects the $n$ code coordinates into distinct
+bottom slots. The converse below holds for every injection
+$\iota$ into the persistent carriers, with the associated DATA
+labels $D=\operatorname{im}\iota$. For the upper bound fix
+$\iota_\star(n)$ by placing the VV coordinates, then the CC
+coordinates, in lexicographic order into the first $n$ bottom
+slots in coarse-site lexicographic order.
+
+For the complete original list $\mathcal G$, define
+\begin{equation}\label{ct:energy}
+ \begin{aligned}
+ H_S&=\sum_{g\in\mathcal G}\frac{I-g}{2},\\
+ V(t)&=\mathbb E_h\operatorname{Tr}\bigl(H_S\rho_D^h(t)\bigr),\\
+ C_*&=\eta n,\qquad \eta=\frac{2}{1636125}.
+ \end{aligned}
+\end{equation}
+Every original row occurrence is counted. The average uses the
+genuine preparation and controller records. The task requires
+\begin{equation}\label{ct:cap}
+ V(t)\le C_*\quad\text{for every }t\in[0,H],
+\end{equation}
+including both limits of completion pulses. The diagnostic
+observable $H_S$ specifies the energy to be maintained. The
+dynamics below specify the physical Hamiltonians and channels.
+
+\subsection{Noise, control, and initial resources}
+Let $A=C\setminus D$ comprise the other persistent carrier labels.
+Every factor, including helpers, ports, padding, collar, and unused
+storage, experiences independent unobserved Markov Pauli noise:
+\begin{equation}\label{ct:generator}
+ \begin{aligned}
+ \mathcal L_{DA}(\rho)
+ &=\gamma_D\sum_{c\in D}\sum_{P\in\{X,Y,Z\}}(P_c\rho P_c-\rho)\\
+ &\quad+\gamma_A\sum_{c\in A}\sum_{P\in\{X,Y,Z\}}(P_c\rho P_c-\rho).
+ \end{aligned}
+\end{equation}
+The finite rates $\gamma_D,\gamma_A>0$ are fixed over time, location,
+state, and records. MOVE, SWAP, and reset leave a label's noise class
+fixed. MOVE acts as quantum identity over its real duration. During
+each running INT the generator contains
+\begin{equation}\label{ct:int-generator}
+ -i[K_{\rm INT},\cdot]+\mathcal L_{DA},\qquad
+ K_{\rm INT}=(\pi/z)|11\rangle\langle11|
+\end{equation}
+on its operands, with the sum of the running Hamiltonians when needed.
+ACT has its protected latency $a$ under the same noise, followed
+by the stipulated ideal one-carrier completion instrument. A quiet
+interval $u$ on a carrier of rate $\gamma_c$ has Pauli probability
+$p_c(u)=(1-e^{-4\gamma_c u})/4$ for each nonidentity Pauli.
+
+For each finite $H$, fix a finite predetermined calendar containing
+every possible native start, completion, and boundary Pauli. Genuine
+outcomes and private random alphabets are finite. Choices may use their
+complete past. All positive-duration primitives start and complete in
+$[0,H]$. A residency may be open at an outer boundary. The permissions
+are those of Sec.~\ref{mod:native}, with local-only ACT. External
+references are untouched.
+
+The converse permits any counted initial joint state satisfying
+\eqref{ct:cap}, including arbitrary helper correlations and initial
+residence. For the full-carrier partition $\mathcal P_n=\{\Gamma_i\}_i$
+in Lemma~\ref{ct:witness}, define
+\begin{equation}\label{ct:stock}
+ \begin{aligned}
+ \mathfrak E(t)&=\sum_i\mathbb E_h
+ E_{\rm sq}(\Gamma_i:\overline{\Gamma_i})_{\rho_C^h(t)},\\
+ &\hspace{12mm}0\le\mathfrak E(0)\le N.
+ \end{aligned}
+\end{equation}
+External references are traced for this server-resource potential.
+
+Achievability starts from any supplied DATA--reference density
+operator supported in the common $+1$ eigenspace of every original
+check, with independent zero $A$, all carriers local, and empty
+mediators. The policy starts from the supplied correlations and
+maintains the check energy. We use this same input contract for
+both directions of the scale comparison.
+
+\subsection{An all-placement certificate and a necessary balance}
+Let $h_2$ be binary entropy in bits and define
+\begin{equation}\label{ct:definitions}
+ \begin{aligned}
+ \psi(s)&=\tfrac12[1-2h_2(s/2)]_+,\quad 0\le s\le2,\\
+ \psi_*&=\psi(1/50),\qquad b_0=\psi_*/785340,\qquad m_0=1536 .
+ \end{aligned}
+\end{equation}
+Here $[x]_+=\max(x,0)$. For a partition, $m_b,Q,M$ denote the
+represented-part counts and total capacity in
+\eqref{svc:partition-definitions}.
+
+\begin{lemma}[Original-check witnesses for every placement]
+\label{ct:witness}
+There is one partition $\mathcal P_n$ of all carriers, depending
+only on $n$, with $M\le m_0\sqrt n$. For each injection $\iota$,
+on this partition there are $L_\iota\ge(12/21815)n$ candidates.
+Each is an original X/Z pair whose restrictions anticommute on
+both sides of its assigned cut. One member has a complete nonempty
+restriction of weight one or two on one cut side. Each original row
+occurs in at most nine candidates over all cuts. A candidate has
+at most 432 candidates, including itself, with intersecting full
+support on its cut.
+
+On each cut select a packing by scanning its candidates in uniform
+random order $\pi$, independently of the records. Let $s_e(h)$ be
+the sum of the two violation probabilities of pair $e$ on record
+$h$. For any state and genuine record law with $9V\le L_\iota$,
+\begin{equation}\label{ct:weighted-packing}
+ \mathbb E_{\pi,h}\sum_{\rm selected\ e}\psi(s_e(h))
+ \ \ge\ \frac{L_\iota}{432}\psi(9V/L_\iota).
+\end{equation}
+In particular, at $V\le C_*$ the right side is bounded below by
+\begin{equation}\label{ct:certificate}
+ B_*(\iota)=\frac{L_\iota}{432}\psi(9C_*/L_\iota)\ge b_0 n.
+\end{equation}
+\end{lemma}
+
+Let $D_*(\iota)=[B_*(\iota)-M]_+$ and recall $\delta=z+2\mu$.
+On a genuine history let $P_b(H)$ count physical residencies at
+$b$ containing a cross-part INT. Let $P_i(H)$ count those with
+an INT crossing cut $i$. Count each relevant residency once,
+including residencies already open at zero or still open at $H$.
+
+\par\noindent\begin{minipage}{\columnwidth}
+\begin{theorem}[Continuous whole-residency balance]\label{ct:renewal}
+Fix any injection $\iota$. Every legal policy satisfying \eqref{ct:cap}
+obeys
+\begin{equation}\label{ct:balance}
+ \begin{aligned}
+ 2\gamma_D H D_*(\iota)
+ &\le\mathfrak E(0)-\mathfrak E(H)+\sum_i\mathbb E P_i(H)\\
+ &\le\mathfrak E(0)-\mathfrak E(H)
+          +\sum_{b\in Q}m_b\mathbb E P_b(H)\\
+ &\le N+M(H/\delta+2).
+ \end{aligned}
+\end{equation}
+The bound also holds with $[b_0n-M]_+$ in place of $D_*(\iota)$.
+If $d_{\rm gap}=2\gamma_D D_*(\iota)-M/\delta>0$, then
+\begin{equation}\label{ct:horizon}
+ H\le \frac{\mathfrak E(0)+2M}{d_{\rm gap}}.
+\end{equation}
+For $M=0$, the first line gives
+$2\gamma_DHB_*(\iota)\le\mathfrak E(0)-\mathfrak E(H)$ directly.
+For any fixed injection, arbitrarily long maintenance requires
+$2\gamma_D\delta D_*(\iota)\le M$.
+\end{theorem}
+\end{minipage}\par
+
+In the capacity tail
+\begin{equation}\label{ct:capacity-gate}
+ \sqrt n\ \ge\ 2m_0/b_0
+ \qquad\bigl(n\ge(3072/b_0)^2\bigr),
+\end{equation}
+the uniform deficit is at least $b_0n/2$. If
+$\gamma_D\delta\sqrt n>m_0/b_0$, every policy maintaining the cap,
+under every injection, satisfies
+\begin{equation}\label{ct:uniform-horizon}
+ H\le\frac{N+2m_0\sqrt n}{\gamma_D b_0n-m_0\sqrt n/\delta}.
+\end{equation}
+The bound is uniform in the policy, calendar, initial state, and
+placement. Thus it allows a different choice of all four at each
+$H$, with the physical parameters and code member fixed. In this
+tail arbitrarily long maintenance requires
+\begin{equation}\label{ct:necessary-scale}
+ \gamma_D\delta\sqrt n\le C_{\rm nec}:=m_0/b_0.
+\end{equation}
+For the supplied encoded input, $N$ in the numerator of
+\eqref{ct:uniform-horizon} may be replaced by $n$.
+The necessary conditions use $\gamma_D$ for the certified loss
+and hold for every positive finite $\gamma_A$ and $a$.
+Dropping the nonnegative endpoint stock in the proof also gives
+the finite rejection bounds directly from the initial stock and
+the service counts.
+
+\subsection{A repeatable all-carrier-noisy construction}
+For $n\ge72/\eta$, write
+\begin{equation}\label{ct:batches}
+ \begin{aligned}
+ g &= \left\lfloor\frac{\eta n}{72}\right\rfloor\ge1,&
+ G&=\left\lceil\frac{m_X}{g}\right\rceil+
+       \left\lceil\frac{m_Z}{g}\right\rceil,\\
+ \gamma_\Sigma&=\gamma_D+\gamma_A,& S_F&=4096 .
+ \end{aligned}
+\end{equation}
+
+\begin{theorem}[Sustained actual check-energy maintenance]\label{ct:achievable}
+For each good-seed member with $n\ge72/\eta$ fix the placement
+$\iota_\star(n)$ and a native cycle word for that member. Its duration
+$T$ satisfies
+\begin{equation}\label{ct:duration}
+ T\le\overline T=G\bigl[120\sqrt{6N}(3\delta+4a)+5a\bigr]+a .
+\end{equation}
+The word measures the original X rows and then Z rows in single-type
+groups of at most $g$ rows. It performs charged resets of all $A$
+after each group. One final paid ACT layer performs the DATA Pauli
+correction, controlled by the current cycle's record, and resets
+all $A$ in parallel. At each complete cycle boundary, all carriers
+are local, mediators are empty, and $A$ is in an actual independent
+zero state on every record block.
+
+For an arbitrary incoming DATA--reference state with this auxiliary
+boundary, the actual energy during a cycle and at completion obeys
+\begin{equation}\label{ct:achievable-domain}
+ \begin{aligned}
+ V(t)&\le V_{\rm in}+36g+r_{\rm cyc},\qquad
+ V_{\rm out}\le r_{\rm cyc},\\
+ r_{\rm cyc}&=3\gamma_\Sigma S_Fm\overline T.
+ \end{aligned}
+\end{equation}
+Starting from the supplied encoded input, repeat $\lfloor H/T\rfloor$
+complete cycles and idle to $H$. If $r_{\rm cyc}\le C_*/4$, this policy
+maintains \eqref{ct:cap} at every time and on both sides of every
+pulse, for each finite horizon $H$.
+\end{theorem}
+
+In particular, with
+\begin{equation}\label{ct:sufficient-constant}
+ \begin{aligned}
+ G_{\max}&=144/\eta+2,\\
+ K_{\rm cyc}&=G_{\max}\bigl[480\sqrt{864/5}+5\bigr]+1,\\
+ c_{\rm suff}&=\eta/(12S_FK_{\rm cyc}),
+ \end{aligned}
+\end{equation}
+we have $\overline T\le K_{\rm cyc}(\delta+a)\sqrt n$, and
+$\gamma_\Sigma(\delta+a)\sqrt n\le c_{\rm suff}$ suffices.
+The word is fixed before the input, record, physical parameters,
+and horizon are chosen. The execution times use the physical
+durations. The terminal idle rule includes $H<T$, and all
+positive-duration primitives are complete in the window.
+
+\begin{corollary}[Common scale when the placement can be chosen]
+\label{ct:scale}
+Take the capacity tail \eqref{ct:capacity-gate} and the supplied
+encoded input of Theorem~\ref{ct:achievable}. For finite fixed
+$R_A,R_a>0$, impose $\gamma_A\le R_A\gamma_D$ and $a\le R_a\delta$.
+If
+\begin{equation}\label{ct:scale-domain}
+ \gamma_D\delta\sqrt n\le
+ \frac{c_{\rm suff}}{(1+R_A)(1+R_a)},
+\end{equation}
+maintenance for every finite $H$ is attainable on $\iota_\star(n)$.
+If $\gamma_D\delta\sqrt n>C_{\rm nec}$, every cap-maintaining policy
+has the finite bound \eqref{ct:uniform-horizon}, even if it can
+choose its placement for each horizon. The necessary and sufficient
+bounds thus have the same $n^{-1/2}$ dependence for $\gamma_D\delta$.
+\end{corollary}
+
+The interval between the constants is unclassified. When $\mu>0$
+and $\gamma_D>0$ are fixed, reducing $z$ leaves
+$\gamma_D\delta\sqrt n\ge2\mu\gamma_D\sqrt n$. The exclusion above
+therefore persists at sufficiently large admitted sizes in the
+strong-coupling limit.

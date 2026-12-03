@@ -1,0 +1,46 @@
+{
+  "m16-native-cycle": {
+    "archived_sha256": {
+      "groups.json.gz": "71918d1a4070bc9616b0641cb072b3fe413a390aee7893f5da801df750173e0b",
+      "receipt.json": "8937402ba6bef49949b56bff71ca42e4cb32b7e516fb451693c506488575ac53",
+      "records.json.gz": "8b7c9d76173d45dfee7688f0f34f07faa39265451ebac1f7efd9b68f154cc253"
+    },
+    "note": "Local executable omitted and seed path made relative in receipt. Group and readout files retain original bytes."
+  },
+  "m24-native-cycle": {
+    "archived_sha256": {
+      "receipt.json": "cb31c20c963ad70e8e06c58c3125179a0f6a8bd032b2ffb606fedafc673de282",
+      "groups.json.gz": "3ab3119f9ccdd0bc1b9109b8b065617da9b0e25acc62b6717e2b76cf9a687ebf",
+      "records.json.gz": "364e89fbde7e3dd470101b53c59c6771dda07e88dfda2d2404c3db638216d50a"
+    },
+    "note": "Local executable omitted and seed path made relative in receipt. Group and readout files retain original bytes."
+  },
+  "m16-energy-bounds": {
+    "archived_sha256": {
+      "receipt.json": "3a9687de4e9a48ca5dbbdfe6d11095cfd0a91443e6980b92918838b8c8c1e627",
+      "trace.json.gz": "976d12d7567593a5017b6a7022e68074d47899e26cd73ce49a0090f6f6f18598"
+    },
+    "note": "Archive receipt, data and manifest copied verbatim."
+  },
+  "m24-energy-bounds": {
+    "archived_sha256": {
+      "receipt.json": "b05ce92068fef42ca53f87865bbe6375a7c7efa61e82052e77a0cd50dd28f493",
+      "trace.json.gz": "dc652e51036afc69f8e193dc026f7518aac52e1261a72690045f94d828b53c27"
+    },
+    "note": "Archive receipt, data and manifest copied verbatim."
+  },
+  "admitted-seed": {
+    "archived_sha256": {
+      "receipt.json": "17b8e565cb1b4fac297be5302b6c8d586b4d306ef0eb9a1ead67faa71f123fdc",
+      "seed.json.gz": "ddf9e067dc16e69a414ce9afdc537ad3f109015d11535e4f14d14fa07da2b06a"
+    },
+    "note": "Archive receipt, data and manifest copied verbatim."
+  },
+  "t34": {
+    "note": "Compact profile summaries from the exact-noise reproduction.",
+    "archived_sha256": {
+      "profiles_summary.json": "5472214d7856a23fce97681dd17f437e9eff4b27c086a4752451666c9499d973",
+      "v112_compact_exact.json": "869ac7a23b8f734b3434c90f8363c08234c64aae61baf8b72eca4800b45ca5f5"
+    }
+  }
+}

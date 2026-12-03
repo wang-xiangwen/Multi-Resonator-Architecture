@@ -1,0 +1,137 @@
+{
+  "schema": "i1-v8.9.0-source-bindings-v1",
+  "manuscript": "Native service limits for continuous stabilizer maintenance, 40 pages",
+  "pdf": {
+    "file": "paper.pdf",
+    "sha256": "01fbcef2e6aa8b443dbd2eaac0b957e6f6b5bb7a05b793a65657892ffab14d12"
+  },
+  "tex_sha256": {
+    "compiler.tex": "2034767803cb3e91ab76124eb230860984700d5888d29cd3723404f941c73bd9",
+    "compiler_proofs.tex": "1c2e1731313e96e1a5d78f23d172aa6e98815642f0001c7206cb7ead337a797e",
+    "continuous_mechanisms.tex": "2fd04124ffbb4212d9ee0190b8babef5b90479eddf748636c3c9f31d9ee2f47c",
+    "continuous_service.tex": "6e44849c5ee297f82fc36a27db2bd6c758fe5e0b9cd30b250699ed98cb02db3b",
+    "continuous_service_proofs.tex": "71ef517162aa1838f744d88e9541281155ea561c0b229ecc63f6437581172ef7",
+    "discussion.tex": "7ce0a381feb1cf2ab3aa9602a4e4d78e0cd330c7624728083445c3584e61aa8f",
+    "energy_witnesses.tex": "f8b936a7f87aa2ff1bcb5117f563a8b77b2e0fcd64895a9fe683f63e286b37ab",
+    "figure_m24_energy.tex": "b9d33c45cef6e85a87917844dbf4214acc2567c8fa55b5d27b82831a3d8dac6e",
+    "figure_regimes.tex": "e7eedf1a8777d9536202ef3c5c24c74b149508d5eae080093f8aeeb8d82fd067",
+    "figure_residency.tex": "4369d3eadcfdad10a373752f6067baa2c6e29ca9800869788454a13530e5d081",
+    "figure_support.tex": "8e30d5de3fb8f7e5240bda32b533aa68b50c199bac080516c1da3e76adc09b0d",
+    "finite_instance_verification.tex": "2cbed85c0d55004b7f47cae724fd45ee090fb9a48513737367acc0f511fb1cb8",
+    "hardware_geometry.tex": "8fbb567d3e5de6cf5b247ed5b247de5c281b8a3e18ac0eec1d30624fd088947d",
+    "hgp.tex": "2694adf315814d6180eddf74c3d173f8e5e08f3edd21759f16c832d227a3e94b",
+    "introduction.tex": "b7326dafed3767a37da9333b4d301a8798b4f2bc9d418c466eadbdf62dc98227",
+    "main.tex": "ef3f52d4df9dc9faaf78769f8ddfa00d8f720ca7c720476acd6fd3b08fac2521",
+    "model.tex": "ee64b984ae23d9421ebaae15e728f7c59376099e6a55dc5774925e59d4fca42c",
+    "model_proofs.tex": "a22387e0b348f6e2b687bcdccb44f80bcb4bafeeda6831cb19ce4eaf9e611e5e",
+    "placement_certificate.tex": "9818637a732e87d5e915b8b24dcc58def36d8048272169d1799e1fb58f088bac",
+    "references.tex": "2794b12ce9bbee21c801e3846365fe63f245271a376b7770633d1014806e64bc",
+    "renewal_bridges_proofs.tex": "3a2a5f5f7899e32b212d73f70ed3851a2a5592bff019c1770cc6116d6d81e830",
+    "seed_family.tex": "090e6094cbb235e88c8909623bf8a2445824b614c9838b17076bdc66350232a4",
+    "service_achievability_proof.tex": "b4e1e14960d6a4ed58a918586192b52dabd110b31cce8f2ae5885153d8833038",
+    "service_converse_proof.tex": "5187936cbd0e7f6d08554b467ed913e37ab712904ee7858cac8161910745fde0"
+  },
+  "rules": [
+    {
+      "label": "seed:family / seed:constants",
+      "file": "seed_family.tex",
+      "code": "member.seed_certificate"
+    },
+    {
+      "label": "seed:gadget",
+      "file": "seed_family.tex",
+      "code": "member.gadget_expand, member.check_gadget_graph"
+    },
+    {
+      "label": "hgp:checks, seed:hgp-syndromes",
+      "file": "hgp.tex, seed_family.tex",
+      "code": "member.self_hgp, member.member_facts"
+    },
+    {
+      "label": "ct:code-summary",
+      "file": "continuous_service.tex",
+      "code": "member.member_facts, injection.canonical_injection"
+    },
+    {
+      "label": "mod:installation (Appendix geo)",
+      "file": "hardware_geometry.tex",
+      "code": "installation.build_installation"
+    },
+    {
+      "label": "up:slots",
+      "file": "compiler_proofs.tex",
+      "code": "installation.build_installation (ports, top, bottom)"
+    },
+    {
+      "label": "place:certificate (partition)",
+      "file": "placement_certificate.tex",
+      "code": "partition.build_partition"
+    },
+    {
+      "label": "ct:witness, ct:weighted-packing, ct:certificate",
+      "file": "continuous_service.tex, placement_certificate.tex",
+      "code": "certificate.certify"
+    },
+    {
+      "label": "ct:definitions, ct:batches, ct:sufficient-constant, ct:capacity-gate",
+      "file": "continuous_service.tex",
+      "code": "constants"
+    },
+    {
+      "label": "mod:native (Table I, tie rule)",
+      "file": "model.tex",
+      "code": "native.NativeReplay"
+    },
+    {
+      "label": "up:primitives, up:swap, up:bridge, up:coarse-exchange, up:vertical",
+      "file": "compiler_proofs.tex",
+      "code": "compiler.CycleCompiler._swap/_cnot/layers"
+    },
+    {
+      "label": "up:routing, ct:a2-proof (routing blocks)",
+      "file": "compiler_proofs.tex, service_achievability_proof.tex",
+      "code": "routing (ported from R3), compiler.CycleCompiler.layers"
+    },
+    {
+      "label": "ct:achievable, ct:cycle-cost, ct:duration",
+      "file": "continuous_service.tex, service_achievability_proof.tex",
+      "code": "rules.groups_of, rules.duration_formula, native.check_cycle"
+    },
+    {
+      "label": "up:instrument, up:projector",
+      "file": "compiler_proofs.tex",
+      "code": "ideal.verify_group_instruments"
+    },
+    {
+      "label": "ct:syndrome-character, ct:actual-reset-boundary",
+      "file": "service_achievability_proof.tex",
+      "code": "rules.correction_masks, native.check_cycle, ideal.feedback_test"
+    },
+    {
+      "label": "ct:generator, ct:int-generator",
+      "file": "continuous_service.tex",
+      "code": "dense.DenseRun, noise.FrameEngine (interval and exact modes), gsf.GState, gsf.int_completion, gsf.measure"
+    },
+    {
+      "label": "ct:energy, ct:cap",
+      "file": "continuous_service.tex",
+      "code": "experiments.check_observables, noise.energy_summary"
+    },
+    {
+      "label": "ct:one-bit-observable, ct:backward-support",
+      "file": "service_achievability_proof.tex",
+      "code": "support.backward, support.spot_checks"
+    },
+    {
+      "label": "ct:observable-duhamel, ct:cycle-perturbation, ct:quiet-tail",
+      "file": "service_achievability_proof.tex",
+      "code": "experiments.run_profile, experiments.idle_tail_only"
+    },
+    {
+      "label": "ct:renewal, ct:episode-capacity, ct:current-defect",
+      "file": "continuous_service.tex, service_converse_proof.tex",
+      "code": "residency.ResidencyCounter"
+    }
+  ],
+  "tex_dir": "tex"
+}

@@ -1,0 +1,77 @@
+\section{Two mechanisms behind the service law}\label{ct:mechanisms}
+
+\subsection{Keeping a proxy through simultaneous noise}
+Fix a physical carrier cut. Figure~\ref{fig:residency} shows the
+physical residency used for the accounting. The one-ebit coherent-control protocol
+opens a proxy with $V_x|j\rangle_x=|j\rangle_x|j\rangle_b$ on the
+opposite side~\cite{EJPP00}. A crossing CZ Hamiltonian is simulated
+locally using that control and intertwines $V_x$ at every intermediate
+time. For every encoded resident, DATA or auxiliary, use unobserved
+proxy jumps $X_xX_b,Y_xX_b,Z_x$ at the physical label's own rate.
+Each jump is a product of cut-local operators and obeys the same
+intertwining identity. Adding Hamiltonian and noise generators preserves
+the full correlated state and genuine instrument law, without commuting
+noise past a running CZ or exposing its jump labels.
+
+The state-loss certificate is evaluated on this enlarged process.
+Cut expansion supplies short original-check pairs for any placement
+on the same partition. Their original-row multiplicity is at most nine.
+A random-order greedy packing includes each candidate with probability
+at least $1/432$. The dephasing loss of one pair is bounded below
+by a convex function $\psi$ of its two violations. Averaging the
+packing and then applying Jensen to candidates and genuine records
+retains the mean-energy information without thresholding individual
+pairs. Only after packing do we delete complete blocks meeting encoded
+DATA residents. Disjointness and capacity one bound their total
+current defect by $M$. Encoded auxiliaries and the remaining junk
+contribute only additional cut-LOCC after the retained DATA noise.
+Appendix~\ref{ct:a1-proof} makes this order explicit.
+
+One product-formula approximation handles the finite calendar for all
+cuts. The certificate is applied to the actual new classical/quantum
+law at each noise step; it does not transport an old branch law through
+normalization. The mesh tends to zero before the energy slack is
+removed. Each proxy opens at most once per actual physical residency,
+and protected native time gives $P_b(H)\le H/\delta+2$. The telescope
+therefore retains one initial stock and one whole-window endpoint
+allowance. The lower bound continues to contain $2\mu$ as $z\to0$.
+This conclusion uses the stipulated resident-control permissions; no
+alternative resident-control price theorem is asserted.
+
+\subsection{Controlling a real, repeatable cycle}
+The compiler in Appendix~\ref{up:proofs} routes check ancillas globally.
+A vertical CNOT temporarily exchanges bottom DATA contents with an
+internal port before restoring them in the ideal reference word.
+With at most $g$ incomplete checks in a group, intermediate operations
+can disturb at most $vwg$ original checks. Completed group measurements
+commute with every original stabilizer. The ideal energy disturbance
+therefore does not accumulate across groups.
+
+For the noise estimate, pull one original check backward through the
+ideal remainder of a native prefix. A completed coarse exchange swaps
+its two top factors and is the identity on its two ports for arbitrary
+inputs; a completed vertical macro is its intended CNOT and the identity
+on its port. Complete macros thus leave no growing port trail. CSS
+nonpropagation and group resets stop syndrome factors from propagating
+through preceding groups. At complete parent-layer boundaries the
+\emph{full-carrier} support is at most $349$. One arbitrary earlier
+partial parent layer raises it to at most $1396<S_F=4096$.
+The same-parent-layer case and the terminal partial vertical word are
+controlled separately. This is a bound for every fixed pair of times,
+over all Pauli terms and classical blocks; it is not a union over all
+times. In particular, it counts physical auxiliary and port labels.
+
+Unitality bounds the backward observable's norm by one, and the full
+noise derivative by $6(\gamma_D+\gamma_A)S_{\mathrm F}$. Duhamel's
+formula on the actual quantum/classical process yields
+$|V_{DA}(t)-V_0(t)|\le
+3(\gamma_D+\gamma_A)S_{\mathrm F}mt$. No fault-free-cycle event is
+required. Every group includes a paid auxiliary reset. At the cycle's
+last completion, a further paid layer synchronizes all DATA corrections
+with resets of all auxiliaries. The latter are then actually independent
+zero states on every genuine record block. They need not remain clean
+at positive times between completions. The endpoint energy bound holds
+for arbitrary incoming DATA and old records, giving the repeatable
+mean-energy invariant in Theorem~\ref{ct:achievable}. A terminal quiet
+tail completes an arbitrary finite horizon without requiring another
+reset. This is an energy induction, not a logical-fidelity budget.

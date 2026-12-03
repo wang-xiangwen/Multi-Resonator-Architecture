@@ -1,0 +1,254 @@
+\section{Original-check loss on the counted state}\label{ld:main}\label{ld:proofs}
+The check energy is the diagnostic observable of \eqref{ct:energy}, not
+an additional free generator. The loss bounds below use the actual
+violation probabilities before any threshold specialization.
+
+For an auxiliary one-step Pauli channel write
+\begin{equation}\label{ld:noise}
+ \begin{aligned}
+ \mathcal N_p^{\rm P}(\rho)&=(1-3p)\rho+p(X\rho X+Y\rho Y+Z\rho Z),\\
+ &\qquad 0\le p\le\tfrac14.
+ \end{aligned}
+\end{equation}
+This is a mathematical noise step in the continuous-process proof,
+not a physical interface inserted into the task. If \(P\) is a Pauli on
+\(r\) sites and \(\pi_p\) is the product error probability, define
+\begin{equation}\label{ld:orbit-overlap}
+ \chi_r(p)=\sum_E\min\{\pi_p(E),\pi_p(EP)\}.
+\end{equation}
+Phases are ignored; isotropy removes dependence on the letters of \(P\).
+\begin{equation}\label{ld:pauli-order}
+ \chi_1(p)=4p,\qquad \chi_2(p)=2p(1+4p)\le\chi_1(p).
+\end{equation}
+\subsection{A potential retaining all counted quantum memory}
+
+All entropies are in bits. For finite quantum systems use squashed
+entanglement~\cite{CW03},
+\begin{equation}\label{ld:squashed}
+ \begin{aligned}
+ E_{\rm sq}(A:B)_\rho&=\tfrac12\inf_{\widetilde\rho_{ABE}}
+       I(A:B\mid E)_{\widetilde\rho},\\
+ \operatorname{Tr}_E\widetilde\rho&=\rho.
+ \end{aligned}
+\end{equation}
+We use convexity, average monotonicity under a one-side instrument,
+and the dimension bound
+\(E_{\rm sq}(A:B)\le\tfrac12 I(A:B)\le\log_2|A|\).
+Adding an independent ebit raises the upper bound by one, from
+the product extension in~\eqref{ld:squashed}. The extension \(E\) in
+\eqref{ld:squashed} is a mathematical variable, never a resource made
+available to the implementation.
+
+Fix a carrier cut \(\Gamma_i:\bar\Gamma_i\). Its quantum state includes
+every counted carrier: DATA, helpers, routing ports, padding and collar.
+Only untouched external references, inaccessible environments and classical
+registers not retained by the record convention are traced. In particular
+a hidden counted quantum helper cannot be removed from the potential.
+Condition on genuine preparation/controller records \(x\), and define
+\begin{equation}\label{ld:potential}
+ \mathcal E_i(\rho)=\mathbb E_x
+       E_{\rm sq}(\Gamma_i:\bar\Gamma_i)_{\rho^x}.
+\end{equation}
+For finite records this is exactly the squashed entanglement of the state
+with classical copies of \(x\) on both sides: convexity gives one inequality,
+and strong monotonicity under reading a local flag gives the other. This
+does not assert that adding a readable flag preserves the entanglement of
+an untagged mixture. All implementation-readable preparation values are retained. The initial
+resource is the actual \(\mathfrak E(0)=\sum_i\mathcal E_i(\rho(0))\),
+with \(0\le\mathfrak E(0)\le\sum_i|\Gamma_i|=N\); it is not set to zero.
+
+For endpoint continuity, choose a near-infimal extension of one
+marginal and a purification of that extension. Uhlmann's theorem
+gives a purification of the other marginal in the same enlarged
+extension space with purified distance equal to that of the
+marginals. Trace out the purifying system. At purified distance
+at most \(u\), apply the conditional-entropy bound of
+Ref.~\cite{Winter16} to each of \(S(A|E)\) and \(S(A|BE)\).
+The resulting bound for \(E_{\rm sq}\), after taking the near
+infimum and then reversing the marginals, is
+\(2u\log_2|A|+(1+u)h_2(u/(1+u))\).
+The modulus is independent of the extension dimension and
+applies to each positive-weight branch of the finite record space.
+
+\subsection{Actual-state loss under one-side dephasing}
+
+\begin{lemma}[Actual-state dephasing loss]\label{ld:dephasing-loss}
+Let \(A=aA_0\), \(B=bB_0\), with qubits \(a,b\), and let
+\(\nu_X,\nu_Z\) be their signed XX and ZZ violation probabilities.
+For any mixed state on \(AB\),
+\begin{equation}\label{ld:dephasing-inequality}
+ \begin{aligned}
+ E_{\rm sq}(\rho)-E_{\rm sq}(\Delta_{Z_a}\rho)
+   &\ge\ell(\nu_X,\nu_Z),\\
+ \ell(x,z)&=\tfrac12[1-h_2(x)-h_2(z)]_+,
+ \end{aligned}
+\end{equation}
+where \(\Delta_{Z_a}=(\mathrm{id}+\operatorname{Ad}_{Z_a})/2\).
+The systems \(a,b,A_0,B_0\) may be arbitrarily correlated.
+\end{lemma}
+
+\begin{proof}
+Choose an extension \(\widetilde\rho_{ABE}\) such that
+\(\tfrac12I(A:B|E)_{\widetilde\rho}\le E_{\rm sq}(\rho)+\epsilon_{\rm inf}\),
+where \(\epsilon_{\rm inf}>0\) is arbitrary. Apply the coherent copy
+\(V|z\rangle_a=|z\rangle_a|z\rangle_F\) and write
+\(\omega=V\widetilde\rho V^\dagger\). Tracing \(F\) implements
+\(\Delta_{Z_a}\). Local-isometry invariance and the CMI chain rule give
+\[
+ I(A:B|E)_{\widetilde\rho}
+   =I(F:B|E)_\omega+I(A:B|EF)_\omega.
+\]
+The second term is at least \(2E_{\rm sq}(\Delta_{Z_a}\rho)\), so
+\begin{equation}\label{ld:near-infimum}
+ E_{\rm sq}(\rho)-E_{\rm sq}(\Delta_{Z_a}\rho)
+       \ge\tfrac12 I(F:B|E)_\omega-\epsilon_{\rm inf}.
+\end{equation}
+No minimizing extension has been assumed to exist.
+
+Trace \(B_0\) in the second CMI argument. After also tracing \(aA_0\),
+\(F\) is precisely the classical Z-measurement outcome of \(a\), and
+\[
+ I(F:B|E)_\omega\ge I(F:b|E)_\omega
+                 =H(Z_a|E)-H(Z_a|bE).
+\]
+The split-memory uncertainty relation~\cite[Corollary~2]{Berta10} gives
+\(H(Z_a|E)+H(X_a|b)\ge1\) for the original reduced state on \(abE\).
+Degrading the quantum memory to the sign-adjusted measurement on \(b\)
+and using binary Fano yields
+\[
+ H(X_a|b)\le h_2(\nu_X),\qquad
+ H(Z_a|bE)\le H(Z_a|b)\le h_2(\nu_Z).
+\]
+Together with nonnegativity of CMI these imply
+\(I(F:B|E)_\omega\ge[1-h_2(\nu_X)-h_2(\nu_Z)]_+\).
+This bound is uniform over the chosen extension. Insert it into
+\eqref{ld:near-infimum} and only then let \(\epsilon_{\rm inf}\downarrow0\).
+The copy \(F\) is a proof environment, not an accessible noise record.
+\end{proof}
+
+The function \(\ell\) is jointly convex, since negative binary entropy is
+convex and taking a maximum with zero preserves convexity. Consequently
+conditional application of Lemma~\ref{ld:dephasing-loss}, followed by
+averaging, also gives the bound evaluated at the actual averaged
+\((\nu_X,\nu_Z)\). For all \(0\le x,z\le1\), concavity of binary entropy
+and \eqref{ct:definitions} give the pre-threshold comparison
+\begin{equation}\label{ld:weighted-loss}
+ \ell(x,z)\ge\tfrac12[1-2h_2((x+z)/2)]_+=\psi(x+z).
+\end{equation}
+No individual record or pair is assumed to have low energy.
+
+\subsection{An unflagged Pauli-orbit component}
+
+\begin{lemma}[Exact orbit component]\label{ld:orbit}
+Let \(P\) be a Pauli of support \(S\), \(|S|=r\ge1\), entirely on one
+side of a carrier cut, and let
+\(\Delta_P=(\mathrm{id}+\operatorname{Ad}_P)/2\).
+There are one-side Pauli channels \(\mathcal L_P,\mathcal R_P\) such that
+\begin{equation}\label{ld:orbit-channel}
+ (\mathcal N^{\rm P}_p)^{\otimes S}
+ =\chi_r(p)\mathcal L_P\circ\Delta_P
+       +[1-\chi_r(p)]\mathcal R_P.
+\end{equation}
+The residual is omitted when \(\chi_r=1\). For an arbitrary correlated
+state, including all counted helpers,
+\begin{equation}\label{ld:orbit-single}
+ E_{\rm sq}(\rho)-E_{\rm sq}((\mathcal N^{\rm P}_p)^{\otimes S}\rho)
+ \ge\chi_r(p)[E_{\rm sq}(\rho)-E_{\rm sq}(\Delta_P\rho)].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Partition Pauli errors, modulo phases, into pairs \(\{E,EP\}\). Write
+their probabilities as \(x\ge y\), choosing the representative accordingly.
+Since conjugation discards the phases,
+\[
+ x\operatorname{Ad}_E+y\operatorname{Ad}_{EP}
+ =(x-y)\operatorname{Ad}_E+2y\operatorname{Ad}_E\circ\Delta_P.
+\]
+The coefficients \(2y\) sum to
+\(\sum_E\min\{\pi_p(E),\pi_p(EP)\}=\chi_r\); the residual coefficients
+sum to \(1-\chi_r\). Normalizing the two sums proves the channel identity.
+Convexity and monotonicity under one-side channels then give
+\[
+ E_{\rm sq}((\mathcal N^{\rm P}_p)^{\otimes S}\rho)
+ \le\chi_r E_{\rm sq}(\Delta_P\rho)+(1-\chi_r)E_{\rm sq}(\rho),
+\]
+which proves the inequality. No outcome of this mathematical mixture is
+made available to the controller.
+\end{proof}
+
+For completeness, the coefficient and its order are explicit. Put
+\(b_p=1-3p\). At each site, multiplication by the local letter of \(P\)
+swaps I with that letter and swaps the other two letters. Counting errors
+with \(i\) identity letters, \(j\) letters equal to \(P\), and \(k\) other
+letters gives, since \(b_p\ge p\),
+\begin{equation}\label{ld:orbit-polynomial}
+ \chi_r(p)=\sum_{i+j+k=r}\frac{r!}{i!j!k!}2^k
+              b_p^{\min(i,j)}p^{k+\max(i,j)}.
+\end{equation}
+Every exponent is at least \(\lceil r/2\rceil\), and balanced I/P words
+attain it. Thus \(\chi_r=\Theta_r(p^{\lceil r/2\rceil})\) as
+\(p\downarrow0\). The minimum over the finitely many
+\(1\le r\le\lfloor w/2\rfloor\) has order
+\(p^{\lceil\lfloor w/2\rfloor/2\rceil}
+ =p^{\lfloor(w+2)/4\rfloor}\).
+Equation~\eqref{ld:orbit-polynomial} also gives
+\(\chi_1=4p\), \(\chi_2=2p(1+4p)\le\chi_1\).
+These identities give~\eqref{ld:pauli-order}; no reset component is used in the continuous loss bound.
+
+\begin{lemma}[Simultaneous short-restriction loss]\label{ld:short-restriction}
+Fix a carrier cut and a packing of disjoint full support unions of
+original commuting X/Z-check pairs whose restrictions anticommute on
+both sides. In pair $j$, choose a complete nonempty one-side restriction
+$P_j$ of one member, of weight $r_j$. Write
+$\nu^x_{X,j},\nu^x_{Z,j}$ for its two actual violation probabilities
+conditioned on genuine record $x$. Let
+$\mathcal N^{\rm P}_{p,D'}$ act on any subset $D'$ of ordinary
+DATA factors containing all chosen short supports, and as identity
+elsewhere. The cut may include proof factors, and all its systems
+may be correlated. Then
+\begin{equation}\label{ld:orbit-loss}
+ \begin{aligned}
+ \mathcal E_i(\rho)-\mathcal E_i(\mathcal N^{\rm P}_{p,D'}\rho)
+ &\ge\sum_j\chi_{r_j}(p)\mathbb E_x
+       \ell(\nu^x_{X,j},\nu^x_{Z,j})\\
+ &\ge\sum_j\chi_{r_j}(p)\mathbb E_x
+       \psi(\nu^x_{X,j}+\nu^x_{Z,j}).
+ \end{aligned}
+\end{equation}
+For the candidates of Lemma~\ref{ct:witness}, the chosen
+complete restriction has $r_j\in\{1,2\}$, so
+$\chi_{r_j}(p)\ge2p$ for $0\le p\le1/4$.
+\end{lemma}
+
+\begin{proof}
+Two anticommuting Hermitian Pauli restrictions on one side define
+the X and Z of a virtual qubit with an arbitrary spectator system.
+Choose local coordinates on both sides identifying the two checks
+with XX and ZZ. If the chosen restriction is X, exchange the axes
+on both sides so its dephasing is Z dephasing. If the restriction
+is on the other cut side, exchange the two sides using symmetry of
+$E_{\rm sq}$. This covers both members on either side.
+Lemma~\ref{ld:dephasing-loss} then bounds the loss by
+$\ell(\nu^x_{X,j},\nu^x_{Z,j})$ on the entire enlarged state.
+
+Apply \eqref{ld:orbit-channel} independently on the disjoint supports
+$\operatorname{supp}P_j$. On a mathematical mixture branch, move all
+selected $\Delta_{P_j}$ to the front. Earlier dephasings are disjoint
+from the full supports of every later pair, so the latter pair's two
+check expectations are unchanged. Successive dephasings lose at least
+the sum of their respective $\ell$ values. All following orbit and
+residual channels, and all remaining DATA noise, are local across the
+cut. Convexity after forgetting this mathematical mixture gives, for
+each genuine record,
+\[
+ E_{\rm sq}(\rho^x)-E_{\rm sq}(\mathcal N^{\rm P}_{p,D'}\rho^x)
+ \ge\sum_j\chi_{r_j}(p)\ell(\nu^x_{X,j},\nu^x_{Z,j}).
+\]
+Genuine averaging and \eqref{ld:weighted-loss} prove
+\eqref{ld:orbit-loss}; \eqref{ld:pauli-order} gives the final coefficient.
+The proof uses full support disjointness, not statistical independence
+or a branchwise energy cap, and reveals no noise or orbit label. Extra
+NONDATA noise in the converse is handled by the disjoint cut-local
+remainder process, not by declaring those physical carriers ideal.
+\end{proof}

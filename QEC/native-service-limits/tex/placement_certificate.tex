@@ -1,0 +1,122 @@
+\section{A uniform cut certificate}\label{place:certificate}
+
+We prove Lemma~\ref{ct:witness}. Every part is a tile of home
+centers in the square installation. First choose the partition
+using only the geometry. Then assign original-check candidates
+for any chosen injection.
+
+\subsection{A partition of small capacity}
+Set $a_{\rm tile}=\lfloor\sqrt n/8\rfloor$. Use half-open square
+tiles of side $a_{\rm tile}$ and put each carrier in its home
+tile. Proposition~\ref{mod:installation} implies that each tile
+contains at most $a_{\rm tile}^2$ centers, hence at most
+$3a_{\rm tile}^2$ carriers. The home centers of carriers incident
+on a mediator $b$ are $b$ and at most its three neighbors, so
+$m_b\le4$.
+
+Write $s^x_b,s^y_b$ for the coordinate spans of these home centers.
+For a uniform tile shift, the probability of a split is at most
+$(s^x_b+s^y_b)/a_{\rm tile}$. For the square, the sum
+$\sum_b(s^x_b+s^y_b)=8B_{\rm hw}-12$. In fact the interior types
+contribute
+\[
+ \begin{aligned}
+ &2(K-1)^2\cdot8+4(K-1)\cdot(13/2)+2\cdot5\\
+ &\hspace{32mm}=16K^2-6K
+ \end{aligned}
+\]
+by the coordinates of Appendix~\ref{geo:appendix}. The collar
+contributes $4[(K-2)(19/2)+2\cdot8]=38K-12$.
+All coordinates are half integral. The assignments, up to
+whole-tile translations, are constant on intervals between
+successive half-integer shifts with the right endpoint included.
+Thus the continuous average equals the average over the
+half-integer grid of shifts modulo the tile side. Choose the
+first grid shift with $|Q|\le(8B_{\rm hw}-12)/a_{\rm tile}$.
+This gives a partition $\mathcal P_n$ independent of $\iota$.
+Since $B_{\rm hw}<3n$ and $a_{\rm tile}\ge\sqrt n/16$ for the
+member sizes $n\ge3973$, we obtain
+\[
+ M\le4|Q|<32B_{\rm hw}/a_{\rm tile}\le1536\sqrt n .
+\]
+
+\subsection{Split overlaps between original checks}
+Form a bipartite graph $G_Q$ with the VV and CC coordinates as
+vertices. Connect $\mathrm{VV}(i,j)$ and $\mathrm{CC}(u,v)$ if
+$H_s[u,i]H_s[v,j]=1$. By \eqref{hgp:checks}, the associated
+original checks $X(u,j),Z(i,v)$ have these two coordinates as
+their entire common support. Distinct edges correspond to
+distinct check pairs. If the two coordinates land in different
+parts, the pair is a candidate on the cut of the VV endpoint.
+Its restrictions anticommute on each cut side, and the full
+checks commute. Counting only the VV-end cut makes each split
+edge contribute once.
+
+The weight of $X(u,j)$ is $d(u)+d(j)$, and that of $Z(i,v)$
+is $d(v)+d(i)$, where $d$ is the degree in $T$. The two edges
+$(u,i)$ and $(v,j)$ each have at least one degree-two endpoint.
+Thus the sum of check weights is at most ten, and the full
+support union $U_e$ has at most eight coordinates. A lighter
+member has weight at most five. Both cut sides contain one of
+the common coordinates, so its shorter complete cut restriction
+has weight one or two. The choice may use either member and either
+cut side.
+
+The normalized biadjacency of $G_Q$ is
+$\widehat H_s\otimes\widehat H_s$, since row and column degree
+matrices are the corresponding tensor products. Singular values
+are pairwise products. Consequently
+$\operatorname{gap}(G_Q)=\operatorname{gap}(T)\ge1/4363$.
+The degree of a vertex of $G_Q$ is at most nine and
+$|E(G_Q)|=|E(T)|^2=(10404/3973)n$.
+
+Fix any injection $\iota$ and write $A_i=\iota^{-1}(\Gamma_i)$.
+The tile capacity gives
+\[
+ \frac{\operatorname{vol}(A_i)}{\operatorname{vol}(G_Q)}
+ \le\frac{27/64}{20808/3973}=\frac{11919}{147968}<\frac1{12}.
+\]
+For any vertex set $S$, inserting its indicator in the
+normalized-Laplacian variational formula yields
+\[
+ e(S,S^c)\ge\operatorname{gap}(G_Q)\operatorname{vol}(S)
+ \left(1-\frac{\operatorname{vol}(S)}{\operatorname{vol}(G_Q)}\right).
+\]
+Apply this with $S=A_i$ and sum, dividing by two to count each
+split edge once. Hence
+\[
+ L_\iota\ge(11/12)\operatorname{gap}(T)|E(G_Q)|
+ \ge(12/21815)n.
+\]
+This argument uses the tile capacity for every shift, so it also
+holds at the single shift selected for low $M$.
+
+\subsection{Weighted packing on the actual record law}
+An X row $X(u,j)$ occurs in at most $d(u)d(j)\le9$ candidates
+over all cuts, since a split edge is assigned once. The same
+bound holds for a Z row. On any cut connect candidates whose
+full unions $U_e$ intersect. A closed neighborhood has at most
+$8\cdot6\cdot9=432$ elements by the union size, qubit incidence,
+and row multiplicity. In a uniform-order greedy packing, a
+candidate preceding all other elements of its closed neighborhood
+is kept. Thus the inclusion probability is at least $1/432$.
+
+For any branch $h$ write $\nu_g(h)$ for its original-check
+violation probabilities. The row multiplicity gives
+$\sum_e s_e(h)\le9\sum_g\nu_g(h)$ even on branches of large
+energy. By convexity of $\psi$ on $[0,2]$ and its monotonic
+decrease on $[0,1]$,
+\[
+ \begin{aligned}
+ \sum_e \mathbb E_h\psi(s_e(h))
+ &\ge L_\iota\psi\!\left(
+   \frac{\sum_e\mathbb E_h s_e(h)}{L_\iota}\right)\\
+ &\ge L_\iota\psi(9V/L_\iota)
+ \end{aligned}
+\]
+when $9V\le L_\iota$. The inclusion bound now proves
+\eqref{ct:weighted-packing}. At the cap,
+$9C_*/L_\iota\le1/50$. Using
+$(12/21815)/432=1/785340$ gives \eqref{ct:certificate}.
+The packing is disjoint within each cut. Separate cuts use
+separate potential terms.
